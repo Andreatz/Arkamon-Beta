@@ -1,8 +1,24 @@
 import suppliedTheme from './arkamon-theme.json'
 import type { AdminBattleLayout, AdminTheme } from './adminThemeTypes'
 
+/**
+ * 28 novembre 2026: lo sprite di spalle è un mezzobusto appoggiato all'angolo in basso
+ * a sinistra (il rettangolo è la finestra visibile, vedi backSpriteFraming.ts) e lo
+ * sprite frontale è più grande, con lo stesso appoggio in basso a destra di prima.
+ */
+export const defaultBattleSprites = {
+  playerSprite: { x: 0, y: 40, w: 36, h: 60 },
+  enemySprite: { x: 66, y: 1, w: 27, h: 48 },
+}
+/** Posizioni predefinite precedenti: un tema salvato che le usa ancora riceve le nuove. */
+export const legacyBattleSprites = {
+  playerSprite: { x: 6, y: 47, w: 23, h: 41 },
+  enemySprite: { x: 74, y: 14, w: 19, h: 34 },
+}
+
 export const defaultBattleLayout = {
   ...suppliedTheme.layouts.battle,
+  ...defaultBattleSprites,
   playerSupreme: { x: 86, y: 72, w: 13, h: 20 },
   enemySupreme: { x: 54, y: 19, w: 14, h: 24 },
 } satisfies AdminBattleLayout

@@ -17,6 +17,7 @@ import { resolveUiMediaSource } from '@/ui-studio/mediaStorage'
 import { PublicManagementView } from './PublicManagementView'
 import { MotionPlaybackContext, normalizeMotionPlayback } from '@/settings/motionPlayback'
 import type { PublicRelayConfiguration } from './publicRelayTransport'
+import { backSpriteBustStyle } from '@/components/battle/backSpriteFraming'
 
 const position = (rect: AdminLayoutRect): CSSProperties => ({ position: 'absolute', left: `${rect.x}%`, top: `${rect.y}%`, width: `${rect.w}%`, height: `${rect.h}%` })
 function usePublicAsset(source: string | undefined, relay: PublicRelayConfiguration | null): { url?: string; error?: string } {
@@ -106,7 +107,7 @@ export function BroadcastView({ publicOnly = false }: { publicOnly?: boolean }) 
     {snapshot ? <>
       {snapshot.management ? <PublicManagementView view={snapshot.management} /> : battle ? <BattleLayoutProvider value={battle.layout}>
         <div style={position(battle.layout.enemySprite)}><ArkamonBattleSprite speciesId={battle.pokemonB.specieId} name={battle.pokemonB.nome} side="front" animation={battle.animationB} replayKey={battle.replayB} playbackPaused={snapshot.paused} className="w-full h-full" /></div>
-        <div style={position(battle.layout.playerSprite)}><ArkamonBattleSprite speciesId={battle.pokemonA.specieId} name={battle.pokemonA.nome} side="back" animation={battle.animationA} replayKey={battle.replayA} playbackPaused={snapshot.paused} className="w-full h-full" /></div>
+        <div style={position(battle.layout.playerSprite)}><div style={backSpriteBustStyle}><ArkamonBattleSprite speciesId={battle.pokemonA.specieId} name={battle.pokemonA.nome} side="back" animation={battle.animationA} replayKey={battle.replayA} playbackPaused={snapshot.paused} className="w-full h-full" /></div></div>
         <div style={position(battle.layout.enemyHp)}><HpBar nome={battle.pokemonB.nome} livello={battle.pokemonB.livello} hp={battle.pokemonB.hp} hpMax={battle.hpMaxB} stato={battle.pokemonB.stato} side="enemy" frameSource={enemyFrame.url} frameFit={battle.appearance?.enemyFrame?.fit} hpColorsOverride={battle.appearance?.hpColors} /></div>
         <div style={position(battle.layout.playerHp)}><HpBar nome={battle.pokemonA.nome} livello={battle.pokemonA.livello} hp={battle.pokemonA.hp} hpMax={battle.hpMaxA} stato={battle.pokemonA.stato} side="player" frameSource={playerFrame.url} frameFit={battle.appearance?.playerFrame?.fit} hpColorsOverride={battle.appearance?.hpColors} /></div>
         {battle.dice && <DiceRollOverlay key={battle.dice.id} roll={battle.dice} staticPreview />}
