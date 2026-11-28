@@ -102,24 +102,15 @@ describe('interfaccia dei luoghi nascosti dei percorsi e di Via Vittoria', () =>
   })
 
   it.each([
-    ['Percorso_3', 'Luogo leggendario del Percorso 3'],
-    ['Percorso_11', 'Luogo leggendario del Percorso 11'],
-  ])('sulla mappa principale %s (senza mappa dipinta) offre il passaggio verso %s dopo la Lega, senza medaglie', (origin, label) => {
-    useGameStore.setState({ posizione1: world(origin) })
-    // Prima della Lega la porta è visibile ma chiusa.
-    const closed = renderToStaticMarkup(<MappaPrincipaleScene />)
-    expect(closed).toContain('Porta del leggendario chiusa')
-    expect(closed).not.toContain(`Verso ${label}`)
-    winLeague(1)
-    expect(renderToStaticMarkup(<MappaPrincipaleScene />)).toContain(`Verso ${label} · 1 movimento`)
-  })
-
-  it.each([
     ['Percorso_9', 'Nascondiglio del Team Towers'],
     ['Percorso_12', 'Luogo leggendario del Percorso 12'],
+    // Dal 28 novembre 2026 anche i Percorsi 3 e 11 hanno la loro pittura.
+    ['Percorso_3', 'Luogo leggendario del Percorso 3'],
+    ['Percorso_11', 'Luogo leggendario del Percorso 11'],
   ])('nella mappa dipinta di %s il passaggio verso %s sta nella mappa locale', (origin, label) => {
     const map = getLocalMap(origin)!
     useGameStore.setState({ posizione1: world(origin), posizioniLocali1: { [origin]: map.startNode }, scenaCorrente: { scena: 'percorso', payload: { luogo: origin } } })
+    if (origin !== 'Percorso_9') expect(renderToStaticMarkup(<PercorsoScene />)).not.toContain(`Verso ${label}`)
     winLeague(1)
     expect(renderToStaticMarkup(<MappaPrincipaleScene />)).not.toContain('Verso ')
     expect(renderToStaticMarkup(<PercorsoScene />)).toContain(`Verso ${label} · 1 movimento`)

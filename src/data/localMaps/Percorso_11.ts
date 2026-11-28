@@ -1,13 +1,13 @@
 import { decodeLocalMap } from './codec'
 
-/** Percorso 11: rete dalla foto «Interazioni_Percorso_11» del 28 novembre 2026. Frecce di uscita ai Punti 1 e 9. */
+/** Percorso 11: rete dalla foto «Interazioni_Percorso_11» del 28 novembre 2026. Il Punto 9 non è dipinto e lo disegna il gioco; i pallini sul bordo della pittura sono le uscite, senza numero. */
 export const Percorso11 = decodeLocalMap({
   id: 'Percorso_11',
   image: '/maps/Percorso_11.png',
   startNode: 'n1',
   nodes:
     '1,14330,31379|2,26374,44239|3,49166,26029|4,71217,34156|5,68067,52469|6,62322,71399|7,43237,77778|'
-    + '8,19642,67593|9,7165,71399',
+    + '8,19642,67593|9,7165,71399,,*',
   roads:
     '1,2,16862,32819,19765,37449,21804,39095,23348,41770|'
     + '2,3,35022,40535,37986,37037,39654,32510,40889,30556,43298,28189,45831,26749|'
