@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const [module, label] of [['TeamScreen', 'Squadra'], ['LaboratorioScene', 'Nuova Partita']] as const) {
+for (const [module, label] of [['TeamScreen', 'Squadra'], ['CittaScene', 'Nuova Partita']] as const) {
   test(`a failed ${module} chunk offers recovery without replacing the saved campaign`, async ({ page }) => {
     if (module === 'TeamScreen') await page.addInitScript(() => {
       if (localStorage.getItem('arkamon-save')) return
@@ -30,9 +30,9 @@ for (const [module, label] of [['TeamScreen', 'Squadra'], ['LaboratorioScene', '
     await expect(page.getByRole('heading', { name: 'Questa schermata non è disponibile', exact: true })).toBeFocused()
     expect(denied).toBeGreaterThan(0)
     const after = await page.evaluate(() => localStorage.getItem('arkamon-save'))
-    // Starting a new campaign saves its normal laboratory checkpoint before loading.
+    // Starting a new campaign saves its opening checkpoint in Pordenone before loading.
     if (module === 'TeamScreen') expect(after).toBe(before)
-    else expect(JSON.parse(after!).state.scenaCorrente.scena).toBe('laboratorio')
+    else expect(JSON.parse(after!).state.scenaCorrente).toEqual({ scena: 'citta', payload: { luogo: 'Pordenone' } })
     await page.unroute(route)
     await page.getByRole('button', { name: 'Ricarica il gioco', exact: true }).click()
     if (module === 'TeamScreen') {
@@ -41,7 +41,7 @@ for (const [module, label] of [['TeamScreen', 'Squadra'], ['LaboratorioScene', '
       await page.getByRole('button', { name: 'Squadra', exact: true }).click()
       await expect(page.getByRole('dialog', { name: 'La tua partita', exact: true }).getByRole('heading', { name: 'Squadra', exact: true })).toBeVisible()
       await expect(page.getByRole('group', { name: 'Squadra di Aldo', exact: true })).toContainText('Vyrath di Aldo')
-    } else await expect(page.getByRole('heading', { name: 'Laboratorio del Professore', exact: true })).toBeVisible()
+    } else await expect(page.getByRole('heading', { name: 'Pordenone', exact: true })).toBeVisible()
     expect(await page.evaluate(() => localStorage.getItem('arkamon-save'))).toBe(after)
     await expect(page.getByRole('heading', { name: 'Questa schermata non è disponibile', exact: true })).toHaveCount(0)
   })

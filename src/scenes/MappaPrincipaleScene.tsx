@@ -36,6 +36,7 @@ import { MainMapAvatar } from '@/components/map/MainMapAvatar'
 import { getMainMapJourney } from '@/components/map/mapJourney'
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
+import { isRouteLocation } from '@/data/routeLocation'
 import type {
   AdminLayoutRect,
   AdminMainMapUiLayoutKey,
@@ -195,6 +196,11 @@ function isRouteNode(tipo: Tipo): boolean {
   return tipo === 'percorso'
 }
 
+/** Una mappa dipinta decide da sé la scena (Pordenone è un nodo «percorso» ma una città); gli altri luoghi seguono il nodo. */
+function locationScene(name: string): 'percorso' | 'citta' {
+  return getLocalMap(name) ? (isRouteLocation(name) ? 'percorso' : 'citta') : isRouteNode(COORDS[name].tipo) ? 'percorso' : 'citta'
+}
+
 function getMapNodeIcon(nome: string, tipo: Tipo): string {
   if (nome === MAIN_MAP_START_NODE) return '/ui/start_location.png'
   if (tipo === 'villaggio') return '/ui/countries.png'
@@ -213,7 +219,7 @@ export function MappaPrincipaleScene() {
   // Audit fase 6: appena una destinazione è indicata, si precaricano modulo e mappa locale dove si arriverà.
   useEffect(() => {
     if (!previewDestination || !getLocalMap(previewDestination) || !COORDS[previewDestination]) return
-    void prefetchScene({ scena: isRouteNode(COORDS[previewDestination].tipo) ? 'percorso' : 'citta', payload: { luogo: previewDestination } })
+    void prefetchScene({ scena: locationScene(previewDestination), payload: { luogo: previewDestination } })
   }, [previewDestination])
   const vaiAScena = useGameStore((s) => s.vaiAScena)
   const turnoOverworld = useGameStore((s) => s.turnoOverworld)
@@ -244,7 +250,7 @@ export function MappaPrincipaleScene() {
   // Anche il luogo in cui ci si trova è una meta probabile («Apri mappa di …»).
   useEffect(() => {
     if (!getLocalMap(activeNodeName) || !COORDS[activeNodeName]) return
-    void prefetchScene({ scena: isRouteNode(COORDS[activeNodeName].tipo) ? 'percorso' : 'citta', payload: { luogo: activeNodeName } })
+    void prefetchScene({ scena: locationScene(activeNodeName), payload: { luogo: activeNodeName } })
   }, [activeNodeName])
   const activePosition = giocatoreAttivo === 1 ? posizione1 : posizione2
   const player1NodeName = getMainMapNodeName(posizione1)
@@ -284,14 +290,15 @@ export function MappaPrincipaleScene() {
   }, [activeNodeName, giocatoreAttivo, giocatore.nome])
   const interactWithCurrentNode = () => {
     if (layoutEditing) return
-    if (activeNodeName === MAIN_MAP_START_NODE && !getLocalMap(activeNodeName)) {
+    // Pordenone ha una mappa solo per l'apertura (28 novembre 2026): dalla mappa principale si prosegue il viaggio.
+    if (activeNodeName === MAIN_MAP_START_NODE) {
       setSelectedDestination(reachableNodeNames[0] ?? null)
       return
     }
     if (getLocalMap(activeNodeName)) {
       useGameStore.getState().eseguiTransazione(() => {
         if (useGameStore.getState().apriMappaLocale(giocatoreAttivo, activeNodeName)) {
-          vaiAScena(isRouteNode(COORDS[activeNodeName].tipo) ? 'percorso' : 'citta', { luogo: activeNodeName })
+          vaiAScena(locationScene(activeNodeName), { luogo: activeNodeName })
         }
       })
       return

@@ -151,19 +151,19 @@ describe('store overworld — mappa principale', () => {
   })
 
   it('prenota una sola attività nei luoghi fallback senza mappa locale', () => {
-    // Dal 24 novembre 2026 Pescara ha la sua rete: il Percorso 11 resta senza pittura.
+    // Dal 28 novembre 2026 anche il Percorso 11 ha la sua rete: resta senza pittura il Percorso 13.
     useGameStore.setState({
-      posizione1: { mappaId: 'mappa-principale', x: 0, y: 0, direzione: 'S', luogo: 'Percorso_11' },
+      posizione1: { mappaId: 'mappa-principale', x: 0, y: 0, direzione: 'S', luogo: 'Percorso_13' },
       giocatoreAttivo: 1,
       turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 },
       fallbackLocationActivity: null,
-      scenaCorrente: { scena: 'percorso', payload: { luogo: 'Percorso_11' } },
+      scenaCorrente: { scena: 'percorso', payload: { luogo: 'Percorso_13' } },
     })
-    expect(useGameStore.getState().interagisciLuogoMappaPrincipale(1)).toEqual({ tipo: 'luogo', luogo: 'Percorso_11' })
-    expect(useGameStore.getState().fallbackLocationActivity).toEqual({ playerId: 1, location: 'Percorso_11' })
-    expect(useGameStore.getState().consumaInterazioneMappaLocale(1, 'Percorso_11')).toBe(true)
+    expect(useGameStore.getState().interagisciLuogoMappaPrincipale(1)).toEqual({ tipo: 'luogo', luogo: 'Percorso_13' })
+    expect(useGameStore.getState().fallbackLocationActivity).toEqual({ playerId: 1, location: 'Percorso_13' })
+    expect(useGameStore.getState().consumaInterazioneMappaLocale(1, 'Percorso_13')).toBe(true)
     expect(useGameStore.getState().fallbackLocationActivity).toBeNull()
-    expect(useGameStore.getState().consumaInterazioneMappaLocale(1, 'Percorso_11')).toBe(false)
+    expect(useGameStore.getState().consumaInterazioneMappaLocale(1, 'Percorso_13')).toBe(false)
   })
 })
 

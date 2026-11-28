@@ -189,7 +189,8 @@ describe('durable compound gameplay transactions', () => {
   it('stages a local-map pass and its destination together, using the staged actor rather than the published actor', () => {
     useGameStore.setState(state => ({
       posizione1: { ...state.posizione1, luogo: 'Venezia' },
-      posizione2: { ...state.posizione2, luogo: 'Pordenone' },
+      // Luogo senza mappa dipinta: il passaggio di turno torna alla mappa principale.
+      posizione2: { ...state.posizione2, luogo: 'Percorso_13' },
       posizioniLocali1: { Venezia: getLocalMap('Venezia')!.startNode },
       scenaCorrente: { scena: 'citta', payload: { luogo: 'Venezia' } },
     }))

@@ -10,6 +10,10 @@ import routeTorinoReferences from './fixtures/routeTorinoReferences.json'
 const imageDirectory = fileURLToPath(new URL('../../../public/maps/', import.meta.url))
 const mapDefinitions = Object.values(LOCAL_MAPS)
 const LIGHT_MARKER_MAPS = new Set(['Leggendario_Percorso_3', 'Leggendario_Percorso_11', 'Nascondiglio_Team_Towers', 'Pescara'])
+/** Pallini che le foto aggiungono e il gioco disegna: non sono nella pittura. */
+const GAME_DRAWN_MARKERS = new Set(['Pescara/n54', 'Percorso_3/n12', 'Percorso_11/n9', 'Lega_2/n9'])
+/** Case dei giocatori a Pordenone: pallini dipinti in azzurro. */
+const HOME_MARKERS = new Set(['Pordenone/n1', 'Pordenone/n2'])
 
 /** Dimensioni del disegno, per confrontare distanze in pixel senza distorcere gli assi. */
 function distanceToSegment(point: LocalMapPoint, from: LocalMapPoint, to: LocalMapPoint): number {
@@ -30,8 +34,8 @@ describe('mappe locali disegnate', () => {
     expect([...reviewed, ...pending].sort()).toEqual(images)
     expect(new Set([...reviewed, ...pending]).size).toBe(images.length)
     for (const artwork of PENDING_LOCAL_MAP_ARTWORK) expect(getLocalMap(artwork.id)).toBeUndefined()
-    expect(mapDefinitions).toHaveLength(31)
-    expect(PENDING_LOCAL_MAP_ARTWORK).toEqual([])
+    expect(mapDefinitions).toHaveLength(35)
+    expect(PENDING_LOCAL_MAP_ARTWORK).toEqual([{ id: 'Lega_1', image: '/maps/Lega-1.png' }])
     expect(getLocalMap('Via_Vittoria_3')?.image).toBe('/maps/Percorso_15-2.png')
     expect(getLocalMap('ReggioCalabria')?.image).toBe('/maps/Reggio-Calabria.png')
     // Rinomina del 18 novembre 2026: la vecchia rete del luogo segreto è la seconda mappa di Via Vittoria.
@@ -41,7 +45,8 @@ describe('mappe locali disegnate', () => {
     expect(getLocalMap('Percorso_13')).toBeUndefined()
     expect(getLocalMap('Lega_Roma')).toBeUndefined()
     expect(getLocalMap('Nascondiglio_Team_Towers')?.image).toBe('/maps/Nascondiglio_Team_Towers.png')
-    expect(getLocalMap('Pordenone')).toBeUndefined()
+    expect(getLocalMap('Pordenone')?.image).toBe('/maps/Pordenone.png')
+    expect(getLocalMap('Lega_2')?.image).toBe('/maps/Lega-2.png')
     expect(getLocalMap('toString')).toBeUndefined()
   })
 
@@ -57,6 +62,8 @@ describe('mappe locali disegnate', () => {
       Percorso_7: 45, Percorso_8: 48,
       // Foto del 24 novembre 2026.
       Percorso_9: 127, Percorso_10: 120, Percorso_12: 120, Pescara: 54, Via_Vittoria_3: 55,
+      // Foto del 28 novembre 2026.
+      Percorso_3: 12, Percorso_11: 9, Pordenone: 12, Lega_2: 9,
     })
   })
 
@@ -87,14 +94,19 @@ describe('mappe locali disegnate', () => {
         expect(node).toEqual(photoAdded)
         continue
       }
-      // Pallino aggiunto dalla foto di Pescara del 24 novembre 2026: non è dipinto, lo disegna il gioco.
-      if (map.id === 'Pescara' && node.id === 'n54') {
+      // Pallini aggiunti dalle foto (Pescara 24 novembre, Percorsi 3 e 11 e Lega 2 28 novembre): li disegna il gioco.
+      if (GAME_DRAWN_MARKERS.has(`${map.id}/${node.id}`)) {
         expect(node.drawMarker).toBe(true)
         continue
       }
       const x = Math.round(node.x / 100 * info.width)
       const y = Math.round(node.y / 100 * info.height)
       const offset = (y * info.width + x) * info.channels
+      if (HOME_MARKERS.has(`${map.id}/${node.id}`)) {
+        expect(data[offset + 2], `${map.id}/${node.id}: azzurro`).toBeGreaterThan(200)
+        expect(data[offset], `${map.id}/${node.id}: azzurro`).toBeLessThan(80)
+        continue
+      }
       expect(data[offset], `${map.id}/${node.id}: rosso`).toBeGreaterThan(145)
       // Le pitture dei luoghi nascosti e la Pescara notturna hanno pallini chiari, rosa o arancioni invece che rossi.
       if (LIGHT_MARKER_MAPS.has(map.id)) continue

@@ -31,6 +31,10 @@ import { Percorso5 } from './localMaps/Percorso_5'
 import { Percorso6 } from './localMaps/Percorso_6'
 import { Percorso7 } from './localMaps/Percorso_7'
 import { Percorso8 } from './localMaps/Percorso_8'
+import { Percorso3 } from './localMaps/Percorso_3'
+import { Percorso11 } from './localMaps/Percorso_11'
+import { Pordenone } from './localMaps/Pordenone'
+import { Lega2 } from './localMaps/Lega_2'
 
 // Coordinate, identificatori e strade conservati; un modulo per ciascuna foto.
 export const LOCAL_MAPS: Readonly<Record<string, LocalMapDefinition>> = {
@@ -68,6 +72,12 @@ export const LOCAL_MAPS: Readonly<Record<string, LocalMapDefinition>> = {
   'Percorso_12': Percorso12,
   'Pescara': Pescara,
   'Via_Vittoria_3': ViaVittoria3,
+  // Reti del 28 novembre 2026: Percorsi 3 e 11, Pordenone (apertura del gioco, fuori dalla mappa
+  // principale) e seconda mappa della Lega, registrata per l'editor ma non ancora raggiungibile.
+  'Percorso_3': Percorso3,
+  'Percorso_11': Percorso11,
+  'Pordenone': Pordenone,
+  'Lega_2': Lega2,
 }
 
 export function getLocalMap(id: string): LocalMapDefinition | undefined {

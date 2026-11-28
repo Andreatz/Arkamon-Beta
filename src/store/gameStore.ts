@@ -8,6 +8,7 @@
  */
 import { create } from 'zustand'
 import { isRouteLocation } from '@data/routeLocation'
+import { OPENING_TOWN_ID, isOpeningLaboratoryReady, isOpeningPhase, openingLocalPositions } from '@data/openingTown'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { configureSessionHydration, isCampaignWritable, isCampaignCheckpointCurrent } from '@/session/sessionOwnership'
 import { SessionWriteDenied } from '@/session/sessionCoordinator'
@@ -225,6 +226,10 @@ export interface GameState extends GameSaveState {
 
   /** L'interazione chiude il turno ma mantiene il giocatore che deve completare l'attività. */
   consumaInterazioneMappaLocale: (giocatoreId: 1 | 2, luogo: string) => boolean
+  /** Nuova partita: i giocatori partono dalle loro case a Pordenone (mappa d'apertura). */
+  avviaAperturaPordenone: () => boolean
+  /** Apre il laboratorio quando entrambi i giocatori sono arrivati al Punto 5 di Pordenone. */
+  entraNelLaboratorioIniziale: () => boolean
 
   /** Attiva il prossimo turno, anche se già accodato da un'interazione nel luogo. */
   passaTurnoMappaLocale: () => boolean
@@ -882,6 +887,8 @@ export const useGameStore = create<GameState>()(
         const state = get()
         if (campaignActivityBlock(state) || state.turnoOverworld.giocatoreAttivo !== giocatoreId) return false
         if (isHiddenLocation(luogo) && state.giocatoreAttivo !== giocatoreId) return false
+        // Pordenone si esplora solo all'apertura: dopo il laboratorio è il punto di partenza della mappa principale.
+        if (luogo === OPENING_TOWN_ID && !isOpeningPhase(state)) return false
         let valid = false
         const written = state.eseguiTransazione(() => {
           valid = state.inizializzaPosizioneLocale(giocatoreId, luogo) !== null
@@ -929,6 +936,34 @@ export const useGameStore = create<GameState>()(
           return false
         }
         return set({ turnoOverworld: nuovoTurno(giocatoreId) })
+      },
+
+      avviaAperturaPordenone: () => {
+        let ok = false
+        const written = get().eseguiTransazione(() => {
+          ok = set({
+            posizione1: mainMapPosition(OPENING_TOWN_ID),
+            posizione2: mainMapPosition(OPENING_TOWN_ID),
+            posizioniLocali1: openingLocalPositions(1),
+            posizioniLocali2: openingLocalPositions(2),
+            giocatoreAttivo: 1,
+            turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 },
+          } as Partial<GameState>)
+          if (ok) get().vaiAScena('citta', { luogo: OPENING_TOWN_ID })
+        })
+        return ok && written
+      },
+
+      entraNelLaboratorioIniziale: () => {
+        const state = get()
+        if (campaignActivityBlock(state) || !isOpeningLaboratoryReady(state)) return false
+        let ok = false
+        const written = state.eseguiTransazione(() => {
+          // Dopo gli starter la mappa principale riparte dal giocatore 1 con il turno intero.
+          ok = set({ giocatoreAttivo: 1, turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 } } as Partial<GameState>)
+          if (ok) get().vaiAScena('laboratorio')
+        })
+        return ok && written
       },
 
       passaTurnoMappaLocale: () => {
