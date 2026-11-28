@@ -12,6 +12,7 @@ import { preloadSceneTransitionArtwork } from '@/components/transitions/ArkamonD
 import { useConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { SelectionCursor } from '@/motion/ui/SelectionCursor'
 import { TitleKeyArt } from './TitleKeyArt'
+import { openingResumeScene } from '@/data/openingTown'
 
 // Logo dorato degli atlanti forniti (audit UX/UI); il vecchio logo resta il ripiego.
 const DEFAULT_TITLE_LOGO = '/ui/game-art/logo.webp'
@@ -144,7 +145,8 @@ export function TitoloScene() {
               confirmLabel: 'Inizia da capo',
               danger: true,
             })) return
-            useGameStore.getState().eseguiTransazione(() => { reset(); vaiAScena('laboratorio') })
+            // Dal 28 novembre 2026 la partita comincia a Pordenone, nelle case dei giocatori.
+            useGameStore.getState().eseguiTransazione(() => { reset(); useGameStore.getState().avviaAperturaPordenone() })
           }}
         >
           Nuova Partita
@@ -152,7 +154,11 @@ export function TitoloScene() {
         {haGiocatori && (
           <GameButton
             className="text-lg" data-sfx="ui.start"
-            onClick={() => vaiAScena(starterCompletati ? 'mappa-principale' : 'laboratorio')}
+            onClick={() => {
+              if (starterCompletati) { vaiAScena('mappa-principale'); return }
+              const resume = openingResumeScene(useGameStore.getState())
+              vaiAScena(resume.scena, 'payload' in resume ? resume.payload : undefined)
+            }}
           >
             Continua
           </GameButton>

@@ -3,5 +3,7 @@
  * connections and invalidate existing location progress. Keep it available as
  * source artwork without silently enabling a new route topology.
  */
-// Dal 24 novembre 2026 ogni pittura ha la propria rete: l'elenco resta per le pitture future.
-export const PENDING_LOCAL_MAP_ARTWORK: readonly { id: string; image: string }[] = []
+// Prima mappa della Lega (28 novembre 2026): un solo pallino dipinto e nessuna foto «Interazioni».
+export const PENDING_LOCAL_MAP_ARTWORK: readonly { id: string; image: string }[] = [
+  { id: 'Lega_1', image: '/maps/Lega-1.png' },
+]

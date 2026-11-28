@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('the title defers game scenes and loads the laboratory on its first visit', async ({ page }) => {
+test('the title defers game scenes and loads the opening town on its first visit', async ({ page }) => {
   const requested: string[] = []
   page.on('request', request => requested.push(new URL(request.url()).pathname))
   await page.goto('/')
@@ -17,8 +17,9 @@ test('the title defers game scenes and loads the laboratory on its first visit',
   expect(requested.some(url => url.includes('/scenes/StarterTitleKeyArt.tsx'))).toBe(false)
   expect(requested.some(url => url.includes('/sceneTransitions.css'))).toBe(false)
   await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Laboratorio del Professore', exact: true })).toBeVisible()
-  expect(requested.some(url => url.includes('/scenes/LaboratorioScene.tsx'))).toBe(true)
+  // Dal 28 novembre 2026 la partita comincia a Pordenone, prima del laboratorio.
+  await expect(page.getByRole('heading', { name: 'Pordenone', exact: true })).toBeVisible()
+  expect(requested.some(url => url.includes('/scenes/CittaScene.tsx'))).toBe(true)
   expect(requested.some(url => url.includes('/scenes/BattagliaScene.tsx'))).toBe(false)
   await page.getByRole('button', { name: 'Admin', exact: true }).click()
   await expect(page.getByRole('region', { name: 'Modalità Admin', exact: true })).toBeVisible()
@@ -42,11 +43,11 @@ test.describe('transition styles load on navigation intent', () => {
     await expect(page.getByRole('button', { name: 'Nuova Partita', exact: true })).toBeVisible()
     expect(requested).toBe(false)
     await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Laboratorio del Professore', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Pordenone', exact: true })).toBeVisible()
     // Starting a new campaign remounts the scene router. Exercise its first real transition.
     await page.evaluate(async () => (await import('/src/store/gameStore.ts')).useGameStore.getState().vaiAScena('titolo'))
     await expect.poll(() => requested).toBe(true)
-    await expect(page.locator('[data-presented-scene="laboratorio"]')).toHaveAttribute('aria-busy', 'true')
+    await expect(page.locator('[data-presented-scene="citta:Pordenone"]')).toHaveAttribute('aria-busy', 'true')
     await expect(page.locator('[data-scene-transition]')).toHaveCount(0)
     releaseStyles()
     await expect(page.getByRole('button', { name: 'Nuova Partita', exact: true })).toBeVisible()
@@ -58,7 +59,7 @@ test.describe('transition styles load on navigation intent', () => {
     await page.route('**/src/components/transitions/sceneTransitions.css*', route => { blocked++; return route.abort() })
     await page.goto('/')
     await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Laboratorio del Professore', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Pordenone', exact: true })).toBeVisible()
     await page.evaluate(async () => (await import('/src/store/gameStore.ts')).useGameStore.getState().vaiAScena('titolo'))
     await expect(page.getByRole('button', { name: 'Nuova Partita', exact: true })).toBeVisible()
     await expect(page.locator('[data-presented-scene="titolo"]')).toHaveAttribute('aria-busy', 'false')

@@ -27,6 +27,7 @@ import './stageLocalMap.css'
 import { LOCAL_NODE_KIND_LABELS, nodeKinds, type LocalNodeKind } from '@/components/map/localNodeKinds'
 import { GameArt, hasGameArt } from '@/ui-system/GameArt'
 import { ALLENATORI } from '@/data'
+import { OPENING_HOME_NODES, OPENING_LABORATORY_NODE, OPENING_TOWN_ID, isOpeningLaboratoryReady, isOpeningPhase } from '@/data/openingTown'
 
 const gymLeaders = new Set(ALLENATORI.filter(trainer => trainer.tipo === 'Capopalestra').map(trainer => trainer.id))
 const isGymLeader = (trainerId: number) => gymLeaders.has(trainerId)
@@ -70,6 +71,15 @@ function ActivityDialog({ open, onClose, children, title = 'Attività del luogo'
   </div>
 }
 
+const OPENING_EXIT_HINT = 'Prima andate entrambi al laboratorio del Professore.'
+
+/** Battute dell'apertura a Pordenone, finché la regia non configura interazioni sui punti. */
+function openingNote(nodeId: string, actor: 1 | 2): string | null {
+  if (nodeId === OPENING_LABORATORY_NODE) return 'Laboratorio del Professore: si entra quando siete arrivati entrambi.'
+  if (nodeId === OPENING_HOME_NODES[actor]) return 'Casa tua. Il Professore vi aspetta al laboratorio.'
+  return null
+}
+
 /** Le azioni sono condivise con la mappa principale; cambiare vista non spende un'azione. */
 
 /** Icone dipinte degli stati alterati per il pannello squadra. */
@@ -94,6 +104,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const pass = useGameStore((s) => s.passaTurnoMappaLocale)
   const navigate = useGameStore((s) => s.vaiAScena)
   const crossSecretPassage = useGameStore((s) => s.attraversaPassaggioSegreto)
+  // Apertura a Pordenone: finché gli starter non sono scelti si resta in città, fino al laboratorio.
+  const opening = useGameStore((s) => map.id === OPENING_TOWN_ID && isOpeningPhase(s))
   const blocked = useSceneInputBlocked()
   const [activitiesOpen, setActivitiesOpen] = useState(false)
   const closeActivities = useCallback(() => setActivitiesOpen(false), [])
@@ -158,7 +170,12 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const passageBlock = hiddenFromHere ? mainRoadBlock(roadBlocks, blockContext, map.id, hiddenFromHere.id, MAIN_MAP_BLOCK_ID) : undefined
   const moveTo = (id: string) => {
     if (!canMove) return false
-    const moved = move(actor, map.id, id)
+    let moved = false
+    useGameStore.getState().eseguiTransazione(read => {
+      moved = move(actor, map.id, id)
+      // Il secondo giocatore che arriva al Punto 5 apre il laboratorio per entrambi.
+      if (moved && opening && isOpeningLaboratoryReady(read())) read().entraNelLaboratorioIniziale()
+    })
     if (moved) setSelected(null)
     return moved
   }
@@ -188,7 +205,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const pointInfo = <div className="local-map-point-info" role="status">
     {currentNode ? <><strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
       ? (stage ? pointInteractions[0]?.dialogue?.trim() || (currentKind ? KIND_LINES[currentKind] : `${pointInteractions.length} interazioni disponibili sul punto`) : `${pointInteractions.length} interazioni disponibili sul punto`)
-      : 'Nessuna interazione configurata sul punto'}</span>
+      : opening && openingNote(currentNode.id, actor) ? openingNote(currentNode.id, actor) : 'Nessuna interazione configurata sul punto'}</span>
       {nearbyClosures.map((block) => <span key={block.id} className="local-map-closure-note" data-road-block={block.id}><strong>{block.title}</strong> {block.message}</span>)}</> : <span>Questo giocatore si trova in un altro luogo.</span>}
   </div>
   const neighbours = <nav aria-label="Punti raggiungibili" className="local-map-neighbours">
@@ -207,7 +224,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
         <div className="local-map-heading"><h1>{placeName}</h1><span>{isRouteLocation(map.id) ? 'Percorso' : 'Città'} · G{actor} · {player.nome}</span></div>
         <TurnSummary compact />
       </div>
-      <GameButton className="ref-local-back" disabled={blocked} onClick={() => navigate('mappa-principale')}>{secret ? '← Passaggio di ritorno' : '← Mappa principale'}</GameButton>
+      <GameButton className="ref-local-back" disabled={blocked || opening} title={opening ? OPENING_EXIT_HINT : undefined} onClick={() => navigate('mappa-principale')}>{secret ? '← Passaggio di ritorno' : '← Mappa principale'}</GameButton>
       <div className="ref-local-turn">
         <PlayerFace playerId={actor} />
         <p className="ref-local-turn-title" data-long-name={(player.nome ?? '').length > 14 || undefined}><span className="ref-local-turn-kicker">Turno di </span><strong title={player.nome || `Giocatore ${actor}`}>{player.nome || `Giocatore ${actor}`}</strong></p>
@@ -217,7 +234,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       {passage}
       <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
     </header> : <header className="local-map-toolbar">
-      <GameButton disabled={blocked} onClick={() => navigate('mappa-principale')}>{secret ? '← Passaggio di ritorno' : '← Mappa principale'}</GameButton>
+      <GameButton disabled={blocked || opening} title={opening ? OPENING_EXIT_HINT : undefined} onClick={() => navigate('mappa-principale')}>{secret ? '← Passaggio di ritorno' : '← Mappa principale'}</GameButton>
       <div className="local-map-heading"><h1>{placeName}</h1><span>G{actor} · {player.nome}</span></div>
       {budget}
       {passage}

@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
+import { walkToLaboratory } from './helpers/openingTown'
 
 async function openTools(page: Page, tab: 'Arkadex' | 'Registro del match') {
   await page.getByRole('button', { name: 'Partita', exact: true }).click()
@@ -16,7 +17,7 @@ async function startCampaign(page: Page) {
   })
   await page.goto('/')
   await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await expect(page.locator('[data-presented-scene="laboratorio"]')).toHaveAttribute('aria-busy', 'false')
+  await walkToLaboratory(page)
   await page.getByLabel('Giocatore 1', { exact: true }).fill('Dex Uno')
   await page.getByLabel('Giocatore 2', { exact: true }).fill('Dex Due')
   await page.getByRole('button', { name: 'Continua', exact: true }).click()

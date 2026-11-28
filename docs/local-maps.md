@@ -130,6 +130,21 @@ Ogni pittura ha ora la sua rete. Le foto nuove di Venezia, Piacenza, Torino, Reg
 
 Per il budget di avvio tutte le reti sono scritte in un formato testuale compatto (`src/data/localMaps/codec.ts`: identificatori senza «n», coordinate in millesimi). I valori sono gli stessi, verificati confrontando tutte le mappe prima e dopo la conversione.
 
+### Ultime reti: 28 novembre 2026
+
+Le foto «Interazioni» di Percorso 3, Percorso 11, Pordenone e Lega 2 e le pitture dell'utente definiscono **42 punti e 43 collegamenti**:
+
+| Mappa | Punti | Collegamenti | Ingresso |
+| --- | ---: | ---: | --- |
+| Percorso 3 | 12 | 12 | Punto 1; il Punto 12 non è dipinto e lo disegna il gioco |
+| Percorso 11 | 9 | 9 | Punto 1; il Punto 9 non è dipinto e lo disegna il gioco |
+| Pordenone | 12 | 13 | Case dei giocatori ai Punti 1 e 2 (pallini azzurri); laboratorio al 5 |
+| Lega, seconda mappa (`Lega_2`, pittura `Lega-2.png`) | 9 | 9 | Punto 9, disegnato dal gioco in cima alla scalinata che sale dalla prima mappa |
+
+Le strade fucsia sono state seguite con `scripts/maps/trace-interaction-roads.py` (centro della linea, Douglas-Peucker) e verificate con `scripts/maps/check-interaction-roads.py`; le posizioni dei pallini sono in `scripts/maps/specs/`. I pallini sul bordo delle pitture dei Percorsi 3 e 11 sono le uscite e non hanno numero. La foto della Lega 2 non ha strade: il corridoio 1-2-3-4-8-7-6-5 segue la pittura e l'ingresso 9 si collega ai Punti 1 e 5. I Punti 1–4 saranno i Superquattro del giocatore 1, sfidabili solo da lui, i Punti 5–8 quelli del giocatore 2; la mappa è registrata per l'editor ma non ancora raggiungibile. La prima mappa della Lega (`Lega-1.png`, un solo pallino, nessuna foto) resta tra le pitture in attesa. Il Percorso 13 è l'unico luogo ancora senza pittura.
+
+**Apertura a Pordenone.** La nuova partita comincia a Pordenone, prima del laboratorio e della mappa principale (`src/data/openingTown.ts`). Ogni giocatore parte da casa propria (giocatore 1 al Punto 1, giocatore 2 al Punto 2) e si muove con le solite due azioni per turno; il laboratorio si apre quando entrambi sono al Punto 5, e dopo gli starter la mappa principale riparte dal giocatore 1 con il turno intero. Durante l'apertura il pulsante «Mappa principale» è disattivato; dopo il laboratorio Pordenone non si riapre e resta il punto di partenza della mappa principale («Prosegui il viaggio»). I salvataggi precedenti senza posizioni a Pordenone riprendono dal laboratorio come prima.
+
 ### Strade bloccate: 24 novembre 2026
 
 Una strada bloccata resta disegnata (tratteggio rosso sulla mappa principale e nelle mappe locali) ma non si percorre. I pallini chiusi mostrano una barriera: non ci si entra, ma chi si trova già lì può uscirne. Il pallino d'ingresso di una mappa non si può chiudere. I blocchi valgono per il singolo giocatore che si muove: si riaprono quando soddisfa tutte le condizioni (vittoria della Lega, medaglie indicate, interazioni completate). Un blocco senza condizioni resta chiuso finché la regia non lo disattiva.

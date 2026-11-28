@@ -17,6 +17,7 @@ import type {
 } from '@/theme/adminThemeTypes'
 import { compactRoadPoints } from '@/utils/mainMapRoadGeometry'
 import { migrateDepositLayout } from '@/theme/depositLayoutMigration'
+import { migrateBattleLayout } from '@/theme/battleLayoutMigration'
 import { isValidThemeUiValue } from '@/theme/adminThemeUiBounds'
 import { isSafeThemeAssetPath } from '@/theme/adminThemeAssetPaths'
 import { normalizeDesign } from '@/ui-studio/designModel'
@@ -162,10 +163,7 @@ function normalizeTheme(input: PersistedAdminTheme | undefined): AdminTheme {
     spriteScales,
     design,
     layouts: {
-      battle: {
-        ...defaultBattleLayout,
-        ...theme?.layouts?.battle,
-      },
+      battle: migrateBattleLayout(theme?.layouts?.battle),
       mainMapNodes: {
         ...defaultMainMapNodePositions,
         ...theme?.layouts?.mainMapNodes,
