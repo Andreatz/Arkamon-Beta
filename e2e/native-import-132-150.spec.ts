@@ -145,7 +145,7 @@ test.describe('pending Arkamon graphic catalog in the actual laboratory', () => 
     await expect(page.locator('#arkamon-preview-move')).toHaveCount(1)
     await expect(page.locator('#arkamon-preview-target')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Prova attacco con VFX', exact: true })).toHaveCount(1)
-    await expect(page.getByRole('button', { name: 'Retro', exact: true })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Retro', exact: true })).toBeEnabled()
     expect(await page.evaluate(async id => (await import('/src/data/index.ts')).getPokemon(id), species)).toBeDefined()
     const comparison = page.locator('[data-preview-card="animated"]')
     const sprite = comparison.locator('[data-sprite-renderer="paged-canvas"]')

@@ -17,8 +17,7 @@ import {
 } from './arkamonAnimationManifest'
 import { getArkamonMotionProfile } from './arkamonMotionProfiles'
 
-/** Le specie 111–206 hanno solo lo sprite frontale: di spalle si usa quello, specchiato. */
-const BACK_SPRITE_MAX_ID = 110
+const BACK_SPRITE_MAX_ID = 206
 export function spriteFolder(speciesId: number, side: 'front' | 'back'): 'front_sprites' | 'back_sprites' {
   return side === 'back' && speciesId >= 1 && speciesId <= BACK_SPRITE_MAX_ID ? 'back_sprites' : 'front_sprites'
 }

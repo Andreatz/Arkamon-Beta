@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { POKEMON_BASE } from '@/data'
 import {
   ArkamonBattleSprite,
   completeArkamonPlayback,
@@ -11,7 +12,7 @@ import {
 import { getArkamonAnimationAsset, type ArkamonBattleAnimation } from '../arkamonAnimationManifest'
 import sourceCountsNovember16 from './fixtures/native-import-2026-11-16.json'
 
-const PLAYABLE_SPECIES_IDS = Array.from({ length: 110 }, (_, index) => index + 1)
+const PLAYABLE_SPECIES_IDS = POKEMON_BASE.map(({ id }) => id)
 const ANIMATED_SPECIES_IDS = [
   ...Array.from({ length: 166 }, (_, index) => index + 1),
   ...Object.keys(sourceCountsNovember16).map(Number),
@@ -167,7 +168,7 @@ describe('Arkamon battle sprite visual selection', () => {
 
   it.each([
     ...PLAYABLE_SPECIES_IDS.map((speciesId) => ({ speciesId, side: 'back', src: `/back_sprites/${speciesId}.png` }) as const),
-  ] as const)('preserves existing art for species $speciesId, view $side', ({ speciesId, side, src }) => {
+  ] as const)('renders the dedicated back sprite for species $speciesId', ({ speciesId, side, src }) => {
     const markup = renderToStaticMarkup(
       <ArkamonBattleSprite speciesId={speciesId} name="Arkamon" side={side} animation="attack" scale={0.75} />
     )
