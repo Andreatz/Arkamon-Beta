@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
+import { walkToLaboratory } from './helpers/openingTown'
 
 async function tools(page: Page, tab: string) {
   await page.getByRole('button', { name: 'Partita', exact: true }).click()
@@ -38,7 +39,7 @@ test('preferences persist independently and dialog is keyboard accessible', asyn
 test('new campaign chooses two starters and survives reload', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await expect(page.locator('[data-presented-scene="laboratorio"]')).toHaveAttribute('aria-busy', 'false')
+  await walkToLaboratory(page)
   await page.getByLabel('Giocatore 1', { exact: true }).fill('E2E Uno')
   await page.getByLabel('Giocatore 2', { exact: true }).fill('E2E Due')
   await page.getByRole('button', { name: 'Continua', exact: true }).click()
@@ -60,7 +61,7 @@ test('new campaign chooses two starters and survives reload', async ({ page }) =
 test('backup export, preview, cancellation and confirmed restore preserve the campaign', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await expect(page.locator('[data-presented-scene="laboratorio"]')).toHaveAttribute('aria-busy', 'false')
+  await walkToLaboratory(page)
   await page.getByLabel('Giocatore 1', { exact: true }).fill('Backup Uno')
   await page.getByLabel('Giocatore 2', { exact: true }).fill('Backup Due')
   await page.getByRole('button', { name: 'Continua', exact: true }).click()
@@ -130,7 +131,7 @@ test('a configured interaction pays once, ends the turn and preserves separate p
   await page.goto('/')
   const errors: string[] = []; page.on('pageerror', (error) => errors.push(error.message))
   await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await expect(page.locator('[data-presented-scene="laboratorio"]')).toHaveAttribute('aria-busy', 'false')
+  await walkToLaboratory(page)
   await page.getByRole('button', { name: 'Continua', exact: true }).click()
   await page.getByRole('button', { name: /Vyrath/ }).click()
   await page.getByRole('button', { name: /Darklaw/ }).click()
