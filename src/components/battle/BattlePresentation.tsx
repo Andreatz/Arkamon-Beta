@@ -36,6 +36,7 @@ export function typeEmblemUrl(tipo: TipoPokemon): string | undefined {
 }
 import type { AdminBattleLayoutKey, AdminLayoutRect, AdminBattleLayout } from '@/theme/adminThemeTypes'
 import type { PokemonIstanza, MossaDef, Stato, TipoPokemon } from '@/types'
+import { backSpriteBustStyle } from './backSpriteFraming'
 
 
 interface BattleLayoutItemProps {
@@ -426,7 +427,9 @@ export function PokemonBattleSlot({
         transition={{ duration: reducedMotion ? 0 : innerDuration, ease: 'easeOut' }}
         className="relative flex h-full w-full items-center justify-center drop-shadow-2xl"
       >
-        <span className="battle-ground-shadow" aria-hidden="true" />
+        {/* Di spalle i piedi escono dallo schermo: l'ombra a terra resterebbe sospesa sul busto. */}
+        {!isPlayer && <span className="battle-ground-shadow" aria-hidden="true" />}
+        <div className="relative h-full w-full" style={isPlayer ? backSpriteBustStyle : undefined} data-battle-back-bust={isPlayer ? '' : undefined}>
         {!spriteFailed ? (
           <ArkamonBattleSprite
             playbackPaused={presentationPaused}
@@ -448,6 +451,7 @@ export function PokemonBattleSlot({
             {isPlayer ? '🐺' : '🦈'}
           </span>
         )}
+        </div>
       </motion.div>
     </motion.div>
   )
