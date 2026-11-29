@@ -330,3 +330,15 @@ html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-passage {
   text-align: center;
 }
 html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-passage * { white-space: normal; }
+
+/* 29 novembre 2026: direzione nei pulsanti dei vicini e pallino già usato nella scheda. */
+.local-map-neighbour-arrow { display: inline-block; margin-right: 0.4em; color: var(--arka-ui-cyan, rgb(109 241 255)); font-size: 1.15em; line-height: 1; }
+html .local-map-scene--stage[data-reference-ui="aurora"] .local-map-point-info .local-map-point-consumed {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 1px 10px;
+  border: 1px solid var(--stage-gold);
+  border-radius: 999px;
+  color: var(--stage-gold-bright);
+  font-size: 13px;
+}

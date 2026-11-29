@@ -371,3 +371,90 @@
   pointer-events: none;
 }
 .local-map-node--closed { cursor: not-allowed; }
+
+/* ---------- 29 novembre 2026: pallini già usati, uscite e anteprima della strada ---------- */
+/* Già usato: il segnalino si spegne e un sigillo verde lo chiude. */
+.local-map-node[data-consumed] .local-map-node-medal,
+.local-map-node[data-consumed] .local-map-node-kind { filter: grayscale(0.85) brightness(0.72) drop-shadow(0 3px 4px rgb(0 0 0 / 0.6)); opacity: 0.82; }
+.local-map-node[data-consumed] .local-map-node-medal > .game-art { animation: none; }
+.local-map-node-done {
+  position: absolute;
+  right: -8%;
+  bottom: 62%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: max(20px, 1.25cqw);
+  height: max(20px, 1.25cqw);
+  border: 2px solid var(--arka-ui-gold-bright, rgb(244 220 160));
+  border-radius: 50%;
+  background: var(--arka-ui-success, rgb(127 207 138));
+  color: var(--arka-ui-night, rgb(6 23 39));
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+.local-map-node-done > svg { width: 72%; height: 72%; }
+.local-map-node-done[data-consumed='defeated'] { background: var(--arka-ui-danger, rgb(226 96 79)); }
+
+/* Uscita: cartiglio con freccia verso il bordo e il nome della destinazione, sempre dentro la mappa. */
+.local-map-exit {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  max-width: 14em;
+  padding: 0.25em 0.7em;
+  border: 1.5px solid var(--arka-ui-gold, rgb(217 182 123));
+  border-radius: 999px;
+  background: rgb(6 22 40 / 0.9);
+  color: var(--arka-ui-gold-bright, rgb(244 220 160));
+  font: 400 clamp(12px, 0.85cqw, 18px) / 1.1 var(--arka-ui-font-display, Georgia, serif);
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+.local-map-exit-arrow { font-size: 1.25em; line-height: 1; color: var(--arka-ui-cyan, rgb(109 241 255)); }
+/* Il cartiglio sta dalla parte interna della mappa, la freccia indica il bordo. */
+.local-map-exit[data-side='est'] { right: 115%; transform: translateY(-50%); flex-direction: row-reverse; }
+.local-map-exit[data-side='ovest'] { left: 115%; transform: translateY(-50%); }
+.local-map-exit[data-side='nord'] { top: 120%; left: 50%; transform: translateX(-50%); }
+.local-map-exit[data-side='sud'] { top: auto; bottom: 120%; left: 50%; transform: translateX(-50%); }
+.local-map-board--stage .local-map-node[data-exit] .local-map-node-stone { box-shadow: 0 0 0 max(1.5px, 0.12cqw) rgb(91 63 29), 0 0 0 max(3px, 0.24cqw) var(--arka-ui-cyan, rgb(109 241 255)), 0 max(4px, 0.4cqw) max(6px, 0.5cqw) rgb(0 0 0 / 0.5); }
+
+/* Anteprima della strada verso un pallino lontano: tratteggio luminoso e fumetto con i turni. */
+.local-map-route-ghost-under {
+  stroke: rgb(4 18 34 / 0.85);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.local-map-route-ghost {
+  stroke: var(--arka-ui-cyan, rgb(109 241 255));
+  stroke-width: 4;
+  stroke-dasharray: 6 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: local-route-march calc(var(--motion-scale, 1) * 1400ms) linear infinite;
+}
+@keyframes local-route-march { to { stroke-dashoffset: -30; } }
+.local-map-route-bubble {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  min-width: 9em;
+  padding: 0.45em 0.8em;
+  transform: translate(-50%, calc(-100% - max(26px, 1.8cqw)));
+  border: 1.5px solid var(--arka-ui-gold, rgb(217 182 123));
+  border-radius: 10px;
+  background: rgb(6 22 40 / 0.94);
+  color: var(--arka-ui-ink, rgb(244 234 213));
+  font: 400 clamp(13px, 0.9cqw, 18px) / 1.2 var(--arka-ui-font-display, Georgia, serif);
+  text-align: center;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+.local-map-route-bubble strong { font-weight: 400; color: var(--arka-ui-gold-bright, rgb(244 220 160)); }
+@media (prefers-reduced-motion: reduce) { .local-map-route-ghost { animation: none; } }

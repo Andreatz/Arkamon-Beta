@@ -218,6 +218,8 @@ export function BattagliaScene() {
   const [squadraA, setSquadraA] = useState<PokemonIstanza[]>([])
   const [squadraB, setSquadraB] = useState<PokemonIstanza[]>([])
   const [infoBoxMessaggi, setInfoBoxMessaggi] = useState<string[]>([])
+  // Riga sopra le mosse (29 novembre 2026): cosa fa la mossa puntata, senza l'efficacia.
+  const [moveHint, setMoveHint] = useState<string | null>(null)
   const [diceRoll, setDiceRoll] = useState<DiceRollDisplay | null>(null)
   const [publicDiceId, setPublicDiceId] = useState<number | null>(null)
   const [pendingHealth, setPendingHealth] = useState<{
@@ -1892,7 +1894,7 @@ export function BattagliaScene() {
       </BattleLayoutItem>
 
       {/* A battaglia conclusa i messaggi passano nella scheda del risultato: due riquadri sovrapposti erano illeggibili. */}
-      {(layoutEditing || (!terminata && (infoBoxMessaggi.length > 0 || !!attesaAvversario))) && (
+      {(layoutEditing || (!terminata && (infoBoxMessaggi.length > 0 || !!attesaAvversario || (!!moveHint && !azioneInCorso)))) && (
         <BattleLayoutItem
           layoutKey="infoBox"
           label="Box messaggi"
@@ -1904,6 +1906,8 @@ export function BattagliaScene() {
             messaggi={infoBoxMessaggi}
             showOpponentButton={!!attesaAvversario && !terminata}
             onOpponentTurn={confermaTurnoAvversario}
+            forcePanel={layoutEditing}
+            hint={azioneInCorso ? null : moveHint}
           />
         </BattleLayoutItem>
       )}
@@ -1939,7 +1943,8 @@ export function BattagliaScene() {
                   textKeyPrefix={`move-${idx}`}
                   disabled={!turnoA || azioneInCorso || !èMossaDisponibile(mossa, pkmnA.livello) || èMossaEsaurita(mossa, moveUses.current, pkmnA.istanzaId)}
                   usiRimasti={mossa.usiMassimi ? Math.max(0, mossa.usiMassimi - usiMossa(moveUses.current, pkmnA.istanzaId, mossa.id)) : undefined}
-                  onClick={() => eseguiMossa(idx)}
+                  onClick={() => { setMoveHint(null); eseguiMossa(idx) }}
+                  onHint={setMoveHint}
                 />
               ))}
             </div>
@@ -2008,7 +2013,8 @@ export function BattagliaScene() {
                   textKeyPrefix={`move-${idx}`}
                   disabled={azioneInCorso || !èMossaDisponibile(mossa, pkmnB.livello) || èMossaEsaurita(mossa, moveUses.current, pkmnB.istanzaId)}
                   usiRimasti={mossa.usiMassimi ? Math.max(0, mossa.usiMassimi - usiMossa(moveUses.current, pkmnB.istanzaId, mossa.id)) : undefined}
-                  onClick={() => eseguiMossaPvP_B(idx)}
+                  onClick={() => { setMoveHint(null); eseguiMossaPvP_B(idx) }}
+                  onHint={setMoveHint}
                 />
               ))}
             </div>

@@ -15,6 +15,35 @@ import './interactions.css'
 import { hasArkaStore } from '@/shop/catalog'
 import { completionPrerequisiteOptions } from './schema'
 import { AdminRoadBlockEditor } from './AdminRoadBlockEditor'
+import { pointKey, usePointNameStore } from './pointNameStore'
+import { builtInExits } from '@/data/localMapExits'
+import { MAX_POINT_NAME_LENGTH } from '@/components/map/pointNames'
+
+/** Nome visibile e uscita del pallino scelto (29 novembre 2026). */
+function PointNameFields({ mapId, nodeId }: { mapId: string; nodeId: string }) {
+  const map = LOCAL_MAPS[mapId]
+  const key = pointKey(mapId, nodeId)
+  const name = usePointNameStore((s) => s.names[key] ?? '')
+  const exit = usePointNameStore((s) => s.exits[key])
+  const setName = usePointNameStore((s) => s.setPointName)
+  const setExit = usePointNameStore((s) => s.setPointExit)
+  const builtIn = map ? builtInExits(map)[nodeId] : undefined
+  const destinations = Object.keys(MAIN_MAP_COORDS).filter((id) => id !== mapId).sort((a, b) => placeLabel(a).localeCompare(placeLabel(b), 'it'))
+  return <fieldset className="interaction-point-name" aria-label="Nome e uscita del pallino">
+    <legend>Pallino sulla mappa del giocatore</legend>
+    <label>Nome visibile<input maxLength={MAX_POINT_NAME_LENGTH} value={name} placeholder="Automatico: interazione, uscita o «Sentiero»"
+      onChange={(e) => setName(mapId, nodeId, e.target.value)} /></label>
+    <label>Uscita verso<select value={exit === undefined ? 'auto' : exit === '' ? 'none' : exit} onChange={(e) => {
+      const value = e.target.value
+      setExit(mapId, nodeId, value === 'auto' ? null : value === 'none' ? '' : value)
+    }}>
+      <option value="auto">{builtIn ? `Come nel gioco: ${placeLabel(builtIn)}` : 'Come nel gioco: nessuna uscita'}</option>
+      <option value="none">Nessuna uscita</option>
+      {destinations.map((id) => <option key={id} value={id}>{placeLabel(id)}</option>)}
+    </select></label>
+    <p className="interaction-note">Il giocatore vede il nome, mai il numero del pallino. Senza un nome scelto vale il titolo dell’interazione, poi l’uscita, poi «Sentiero» o «Strada». Nome e uscita restano in questo browser e non entrano nel pacchetto della campagna.</p>
+  </fieldset>
+}
 
 const maps = Object.values(LOCAL_MAPS)
 const createDraft = (mapId: string, nodeId: string) => newInteractionDefinition(mapId, nodeId, `interaction-${crypto.randomUUID()}`)
@@ -105,6 +134,7 @@ export function AdminInteractionEditor() {
     </div>
     <div className="interaction-editor-fields">
       <label>Pallino<select value={draft.nodeId} onChange={(e) => selectPoint(e.target.value)}>{map.nodes.map((node) => <option key={node.id} value={node.id}>{node.label ?? node.id} · {node.id}</option>)}</select></label>
+      <PointNameFields mapId={mapId} nodeId={draft.nodeId} />
       <label>Interazione esistente<select value={interactions.some((entry) => entry.id === draft.id) ? draft.id : ''} onChange={(e) => {
         const entry = interactions.find((item) => item.id === e.target.value)
         if (entry) setDraft(structuredClone(entry)); else setDraft(createDraft(mapId, draft.nodeId))

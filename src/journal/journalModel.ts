@@ -9,7 +9,11 @@ import { interactionRequirementMessage, isInteractionComplete, type InteractionR
 import type { InteractionDefinition } from '@/interactions/types'
 import type { LeagueState } from '@/league/leagueModel'
 
-export interface JournalObjective { title: string; detail: string; mapId?: string; nextStep?: string }
+export interface JournalObjective {
+  title: string; detail: string; mapId?: string; nextStep?: string
+  /** Luoghi dalla posizione attuale all'obiettivo, estremi inclusi (anteprima sulla mappa principale). */
+  route?: string[]
+}
 /** Percorso più breve sulla mappa principale; `closed` esclude le strade bloccate per il giocatore. */
 export function routeToLocation(from: string, target: string, closed: (from: string, to: string) => boolean = () => false): string[] | null {
   if (from === target) return [from]
@@ -43,7 +47,7 @@ export function nextJournalObjective(state: InteractionRuntimeState & { league?:
   // Solo un vecchio salvataggio può avere la squadra tutta KO fuori battaglia (21 novembre 2026).
   if (!player.squadra.some((pokemon) => pokemon.hp > 0)) return { title: 'Recupera la squadra', detail: 'Questo salvataggio precede la cura automatica di fine battaglia. Apri una città o un percorso e scegli «Recupera la squadra».' }
   if (hasUnlockedSecretLocation(player)) return { title: league?.players[playerId].status === 'defeated' ? 'Riprova la Lega a Roma' : 'Affronta la Lega a Roma', mapId: 'Roma',
-    detail: `Hai completato le otto palestre. ${here === 'Roma' ? 'Apri la Lega dalla città.' : 'Raggiungi Roma per affrontare i Superquattro.'} Il passaggio segreto resta un’opportunità facoltativa.`, nextStep: route(here, 'Roma')?.[1] }
+    detail: `Hai completato le otto palestre. ${here === 'Roma' ? 'Apri la Lega dalla città.' : 'Raggiungi Roma per affrontare i Superquattro.'} Il passaggio segreto resta un’opportunità facoltativa.`, nextStep: route(here, 'Roma')?.[1], route: route(here, 'Roma') ?? undefined }
   const candidates = definitions.filter((definition) => definition.enabled && !definition.repeatable
     && !isInteractionComplete(state.interactionProgress, definition, playerId)
     && !interactionRequirementMessage(state, definition, playerId)
@@ -56,13 +60,13 @@ export function nextJournalObjective(state: InteractionRuntimeState & { league?:
   if (nearest) return {
     title: nearest.definition.title, mapId: nearest.definition.mapId,
     detail: nearest.definition.mapId === here ? 'Raggiungi il pallino dell’interazione in questa mappa.' : `Tappa disponibile a ${nearest.definition.mapId.replace(/_/g, ' ')}.`,
-    nextStep: nearest.route?.[1],
+    nextStep: nearest.route?.[1], route: nearest.route ?? undefined,
   }
   const gyms = ALLENATORI.filter((trainer) => trainer.tipo === 'Capopalestra' && !player.allenatoriSconfitti.has(trainer.id))
   const gym = gyms.map((trainer) => ({ trainer, route: route(here, trainer.luogo) })).filter((entry) => !!entry.route)
     .sort((a, b) => a.route!.length - b.route!.length || a.trainer.id - b.trainer.id)[0]
   if (gym) return { title: `Palestra di ${gym.trainer.luogo}`, mapId: gym.trainer.luogo,
-    detail: gym.trainer.luogo === here ? `${gym.trainer.nome} non è ancora stato sconfitto.` : 'La palestra più vicina fra quelle ancora da completare.', nextStep: gym.route?.[1] }
+    detail: gym.trainer.luogo === here ? `${gym.trainer.nome} non è ancora stato sconfitto.` : 'La palestra più vicina fra quelle ancora da completare.', nextStep: gym.route?.[1], route: gym.route ?? undefined }
   return { title: 'Esplora i luoghi disponibili', detail: 'Consulta nel diario gli incontri e gli allenatori ancora da affrontare.' }
 }
 export function journalLocations(state: InteractionRuntimeState, playerId: 1 | 2, definitions: InteractionDefinition[]) {

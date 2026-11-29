@@ -28,6 +28,11 @@ import { LOCAL_NODE_KIND_LABELS, nodeKinds, type LocalNodeKind } from '@/compone
 import { GameArt, hasGameArt } from '@/ui-system/GameArt'
 import { ALLENATORI } from '@/data'
 import { OPENING_HOME_NODES, OPENING_LABORATORY_NODE, OPENING_TOWN_ID, isOpeningLaboratoryReady, isOpeningPhase } from '@/data/openingTown'
+import { builtInExits } from '@/data/localMapExits'
+import { compassDirection, pointNames as buildPointNames } from '@/components/map/pointNames'
+import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints'
+import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
+import { interactionTrigger } from '@/interactions/types'
 
 const gymLeaders = new Set(ALLENATORI.filter(trainer => trainer.tipo === 'Capopalestra').map(trainer => trainer.id))
 const isGymLeader = (trainerId: number) => gymLeaders.has(trainerId)
@@ -158,9 +163,23 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     .map((id) => localBlockFor(closedHere, current.nodeId, id)).filter((block) => !!block))] : []
   const currentNode = current ? getLocalMapNode(map, current.nodeId) : null
   const pointInteractions = definitions.filter((entry) => entry.enabled && entry.mapId === map.id && entry.nodeId === currentNode?.id)
-  const interactionLabels = Object.fromEntries(definitions.filter((entry) => entry.enabled && entry.mapId === map.id).map((entry) => [entry.nodeId, entry.title]))
   const interactionKinds = nodeKinds(definitions.filter((entry) => entry.enabled && entry.mapId === map.id), isGymLeader)
-  const nodeLabel = (id: string) => getLocalMapNode(map, id).label ?? id
+  // Nomi visibili dei pallini (29 novembre 2026): i numeri «Punto N» restano interni.
+  const pointOverrides = usePointNameStore((s) => s.names)
+  const exitOverrides = usePointNameStore((s) => s.exits)
+  const pointSettings = mapPointOverrides({ names: pointOverrides, exits: exitOverrides }, map.id, builtInExits(map))
+  const interactionTitles: Record<string, string> = {}
+  for (const entry of definitions) {
+    if (entry.enabled && entry.mapId === map.id && interactionTrigger(entry) === 'interact' && !interactionTitles[entry.nodeId]) interactionTitles[entry.nodeId] = entry.title
+  }
+  const special: Record<string, string> = map.id === OPENING_TOWN_ID ? {
+    [OPENING_HOME_NODES[1]]: `Casa di ${player1.nome || 'Giocatore 1'}`,
+    [OPENING_HOME_NODES[2]]: `Casa di ${player2.nome || 'Giocatore 2'}`,
+    [OPENING_LABORATORY_NODE]: 'Laboratorio del Professore',
+  } : {}
+  const names = buildPointNames({ map, overrides: pointSettings.names, interactionTitles, exits: pointSettings.exits, special, kinds: interactionKinds })
+  const consumed = consumedPoints(definitions, map.id, actor === 1 ? player1 : player2, progress, actor)
+  const nodeLabel = (id: string) => names[id] ?? getLocalMapNode(map, id).label ?? id
   const placeName = placeLabel(map.id)
   const currentKind = currentNode ? interactionKinds[currentNode.id] : undefined
   const player = actor === 1 ? player1 : player2
@@ -209,11 +228,17 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const pointInfo = <div className="local-map-point-info" role="status">
     {currentNode ? <><strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
       ? (stage ? pointInteractions[0]?.dialogue?.trim() || (currentKind ? KIND_LINES[currentKind] : `${pointInteractions.length} interazioni disponibili sul punto`) : `${pointInteractions.length} interazioni disponibili sul punto`)
-      : opening && openingNote(currentNode.id, actor) ? openingNote(currentNode.id, actor) : 'Nessuna interazione configurata sul punto'}</span>
+      : opening && openingNote(currentNode.id, actor) ? openingNote(currentNode.id, actor)
+        : pointSettings.exits[currentNode.id] ? 'Da qui la strada esce dalla mappa: per cambiare luogo torna alla mappa principale.' : 'Qui non c’è nulla da fare.'}</span>
+      {consumed[currentNode.id] && <span className="local-map-point-consumed" data-consumed={consumed[currentNode.id]}>{CONSUMED_LABELS[consumed[currentNode.id]]}</span>}
       {nearbyClosures.map((block) => <span key={block.id} className="local-map-closure-note" data-road-block={block.id}><strong>{block.title}</strong> {block.message}</span>)}</> : <span>Questo giocatore si trova in un altro luogo.</span>}
   </div>
   const neighbours = <nav aria-label="Punti raggiungibili" className="local-map-neighbours">
-    {adjacent.map((id) => <GameButton key={id} disabled={!canMove} onClick={() => moveTo(id)}>Vai a {nodeLabel(id)} · 1 azione</GameButton>)}
+    {adjacent.map((id) => {
+      const direction = currentNode ? compassDirection(currentNode, getLocalMapNode(map, id)) : null
+      return <GameButton key={id} data-node-id={id} disabled={!canMove} aria-label={`Vai a ${nodeLabel(id)}${direction ? `, ${direction.word}` : ''} · 1 azione`} onClick={() => moveTo(id)}>
+        {direction && <span className="local-map-neighbour-arrow" aria-hidden="true">{direction.arrow}</span>}{nodeLabel(id)} · 1 azione</GameButton>
+    })}
   </nav>
   const interact = pointInteractions.length > 0 && <GameButton tone={stage ? 'primary' : undefined} disabled={blocked} onClick={() => setInteractionOpen(true)}>Interagisci sul punto</GameButton>
   // Audit fase 2: sei posti fissi (come la fila della squadra nel Deposito), ritratto grande, KO e status visibili.
@@ -246,7 +271,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     </header>}
     <div className="local-map-play-area">
       <LocalMapBoard map={map} walkableMap={walkable} closures={closures} players={players} activePlayerId={actor} remainingActions={remaining} canMove={canMove} stage={stage} overview={overview}
-        inputBlocked={blocked || activitiesOpen || interactionOpen} interactionLabels={interactionLabels} interactionKinds={interactionKinds} moveRange={moveRange} onMove={moveTo} onSelectNode={(id) => {
+        inputBlocked={blocked || activitiesOpen || interactionOpen} interactionKinds={interactionKinds} moveRange={moveRange} onMove={moveTo}
+        pointNames={names} consumed={consumed} exits={pointSettings.exits} onSelectNode={(id) => {
           setSelected(id)
           if (definitions.some((entry) => entry.enabled && entry.mapId === map.id && entry.nodeId === id)) setInteractionOpen(true)
         }} />
@@ -275,7 +301,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       <TurnSummary />
     </footer>}
     <ActivityDialog open={activitiesOpen} onClose={closeActivities} title="Scorciatoie del Game Master">{activities}</ActivityDialog>
-    {currentNode && <ActivityDialog open={interactionOpen} onClose={closeInteraction} kicker="Interazioni del punto" title={`${currentNode.label} · ${placeName}`}>
+    {currentNode && <ActivityDialog open={interactionOpen} onClose={closeInteraction} kicker="Interazioni del punto" title={`${nodeLabel(currentNode.id)} · ${placeName}`}>
       <ConfiguredInteractionPanel mapId={map.id} nodeId={currentNode.id} inputBlocked={blocked} onShopOpened={closeInteraction} />
     </ActivityDialog>}
   </section>

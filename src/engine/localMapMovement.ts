@@ -74,3 +74,49 @@ export function getLocalTravelPath(map: LocalMapDefinition, from: string, to: st
   const second = getLocalRoadPath(map, via, to)
   return first.length && second.length ? [...first, ...second.slice(1)] : []
 }
+
+/**
+ * Pallini del percorso più breve fra due punti (estremi inclusi), sulle strade percorribili.
+ * Vuoto se la destinazione non è raggiungibile. Serve all'anteprima della strada (29 novembre 2026).
+ */
+export function getLocalShortestRoute(map: LocalMapDefinition, from: string, to: string): string[] {
+  if (from === to) return [from]
+  if (!map.nodes.some((node) => node.id === from) || !map.nodes.some((node) => node.id === to)) return []
+  const previous = new Map<string, string>([[from, from]])
+  const queue = [from]
+  while (queue.length) {
+    const current = queue.shift()!
+    for (const next of getAdjacentLocalMapNodes(map, current)) {
+      if (previous.has(next)) continue
+      previous.set(next, current)
+      if (next === to) {
+        const route = [to]
+        while (route[0] !== from) route.unshift(previous.get(route[0])!)
+        return route
+      }
+      queue.push(next)
+    }
+  }
+  return []
+}
+
+/** Disegno di un percorso di più tappe lungo le strade dipinte. */
+export function getLocalRoutePath(map: LocalMapDefinition, route: readonly string[]): LocalMapPoint[] {
+  const points: LocalMapPoint[] = []
+  for (let index = 1; index < route.length; index += 1) {
+    const leg = getLocalRoadPath(map, route[index - 1], route[index])
+    points.push(...(points.length ? leg.slice(1) : leg))
+  }
+  return points
+}
+
+/**
+ * Movimenti e turni per percorrere `steps` tratti: un movimento copre `range` pallini, ogni turno
+ * ne concede due e il turno in corso ha ancora `remaining` azioni.
+ */
+export function routeEffort(steps: number, range: number, remaining: number): { moves: number; turns: number } {
+  const moves = Math.ceil(Math.max(0, steps) / Math.max(1, range))
+  const now = Math.max(0, Math.min(2, remaining))
+  const turns = moves <= now ? (moves ? 1 : 0) : (now ? 1 : 0) + Math.ceil((moves - now) / 2)
+  return { moves, turns }
+}
