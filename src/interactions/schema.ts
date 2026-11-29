@@ -1,7 +1,12 @@
 import { getLocalMap } from '@/data/localMaps'
 import { getAllenatore, getIncontri, getPokemon, ALLENATORI } from '@/data'
-import type { InteractionCatalog, InteractionDefinition, InteractionProgress, InteractionResources, RoadBlockDefinition } from './types'
-import { emptyInteractionProgress, MAIN_MAP_BLOCK_ID } from './types'
+import type { InteractionAction, InteractionCatalog, InteractionDefinition, InteractionLoss, InteractionProgress, InteractionResources, RoadBlockDefinition } from './types'
+import { ARRIVAL_ACTION_KINDS, emptyInteractionProgress, MAIN_MAP_BLOCK_ID } from './types'
+import { getHiddenLocation } from '@/data/secretLocation'
+import { OPENING_TOWN_ID } from '@/data/openingTown'
+import { MAIN_MAP_COORDS } from '@/data/mainMapCoords'
+
+const MAIN_MAP_LOCATIONS = new Set(Object.keys(MAIN_MAP_COORDS))
 import { areMainMapNodesConnected } from '@/data/mainMapRoads'
 import { isSecretLocationConnection } from '@/data/secretLocation'
 import { hasArkaStore, isShopItemId } from '@/shop/catalog'
@@ -20,6 +25,14 @@ export function validResources(value: unknown): value is InteractionResources {
   return Object.entries(value.items).every(([id, quantity]) => isShopItemId(id) && integer(quantity, 999))
 }
 
+export function validLoss(value: unknown): value is InteractionLoss {
+  return object(value) && integer(value.coins) && integer(value.coinsPercent, 100) && validResources({ coins: 0, items: value.items })
+}
+const lossIsEmpty = (loss: InteractionLoss) => !loss.coins && !loss.coinsPercent && !Object.values(loss.items).some((q) => Number(q) > 0)
+const resourcesAreEmpty = (resources: InteractionResources) => !resources.coins && !Object.values(resources.items).some((q) => Number(q) > 0)
+/** Attività che possono ripetersi: nessuna assegna premi quando è ripetibile. */
+const REPEATABLE_KINDS = ['dialogue', 'heal', 'shop', 'travel', 'hold', 'penalty', 'check']
+
 /** Strict import: invalid nodes and unknown game IDs never become executable content. */
 export function validateInteraction(value: unknown): string | null {
   if (!object(value) || !validId(value.id)) return 'Identificatore dell’interazione non valido.'
@@ -35,7 +48,25 @@ export function validateInteraction(value: unknown): string | null {
     || r.completedInteractions.includes(value.id) || !validResources({ coins: 0, items: r.items })) return 'Requisiti non validi: controlla livelli, medaglie, oggetti e tappe precedenti.'
   if (!validResources(value.cost) || !validResources(value.reward)) return 'Costi o ricompense non validi.'
   const a = value.action
-  if (!object(a) || !['dialogue', 'heal', 'shop', 'trainer', 'bush', 'encounter'].includes(String(a.kind))) return 'Scegli un’attività valida.'
+  if (!object(a) || !['dialogue', 'heal', 'shop', 'trainer', 'bush', 'encounter', 'hold', 'travel', 'penalty', 'check'].includes(String(a.kind))) return 'Scegli un’attività valida.'
+  if (a.kind === 'hold' && (!integer(a.turns, 5) || a.turns < 1)) return 'Il fermo dura da 1 a 5 turni.'
+  if (a.kind === 'travel') {
+    const destination = typeof a.mapId === 'string' ? getLocalMap(a.mapId) : undefined
+    if (!destination || destination.id === map.id || !destination.nodes.some((node) => node.id === a.nodeId)) return 'Scegli come destinazione del viaggio un pallino di un altro luogo.'
+    if (getHiddenLocation(destination.id) || destination.id === OPENING_TOWN_ID || !MAIN_MAP_LOCATIONS.has(destination.id)) return 'Il viaggio porta solo a luoghi della mappa principale, non a luoghi nascosti o all’apertura.'
+  }
+  if (a.kind === 'penalty' && (!validLoss(a.loss) || lossIsEmpty(a.loss))) return 'Indica che cosa perde il giocatore: monete, una percentuale delle monete o oggetti.'
+  if (a.kind === 'check') {
+    if ((a.die !== 6 && a.die !== 20) || !integer(a.target, a.die) || a.target < 1) return 'La prova usa un d6 o un d20 e un valore da raggiungere compreso nel dado.'
+    if (!text(a.successText, 1000) || !text(a.failureText, 1000)) return 'I testi della prova possono contenere al massimo 1.000 caratteri.'
+    if (!validLoss(a.failure) || !integer(a.failureHoldTurns, 5)) return 'Perdita o fermo in caso di fallimento non validi.'
+  }
+  if (value.trigger !== undefined && value.trigger !== 'interact' && value.trigger !== 'arrival') return 'Scegli quando parte l’interazione.'
+  if (value.arrivalNeedsBothPlayers !== undefined && typeof value.arrivalNeedsBothPlayers !== 'boolean') return 'Condizione dei due giocatori non valida.'
+  if (value.trigger === 'arrival') {
+    if (!ARRIVAL_ACTION_KINDS.includes(a.kind as InteractionAction['kind'])) return 'All’arrivo partono solo dialoghi, fermi, furti e prove: battaglie, negozi e viaggi richiedono il comando.'
+    if (!resourcesAreEmpty(value.cost)) return 'Un evento all’arrivo non ha un costo da pagare: per togliere monete usa un furto.'
+  } else if (value.arrivalNeedsBothPlayers) return 'La condizione dei due giocatori vale solo per gli eventi all’arrivo.'
   if (a.kind === 'shop' && (!hasArkaStore(map.id) || !value.repeatable || value.cost.coins > 0 || value.reward.coins > 0
     || Object.values(value.cost.items).some(q => Number(q) > 0) || Object.values(value.reward.items).some(q => Number(q) > 0))) {
     return 'Un Arkastore deve essere ripetibile, in una città e senza costi o premi di apertura: si pagano soltanto gli acquisti.'
@@ -46,7 +77,7 @@ export function validateInteraction(value: unknown): string | null {
   }
   if (a.kind === 'bush' && (typeof a.bush !== 'string' || !getIncontri(map.id, a.bush).length)) return 'Il cespuglio scelto non ha incontri definiti in questo luogo.'
   if (a.kind === 'encounter' && (!integer(a.speciesId) || !getPokemon(a.speciesId) || !integer(a.level, 100) || a.level < 5)) return 'Seleziona una specie esistente e un livello fra 5 e 100.'
-  if (value.repeatable && !['dialogue', 'heal', 'shop'].includes(String(a.kind))) return 'Solo dialoghi, cure e Arkastore possono essere ripetibili.'
+  if (value.repeatable && !REPEATABLE_KINDS.includes(String(a.kind))) return 'Battaglie, cespugli e incontri non possono essere ripetibili.'
   if (value.repeatable && (value.reward.coins > 0 || Object.values(value.reward.items).some((q) => Number(q) > 0))) return 'Le attività ripetibili non possono assegnare ricompense.'
   return null
 }
@@ -149,6 +180,7 @@ export function normalizeInteractionProgress(value: unknown): InteractionProgres
       return !!map?.nodes.some((node) => node.id === entry.nodeId)
     }).slice(-100) as InteractionProgress[typeof key]
   }
+  for (const key of ['heldTurns1', 'heldTurns2'] as const) if (integer(value[key], 5) && value[key] > 0) result[key] = value[key]
   const pending = value.pendingBattle
   if (object(pending) && validId(pending.interactionId) && (pending.playerId === 1 || pending.playerId === 2)
     && text(pending.title, 120) && ['player', 'shared'].includes(String(pending.scope)) && validResources(pending.reward)) {

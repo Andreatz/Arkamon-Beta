@@ -18,7 +18,7 @@ import { normalizeChallengeContext, scopedGameStorage, ACTIVE_CHALLENGE_STORAGE_
 import { emptyPlayer as giocatoreVuoto, mainMapPosition, normalizeGameSave, serializeGameState, GAME_SAVE_STORAGE_KEY, type GameSaveState } from '@/save/gamePersistence'
 import { emptyInteractionProgress } from '@/interactions/types'
 import { useInteractionStore } from '@/interactions/interactionStore'
-import { finalizeConfiguredBattle, resolveConfiguredInteraction } from '@/interactions/runtime'
+import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveConfiguredInteraction, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
 import { appendMatchEvent, emptyMatchLog } from '@/match/matchLog'
 import { trackGameChange } from '@/match/trackGameChange'
@@ -92,6 +92,9 @@ export interface GameState extends GameSaveState {
   /** Fusioni di Axolux appena avvenute, da mostrare una volta (non si salvano). */
   avvisoFusione: AvvisoFusione[] | null
   chiudiAvvisoFusione: () => void
+  /** Eventi all'arrivo e turni saltati, da mostrare una volta (non si salvano). */
+  avvisoInterazione: InteractionNotice[] | null
+  chiudiAvvisoInterazione: () => void
   acquistaOggetti: (playerId: 1 | 2, cart: ShopCart, location: string, shopInteractionId?: string) => ShopPurchaseResult
   applicaOggetto: (playerId: 1 | 2, itemId: OggettoId, instanceId: string) => { ok: boolean; message: string }
   /** Volatile scene generation. A restored/new campaign must release every old timer and local scene snapshot. */
@@ -325,7 +328,14 @@ export const useGameStore = create<GameState>()(
         const pendingWrite = useSaveWriteStatus.getState()
         // Background checkpoint effects must not replace an unsaved action.
         if (!retryingWrite && pendingWrite.error && !pendingWrite.local) return false
-        const previous = get(), next = { ...previous, ...patch }
+        const previous = get()
+        let next = { ...previous, ...patch }
+        // Fermo (29 novembre 2026): il turno di un giocatore fermo comincia senza azioni.
+        const heldTurn = applyHeldTurnStart(previous, next, (id) => next[id === 1 ? 'giocatore1' : 'giocatore2'].nome || `Giocatore ${id}`)
+        if (heldTurn) {
+          patch = { ...patch, ...heldTurn.patch, avvisoInterazione: [...(next.avvisoInterazione ?? []), heldTurn.notice] }
+          next = { ...previous, ...patch }
+        }
         const tracked = next.challengeContext ? next : { ...next, ...trackGameChange(previous, next) }
         if (isUiStudioPreview()) { publish(tracked, replace); return true }
         const options = useGameStore.persist?.getOptions(), storage = options?.storage
@@ -394,6 +404,8 @@ export const useGameStore = create<GameState>()(
       dismissTeamRuleMessage: () => set({ teamRuleMessage: null }),
       avvisoFusione: null,
       chiudiAvvisoFusione: () => set({ avvisoFusione: null }),
+      avvisoInterazione: null,
+      chiudiAvvisoInterazione: () => set((s) => ({ avvisoInterazione: s.avvisoInterazione && s.avvisoInterazione.length > 1 ? s.avvisoInterazione.slice(1) : null })),
       saveRecoveryWarnings: [],
       dismissSaveRecoveryWarnings: () => set({ saveRecoveryWarnings: [] }),
 
@@ -890,9 +902,18 @@ export const useGameStore = create<GameState>()(
         // Pordenone si esplora solo all'apertura: dopo il laboratorio è il punto di partenza della mappa principale.
         if (luogo === OPENING_TOWN_ID && !isOpeningPhase(state)) return false
         let valid = false
-        const written = state.eseguiTransazione(() => {
-          valid = state.inizializzaPosizioneLocale(giocatoreId, luogo) !== null
+        const positionKey = giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'
+        const entered = state[positionKey][luogo] === undefined
+        const written = state.eseguiTransazione((read) => {
+          const nodeId = state.inizializzaPosizioneLocale(giocatoreId, luogo)
+          valid = nodeId !== null
           if (valid) set({ giocatoreAttivo: giocatoreId })
+          // Primo ingresso nel luogo: gli eventi all'arrivo del pallino d'ingresso partono subito.
+          if (valid && entered) {
+            const current = read()
+            const arrival = resolveArrivalInteractions(current, useInteractionStore.getState().interactions, giocatoreId, luogo, nodeId!)
+            if (arrival.notices.length) set({ ...arrival.patch, avvisoInterazione: [...(current.avvisoInterazione ?? []), ...arrival.notices] } as Partial<GameState>)
+          }
         })
         return valid && written
       },
@@ -912,9 +933,18 @@ export const useGameStore = create<GameState>()(
         const range = localMoveRange(state[giocatoreId === 1 ? 'giocatore1' : 'giocatore2'].inventario, luogo)
         const open = applyLocalRoadBlocks(map, localRoadBlocks(useInteractionStore.getState().roadBlocks, roadBlockContextFor(state, giocatoreId), luogo), from)
         if (!canMoveOnLocalMap(open, from, nodoDestinazione, range)) return false
-        return set({
+        const moved = {
+          ...state,
           [positionKey]: { ...state[positionKey], [luogo]: nodoDestinazione },
           turnoOverworld: consumaAzione(state.turnoOverworld, 'movimento'),
+        } as GameState
+        // Eventi all'arrivo: partono nello stesso salvataggio del movimento.
+        const arrival = resolveArrivalInteractions(moved, useInteractionStore.getState().interactions, giocatoreId, luogo, nodoDestinazione)
+        return set({
+          [positionKey]: moved[positionKey],
+          turnoOverworld: moved.turnoOverworld,
+          ...arrival.patch,
+          ...(arrival.notices.length ? { avvisoInterazione: [...(state.avvisoInterazione ?? []), ...arrival.notices] } : {}),
         } as Partial<GameState>)
       },
 
@@ -994,7 +1024,7 @@ export const useGameStore = create<GameState>()(
           saveRecoveryWarnings: [],
           interactionProgress: emptyInteractionProgress(),
           fallbackLocationActivity: null,
-          arkadex: emptyArkadexProgress(), matchLog: emptyMatchLog(), teamRuleMessage: null,
+          arkadex: emptyArkadexProgress(), matchLog: emptyMatchLog(), teamRuleMessage: null, avvisoInterazione: null,
         })),
     })},
     {

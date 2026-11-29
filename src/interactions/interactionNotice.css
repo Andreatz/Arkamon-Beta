@@ -1,0 +1,8 @@
+/* Avviso degli eventi all'arrivo e dei turni saltati, nello stile delle finestre delle interazioni. */
+.interaction-notice-backdrop { position: fixed; inset: 0; z-index: 1140; display: grid; place-items: center; padding: 24px; background: var(--arka-ui-backdrop, rgb(3 10 20 / .72)); backdrop-filter: blur(3px); }
+.interaction-notice { display: grid; justify-items: center; gap: 10px; width: min(92vw, 34rem); padding: 26px 30px 24px; border: var(--arka-ui-frame, 1px solid rgb(217 182 123 / .85)); border-radius: var(--arka-ui-radius-lg, 16px); background: var(--arka-ui-surface, rgb(6 22 40 / .97)); box-shadow: var(--arka-ui-shadow-lg, 0 20px 60px rgb(0 0 0 / .55)); color: var(--arka-ui-ink, #f4ead5); font-family: var(--arka-ui-font-display); text-align: center; }
+.interaction-notice-icon { display: grid; place-items: center; width: 56px; height: 56px; padding: 12px; border: 1px solid var(--arka-ui-gold, #dfbb7b); border-radius: 50%; background: var(--arka-ui-night, #061727); color: var(--arka-ui-gold-bright, #f5d77a); box-shadow: 0 0 14px var(--arka-ui-cyan-glow, rgb(109 241 255 / .35)); }
+.interaction-notice-kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--arka-ui-gold, #dfbb7b); }
+.interaction-notice h2 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; }
+.interaction-notice p { margin: 0 0 6px; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.5; white-space: pre-wrap; color: var(--arka-ui-ink, #f4ead5); }
+.interaction-notice > button { min-width: 180px; }

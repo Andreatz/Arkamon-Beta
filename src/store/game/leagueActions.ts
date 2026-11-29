@@ -73,7 +73,7 @@ export function createLeagueActions(get: () => GameState, set: (patch: Partial<G
         if (squadra.some((p) => !getPokemon(p.specieId) || !Number.isSafeInteger(p.livello) || p.livello < 5 || p.livello > 100
           || !Number.isFinite(p.hp) || p.hp < 0 || p.hp > calcolaHPMax(p)) || !isTeamWithinLevelCap(squadra))
           return { ok: false, message: 'La squadra non ha un risultato valido per la Lega.' }
-        const total = leagueOpponents(state.league.config).length
+        const total = leagueOpponents(state.league.config, playerId).length
         const nextStage = esito === 'vittoria' ? progress.nextStage + 1 : progress.nextStage
         const completed = esito === 'vittoria' && nextStage === total
         const next = { ...progress, nextStage, status: completed ? 'completed' as const : esito === 'sconfitta' ? 'defeated' as const : 'running' as const,
