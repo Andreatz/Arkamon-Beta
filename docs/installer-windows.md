@@ -12,7 +12,7 @@ Il file `Arkamon_<versione>_x64-setup.exe` si scarica dagli artefatti della cors
 La build è `npm run build:desktop` impacchettata da Tauri:
 
 - **Nell'installer:** interfaccia, mappe, sfondi, audio, sprite di spalle e tutti i ritratti frontali delle 206 specie, anche quelli che il sito carica dalla rete (`allFrontLocal`). Il tetto di 900 MiB vale solo per GitHub Pages: la build desktop ha un tetto separato di 4 GiB (`MAX_DESKTOP_BYTES` in `scripts/package-web-assets.mjs`).
-- **Scaricati durante il gioco:** animazioni delle creature ed effetti delle mosse, presi dalla revisione fissata in `src/data/media-release.json`. Senza connessione le creature restano ferme, con il ritratto statico, e le mosse non hanno effetti.
+- **Scaricati durante il gioco:** animazioni delle creature ed effetti delle mosse, presi dalla revisione fissata in `src/data/media-release.json`. Senza connessione, al posto delle animazioni compare il ritratto statico e le mosse non hanno effetti visivi.
 
 ## Installazione
 
