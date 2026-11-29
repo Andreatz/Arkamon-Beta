@@ -308,9 +308,10 @@ html .pu-shell.pu-live-shell[data-ui-concept] .pu-type-seal.has-emblem > .pu-typ
 }
 
 /* 29 novembre 2026: a 1366×768 con carrello pieno e due avvisi la scheda superava di 15 px lo spazio
-   (controllo della CI). Illustrazione più bassa, descrizione su due righe, avvisi compatti. */
+   (controllo della CI). L'illustrazione resta nella riga del catalogo; descrizione su due righe, avvisi compatti. */
 @media (max-height: 780px) {
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-item-hero { max-height: 60px; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary { grid-template-columns: minmax(0, 1fr); }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-item-hero { display: none; }
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-description {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0;
   }
