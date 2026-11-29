@@ -10,6 +10,7 @@ import { itemIconId, KitButton, KitIcon, KitPanel } from './kit'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { StudioCommand } from '@/components/ui/StudioArtwork'
 import { GameArt, hasGameArt } from '@/ui-system/GameArt'
+import { conta } from '@/utils/plural'
 
 export interface StoreScreenProps { playerId: 1 | 2; inputBlocked?: boolean; shopInteractionId?: string }
 type StoreCategory = 'all' | 'heal' | 'status' | 'capture' | 'tools'
@@ -57,7 +58,7 @@ export function StoreScreen({ playerId, inputBlocked = false, shopInteractionId 
       <figcaption className="pu-store-keeper-line">{greeting}</figcaption>
     </figure>}
     <div className="pu-store-layout">
-      <KitPanel className="pu-store-catalog"><h2>Catalogo · {forSale.length} articoli</h2>
+      <KitPanel className="pu-store-catalog"><h2>Catalogo · {conta(forSale.length, 'articolo', 'articoli')}</h2>
         {reference && <nav className="pu-reference-store-categories" aria-label="Categorie del negozio">{storeCategories.map(([id, label]) => <button type="button" key={id} aria-pressed={category === id} onClick={() => setCategory(id)}><KitIcon id={`category-${id}`} />{label}</button>)}</nav>}
         <SpatialNavigation className="pu-shop-list">
         {catalogItems.map((item) => <article className={`pu-shop-row pu-shop-row-compact ${selected.id === item.id ? 'is-selected' : ''}`} key={item.id} data-item-id={item.id}>
@@ -85,12 +86,12 @@ export function StoreScreen({ playerId, inputBlocked = false, shopInteractionId 
         </div>}
       </KitPanel>
       <KitPanel className="pu-store-checkout pu-store-cart">
-        <h3>Il tuo carrello · {quantity} oggetti</h3>
+        <h3>Il tuo carrello · {conta(quantity, 'oggetto', 'oggetti')}</h3>
         <div className="pu-cart-lines pu-cart-lines-compact">{SHOP_ITEMS.filter((item) => (cart[item.id] ?? 0) > 0).map((item) => <div className="pu-cart-line" key={item.id}>
           <KitIcon id={itemIconId(item.id)} /><span className="pu-cart-item-name"><strong>{item.name} ×{cart[item.id]}</strong></span><strong>{(cart[item.id] ?? 0) * (item.price ?? 0)} ₳</strong>
           <button type="button" className="pu-cart-remove" aria-label={`Rimuovi ${item.name} dal carrello`} onClick={() => setQuantity(item.id, 0)}>×</button>
         </div>)}{!quantity && <p className="pu-empty">Il carrello è vuoto. Scegli le quantità nel catalogo.</p>}</div>
-        <div className="pu-store-totals"><strong>Carrello: {quantity} oggetti · {total} ₳</strong><span>Saldo dopo l’acquisto: {Math.max(0, player.monete - total)} ₳</span></div>
+        <div className="pu-store-totals"><strong>Carrello: {conta(quantity, 'oggetto', 'oggetti')} · {total} ₳</strong><span>Saldo dopo l’acquisto: {Math.max(0, player.monete - total)} ₳</span></div>
         <div className="pu-store-actions"><StudioCommand disabled={!quantity} onClick={() => { setCart({}); setMessage('') }}>Svuota carrello</StudioCommand>
           <StudioCommand className={reference ? 'pu-reference-purchase' : undefined} selected disabled={editBlocked || !quantity || insufficient || !!capacityItem} onClick={event => {
             const button = event.currentTarget

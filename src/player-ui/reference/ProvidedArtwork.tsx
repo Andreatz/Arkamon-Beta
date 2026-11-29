@@ -31,6 +31,9 @@ export function ProvidedArtwork({ id, className = '', style, ...props }: Omit<Im
 export const providedArtworkVariables = {
   ...Object.fromEntries([...catalog.assets.filter(asset => !asset.id.startsWith('portrait-')).map(asset => asset.id), ...Object.keys(PNG_ARTWORK_ALIASES)].map(id =>
     [`--provided-${id}`, `url("${providedAssetUrl(id)}")`])),
+  // Cornice delle schede ricavata da tab-frame (scripts/ui/derive-tab-frame.py) per il ritaglio a nove parti.
+  '--frame-tab-plain': `url("${assetUrl('/ui/frames/tab-frame-plain.webp')}")`,
+  '--frame-tab-crest': `url("${assetUrl('/ui/frames/tab-crest.webp')}")`,
   '--provided-menu-card-ratio': providedAssetAspect('menu-card-normal'),
   '--provided-menu-card-inverse-ratio': 1 / providedAssetAspect('menu-card-normal'),
 } as CSSProperties

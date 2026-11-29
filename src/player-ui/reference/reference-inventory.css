@@ -200,3 +200,24 @@ html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-store-screen,.pu-
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-detail > h2 { font-size:29px; }
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-use { padding:12px 18px 18px; }
 }
+
+/* Finestre basse (29 novembre 2026): l'illustrazione si adatta alle righe del dettaglio invece di
+   scendere sopra «In borsa». */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-illustration { min-height: 0; height: 100%; overflow: hidden; }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-illustration > .pu-kit-icon { width: auto !important; height: 100% !important; max-height: min(22dvh, 195px); max-width: 100%; aspect-ratio: 1; }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-illustration > .pu-kit-icon > img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-height: 780px) {
+  /* Nelle finestre basse il dettaglio si compatta: righe alla loro altezza naturale, illustrazione e titolo più piccoli. */
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-detail { grid-template-rows: auto auto auto auto; align-content: start; row-gap: 4px; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-illustration { height: 72px; align-self: start; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-illustration > .pu-kit-icon { height: 72px !important; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-detail > h2 { font-size: 24px; padding-bottom: 6px; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-detail > .pu-description { font-size: 12px; line-height: 1.4; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-stock { padding-top: 6px; }
+}
+@media (max-height: 700px) {
+  /* Finestre molto basse: la quantità resta sulla casella dell'oggetto (×N), la riga «In borsa» lascia spazio al resto. */
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-stock { display: none; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-illustration { height: 60px; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-illustration > .pu-kit-icon { height: 60px !important; }
+}

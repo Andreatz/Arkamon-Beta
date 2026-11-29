@@ -45,7 +45,7 @@ function PlayerFace({ playerId }: { playerId: 1 | 2 }) {
   return hasGameArt(id) ? <GameArt id={id} className="ref-local-face" /> : <img className="ref-local-face" src={assetUrl(`/ui/player${playerId}_avatar.png`)} alt="" />
 }
 
-function ActivityDialog({ open, onClose, children, title = 'Attività del luogo' }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
+function ActivityDialog({ open, onClose, children, title = 'Attività del luogo', kicker, note = 'Un’interazione conclude il turno.' }: { open: boolean; onClose: () => void; children: ReactNode; title?: string; kicker?: string; note?: string }) {
   const dialog = useRef<HTMLDivElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -65,9 +65,13 @@ function ActivityDialog({ open, onClose, children, title = 'Attività del luogo'
     element.addEventListener('keydown', keyboard)
     return () => { element.removeEventListener('keydown', keyboard); release(); before?.focus() }
   }, [open, onClose])
-  return <div ref={dialog} hidden={!open} role="dialog" aria-modal="true" aria-label={title} className="local-map-activities">
-    <header><div><h2>{title}</h2><p>Un’interazione conclude il turno.</p></div><GameButton ref={close} onClick={onClose}>Chiudi attività</GameButton></header>
-    <div className="local-map-activities-content">{children}</div>
+  // 29 novembre 2026: finestra centrata sopra la mappa, non più una pagina piena.
+  return <div ref={dialog} hidden={!open} role="dialog" aria-modal="true" aria-label={kicker ?? title} className="local-map-activities">
+    <div className="local-map-activities-card">
+      <header>{kicker && <span className="local-map-activities-kicker">{kicker}</span>}<h2>{title}</h2><p>{note}</p>
+        <GameButton ref={close} className="local-map-activities-close" aria-label="Chiudi attività" onClick={onClose}>Chiudi</GameButton></header>
+      <div className="local-map-activities-content">{children}</div>
+    </div>
   </div>
 }
 
@@ -271,7 +275,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       <TurnSummary />
     </footer>}
     <ActivityDialog open={activitiesOpen} onClose={closeActivities} title="Scorciatoie del Game Master">{activities}</ActivityDialog>
-    {currentNode && <ActivityDialog open={interactionOpen} onClose={closeInteraction} title="Interazioni del punto">
+    {currentNode && <ActivityDialog open={interactionOpen} onClose={closeInteraction} kicker="Interazioni del punto" title={`${currentNode.label} · ${placeName}`}>
       <ConfiguredInteractionPanel mapId={map.id} nodeId={currentNode.id} inputBlocked={blocked} onShopOpened={closeInteraction} />
     </ActivityDialog>}
   </section>

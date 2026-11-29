@@ -1,3 +1,4 @@
+import { LineIcon, hasLineIcon } from '@/ui-system/LineIcon'
 /** Text symbols cover commands without artwork in the supplied PNG package. */
 const commandSymbols: Record<string, string> = {
   'icon-home': '⌂', 'icon-team': '♟', 'icon-bag': '🎒︎',
@@ -17,6 +18,7 @@ export function ReferenceEmblem({ kind, className = '' }: { kind: string; classN
 }
 
 export function ReferenceIcon({ kind }: { kind: string }) {
+  if (hasLineIcon(kind)) return <span className="ref-line-icon ref-icon-line" aria-hidden="true"><LineIcon id={kind} /></span>
   const symbol = commandSymbols[kind] ?? (kind.includes('book') || kind.includes('journal') ? '▤' : '✧')
   return <span className="ref-line-icon ref-icon-symbol" aria-hidden="true">{symbol}</span>
 }

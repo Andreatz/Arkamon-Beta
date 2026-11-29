@@ -330,3 +330,17 @@ html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-details { d
 html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-details h3 { margin: 4px 0 0; font: 600 18px var(--arka-ui-font-display); color: var(--arka-ui-gold-bright); }
 html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-details .pu-note { margin: 0; font: 14px / 1.45 var(--arka-ui-font-body); color: var(--arka-ui-ink-muted); }
 html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-details .pu-affinity-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: 6px 0; }
+
+/* 29 novembre 2026: le scritte piccole stanno sopra il dipinto; un fondo scuro sfumato e l'ombra
+   le rendono leggibili anche sulle illustrazioni chiare. */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-team > .pu-team-cap {
+  padding: 10px 16px; border-radius: 10px;
+  background: linear-gradient(90deg, rgb(4 20 36 / .9), rgb(4 20 36 / .7) 55%, rgb(4 20 36 / .15));
+}
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-team :is(.pu-team-cap strong,.pu-team-cap p,.pu-reference-roster-hint,.pu-kicker) {
+  text-shadow: 0 1px 2px #000, 0 0 8px #000;
+}
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-team .pu-team-cap p { color: #c4d3de; }
+/* Le quattro schede vanno a capo quando la scheda del compagno è stretta, invece di sovrapporsi. */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-dossier-tabs { flex-wrap: wrap; }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-dossier-tabs > button { flex: 1 1 auto; white-space: nowrap; padding-inline: 8px; }

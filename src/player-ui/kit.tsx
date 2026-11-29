@@ -1,6 +1,7 @@
 import { useHealPulse } from '@/motion/ui/useHealPulse'
 import { battleMoveFacts } from '@/components/battle/battleMoveFacts'
 import { GameArt, gameArtForIcon, hasGameArt } from '@/ui-system/GameArt'
+import { LineIcon, hasLineIcon } from '@/ui-system/LineIcon'
 import { useEffect, useState, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react'
 import type { PokemonIstanza, TipoPokemon } from '@/types'
 import { getMossa, getPokemon } from '@/data'
@@ -43,6 +44,8 @@ export function KitIcon({ id, className = '' }: { id: string; className?: string
   // Illustrazioni dipinte (oggetti e moneta) quando presenti nel catalogo di gioco.
   const art = gameArtForIcon(id)
   if (art) return <span className={`pu-kit-icon pu-kit-icon-art ${className}`} data-icon={id} aria-hidden="true"><GameArt id={art} /></span>
+  // Comandi e categorie: icone a tratto uniformi (29 novembre 2026), prima dei simboli di testo.
+  if (hasLineIcon(id)) return <span className={`pu-kit-icon pu-kit-icon-line ${className}`} data-icon={id} aria-hidden="true"><LineIcon id={id} /></span>
   const provided = providedIconAsset(id)
   if (provided) return <span className={`pu-kit-icon pu-kit-icon-provided ${className}`} data-icon={id} aria-hidden="true"><ProvidedArtwork id={provided} /></span>
   if (!id.startsWith('item-') || id === 'item-coin') return <span className={`pu-kit-icon pu-kit-icon-reference ${className}`} data-icon={id} aria-hidden="true"><ReferenceIcon kind={id} /></span>

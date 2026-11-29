@@ -9,6 +9,7 @@ import './journal.css'
 import { ProvidedArtwork } from '@/player-ui/reference/ProvidedArtwork'
 import { gymMedalArtwork } from '@/player-ui/reference/gymMedals'
 import { HistoryPagination } from '@/components/ui/HistoryPagination'
+import { conta } from '@/utils/plural'
 
 export function PlayerJournalPanel({ initialPlayerId }: { initialPlayerId?: 1 | 2 } = {}) {
   const [playerId, setPlayerId] = useState<1 | 2>(() => initialPlayerId ?? useGameStore.getState().giocatoreAttivo)
@@ -62,7 +63,7 @@ export function PlayerJournalPanel({ initialPlayerId }: { initialPlayerId?: 1 | 
       <option value={1}>G1 · {player1.nome || 'Giocatore 1'}</option><option value={2}>G2 · {player2.nome || 'Giocatore 2'}</option>
     </select></label>
     <div className="journal-summary"><strong>{player.nome || `Giocatore ${playerId}`}</strong><span>{world.luogo?.replace(/_/g, ' ') ?? 'Posizione non definita'} · {player.monete} monete</span>
-      <span>{collectedGymCount(player)} / {gyms.length} medaglie · {player.allenatoriSconfitti.size} allenatori sconfitti · {player.cespugliVisitati.size} cespugli esplorati</span>
+      <span>{collectedGymCount(player)} / {gyms.length} medaglie · {conta(player.allenatoriSconfitti.size, 'allenatore sconfitto', 'allenatori sconfitti')} · {conta(player.cespugliVisitati.size, 'cespuglio esplorato', 'cespugli esplorati')}</span>
       <span>{remaining} {remaining === 1 ? 'azione disponibile' : 'azioni disponibili'}{turn.giocatoreAttivo !== playerId || active !== playerId ? ' · attendi il tuo turno' : ''}</span>
       <small>Due movimenti oppure un movimento e un’interazione. Le posizioni e i progressi dei due giocatori sono indipendenti.</small>
     </div>
@@ -73,13 +74,13 @@ export function PlayerJournalPanel({ initialPlayerId }: { initialPlayerId?: 1 | 
       // Medaglia dipinta della palestra; l'alloggio vuoto finché non è ottenuta.
       return <li key={trainer.id} data-earned={earned}><ProvidedArtwork id={gymMedalArtwork(trainer.id, earned)} className="journal-medal-art" aria-hidden="true" /><span><strong>{trainer.luogo}</strong> · {trainer.nome}<small>{earned ? 'Ottenuta' : 'Da ottenere'}</small></span></li>
     })}</ul></section>)}
-    {fold('locations', 'Luoghi e attività', `${locations.length} luoghi`, <section aria-label="Luoghi e attività" className="journal-section-content"><h3>Luoghi e attività</h3><p>I luoghi documentati derivano da posizioni locali, allenatori e cespugli del salvataggio; i salvataggi precedenti non contengono uno storico di ogni passaggio.</p>
+    {fold('locations', 'Luoghi e attività', conta(locations.length, 'luogo', 'luoghi'), <section aria-label="Luoghi e attività" className="journal-section-content"><h3>Luoghi e attività</h3><p>I luoghi documentati derivano da posizioni locali, allenatori e cespugli del salvataggio; i salvataggi precedenti non contengono uno storico di ogni passaggio.</p>
       <div className="journal-locations">{locations.slice(locationsPage.start, locationsPage.start + PAGE_SIZE.locations).map((entry) => <article key={entry.mapId}><strong>{entry.mapId.replace(/_/g, ' ')}{entry.current ? ' · posizione attuale' : entry.documented ? ' · documentato' : ''}</strong>
         <span>Allenatori {entry.trainersCompleted}/{entry.trainersTotal} · Cespugli {entry.bushesCompleted}/{entry.bushesTotal} · Tappe {entry.interactionsCompleted}/{entry.interactionsTotal}</span>
       </article>)}</div>
       {pager('locations', locationsPage.page, locations.length, 'Pagine dei luoghi del diario')}
     </section>)}
-    {fold('missions', 'Tappe e missioni configurate', `${visibleInteractions.length} tappe`, <section aria-label="Tappe e missioni configurate" className="journal-section-content"><h3>Tappe e missioni configurate</h3>
+    {fold('missions', 'Tappe e missioni configurate', conta(visibleInteractions.length, 'tappa', 'tappe'), <section aria-label="Tappe e missioni configurate" className="journal-section-content"><h3>Tappe e missioni configurate</h3>
       {!visibleInteractions.length && <p>La regia non ha ancora definito tappe disponibili sui pallini. Le attività esistenti restano disponibili.</p>}
       <ul>{visibleInteractions.slice(missionsPage.start, missionsPage.start + PAGE_SIZE.missions).map((entry) => {
         const done = !entry.repeatable && isInteractionComplete(progress, entry, playerId)
@@ -90,7 +91,7 @@ export function PlayerJournalPanel({ initialPlayerId }: { initialPlayerId?: 1 | 
       })}</ul>
       {pager('missions', missionsPage.page, visibleInteractions.length, 'Pagine delle tappe del diario')}
     </section>)}
-    {fold('history', 'Cronaca delle interazioni', `${log.length} voci`, <section aria-label="Cronaca delle interazioni" className="journal-section-content"><h3>Cronaca delle interazioni</h3>{!log.length ? <p>Nessuna interazione configurata completata da questo giocatore.</p> : <ol>{[...log].reverse().slice(historyPage.start, historyPage.start + PAGE_SIZE.history).map((entry, index) => <li key={`${entry.interactionId}-${index}`}><strong>{entry.title} · {entry.mapId.replace(/_/g, ' ')}</strong><p>{entry.message}</p></li>)}</ol>}
+    {fold('history', 'Cronaca delle interazioni', conta(log.length, 'voce', 'voci'), <section aria-label="Cronaca delle interazioni" className="journal-section-content"><h3>Cronaca delle interazioni</h3>{!log.length ? <p>Nessuna interazione configurata completata da questo giocatore.</p> : <ol>{[...log].reverse().slice(historyPage.start, historyPage.start + PAGE_SIZE.history).map((entry, index) => <li key={`${entry.interactionId}-${index}`}><strong>{entry.title} · {entry.mapId.replace(/_/g, ' ')}</strong><p>{entry.message}</p></li>)}</ol>}
       {pager('history', historyPage.page, log.length, 'Pagine della cronaca del diario')}
     </section>)}
     </div>

@@ -12,14 +12,6 @@
 .local-map-neighbours { display:flex; gap:6px; flex-wrap:wrap; }
 .local-map-neighbours button { padding:8px 12px; font-size:11px; }
 .local-map-footer p { margin:0 0 0 auto; max-width:270px; font-size:10px; color:var(--arka-text-muted); }
-.local-map-activities { position:absolute; inset:0; z-index:90; padding:12px; background:var(--arka-bg); display:flex; flex-direction:column; }
-.local-map-activities[hidden] { display:none; }
-.local-map-activities>header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-right:50px; margin-bottom:10px; }
-.local-map-activities h2 { font-size:20px; }
-.local-map-activities header p { margin:0; font-size:11px; color:var(--arka-text-muted); }
-.local-map-activities>header button { padding:8px 12px; font-size:12px; }
-.local-map-activities-content { flex:1; min-height:0; overflow-y:auto; }
-.local-map-activities-content>div { height:auto; min-height:100%; }
 @container (max-width:800px) {
   .local-map-toolbar { padding:6px 66px 6px 6px; gap:5px; flex-wrap:wrap; }
   .local-map-toolbar button { padding:7px 8px; font-size:9px; }
@@ -56,3 +48,15 @@
 /* Strada bloccata accanto al pallino del giocatore (24 novembre 2026). */
 .local-map-closure-note { display: block; margin-top: 4px; font-size: 0.85em; color: rgb(255 196 190); }
 .local-map-closure-note strong { margin-right: 4px; color: rgb(255 120 112); }
+
+/* Finestra delle attività (29 novembre 2026): centrata sopra la mappa oscurata, con la cornice del gioco. */
+.local-map-activities { position:absolute; inset:0; z-index:90; display:grid; place-items:center; padding:clamp(12px,3vh,40px); background:var(--arka-ui-backdrop); backdrop-filter:blur(3px); }
+.local-map-activities[hidden] { display:none; }
+.local-map-activities-card { display:flex; flex-direction:column; width:min(760px,100%); max-height:100%; border:var(--arka-ui-frame); border-radius:var(--arka-ui-radius-lg); background:var(--arka-ui-surface); box-shadow:var(--arka-ui-frame-inset),var(--arka-ui-shadow-lg); color:var(--arka-ui-ink); font-family:var(--arka-ui-font-display); overflow:hidden; }
+.local-map-activities-card>header { position:relative; display:grid; gap:2px; padding:18px 132px 14px 24px; border-bottom:var(--arka-ui-frame-soft); background:linear-gradient(180deg,rgb(223 187 123 / .1),transparent); }
+.local-map-activities-kicker { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--arka-ui-gold); }
+.local-map-activities-card h2 { margin:0; font-size:clamp(20px,2.4vh,26px); line-height:1.15; color:var(--arka-ui-ink); }
+.local-map-activities-card header p { margin:0; font-size:12px; color:var(--arka-ui-ink-muted); }
+.local-map-activities-card .local-map-activities-close { position:absolute; top:50%; right:20px; transform:translateY(-50%); min-height:36px; padding:6px 18px; font-size:13px; }
+.local-map-activities-content { flex:1; min-height:0; overflow-y:auto; padding:18px 24px 22px; }
+.local-map-activities-content>div:not(.configured-interactions) { height:auto; }

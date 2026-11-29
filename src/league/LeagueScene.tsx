@@ -49,7 +49,7 @@ export function LeagueScene() {
       </KitPanel>
       <KitPanel className="league-team"><h2>{winner ? 'La squadra del Campione' : 'La tua squadra'}</h2>
         <div className="league-team-grid">{team.map((pokemon) => <div key={pokemon.istanzaId} className="league-team-member"><CreaturePortrait pokemon={pokemon} /><div><strong title={pokemon.nome}>{pokemon.nome}</strong><span>Lv. {pokemon.livello}{pokemon.hp <= 0 ? ' · KO' : pokemon.stato ? ` · ${pokemon.stato.tipo}` : ''}</span><HealthBar pokemon={pokemon} /></div></div>)}</div>
-        {winner ? <p className="league-announcement" role="status">🏆 {winner.name} vince la corsa alla Lega. La campagna e il registro restano disponibili.</p>
+        {winner ? <p className="league-announcement" role="status">{winner.name} vince la corsa alla Lega. La campagna e il registro restano disponibili.</p>
           : configurationProblems.length ? <div className="league-notice"><strong>Lega da completare</strong><ul>{configurationProblems.map((problem) => <li key={problem}>{problem}</li>)}</ul><p>Livio può configurarla nella sezione Lega dell’Admin.</p></div>
           : running ? <div className="league-intermission"><strong>Incontro {progress.nextStage + 1} di {opponents.length}</strong><p>La squadra è stata curata dopo l’incontro. Il turno è ancora di {player.nome}.</p>
             {league.config?.betweenBattleItems ? <div className="league-item-use">

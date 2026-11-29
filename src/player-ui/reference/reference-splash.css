@@ -84,3 +84,8 @@ html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-dex-hero[data-splash-
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-dex-screen[data-splash-artwork="ready"] .pu-dex-hero :is(.pu-hero-caption,.pu-animation-toggle) { position:static; transform:none; }
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-team-screen[data-splash-artwork="ready"] .pu-hero-caption { transform:none; }
 }
+/* I nomi sopra l'illustrazione restano leggibili anche quando il dipinto è chiaro (29 novembre 2026). */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-team-screen,.pu-dex-screen) :is(.pu-hero-caption,.pu-reference-hero-title,.pu-reference-hero-caption,.pu-species-number),
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-team-screen,.pu-dex-screen) :is(.pu-hero-caption,.pu-reference-hero-title) :is(h2,span,strong) {
+  text-shadow:0 2px 3px #000,0 0 10px #000,0 0 22px #000c !important;
+}

@@ -29,7 +29,9 @@ test('the match menu keeps its keyboard navigation during a map transition', asy
   await page.clock.pauseAt(new Date('2026-10-12T12:00:01Z'))
   await openFixture(page)
   await page.getByRole('button', { name: 'Apri mappa di Venezia', exact: true }).click()
-  await expect(page.locator('[data-scene-transition]')).toBeVisible()
+  // Dal 27 novembre 2026 il viaggio mappa ↔ luoghi usa la clip del fumo (data-tx-clip).
+  const transition = page.locator('[data-scene-transition], [data-tx-clip]').first()
+  await expect(transition).toBeVisible()
   await page.getByRole('button', { name: 'Partita', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'La tua partita', exact: true })
   await expect(dialog).toBeVisible()
@@ -40,7 +42,7 @@ test('the match menu keeps its keyboard navigation during a map transition', asy
   expect(await page.evaluate(() => document.activeElement?.textContent)).not.toBe(first)
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
-  await expect(page.locator('[data-scene-transition]')).toBeVisible()
+  // La clip segue il tempo reale del video: può essersi già conclusa, l'arrivo a Venezia resta garantito.
   await page.clock.runFor(3000)
   await expect(page.locator('[data-presented-scene="citta:Venezia"]')).toHaveAttribute('aria-busy', 'false')
 })
