@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto'
 import { validateNativeManifestCompleteness } from './native-manifest-completeness.mjs'
 
 export const MAX_WEB_BYTES = 900 * 1024 * 1024
+/** L'installer desktop non ha il limite di GitHub Pages: resta un tetto contro errori grossolani. */
+export const MAX_DESKTOP_BYTES = 4 * 1024 * 1024 * 1024
 export const STATIC_DIRS = ['ui', 'maps', 'backgrounds', 'assets', 'sprites/back_sprites', 'sprites/small_sprites', 'audio']
 /** The authored game catalog decides which portraits are needed locally during play. */
 export function readPlayableFrontSpriteIds(root) {
@@ -104,8 +106,8 @@ export async function packageWebAssets({ root, output, revision, requireComplete
   return { ...proof, webBytes: bytes, maxWebBytes: maxBytes }
 }
 
-export function webAssetsPlugin(root, revision, afterPackage, staticOutput) {
+export function webAssetsPlugin(root, revision, afterPackage, staticOutput, maxBytes = MAX_WEB_BYTES) {
   let output
   return { name: 'arkamon-web-asset-package', apply: 'build', configResolved(config) { output = path.resolve(root, config.build.outDir) },
-    async closeBundle() { await packageWebAssets({ root, output, revision, staticOutput }); await afterPackage?.(output) } }
+    async closeBundle() { await packageWebAssets({ root, output, revision, staticOutput, maxBytes }); await afterPackage?.(output) } }
 }
