@@ -22,6 +22,11 @@ export function readPlayableFrontSpriteIds(root) {
   const remote = existsSync(distribution) ? new Set(JSON.parse(readFileSync(distribution, 'utf8')).remote ?? []) : new Set()
   return ids.filter(id => !remote.has(id))
 }
+/** Tutte le specie giocabili, senza la distribuzione remota di GitHub Pages (build desktop). */
+export function readAllPlayableFrontSpriteIds(root) {
+  const species = JSON.parse(readFileSync(path.join(root, 'src/data/pokemon.json'), 'utf8'))
+  return species.map(entry => entry.id).filter(id => Number.isSafeInteger(id) && id > 0).sort((a, b) => a - b)
+}
 /** Hash the original pending PNGs, including identity and length, without converting them. */
 export async function pendingFrontSpriteInventory(root) {
   const localIds = new Set(readPlayableFrontSpriteIds(root)), files = []
@@ -55,12 +60,13 @@ export async function listFiles(root, relative = '') {
   }
   return files
 }
-export async function packageWebAssets({ root, output, revision, requireComplete = true, maxBytes = MAX_WEB_BYTES, staticOutput = output }) {
+export async function packageWebAssets({ root, output, revision, requireComplete = true, maxBytes = MAX_WEB_BYTES, staticOutput = output, allFrontLocal = false }) {
   if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('A complete immutable Git media revision is required')
   const publicRoot = path.join(root, 'public')
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'src/data/arkamon-paged.json'), 'utf8'))
   const clips = Object.values(manifest.clips ?? {})
-  const localFrontSpriteIds = new Set(readPlayableFrontSpriteIds(root))
+  // L'installer desktop porta con sé tutti i ritratti frontali giocabili: si gioca anche senza rete.
+  const localFrontSpriteIds = new Set(allFrontLocal ? readAllPlayableFrontSpriteIds(root) : readPlayableFrontSpriteIds(root))
   const { pendingFrontSpritesSha256 } = await pendingFrontSpriteInventory(root)
   if (requireComplete) await validateNativeManifestCompleteness({ root, manifest })
   if (requireComplete) {
@@ -106,8 +112,8 @@ export async function packageWebAssets({ root, output, revision, requireComplete
   return { ...proof, webBytes: bytes, maxWebBytes: maxBytes }
 }
 
-export function webAssetsPlugin(root, revision, afterPackage, staticOutput, maxBytes = MAX_WEB_BYTES) {
+export function webAssetsPlugin(root, revision, afterPackage, staticOutput, maxBytes = MAX_WEB_BYTES, allFrontLocal = false) {
   let output
   return { name: 'arkamon-web-asset-package', apply: 'build', configResolved(config) { output = path.resolve(root, config.build.outDir) },
-    async closeBundle() { await packageWebAssets({ root, output, revision, staticOutput, maxBytes }); await afterPackage?.(output) } }
+    async closeBundle() { await packageWebAssets({ root, output, revision, staticOutput, maxBytes, allFrontLocal }); await afterPackage?.(output) } }
 }
