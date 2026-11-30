@@ -308,14 +308,18 @@ html .pu-shell.pu-live-shell[data-ui-concept] .pu-type-seal.has-emblem > .pu-typ
 }
 
 /* 29 novembre 2026: a 1366×768 con carrello pieno e due avvisi la scheda superava di 15 px lo spazio
-   (controllo della CI). L'illustrazione resta nella riga del catalogo; descrizione su due righe, avvisi compatti. */
+   (controllo della CI). L'illustrazione resta nella riga del catalogo; descrizione su due righe, avvisi compatti.
+   Le due classi insieme (.pu-store-dedicated.pu-u3-store) vincono sulle regole di reference-inventory.css
+   per specificità, qualunque sia l'ordine dei fogli nella build. */
 @media (max-height: 780px) {
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary { grid-template-columns: minmax(0, 1fr); }
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-item-hero { display: none; }
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-description {
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-selected-summary { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-selected-summary .pu-item-hero { display: none; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-selected-summary .pu-kicker { display: none; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-selected-summary .pu-description {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0;
   }
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-kicker { display: none; }
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-detail .pu-quantity-control { margin: 2px 0; }
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-detail > .pu-store-notices p { margin: 0; font-size: var(--arka-size-caption); line-height: 1.2; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-selected-summary h2 { margin: 0 0 4px; padding-bottom: 4px; font-size: 24px; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-selected-summary .pu-item-held { margin-top: 4px; padding-top: 3px; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-detail .pu-quantity-control { margin: 2px 0; }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-dedicated.pu-u3-store .pu-store-detail > .pu-store-notices p { margin: 0; font-size: var(--arka-size-caption); line-height: 1.2; }
 }
