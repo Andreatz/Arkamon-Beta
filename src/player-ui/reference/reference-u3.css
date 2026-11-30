@@ -315,6 +315,7 @@ html .pu-shell.pu-live-shell[data-ui-concept] .pu-type-seal.has-emblem > .pu-typ
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-description {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0;
   }
+  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-selected-summary .pu-kicker { display: none; }
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-detail .pu-quantity-control { margin: 2px 0; }
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-u3-store .pu-store-detail > .pu-store-notices p { margin: 0; font-size: var(--arka-size-caption); line-height: 1.2; }
 }
