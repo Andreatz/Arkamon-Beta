@@ -143,7 +143,7 @@ describe('nuove azioni delle interazioni (29 novembre 2026)', () => {
 
   it('lo schema rifiuta combinazioni impossibili', () => {
     expect(validateInteraction(entry('a', { trigger: 'arrival', cost: { coins: 5, items: {} } }))).toContain('non ha un costo')
-    expect(validateInteraction(entry('b', { trigger: 'arrival', action: { kind: 'encounter', speciesId: 1, level: 5 } }))).toContain('All’arrivo')
+    expect(validateInteraction(entry('b', { trigger: 'arrival', action: { kind: 'encounter', speciesId: 1, level: 5 } }))).toContain('In automatico')
     expect(validateInteraction(entry('c', { action: { kind: 'travel', mapId: map.id, nodeId: map.startNode } }))).toContain('altro luogo')
     expect(validateInteraction(entry('d', { action: { kind: 'travel', mapId: 'Leggendario_Percorso_3', nodeId: getLocalMap('Leggendario_Percorso_3')!.startNode } }))).toContain('luoghi nascosti')
     expect(validateInteraction(entry('e', { action: { kind: 'penalty', loss: emptyLoss() } }))).toContain('perde il giocatore')

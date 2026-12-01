@@ -342,3 +342,6 @@ html .local-map-scene--stage[data-reference-ui="aurora"] .local-map-point-info .
   color: var(--stage-gold-bright);
   font-size: 13px;
 }
+
+/* Sfida libera 1 contro 1 (1° dicembre 2026). */
+.local-map-duel { display: grid; gap: .75rem; }

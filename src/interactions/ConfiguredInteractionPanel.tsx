@@ -33,7 +33,7 @@ export function ConfiguredInteractionPanel({ mapId, nodeId, inputBlocked = false
   const available = onPoint.filter((entry) => interactionTrigger(entry) === 'interact')
   const arrivals = onPoint.length - available.length
   return <div className="configured-interactions">
-    {!available.length && <p className="configured-interactions-empty">{arrivals ? 'Su questo pallino ci sono solo eventi che partono all’arrivo.' : 'Non ci sono interazioni definite su questo pallino.'}</p>}
+    {!available.length && <p className="configured-interactions-empty">{arrivals ? 'Su questo pallino ci sono solo eventi che partono da soli.' : 'Non ci sono interazioni definite su questo pallino.'}</p>}
     {available.map((entry) => {
       const owner = playerId === 1 ? player1 : player2
       const explored = entry.action.kind === 'bush' && (owner.cespugliVisitati.has(`${entry.mapId}:${entry.action.bush}`) || isInteractionComplete(progress, entry, playerId))

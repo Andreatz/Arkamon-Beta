@@ -16,9 +16,9 @@ import { creaIstanza } from '@/engine/pokemonFactory'
 import { isUiStudioPreview, uiPreviewCampaignStorage } from '@/ui-studio/previewMode'
 import { normalizeChallengeContext, scopedGameStorage, ACTIVE_CHALLENGE_STORAGE_KEY, type ChallengeContext } from '@/challenges/challengePersistence'
 import { emptyPlayer as giocatoreVuoto, mainMapPosition, normalizeGameSave, serializeGameState, GAME_SAVE_STORAGE_KEY, type GameSaveState } from '@/save/gamePersistence'
-import { emptyInteractionProgress } from '@/interactions/types'
+import { emptyInteractionProgress, freeDuelDefinition } from '@/interactions/types'
 import { useInteractionStore } from '@/interactions/interactionStore'
-import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveConfiguredInteraction, type InteractionNotice } from '@/interactions/runtime'
+import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
 import { appendMatchEvent, emptyMatchLog } from '@/match/matchLog'
 import { trackGameChange } from '@/match/trackGameChange'
@@ -59,6 +59,7 @@ import { campaignActivityBlock, commandApplied, commandFailure, type CommandFail
 import { resolveRosterSwap } from './game/rosterCommands'
 import { cleanupBattlePlayer, clearBattleExperience, npcBattleReward, prepareBattleEntry, resolveBattleConclusion } from './game/battleCommands'
 import { getLocalMap } from '@data/localMaps'
+import { canTeleport } from '@/engine/teleport'
 import {
   canAccessSecretLocation,
   canEnterHiddenLocation,
@@ -103,6 +104,10 @@ export interface GameState extends GameSaveState {
   saveRecoveryWarnings: string[]
   dismissSaveRecoveryWarnings: () => void
   eseguiInterazioneConfigurata: (giocatoreId: 1 | 2, interactionId: string) => { ok: boolean; message: string }
+  /** Sfida libera 1 contro 1 (1° dicembre 2026): entrambi i giocatori sullo stesso pallino, nessun premio. */
+  sfidaGiocatore: (giocatoreId: 1 | 2) => { ok: boolean; message: string }
+  /** Teletrasporto con l'Abbonamento a Vita sugli Spostamenti: un movimento verso un luogo già visitato. */
+  teletrasporta: (giocatoreId: 1 | 2, luogo: string) => boolean
   // === STATO GIOCATORI ===
   giocatore1: StatoGiocatore
   giocatore2: StatoGiocatore
@@ -513,7 +518,10 @@ export const useGameStore = create<GameState>()(
             ? { ...player.inventario, [itemId]: (player.inventario[itemId] ?? 0) - 1 }
             : player.inventario,
         }
-        return commitDurable({ [key]: nextPlayer, battaglia: clearBattleExperience({ ...battle, ...patch }) } as Partial<GameState>, true)
+        // 1° dicembre 2026: eventi «alla cattura» di certe specie (la gara delle Fusioni del Prof), nello stesso salvataggio.
+        const captured = resolveAutomaticInteractions({ ...state, [key]: nextPlayer } as GameState, useInteractionStore.getState().interactions, giocatoreId, { trigger: 'capture', speciesId: istanza.specieId })
+        return commitDurable({ [key]: nextPlayer, ...captured.patch, battaglia: clearBattleExperience({ ...battle, ...patch }),
+          ...(captured.notices.length ? { avvisoInterazione: [...(state.avvisoInterazione ?? []), ...captured.notices] } : {}) } as Partial<GameState>, true)
       },
 
       aggiornaPokemon: (giocatoreId, creature) =>
@@ -790,6 +798,20 @@ export const useGameStore = create<GameState>()(
         return { ok: result.ok, message: result.message }
       },
 
+      sfidaGiocatore: (giocatoreId) => {
+        const denied = commandWriteBlock() ?? campaignActivityBlock(get())
+        if (denied) return denied
+        const state = get()
+        const world = state[giocatoreId === 1 ? 'posizione1' : 'posizione2']
+        const map = world.mappaId === 'mappa-principale' && world.luogo ? getLocalMap(world.luogo) : undefined
+        if (!map) return { ok: false, message: 'Sfida non disponibile qui.' }
+        const nodeId = getLocalMapNode(map, state[giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'][map.id]).id
+        const result = resolveConfiguredInteraction(state, freeDuelDefinition(map.id, nodeId), giocatoreId)
+        if (result.patch?.battaglia && !isTeamWithinLevelCap(result.patch.battaglia.squadraA ?? [])) return { ok: false, message: teamCapMessage(result.patch.battaglia.squadraA ?? []) }
+        if (result.ok && result.patch && !set(result.patch)) return { ok: false, message: 'Sfida non salvata.' }
+        return { ok: result.ok, message: result.message }
+      },
+
       ...createLeagueActions(get, set),
       // ----------------------------------------------------------------
       // OVERWORLD (Fase E)
@@ -832,6 +854,18 @@ export const useGameStore = create<GameState>()(
             ...state.turnoOverworld,
             azioniRimaste: state.turnoOverworld.azioniRimaste - 1,
           },
+        } as Partial<GameState>)
+      },
+
+      teletrasporta: (giocatoreId, luogo) => {
+        const state = get()
+        if (campaignActivityBlock(state) || state.battaglia) return false
+        if (state.giocatoreAttivo !== giocatoreId || state.turnoOverworld.giocatoreAttivo !== giocatoreId || state.turnoOverworld.azioniRimaste <= 0) return false
+        const chiavePos = giocatoreId === 1 ? 'posizione1' : 'posizione2'
+        if (!canTeleport(state[giocatoreId === 1 ? 'giocatore1' : 'giocatore2'], state[chiavePos], state[giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'], luogo)) return false
+        return set({
+          [chiavePos]: posizioneMappaPrincipale(luogo),
+          turnoOverworld: { ...state.turnoOverworld, azioniRimaste: state.turnoOverworld.azioniRimaste - 1 },
         } as Partial<GameState>)
       },
 

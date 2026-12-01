@@ -189,3 +189,6 @@
   white-space: nowrap;
   box-shadow: 0 2px 5px rgb(0 0 0 / 0.6);
 }
+
+/* Teletrasporto (1° dicembre 2026): elenco dei luoghi già visitati. */
+.world-map-teleport-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .5rem; margin-top: .75rem; max-height: 60vh; overflow: auto; }

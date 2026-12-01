@@ -1,7 +1,8 @@
 import { getAllenatore, getPokemon } from '@/data'
 import { calcolaHPMax, calcolaVariazioneMonete, clearStoredExperience, type EsitoBattaglia, type TipoAvversario } from '@/engine/battleEngine'
 import { isTeamWithinLevelCap, teamCapMessage, teamLevelRange, TEAM_LEVEL_GAP } from '@/engine/teamLevelCap'
-import { finalizeConfiguredBattle } from '@/interactions/runtime'
+import { finalizeConfiguredBattle, resolveAutomaticInteractions, type InteractionNotice } from '@/interactions/runtime'
+import { useInteractionStore } from '@/interactions/interactionStore'
 import { applicaFusioniAxolux, messaggioFusione } from '@/engine/fusion'
 import { recordArkadex } from '@/arkadex/arkadexModel'
 import type { GameState } from '../gameStore'
@@ -92,7 +93,8 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
     return { result: commandFailure('invalid-battle', 'Le evoluzioni del risultato non coincidono con la squadra. Il checkpoint resta intatto.') }
 
   const rewarded = npcBattleReward({ ...player, squadra: team }, battle, outcome)
-  const final = finalizeConfiguredBattle({ ...state, [key]: rewarded })
+  // 1° dicembre 2026: anche gli eventi «dopo una vittoria» sul pallino della battaglia (furto del mezzo a Foggia).
+  const { notices, ...final } = finalizeConfiguredBattle({ ...state, [key]: rewarded }, useInteractionStore.getState().interactions)
   const location = battle.luogoRitorno || 'mappa-principale'
   const destination: NavigazioneScena = evolutions.length
     ? { scena: 'evoluzione', payload: { evoluzioni: evolutions, luogoRitorno: location, giocatoreId: playerId } }
@@ -108,10 +110,19 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
   const fusion = applicaFusioniAxolux(players[key], Math.random, new Set(evolutions.map(evolution => evolution.istanzaId)))
   let arkadex = state.arkadex
   for (const entry of fusion.fusioni) arkadex = recordArkadex(arkadex, playerId, entry.dopo.specieId, true)
+  // Una Fusione ottenuta conta come cattura per gli eventi «alla cattura» (la gara del Prof).
+  let fusionEvents: { patch: Partial<GameState>; notices: InteractionNotice[] } = { patch: {}, notices: [] }
+  for (const entry of fusion.fusioni) {
+    const base = { ...state, ...final, ...players, [key]: fusion.giocatore, ...fusionEvents.patch, battaglia: null } as GameState
+    const next = resolveAutomaticInteractions(base, useInteractionStore.getState().interactions, playerId, { trigger: 'capture', speciesId: entry.dopo.specieId })
+    fusionEvents = { patch: { ...fusionEvents.patch, ...next.patch } as Partial<GameState>, notices: [...fusionEvents.notices, ...next.notices] }
+  }
+  const allNotices = [...(notices ?? []), ...fusionEvents.notices]
   return { result: commandApplied(fusion.fusioni.length ? `Risultato della battaglia salvato. ${fusion.fusioni.map(messaggioFusione).join(' ')}` : 'Risultato della battaglia salvato.'), patch: {
     ...final, battaglia: null,
-    ...players, [key]: fusion.giocatore,
+    ...players, [key]: fusion.giocatore, ...fusionEvents.patch,
     ...(fusion.fusioni.length ? { arkadex, avvisoFusione: fusion.fusioni.map(entry => ({ playerId, ...entry, messaggio: messaggioFusione(entry) })) } : {}),
+    ...(allNotices.length ? { avvisoInterazione: [...(state.avvisoInterazione ?? []), ...allNotices] } : {}),
     scenaPrecedente: state.scenaCorrente, scenaCorrente: destination,
     fallbackLocationActivity: destination.scena === 'citta' || destination.scena === 'percorso' ? state.fallbackLocationActivity : null,
   } }
