@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { seed } from './helpers'
+import { walkToLaboratory } from '../e2e/helpers/openingTown'
 
 test('compiled game opens all six management destinations without overflow or campaign changes', async ({ page }) => {
   await seed(page)
@@ -11,7 +12,8 @@ test('compiled game opens all six management destinations without overflow or ca
     await page.setViewportSize(size)
     await page.getByRole('button', { name: 'Partita', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: 'La tua partita', exact: true })
-    for (const destination of ['Squadra', 'Deposito', 'Arkadex', 'Analisi', 'Borsa', 'Menù Partita']) {
+    // L'Analisi non è più una destinazione del menù: si apre dalla scheda di un compagno (come in e2e/player-ui-1080).
+    for (const destination of ['Squadra', 'Deposito', 'Arkadex', 'Borsa', 'Menù Partita']) {
       await dialog.getByRole('button', { name: destination, exact: true }).click()
       await expect(dialog.locator('.pu-shell')).toBeVisible()
       await expect(dialog.locator('.pu-content').getByRole('status').filter({ hasText: 'Caricamento…' })).toHaveCount(0)
@@ -31,6 +33,8 @@ test('compiled laboratory creates and restores a real new campaign', async ({ pa
   await page.addInitScript(() => localStorage.setItem('arkamon-preferences-v1', JSON.stringify({ version: 1, state: { musicVolume: 0, effectsVolume: 0, reducedMotion: 'on', animationSpeed: 'fast' } })))
   await page.goto('./', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
+  // Dal 28 novembre 2026 la partita comincia a Pordenone: i due giocatori raggiungono il laboratorio.
+  await walkToLaboratory(page)
   await page.getByLabel('Giocatore 1', { exact: true }).fill('Melia release')
   await page.getByLabel('Giocatore 2', { exact: true }).fill('Maggi release')
   await page.getByRole('button', { name: 'Continua', exact: true }).click()

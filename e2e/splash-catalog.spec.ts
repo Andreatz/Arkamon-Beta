@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { splashGeometry, type SplashBounds } from './helpers/splashGeometry'
 import { usesApprovedSplashComposition } from './helpers/splashReleaseApproval'
@@ -13,7 +13,12 @@ const filter=process.env.SPLASH_QA_IDS?.trim()
 const requested = filter ? filter.split(',').map(Number) : undefined
 const selected = requested ? catalog.filter(artwork => requested.includes(artwork.speciesId)) : catalog
 
-test('all reviewed forms render with one proportional painting and bounded interface', async ({ page, isMobile }, info) => {
+// 29 novembre 2026: le 110 forme in un solo test superavano i 15 minuti sul profilo telefono della CI.
+// Ora sono gruppi da 20, ciascuno con il proprio limite; l'ultimo gruppo riunisce le misure in measurements.json.
+const CHUNK_SIZE = 20
+const chunks = Array.from({ length: Math.ceil(selected.length / CHUNK_SIZE) }, (_, index) => selected.slice(index * CHUNK_SIZE, (index + 1) * CHUNK_SIZE))
+
+for (const [chunkIndex, chunk] of chunks.entries()) test(`reviewed forms ${chunkIndex * CHUNK_SIZE + 1}–${chunkIndex * CHUNK_SIZE + chunk.length} render with one proportional painting and bounded interface`, async ({ page, isMobile }, info) => {
   test.setTimeout(15 * 60_000)
   const directory = resolve('output/splash-art/catalog-ui', info.project.name)
   await mkdir(directory, { recursive: true })
@@ -22,7 +27,7 @@ test('all reviewed forms render with one proportional painting and bounded inter
   const errors: string[] = []
   expect(selected.length, 'at least one published form must be checked').toBeGreaterThan(0)
   page.on('pageerror', error => errors.push(error.message))
-  for (const artwork of selected) for (const screen of ['squadra', 'arkadex'] as const) {
+  for (const artwork of chunk) for (const screen of ['squadra', 'arkadex'] as const) {
     await page.goto('/?uiStudioPreview=1&uiConceptFluid=1&uiConcept=aurora&screen=' + screen + '&splash=' + artwork.speciesId)
     const root = page.locator('.pu-shell[data-ui-concept="aurora"]')
     await expect(root).toHaveAttribute('data-reference-splash-species', String(artwork.speciesId), { timeout: 30_000 })
@@ -56,10 +61,19 @@ test('all reviewed forms render with one proportional painting and bounded inter
       await page.screenshot({ path: resolve(directory, String(artwork.speciesId).padStart(3, '0') + '-' + screen + '.png'), animations: 'disabled' })
     }
   }
-  const report = { date: new Date().toISOString(), framingPolicy: 'fullscreen-cover-source-v3', catalogSha256, project: info.project.name, viewport: page.viewportSize(), catalogIds: selected.map(artwork => artwork.speciesId), inspectedScreens: records.length, issues, approvedCompositionObservations, errors, records }
-  await writeFile(resolve(directory, 'measurements.json'), JSON.stringify(report, null, 2) + '\n')
-  await info.attach('all-splash-interface-measurements', { body: JSON.stringify(report), contentType: 'application/json' })
+  const report = { date: new Date().toISOString(), framingPolicy: 'fullscreen-cover-source-v3', catalogSha256, project: info.project.name, viewport: page.viewportSize(), catalogIds: chunk.map(artwork => artwork.speciesId), inspectedScreens: records.length, issues, approvedCompositionObservations, errors, records }
+  await writeFile(resolve(directory, `measurements.part-${String(chunkIndex + 1).padStart(2, '0')}.json`), JSON.stringify(report, null, 2) + '\n')
+  await info.attach('splash-interface-measurements', { body: JSON.stringify(report), contentType: 'application/json' })
+  if (chunkIndex === chunks.length - 1) {
+    // Le parti dei gruppi precedenti sono già su disco: un solo rapporto per il progetto, come prima.
+    const parts = await Promise.all(chunks.map((_, index) => readFile(resolve(directory, `measurements.part-${String(index + 1).padStart(2, '0')}.json`), 'utf8').then(JSON.parse).catch(() => null)))
+    const complete = parts.filter(Boolean) as (typeof report)[]
+    const merged = { ...report, catalogIds: complete.flatMap(part => part.catalogIds), inspectedScreens: complete.reduce((sum, part) => sum + part.inspectedScreens, 0),
+      issues: complete.flatMap(part => part.issues), approvedCompositionObservations: complete.flatMap(part => part.approvedCompositionObservations),
+      errors: complete.flatMap(part => part.errors), records: complete.flatMap(part => part.records) }
+    await writeFile(resolve(directory, 'measurements.json'), JSON.stringify(merged, null, 2) + '\n')
+  }
   expect(issues, 'rendering, layout and any unapproved composition must meet their checks').toEqual([])
   expect(errors).toEqual([])
-  expect(records.length).toBe(selected.length * 2)
+  expect(records.length).toBe(chunk.length * 2)
 })

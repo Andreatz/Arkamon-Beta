@@ -55,8 +55,14 @@ test('a newer typography edit wins over a pending import', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Scarta', exact: true })).toBeVisible()
   await beginDelayedImport(page, 47)
   await page.getByRole('tab', { name: 'Font', exact: true }).click()
-  await page.getByRole('spinbutton', { name: 'Dimensione', exact: true }).first().fill('33')
-  await expect.poll(() => draftSize(page)).toBe(33)
+  // 30 novembre 2026: sul profilo telefono della CI il campo poteva ricevere il valore prima che il
+  // pannello dei caratteri fosse pronto (test instabile). Si ripete la modifica finché la bozza la registra.
+  const size = page.getByRole('spinbutton', { name: 'Dimensione', exact: true }).first()
+  await expect(async () => {
+    await expect(size).toBeVisible()
+    await size.fill('33')
+    expect(await draftSize(page)).toBe(33)
+  }).toPass({ timeout: 15_000 })
   await finishDelayedImport(page)
   expect(await draftSize(page)).toBe(33)
   await expect(page.getByRole('button', { name: 'Importa', exact: true })).toBeEnabled()
