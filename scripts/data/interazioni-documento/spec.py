@@ -74,11 +74,7 @@ def bushes(pairs):
     return [E(p=p, k='bush', slug=f'cespuglio-{b.lower()}', title=f'Cespuglio {b}', bush=b) for p, b in pairs]
 
 def vendor(punto, what='Profumo speciale', price=300):
-    # 1° dicembre 2026: il Retino è un oggetto vero (cattura fallita senza perdere il Sacchettino).
-    if what == 'Retino':
-        return E(p=punto, k='vendor', slug='venditore', title='Venditore ambulante · Retino', npc='Venditore ambulante',
-                 text=f'Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa {price} monete.',
-                 price=price, items={'retino': 1}, bought='Compri un Retino.')
+    # Il «Retino» del documento è il Profumo speciale (precisazione dell'utente del 2 dicembre 2026).
     return E(p=punto, k='vendor', slug='venditore', title=f'Venditore ambulante · {what}', npc='Venditore ambulante',
              text=f'Vende il {what}: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa {price} monete.',
              price=price, items={'special-scent': 1})
@@ -140,13 +136,13 @@ R['Percorso_1'] = [
       text='Veronica ti sfida.', outcome='«La strada per Roma è chiusa: non provarci neanche.»'),
     E(p=48, k='trainer', tid=207, slug='daniele', title='Daniele, seguace', npc='Daniele seguace',
       text='Daniele ti sfida.', outcome='«Esistono 3 tipologie di Arkamon: difensivi, bilanciati e offensivi.»'),
-    vendor(40, 'Retino'),
+    vendor(40),
     sinistri(5),
     *bushes([(7, 'A'), (12, 'B'), (33, 'C'), (44, 'D')]),
     item(18, 'Pozione', {'potion': 1}), item(25, 'Sacchettino', {'sacchettino': 1}),
     item(35, 'Pozione', {'potion': 1}), item(42, 'Sacchettino', {'sacchettino': 1}),
 ]
-NOTES['Percorso_1'] = ['Il venditore vende il Retino (cattura fallita senza perdere il Sacchettino). Prezzo provvisorio 300 monete («a scelta del Master»).',
+NOTES['Percorso_1'] = ['Il «Retino» del documento è il Profumo speciale: il venditore lo vende a 300 monete (prezzo provvisorio, «a scelta del Master»).',
                        'Sinistri 6 al 5: nessuna battuta nel documento, ne ho messa una neutra.']
 
 # PIACENZA
@@ -531,7 +527,7 @@ R['Percorso_9'] = [
     *bushes([(122, 'A'), (105, 'B'), (50, 'C'), (25, 'D')]),
     item(30, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(67, 'Ultra Sacchettino', {'ultra-sacchettino': 1}),
     item(78, 'Cura totale', {'full-heal': 1}), item(85, 'Boost velocità', {'boost-speed': 1}),
-    vendor(114, 'Retino'),
+    vendor(114),
     E(p=82, k='trainer', tid=259, slug='dario', title='Escursionista Dario', npc='Escursionista Dario',
       text='Dario ti sfida.', outcome='«La prossima sfida ufficiale sarà a Foggia, non a Reggio.»'),
     E(p=100, k='trainer', tid=260, slug='giulia', title='Geologa Giulia', npc='Geologa Giulia',
@@ -548,7 +544,7 @@ R['Percorso_9'] = [
       text='«Alt! Questa strada verso l’Etna è inaccessibile per forte attività vulcanica! È tutto chiuso per la vostra sicurezza, sparite e andate via!»'),
     sinistri(118),
 ]
-NOTES['Percorso_9'] = ['Retino/Profumo al 114: venditore di Retino a 300 monete (provvisorio).',
+NOTES['Percorso_9'] = ['Retino/Profumo al 114: venditore di Profumo speciale a 300 monete (provvisorio).',
                        'Il passaggio verso il Nascondiglio si apre col colloquio con Beniamino a Reggio Calabria (divise del Team Towers).']
 
 # REGGIO CALABRIA
@@ -768,7 +764,7 @@ R['Napoli'] = [
 # PERCORSO 13 (pittura «Percorso_13.png»)
 R['Percorso_13'] = [
     *bushes([(14, 'A'), (23, 'B')]),
-    vendor(22, 'Retino'),
+    vendor(22),
     item(18, 'Cura totale', {'full-heal': 1}), item(29, 'Boost danno', {'boost-damage': 1}),
     sinistri(12),
     E(p=9, k='trainer', tid=297, slug='mattia', title='Collezionista Mattia', npc='Collezionista Mattia',

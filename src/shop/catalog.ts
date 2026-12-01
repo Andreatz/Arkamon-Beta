@@ -9,7 +9,7 @@ export const SHOP_ITEM_IDS = [
   'boost-speed', 'boost-damage', 'special-scent', 'bicycle', 'scooter',
   'volantino', 'volantino-consegnato',
   // 1° dicembre 2026: meccanismi del documento INTERAZIONI.
-  'retino', 'abbonamento-spostamenti', 'verbale-bicicletta', 'verbale-monopattino',
+  'abbonamento-spostamenti', 'verbale-bicicletta', 'verbale-monopattino',
   'cornetto-capobranco', 'maglia-lazio', 'libro-chrollo',
 ] as const
 export type ShopItemId = typeof SHOP_ITEM_IDS[number]
@@ -28,8 +28,6 @@ export type ShopItemEffect =
   | { kind: 'vehicle'; terrain: 'percorso' | 'citta' }
   /** Oggetto di una missione: si riceve e si consegna con le interazioni, non si usa in battaglia. */
   | { kind: 'quest' }
-  /** Retino: se una cattura fallisce, si consuma il Retino e il Sacchettino resta nella borsa. */
-  | { kind: 'retry' }
   /** Abbonamento a Vita sugli Spostamenti: teletrasporto verso un luogo già visitato, per un movimento. */
   | { kind: 'teleport' }
 
@@ -70,7 +68,6 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'volantino-consegnato', name: 'Ricevuta del volantino', description: 'Un volantino consegnato. Con 5 ricevute un negozio di bici e monopattini regala la Bicicletta o il Monopattino.', price: null, sinceCity: null, icon: '🧾', effect: { kind: 'quest' } },
   { id: 'scooter', name: 'Monopattino', description: 'Oggetto chiave: nelle città un movimento può superare fino a due pallini.', price: 100000, sinceCity: 'Milano', icon: '🛴', effect: { kind: 'vehicle', terrain: 'citta' } },
   // 1° dicembre 2026: oggetti dei meccanismi del documento INTERAZIONI (venduti dai personaggi, non dagli Arkastore).
-  { id: 'retino', name: 'Retino', description: 'Salva il Sacchettino da una cattura fallita.', price: null, sinceCity: null, icon: '🥅', effect: { kind: 'retry' } },
   { id: 'abbonamento-spostamenti', name: 'Abbonamento a Vita sugli Spostamenti', description: 'Teletrasporto nei luoghi già visitati.', price: null, sinceCity: null, icon: '🎫', effect: { kind: 'teleport' } },
   { id: 'verbale-bicicletta', name: 'Verbale della Bicicletta', description: 'Denuncia del furto a Foggia.', price: null, sinceCity: null, icon: '📋', effect: { kind: 'quest' } },
   { id: 'verbale-monopattino', name: 'Verbale del Monopattino', description: 'Denuncia del furto a Foggia.', price: null, sinceCity: null, icon: '📋', effect: { kind: 'quest' } },

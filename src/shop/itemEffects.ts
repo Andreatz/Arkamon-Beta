@@ -35,7 +35,6 @@ export function resolveItemEffect(pokemon: PokemonIstanza, itemId: unknown, rng?
   if (effect.kind === 'scent') return { ok: false, message: 'Il Profumo speciale si usa su un cespuglio già esplorato.' }
   if (effect.kind === 'vehicle') return { ok: false, message: `${item.name}: oggetto chiave, è sempre attivo quando lo possiedi.` }
   if (effect.kind === 'quest') return { ok: false, message: `${item.name}: si consegna con le interazioni dei pallini, non si usa sugli Arkamon.` }
-  if (effect.kind === 'retry') return { ok: false, message: 'Il Retino si consuma da solo quando una cattura fallisce: il Sacchettino resta nella borsa.' }
   if (effect.kind === 'teleport') return { ok: false, message: `${item.name}: si usa dalla mappa principale, con il comando «Teletrasporto».` }
   const hpMax = calcolaHPMax(pokemon)
   if (pokemon.hp > hpMax) return { ok: false, message: 'Gli HP di questo Arkamon superano il massimo.' }

@@ -11,7 +11,7 @@ import documentUpdates from './documentUpdates.json'
 
 /**
  * Revisione 3 (1° dicembre 2026): meccanismi mancanti (sfide fra i giocatori, monete degli allenatori tirchi,
- * Retino, furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
+ * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
 export const DOCUMENT_REVISION = 3

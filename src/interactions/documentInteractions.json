@@ -597,8 +597,8 @@
   "id": "doc-percorso-1-venditore",
   "mapId": "Percorso_1",
   "nodeId": "n28",
-  "title": "Venditore ambulante · Retino",
-  "dialogue": "Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa 300 monete.",
+  "title": "Venditore ambulante · Profumo speciale",
+  "dialogue": "Vende il Profumo speciale: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa 300 monete.",
   "scope": "player",
   "enabled": true,
   "repeatable": false,
@@ -616,13 +616,13 @@
   "reward": {
    "coins": 0,
    "items": {
-    "retino": 1
+    "special-scent": 1
    }
   },
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Compri un Retino."
+  "outcome": "Compri un Profumo speciale."
  },
  {
   "id": "doc-percorso-1-sinistri-6",
@@ -7109,8 +7109,8 @@
   "id": "doc-percorso-9-venditore",
   "mapId": "Percorso_9",
   "nodeId": "n114",
-  "title": "Venditore ambulante · Retino",
-  "dialogue": "Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa 300 monete.",
+  "title": "Venditore ambulante · Profumo speciale",
+  "dialogue": "Vende il Profumo speciale: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa 300 monete.",
   "scope": "player",
   "enabled": true,
   "repeatable": false,
@@ -7128,13 +7128,13 @@
   "reward": {
    "coins": 0,
    "items": {
-    "retino": 1
+    "special-scent": 1
    }
   },
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Compri un Retino."
+  "outcome": "Compri un Profumo speciale."
  },
  {
   "id": "doc-percorso-9-dario",
@@ -10515,8 +10515,8 @@
   "id": "doc-percorso-13-venditore",
   "mapId": "Percorso_13",
   "nodeId": "n14",
-  "title": "Venditore ambulante · Retino",
-  "dialogue": "Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa 300 monete.",
+  "title": "Venditore ambulante · Profumo speciale",
+  "dialogue": "Vende il Profumo speciale: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa 300 monete.",
   "scope": "player",
   "enabled": true,
   "repeatable": false,
@@ -10534,13 +10534,13 @@
   "reward": {
    "coins": 0,
    "items": {
-    "retino": 1
+    "special-scent": 1
    }
   },
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Compri un Retino."
+  "outcome": "Compri un Profumo speciale."
  },
  {
   "id": "doc-percorso-13-oggetto",

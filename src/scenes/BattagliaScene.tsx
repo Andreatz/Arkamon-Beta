@@ -1352,7 +1352,7 @@ export function BattagliaScene() {
     })
   }
 
-  /** Cattura con un Sacchettino della borsa: il sacchetto si consuma sempre (salvo un Retino alla cattura fallita), insieme all'esito salvato. */
+  /** Cattura con un Sacchettino della borsa: il sacchetto si consuma sempre, insieme all'esito salvato. */
   const eseguiCattura = (itemId: CaptureItemId) => {
     if (!haSpazioPokemon(giocatore, pkmnB)) {
       mostraMessaggi(['Nessun posto disponibile per questo Arkamon: libera uno slot nel deposito o una posizione compatibile in squadra.'])
@@ -1365,9 +1365,7 @@ export function BattagliaScene() {
       const ris = tentaCatturaSacchettino(pkmnB, tier, battleRng)
       // Riuscita: il Sacchettino si consuma insieme alla cattura (un salvataggio rifiutato non toglie nulla).
       // Fallita: si consuma subito, prima della scena; se il browser rifiuta, il lancio non avviene.
-      // Retino (1° dicembre 2026): alla cattura fallita si consuma il Retino e il Sacchettino resta nella borsa.
-      const retino = !ris.riuscita && (useGameStore.getState()[giocatoreAttivo === 1 ? 'giocatore1' : 'giocatore2'].inventario.retino ?? 0) > 0
-      if (!ris.riuscita && !useGameStore.getState().spendiOggetto(giocatoreAttivo, retino ? 'retino' : itemId)) {
+      if (!ris.riuscita && !useGameStore.getState().spendiOggetto(giocatoreAttivo, itemId)) {
         mostraMessaggi([`${item.name} non usato: il browser non può salvare la partita.`])
         return
       }
@@ -1378,7 +1376,7 @@ export function BattagliaScene() {
       mostraMessaggi([...statusMessages, `Lanci un ${item.name}...`])
       const plan = ris.roll === null ? planMasterCapture() : planD20Capture({ roll: ris.roll, soglia: ris.soglia!, riuscita: ris.riuscita })
       presentaCattura(plan, itemId, () => {
-        mostraMessaggi([`${pkmnB.nome} è scappato dal ${item.name}!`, ...(retino ? [`Il Retino si strappa, ma il ${item.name} resta nella borsa.`] : [])])
+        mostraMessaggi([`${pkmnB.nome} è scappato dal ${item.name}!`])
         passaTurnoAaB(pkmnB, 0)
       }, () => mostraMessaggi([`${pkmnB.nome} è stato catturato!`]))
     }, undefined, false)

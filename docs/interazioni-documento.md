@@ -28,7 +28,7 @@ Il documento INTERAZIONI.pdf dell'utente, con il Database del 1° dicembre, è o
 - **Oggetti a terra**: una volta per la partita, a chi arriva per primo.
 - **Edicole**: 200 monete; l'articolo è nell'esito. Il cestino di Venezia dà gratis il giornale di ieri.
 - **Safari**: cespugli della città nel Database, solo con la medaglia della città (Pescara: dopo l'Arena).
-- **Venditori** di Retino (Percorsi 1, 9 e 13) e di Profumo (gli altri): 300 monete, prezzo provvisorio («a scelta del Master»).
+- **Venditori** di Retino o Profumo: il «Retino» del documento è il Profumo speciale (precisazione dell'utente del 2 dicembre 2026). Tutti vendono il Profumo speciale a 300 monete, prezzo provvisorio («a scelta del Master»).
 - **Missione dei volantini**: due oggetti nuovi, *Volantino* e *Ricevuta del volantino*. Eleonora (Piacenza 30) dà 5 volantini; ogni cittadino interessato ne prende uno dopo 2 turni di fermo e lascia una ricevuta; con 5 ricevute un negozio di bici e monopattini regala Bicicletta o Monopattino.
 - **Storia dell'Etna**: Ettore e Marco Cugia a Reggio (una battaglia ciascuno, una volta per la partita) → Beniamino confessa (riapre l'uscita 22 di Reggio e il passaggio Percorso 9 → Nascondiglio) → luogotenenti (N, I, P, O) → postazione 111 → Luca e Matteo (72) → *Il risveglio dei Draghi*. Dopo il risveglio si aprono i cespugli del Percorso 8 e i guardiani di Gildbird (Piacenza 43), Redkorg (Civitavecchia 21) e Bluewing (Reggio 26).
 - **Torino**: casa di Asso → Eddy e Paz al Mercato Nero (38) → arrivo di Asso → palestra.
@@ -64,11 +64,10 @@ Nomi di allenatori, capipalestra e Superquattro, e alcune squadre aggiornate. L'
 - **Eventi automatici nuovi**: «dopo una vittoria» sul pallino della battaglia e «alla cattura» di certe specie (`captureSpecies`; vale anche una Fusione ottenuta con Axolux). Come gli arrivi, solo dialoghi, cure, fermi, furti e prove.
 - **Furto a Foggia**: dopo la vittoria in palestra (29), al primo vincitore che possiede il mezzo, la Bicicletta o il Monopattino spariscono e arriva il verbale. Asciugamano al negozio 32 prende il verbale, restituisce il mezzo e la Questura paga 300 monete. Chi ha entrambi i mezzi li perde entrambi.
 - **Gara del Prof** (Percorso 10, dopo la telefonata): 1.500 monete al primo che cattura una Fusione «(luce)».
-- **Retino**: alla cattura fallita si strappa il Retino e il Sacchettino resta nella borsa.
 - **Teletrasporto**: dopo il risveglio dei Draghi ognuno ritira l'Abbonamento a Vita sugli Spostamenti (Nascondiglio 72). Sulla mappa principale il comando «Teletrasporto · 1 movimento» porta in una città o in un percorso di cui si è aperta la mappa (non Pordenone né i luoghi nascosti).
 - **Mhanz (Palermo 25)**: oltre alla battaglia, il Gran Recap ripetibile con medaglie, allenatori, Arkamon, volantini e monete dei due giocatori.
 - **Eddy e Paz (Torino 38)**: si sfidano solo con entrambi i giocatori sul pallino (requisito `withOtherPlayer`).
-- **Oggetti nuovi**: Retino, Abbonamento, Verbale della Bicicletta e del Monopattino, Cornetto del Capobranco (Cicciogamer, Roma 48, 700 monete: Pozione Max e Cura totale insieme), Maglia della Lazio e Libro di Chrollo (Moda e Meme, Milano 30, 500 monete). Con la Maglia i tifosi dello Stadio di Roma (10) regalano un Boost velocità. Prezzi provvisori.
+- **Oggetti nuovi**: Abbonamento, Verbale della Bicicletta e del Monopattino, Cornetto del Capobranco (Cicciogamer, Roma 48, 700 monete: Pozione Max e Cura totale insieme), Maglia della Lazio e Libro di Chrollo (Moda e Meme, Milano 30, 500 monete). Con la Maglia i tifosi dello Stadio di Roma (10) regalano un Boost velocità. Prezzi provvisori.
 
 ## Non inseriti o adattati
 

@@ -155,7 +155,7 @@ export type OggettoId = 'potion' | 'super-potion' | 'hyper-potion' | 'max-potion
   /** Missione dei volantini del negozio Bici & Monopattino (1° dicembre 2026). */
   | 'volantino' | 'volantino-consegnato'
   /** Meccanismi del documento INTERAZIONI (1° dicembre 2026). */
-  | 'retino' | 'abbonamento-spostamenti' | 'verbale-bicicletta' | 'verbale-monopattino' | 'cornetto-capobranco' | 'maglia-lazio' | 'libro-chrollo'
+  | 'abbonamento-spostamenti' | 'verbale-bicicletta' | 'verbale-monopattino' | 'cornetto-capobranco' | 'maglia-lazio' | 'libro-chrollo'
 
 /** Stato di un singolo giocatore */
 export interface StatoGiocatore {
