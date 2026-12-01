@@ -12,7 +12,8 @@ import { getArkamonAnimationAsset, type ArkamonBattleAnimation } from '@/compone
 import { getBattleSideCenter } from '@/components/vfx/battleVfxPosition'
 import { StatusToken } from './StatusToken'
 import { useGameMotionPreferences, getAnimationDuration } from '@/settings/gamePreferences'
-import { battleMoveFacts } from './battleMoveFacts'
+import { battleMoveDescription, battleMoveFacts } from './battleMoveFacts'
+import { isMajorBattleMessage } from './battleMessageWeight'
 import { BATTLE_LAYOUT_IDS } from '@/ui-studio/battleLayout'
 import { GameButton } from '@/components/ui/GameButton'
 import './battleRpg.css'
@@ -134,13 +135,25 @@ export function InfoBox({
   messaggi,
   showOpponentButton,
   onOpponentTurn,
+  forcePanel = false,
+  hint = null,
 }: {
   messaggi: string[]
+  /** Descrizione della mossa puntata: prende il posto del nastro finché resta il puntatore. */
+  hint?: string | null
   showOpponentButton: boolean
   onOpponentTurn: () => void
+  /** Riquadro grande anche per i messaggi comuni (editor del layout). */
+  forcePanel?: boolean
 }) {
   const righe = messaggi.slice(-3)
   const frameSrc = assetUrl(AURORA_FRAMES.info)
+  const major = isMajorBattleMessage(righe)
+  if (hint && !forcePanel && !major) return (
+    <div className="battle-message-ribbon battle-message-ribbon--hint arka-battle-font" data-battle-message="hint" data-battle-move-hint>
+      <p className="battle-message-ribbon-text"><span>{hint}</span></p>
+    </div>
+  )
   const painted = hasBattleFrame('message')
 
   if (!righe.length) return showOpponentButton ? (
@@ -152,9 +165,23 @@ export function InfoBox({
     </div>
   ) : null
 
+  // 29 novembre 2026: i messaggi comuni scorrono in un nastro leggero sopra il campo; il riquadro
+  // grande resta per KO, cambi, catture, livelli, esito, Suprema ed errori.
+  if (!forcePanel && !major) return (
+    <div role="status" aria-live="polite" className="battle-message-ribbon arka-battle-font" data-battle-message="ribbon">
+      <p className="battle-message-ribbon-text">
+        {righe.slice(-2).map((msg, idx) => <span key={`${idx}-${msg}`} data-admin-layout-text-key={`message-${idx}`}>{msg}</span>)}
+      </p>
+      {showOpponentButton && <GameButton tone="primary" aria-label="AVVERSARIO" className="battle-opponent-command battle-message-ribbon-command" onClick={onOpponentTurn}>
+        AVVERSARIO <span aria-hidden="true">▶</span>
+      </GameButton>}
+    </div>
+  )
+
   return (
     <div
       role="status" aria-live="polite"
+      data-battle-message="panel"
       className="arka-battle-font relative h-full w-full text-slate-950 drop-shadow-2xl"
       data-ui-skin-slot="frame"
       data-ui-asset-surface=""
@@ -647,12 +674,15 @@ export function MoveButton({
   onClick,
   defenderType,
   usiRimasti,
+  onHint,
 }: {
   mossa: MossaDef
   livello: number
   textKeyPrefix: string
   disabled: boolean
   onClick: () => void
+  /** Descrizione mostrata sopra i pulsanti al passaggio o al fuoco; null quando si esce. */
+  onHint?: (text: string | null) => void
   defenderType?: TipoPokemon
   /** Usi rimasti in questa lotta, per le mosse con limite (es. 3 per «Ripristina tanti HP»). */
   usiRimasti?: number
@@ -669,6 +699,10 @@ export function MoveButton({
       whileTap={!disabled ? { scale: 0.95 } : {}}
       disabled={disabled}
       onClick={onClick}
+      onMouseEnter={() => onHint?.(battleMoveDescription(mossa, livello))}
+      onMouseLeave={() => onHint?.(null)}
+      onFocus={() => onHint?.(battleMoveDescription(mossa, livello))}
+      onBlur={() => onHint?.(null)}
       title={facts.detail}
       className="battle-move-button arka-battle-font relative h-full min-h-0 overflow-hidden px-[8%] py-[7%] text-slate-950 drop-shadow-lg transition-all disabled:cursor-not-allowed disabled:opacity-45"
       data-ui-skin-slot="frame"

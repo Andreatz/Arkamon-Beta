@@ -34,6 +34,8 @@ import { GameArt, hasGameArt } from '@/ui-system/GameArt'
 import './worldMapAurora.css'
 import { MainMapAvatar } from '@/components/map/MainMapAvatar'
 import { getMainMapJourney } from '@/components/map/mapJourney'
+import { nextJournalObjective } from '@/journal/journalModel'
+import { RaceBar } from '@/components/overworld/RaceBar'
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { isRouteLocation } from '@/data/routeLocation'
@@ -267,6 +269,12 @@ export function MappaPrincipaleScene() {
   const blockContext = roadBlockContextFor({ giocatore1: blockPlayer1, giocatore2: blockPlayer2, interactionProgress: blockProgress, league: blockLeague }, giocatoreAttivo)
   const closedRoad = (from: string, to: string) => mainRoadBlock(roadBlocks, blockContext, from, to, MAIN_MAP_BLOCK_ID)
   const reachableNodeNames = getAdjacentMainMapNodes(activeNodeName).filter((name) => !closedRoad(activeNodeName, name))
+  // Strada verso l'obiettivo del diario (29 novembre 2026): tratteggio sulla mappa, non solo testo.
+  const objectiveInteractions = useInteractionStore((s) => s.interactions)
+  const objectiveBattle = useGameStore((s) => s.battaglia)
+  const objective = nextJournalObjective({ ...useGameStore.getState(), giocatore1: blockPlayer1, giocatore2: blockPlayer2, posizione1, posizione2,
+    battaglia: objectiveBattle, interactionProgress: blockProgress, league: blockLeague }, giocatoreAttivo, objectiveInteractions, roadBlocks)
+  const objectiveRoute = objective.route && objective.route.length > 1 && objective.route[0] === activeNodeName ? objective.route : null
   const movimentoDisponibile = turnoOverworld.azioniRimaste > 0
   const interazioneDisponibile = turnoOverworld.azioniRimaste > 0
   const aperturaDisponibile = !!getLocalMap(activeNodeName) || interazioneDisponibile
@@ -657,6 +665,21 @@ export function MappaPrincipaleScene() {
           </g>
         ))}
       </svg>
+      {objectiveRoute && !layoutEditing && <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none"
+        aria-hidden="true" data-main-map-objective-route={objectiveRoute[objectiveRoute.length - 1]}>
+        <path className="world-map-objective-route" fill="none" vectorEffect="non-scaling-stroke"
+          d={roadPath(objectiveRoute.slice(1).flatMap((name, index) => {
+            const leg = getMainMapJourney(roadRenderItems, objectiveRoute[index], name)
+            return index ? leg.slice(1) : leg
+          }))} />
+      </svg>}
+      {objectiveRoute && !layoutEditing && (() => {
+        const target = objectiveRoute[objectiveRoute.length - 1]
+        const position = nodePositions[target] ?? COORDS[target]
+        return position ? <span className="world-map-objective-flag" style={{ left: `${position.x}%`, top: `${position.y}%` }} aria-hidden="true">
+          <span className="world-map-objective-flag-label">Obiettivo</span>
+        </span> : null
+      })()}
       {previewDestination && reachableNodeNames.includes(previewDestination) && movimentoDisponibile && !layoutEditing && <svg
         className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"
         data-main-map-road-preview={previewDestination}>
@@ -899,6 +922,8 @@ export function MappaPrincipaleScene() {
         {selectedDestination && <GameButton onClick={() => setSelectedDestination(null)}>Annulla destinazione</GameButton>}
       </aside>}
 
+
+      {!layoutEditing && <RaceBar className="world-map-race" />}
 
       <AdminLayoutItem
         rootSelector="[data-main-map-root]"

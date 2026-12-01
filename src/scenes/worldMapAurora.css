@@ -145,3 +145,47 @@
 }
 /* Nome a destra del pallino (vedi LABELS_ON_THE_RIGHT in MappaPrincipaleScene). */
 [data-world-rpg-map] .world-map-node-label.world-map-node-label--right { top: 50%; left: calc(100% + 4px); transform: translateY(-50%); }
+
+/* Strada verso l'obiettivo del diario (29 novembre 2026): tratteggio dorato che scorre e bandierina. */
+.world-map-objective-route {
+  stroke: var(--arka-ui-gold-bright, rgb(244 220 160));
+  stroke-width: 5;
+  stroke-dasharray: 7 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.9));
+  animation: world-objective-march calc(var(--motion-scale, 1) * 1600ms) linear infinite;
+}
+@keyframes world-objective-march { to { stroke-dashoffset: -32; } }
+.world-map-objective-flag {
+  position: absolute;
+  z-index: 11;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.world-map-objective-flag::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  bottom: 10px;
+  width: 3px;
+  height: 34px;
+  border-radius: 2px;
+  background: var(--arka-ui-gold, rgb(217 182 123));
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.7);
+}
+.world-map-objective-flag-label {
+  position: absolute;
+  left: 1px;
+  bottom: 28px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 0 6px 6px 0;
+  background: var(--arka-ui-gold-bright, rgb(244 220 160));
+  color: var(--arka-ui-night, rgb(6 23 39));
+  font: 400 12px / 1.2 var(--arka-ui-font-display, Georgia, serif);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.6);
+}

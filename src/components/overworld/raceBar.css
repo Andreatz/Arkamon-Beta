@@ -1,0 +1,35 @@
+/* Corsa fra i giocatori (29 novembre 2026). Colori delle etichette G1/G2 delle pedine. */
+.race-bar {
+  --race-g1: var(--arka-player-1, rgb(181 31 85));
+  --race-g2: var(--arka-player-2, rgb(8 117 161));
+  display: grid;
+  gap: 6px;
+  width: clamp(260px, 19vw, 340px);
+  padding: 10px 14px 12px;
+  border: 1px solid var(--arka-ui-gold, rgb(217 182 123));
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgb(8 36 62 / 0.94), rgb(3 18 34 / 0.92));
+  box-shadow: inset 0 0 0 2px rgb(10 40 66 / 0.8), 0 8px 22px rgb(0 0 0 / 0.55);
+  color: var(--arka-ui-ink, rgb(244 234 213));
+  font-family: var(--arka-ui-font-display, Georgia, serif);
+}
+.race-bar-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; gap: 8px; }
+.race-bar-player { overflow: hidden; font-size: clamp(14px, 1vw, 18px); text-overflow: ellipsis; white-space: nowrap; }
+.race-bar-player[data-player='2'] { text-align: right; }
+.race-bar-player[data-player='1'] { color: var(--race-g1); filter: brightness(1.6); }
+.race-bar-player[data-player='2'] { color: var(--race-g2); filter: brightness(1.7); }
+.race-bar-title { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--arka-ui-gold-bright, rgb(244 220 160)); }
+.race-bar-metrics { display: grid; gap: 5px; margin: 0; }
+.race-bar-metric { display: grid; gap: 2px; }
+.race-bar-metric dt { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--arka-ui-muted, rgb(178 196 210)); text-align: center; }
+.race-bar-metric dd { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 3.4em; align-items: center; gap: 8px; margin: 0; font-size: clamp(13px, 0.95vw, 17px); font-variant-numeric: tabular-nums; }
+.race-bar-value[data-player='2'] { text-align: right; }
+.race-bar-track { display: flex; height: 8px; overflow: hidden; border-radius: 999px; background: rgb(0 0 0 / 0.4); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+.race-bar-fill { display: block; height: 100%; transition: width calc(var(--motion-scale, 1) * 420ms) ease; }
+.race-bar-fill[data-player='1'] { background: var(--race-g1); }
+.race-bar-fill[data-player='2'] { background: var(--race-g2); box-shadow: inset 2px 0 0 rgb(255 255 255 / 0.5); }
+
+/* Posizione sulla mappa principale: a sinistra, sopra la legenda, sul mare. */
+.world-map-race { position: absolute; left: 1.6%; bottom: 23%; z-index: 34; }
+@media (max-height: 760px) { .world-map-race { bottom: 25%; transform: scale(0.88); transform-origin: left bottom; } }
+@media (max-width: 760px) { .world-map-race { display: none; } }

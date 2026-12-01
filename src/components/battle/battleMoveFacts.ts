@@ -37,3 +37,15 @@ export function battleMoveFacts(move: MossaDef, level: number, defenderType?: Ti
   const effectiveness = multiplier === undefined ? '' : ` Efficacia contro ${defenderType}: ×${multiplier}.`
   return { label, detail: `${label}.${effectiveness} Suprema: danno doppio, poi contraccolpo di metà degli HP massimi.`, kind: 'attack' as const }
 }
+
+/**
+ * Descrizione della mossa per la riga sopra i pulsanti (29 novembre 2026): cosa fa, senza
+ * l'efficacia contro l'avversario.
+ */
+export function battleMoveDescription(move: MossaDef, level: number): string {
+  const facts = battleMoveFacts(move, level)
+  if (facts.kind !== 'attack' || move.effetto === 'DANNO_FISSO') return `${move.nome}: ${facts.detail}`
+  const { dadi, incremento } = getMossaAlLivello(move, level)
+  if (!dadi && !incremento) return `${move.nome}: attacco di tipo ${move.tipo}. A questo livello non infligge danni.`
+  return `${move.nome}: attacco di tipo ${move.tipo}, ${facts.label} danni.`
+}

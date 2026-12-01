@@ -33,3 +33,7 @@
 .configured-interaction-action > button { min-width: 180px; min-height: 42px; padding: 8px 22px; }
 .configured-interactions > [role="status"] { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--arka-ui-gold-bright); }
 .configured-interactions > [role="status"]:empty { display: none; }
+
+/* 29 novembre 2026: nome visibile e uscita del pallino scelto. */
+.interaction-point-name { display: grid; gap: 8px; margin: 4px 0 8px; padding: 10px 12px; border: 1px solid currentColor; border-radius: 8px; }
+.interaction-point-name legend { padding: 0 6px; }
