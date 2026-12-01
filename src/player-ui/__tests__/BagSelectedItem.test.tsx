@@ -69,7 +69,7 @@ describe('selected inventory item action view', () => {
     const markup = renderToStaticMarkup(<BagScreen playerId={1} />)
     expect(useButtons(markup)).toEqual(['Pozione'])
     expect(markup).toContain('Pozione: 2 disponibili')
-    expect(markup).toContain('Sacchettino Supremo: 1 disponibili')
+    expect(markup).toContain('Sacchettino Supremo: 1 disponibile')
     expect(markup).not.toContain('Antiparalisi: 0 disponibili')
     expect(markup).toContain('value="selected-bag-target"')
     expect(runtime.state.giocatore1).toEqual(playerBefore)

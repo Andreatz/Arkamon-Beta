@@ -90,3 +90,49 @@ html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-liv
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"][data-player-ui-screen="arkadex"] .ref-screen-title { height:46px; font-size:27px; padding-left:18px; }
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"][data-player-ui-screen="arkadex"] .ref-screen-title::before { width:192px; }
 }
+
+/* Cornici a nove parti (29 novembre 2026). Con `contain` la cornice restava della sua proporzione
+   e un'etichetta più lunga finiva sotto le gemme laterali («Riprendi il viaggio», «Acquista
+   carrello», schede delle categorie). Ora angoli e gemme restano intatti e il centro si allunga
+   con l'etichetta; il testo sta fra le due gemme. */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-footer>.pu-resume-command,.pu-store-actions>.pu-reference-purchase,.pu-reference-team .pu-actions>.studio-command) {
+  --frame-edge: 8px;
+  --frame-cap: 30px;
+  padding-inline: calc(var(--frame-cap) + 6px) !important;
+}
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-footer>.pu-resume-command,.pu-store-actions>.pu-reference-purchase,.pu-reference-team .pu-actions>.studio-command)::before {
+  background: none !important;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--frame-edge) var(--frame-cap);
+  border-image: var(--frame-art, var(--provided-button-normal)) 16% 14% fill / var(--frame-edge) var(--frame-cap) stretch;
+}
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-footer>.pu-resume-command { --frame-art: var(--provided-purchase-button-active); --frame-edge: 9px; --frame-cap: 32px; white-space: nowrap; }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-actions>.pu-reference-purchase { --frame-art: var(--provided-purchase-button-active); white-space: nowrap; }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-store-actions>.pu-reference-purchase:disabled { --frame-art: var(--provided-purchase-button); }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-reference-team .pu-actions>.studio-command { --frame-art: var(--provided-command-art); --frame-cap: 28px; aspect-ratio: auto; }
+
+/* Schede delle categorie: cornice senza stemma a nove parti, stemma intatto sovrapposto al centro. */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-reference-store-categories>button,.pu-live-bag-category) {
+  --tab-h: 44px;
+  height: var(--tab-h); min-height: var(--tab-h);
+  padding: calc(var(--tab-h) * .2) calc(var(--tab-h) * .62) calc(var(--tab-h) * .1) !important;
+  white-space: nowrap;
+}
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-reference-store-categories>button,.pu-live-bag-category)::before {
+  background: none !important;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--tab-h) * .418) calc(var(--tab-h) * .448) calc(var(--tab-h) * .15);
+  border-image: var(--frame-tab-plain) 41.8% 15% 15% fill / calc(var(--tab-h) * .418) calc(var(--tab-h) * .448) calc(var(--tab-h) * .15) stretch;
+}
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-reference-store-categories>button,.pu-live-bag-category)::after {
+  content: ""; position: absolute; left: 50%; top: 0; z-index: -1; pointer-events: none;
+  width: calc(var(--tab-h) * 261 / 402); height: calc(var(--tab-h) * 168 / 402); transform: translateX(-50%);
+  background: var(--frame-tab-crest) center / 100% 100% no-repeat;
+}
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-reference-store-categories>button,.pu-live-bag-category):not([aria-pressed="true"])::before { filter: saturate(.75) brightness(.82); }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] :is(.pu-reference-store-categories>button,.pu-live-bag-category):not([aria-pressed="true"]):hover::before { filter: none; }
+/* Le schede prendono la larghezza della propria etichetta: con le larghezze uguali «Strumenti» usciva dalla cornice. */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-categories { max-width: none; flex-wrap: wrap; }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-category { flex: 0 0 auto; }

@@ -16,8 +16,24 @@
 .interaction-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 .interaction-actions button { font-size: .8rem; }
 .interaction-note { color: var(--arka-text-muted); }
-.configured-interactions { display: grid; gap: .75rem; }
-.configured-interaction { border: 1px solid var(--arka-border); border-radius: .65rem; padding: .8rem; display: grid; gap: .4rem; }
-.configured-interaction p { white-space: pre-wrap; }
-.configured-interaction small { color: var(--arka-text-muted); }
-.configured-interaction button { justify-self: start; }
+/* Interazioni del punto (29 novembre 2026): una scheda per interazione, icona del tipo, battuta,
+   condizioni come etichette e comando a destra alla sua misura. */
+.configured-interactions { display: grid; align-content: start; gap: 14px; }
+.configured-interactions > .configured-interactions-empty { margin: 0; padding: 18px; border: 1px dashed var(--arka-ui-line); border-radius: var(--arka-ui-radius-md); color: var(--arka-ui-ink-muted); text-align: center; }
+.configured-interaction { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 4px 16px; align-items: start; padding: 16px 18px; border: var(--arka-ui-frame-soft); border-radius: var(--arka-ui-radius-md); background: var(--arka-ui-tile); box-shadow: var(--arka-ui-shadow-sm); }
+.configured-interaction-icon { grid-row: span 4; display: grid; place-items: center; width: 52px; height: 52px; padding: 11px; border: 1px solid var(--arka-ui-gold); border-radius: 50%; background: var(--arka-ui-night); color: var(--arka-ui-gold-bright); box-shadow: 0 0 12px var(--arka-ui-cyan-glow); }
+.configured-interaction h3 { margin: 0; font-size: 19px; line-height: 1.2; color: var(--arka-ui-ink); }
+.configured-interaction-dialogue { margin: 2px 0 4px; padding-left: 12px; border-left: 2px solid var(--arka-ui-gold-deep); white-space: pre-wrap; font-size: 14px; line-height: 1.5; color: var(--arka-ui-ink); font-style: italic; }
+.configured-interaction-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
+.configured-interaction-meta > span { padding: 3px 10px; border: 1px solid var(--arka-ui-line); border-radius: var(--arka-ui-radius-pill); background: rgb(6 23 39 / .6); font-size: 11px; line-height: 1.35; color: var(--arka-ui-ink-muted); }
+.configured-interaction-meta > span[data-kind="reward"] { border-color: rgb(127 207 138 / .5); color: var(--arka-ui-success); }
+.configured-interaction-meta > span:is([data-kind="cost"],[data-kind="check"]) { border-color: rgb(223 187 123 / .6); color: var(--arka-ui-gold-bright); }
+.configured-interaction-requirement { margin: 2px 0 0; font-size: 13px; color: var(--arka-ui-danger); }
+.configured-interaction-action { grid-column: 2; justify-self: end; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.configured-interaction-action > button { min-width: 180px; min-height: 42px; padding: 8px 22px; }
+.configured-interactions > [role="status"] { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--arka-ui-gold-bright); }
+.configured-interactions > [role="status"]:empty { display: none; }
+
+/* 29 novembre 2026: nome visibile e uscita del pallino scelto. */
+.interaction-point-name { display: grid; gap: 8px; margin: 4px 0 8px; padding: 10px 12px; border: 1px solid currentColor; border-radius: 8px; }
+.interaction-point-name legend { padding: 0 6px; }

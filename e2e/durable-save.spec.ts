@@ -152,7 +152,7 @@ test('evolution confirmation appears only after its new species is durably saved
   await fixture(page, 'evolution')
   const before = await snapshot(page)
   await refusePrimary(page)
-  await page.getByRole('button', { name: '✨ Evolvi!', exact: true }).click()
+  await page.getByRole('button', { name: 'Evolvi!', exact: true }).click()
   const failure = page.getByRole('dialog', { name: 'Salvataggio da completare', exact: true })
   await expect(failure).toBeVisible()
   expect(await snapshot(page)).toEqual(before)

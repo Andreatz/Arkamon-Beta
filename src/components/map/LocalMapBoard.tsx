@@ -3,7 +3,10 @@ import { LocalMapAmbience } from './LocalMapAmbience'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { motion, useAnimationControls } from 'framer-motion'
 import type { LocalMapDefinition, LocalMapNode, LocalMapPoint } from '@/data/localMaps'
-import { getReachableLocalMapNodes, getLocalTravelPath, getLocalRoadPath } from '@/engine/localMapMovement'
+import { getReachableLocalMapNodes, getLocalTravelPath, getLocalRoadPath, getLocalShortestRoute, getLocalRoutePath, routeEffort } from '@/engine/localMapMovement'
+import { placeLabel } from '@/utils/placeLabel'
+import { CONSUMED_LABELS, type ConsumedMark } from './consumedPoints'
+import { exitDirection } from './pointNames'
 import { assetUrl } from '@/utils/assetUrl'
 import { GameArt, hasGameArt } from '@/ui-system/GameArt'
 import './localMapBoard.css'
@@ -39,6 +42,12 @@ export interface LocalMapBoardProps {
   walkableMap?: LocalMapDefinition
   /** Strade e pallini chiusi, con il titolo del blocco che li chiude. */
   closures?: LocalMapClosures
+  /** Nomi visibili dei pallini (29 novembre 2026): i numeri «Punto N» restano interni. */
+  pointNames?: Record<string, string>
+  /** Pallini già usati dal giocatore di turno. */
+  consumed?: Record<string, ConsumedMark>
+  /** Uscite: destinazione (luogo) per pallino. */
+  exits?: Record<string, string>
 }
 
 export interface LocalMapClosures {
@@ -90,10 +99,12 @@ function LocalMapAvatar({
   sameNode,
   size,
   stage = false,
+  nodeName,
 }: {
   map: LocalMapDefinition
   player: LocalMapPlayer
   node: LocalMapNode
+  nodeName?: string
   active: boolean
   sameNode: boolean
   size: BoardSize
@@ -199,7 +210,7 @@ function LocalMapAvatar({
       initial={{ left: `${node.x}%`, top: `${node.y}%`, marginTop: topInset(node, size) }}
       animate={controls}
       style={pawn ? { width: pawnWidth, height: pawnHeight, marginLeft: fittedOffset } : { width: avatarSize, height: avatarSize, marginLeft: fittedOffset }}
-      aria-label={`${player.name}, giocatore ${player.id}, ${node.label ?? node.id}${active ? ', turno attivo' : ''}`}
+      aria-label={`${player.name}, giocatore ${player.id}, ${nodeName ?? node.label ?? node.id}${active ? ', turno attivo' : ''}`}
       role="img"
       data-jumping={pawn && jumping ? 'true' : undefined}
     >
@@ -231,7 +242,6 @@ export function LocalMapBoard({
   remainingActions,
   canMove,
   inputBlocked = false,
-  interactionLabels = {},
   interactionKinds = {},
   onMove,
   onSelectNode,
@@ -240,6 +250,9 @@ export function LocalMapBoard({
   overview = false,
   walkableMap,
   closures,
+  pointNames = {},
+  consumed = {},
+  exits = {},
 }: LocalMapBoardProps) {
   const walkable = walkableMap ?? map
   const { reducedMotion: ambienceStill } = useGameMotionPreferences()
@@ -247,6 +260,8 @@ export function LocalMapBoard({
   const [bounds, setBounds] = useState<BoardSize>({ width: 0, height: 0 })
   const [imageRatio, setImageRatio] = useState(1619 / 971)
   const [previewNode, setPreviewNode] = useState<string | null>(null)
+  // Anteprima della strada verso un pallino lontano (29 novembre 2026): puntatore o tocco.
+  const [ghostTarget, setGhostTarget] = useState<string | null>(null)
   const instructionsId = useId()
   const activePlayer = players.find((player) => player.id === activePlayerId)
   const currentNode = activePlayer?.nodeId
@@ -295,6 +310,22 @@ export function LocalMapBoard({
       bounds.height - size.height - bounds.height * overscrollBottom, bounds.height * STAGE_OVERSCROLL.top)
   const canChooseCurrent = !inputBlocked
   const movementEnabled = canMove && !inputBlocked
+  const nameOf = (node: LocalMapNode, index: number) => pointNames[node.id] ?? node.label ?? `Punto ${index + 1}`
+  const ghostRoute = ghostTarget && currentNode && !inputBlocked && ghostTarget !== currentNode && !neighbours.includes(ghostTarget)
+    ? getLocalShortestRoute(walkable, currentNode, ghostTarget) : []
+  const ghostNode = ghostRoute.length ? map.nodes.find((node) => node.id === ghostTarget) : undefined
+  const ghostEffort = ghostRoute.length ? routeEffort(ghostRoute.length - 1, moveRange, remainingActions) : null
+  /** Pallino più vicino al puntatore, entro una distanza comoda da toccare. */
+  const nodeUnderPointer = (clientX: number, clientY: number, element: HTMLElement) => {
+    const rectangle = element.getBoundingClientRect()
+    if (!rectangle.width || !rectangle.height) return null
+    let best: { id: string; distance: number } | null = null
+    for (const node of map.nodes) {
+      const distance = Math.hypot(rectangle.left + node.x * rectangle.width / 100 - clientX, rectangle.top + node.y * rectangle.height / 100 - clientY)
+      if (!best || distance < best.distance) best = { id: node.id, distance }
+    }
+    return best && best.distance <= Math.max(24, rectangle.width * 0.018) ? best.id : null
+  }
 
   return (
     <div ref={root} className={`local-map-board${stage ? ' local-map-board--stage' : ''}`} data-local-map-root={map.id} data-camera={stage ? (overview ? 'overview' : 'follow') : undefined}>
@@ -314,6 +345,9 @@ export function LocalMapBoard({
         role="group"
         aria-label={`Mappa di ${map.id.replace(/_/g, ' ')}`}
         aria-describedby={instructionsId}
+        onPointerMove={(event) => { if (event.pointerType === 'mouse') setGhostTarget(nodeUnderPointer(event.clientX, event.clientY, event.currentTarget)) }}
+        onPointerDown={(event) => { if (event.pointerType !== 'mouse') setGhostTarget(nodeUnderPointer(event.clientX, event.clientY, event.currentTarget)) }}
+        onPointerLeave={(event) => { if (event.pointerType === 'mouse') setGhostTarget(null) }}
       >
         <img
           className="local-map-image"
@@ -353,14 +387,23 @@ export function LocalMapBoard({
               />
             ) : null
           })}
+          {ghostRoute.length > 1 && (() => {
+            const d = pathString(getLocalRoutePath(walkable, ghostRoute))
+            return <g data-local-route-ghost={ghostTarget ?? undefined}>
+              <path className="local-map-route-ghost-under" d={d} fill="none" vectorEffect="non-scaling-stroke" />
+              <path className="local-map-route-ghost" d={d} fill="none" vectorEffect="non-scaling-stroke" />
+            </g>
+          })()}
         </svg>
         {map.nodes.map((node, index) => {
           const isCurrent = node.id === currentNode
           const isReachable = movementEnabled && neighbours.includes(node.id)
           const enabled = isCurrent ? canChooseCurrent : isReachable
-          const label = node.label ?? `Punto ${index + 1}`
+          const label = nameOf(node, index)
           const kind = interactionKinds[node.id]
           const closed = closures?.nodes[node.id]
+          const mark = consumed[node.id]
+          const exit = exits[node.id]
           return (
             <button
               key={node.id}
@@ -369,13 +412,15 @@ export function LocalMapBoard({
               data-reachable={isReachable ? 'true' : 'false'}
               data-node-kind={kind}
               data-closed={closed ? 'true' : undefined}
+              data-consumed={mark}
+              data-exit={exit}
               data-sfx={closed ? 'map.blocked' : 'map.select'}
               className={`local-map-node${isCurrent ? ' local-map-node--current' : ''}${isReachable ? ' local-map-node--reachable' : ''}${closed ? ' local-map-node--closed' : ''}`}
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
               disabled={!enabled}
               aria-current={isCurrent ? 'location' : undefined}
-              aria-label={`${label}${isCurrent ? ', posizione attuale; mostra interazione' : isReachable ? ', muoviti qui' : closed ? `, chiuso: ${closed}` : ', non adiacente'}`}
-              title={isCurrent ? `${label} · ${interactionLabels[node.id] ?? 'interazione da definire'}` : isReachable ? `Vai a ${label}` : closed ? `${label} · ${closed}` : label}
+              aria-label={`${label}${mark ? ` (${CONSUMED_LABELS[mark].toLocaleLowerCase('it-IT')})` : ''}${isCurrent ? ', posizione attuale; mostra interazione' : isReachable ? ', muoviti qui' : closed ? `, chiuso: ${closed}` : ', non adiacente'}`}
+              title={isCurrent ? label : isReachable ? `Vai a ${label}` : closed ? `${label} · ${closed}` : mark ? `${label} · ${CONSUMED_LABELS[mark]}` : label}
               onMouseEnter={() => setPreviewNode(isReachable ? node.id : null)}
               onMouseLeave={() => setPreviewNode(null)}
               onFocus={() => setPreviewNode(isReachable ? node.id : null)}
@@ -393,10 +438,20 @@ export function LocalMapBoard({
               {kind && (stage && hasGameArt(`node-${kind}`)
                 ? <span className="local-map-node-medal" data-kind={kind} aria-hidden="true"><GameArt id={`node-${kind}`} /></span>
                 : <span className="local-map-node-kind" data-kind={kind} title={LOCAL_NODE_KIND_LABELS[kind]} aria-hidden="true"><LocalNodeGlyph kind={kind} /></span>)}
+              {mark && <span className="local-map-node-done" data-consumed={mark} aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>}
+              {exit && <span className="local-map-exit" data-side={exitDirection(node).word.replace('a ', '')} aria-hidden="true">
+                <span className="local-map-exit-arrow">{exitDirection(node).arrow}</span>{placeLabel(exit)}
+              </span>}
             </button>
           )
         })}
         {!stage && previewNode && movementEnabled && neighbours.includes(previewNode) && <span className="local-map-move-preview" role="status">Movimento · 1 azione</span>}
+        {ghostNode && ghostEffort && <span className="local-map-route-bubble" style={{ left: `${ghostNode.x}%`, top: `${ghostNode.y}%` }} role="status" data-local-route-bubble={ghostNode.id}>
+          <strong>{pointNames[ghostNode.id] ?? ghostNode.label}</strong>
+          <span>{ghostEffort.moves} {ghostEffort.moves === 1 ? 'movimento' : 'movimenti'} · {ghostEffort.moves <= remainingActions ? 'questo turno' : ghostEffort.turns === 1 ? '1 turno' : `${ghostEffort.turns} turni`}</span>
+        </span>}
         {players.map((player) => {
           const node = map.nodes.find((item) => item.id === player.nodeId)
           if (!node) return null
@@ -411,6 +466,7 @@ export function LocalMapBoard({
               sameNode={sameNode}
               size={size}
               stage={stage}
+              nodeName={pointNames[node.id]}
             />
           )
         })}

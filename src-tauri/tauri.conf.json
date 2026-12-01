@@ -54,9 +54,26 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
-    "resources": { "../dist-desktop-resources/": "assets/" },
-    "icon": ["icons/icon.ico"],
-    "category": "Game"
+    "targets": [
+      "nsis"
+    ],
+    "resources": {
+      "../dist-desktop-resources/": "assets/"
+    },
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "category": "Game",
+    "publisher": "Arkamon",
+    "shortDescription": "Arkamon — gioco di mostri e dadi",
+    "windows": {
+      "nsis": {
+        "languages": [
+          "Italian"
+        ],
+        "displayLanguageSelector": false,
+        "installMode": "currentUser"
+      }
+    }
   }
 }

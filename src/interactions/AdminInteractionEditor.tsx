@@ -7,12 +7,43 @@ import { LOCAL_MAPS } from '@/data/localMaps'
 import { assetUrl } from '@/utils/assetUrl'
 import { useInteractionStore } from './interactionStore'
 import { useInteractionRecoveryStatus } from './interactionRecovery'
-import { newInteractionDefinition, type InteractionAction, type InteractionDefinition } from './types'
+import { ARRIVAL_ACTION_KINDS, emptyLoss, interactionTrigger, newInteractionDefinition, type InteractionAction, type InteractionDefinition, type InteractionLoss } from './types'
+import { MAIN_MAP_COORDS } from '@/data/mainMapCoords'
+import { OPENING_TOWN_ID } from '@/data/openingTown'
 import { exportTiledInteractions, importTiledInteractions } from './tiledAdapter'
 import './interactions.css'
 import { hasArkaStore } from '@/shop/catalog'
 import { completionPrerequisiteOptions } from './schema'
 import { AdminRoadBlockEditor } from './AdminRoadBlockEditor'
+import { pointKey, usePointNameStore } from './pointNameStore'
+import { builtInExits } from '@/data/localMapExits'
+import { MAX_POINT_NAME_LENGTH } from '@/components/map/pointNames'
+
+/** Nome visibile e uscita del pallino scelto (29 novembre 2026). */
+function PointNameFields({ mapId, nodeId }: { mapId: string; nodeId: string }) {
+  const map = LOCAL_MAPS[mapId]
+  const key = pointKey(mapId, nodeId)
+  const name = usePointNameStore((s) => s.names[key] ?? '')
+  const exit = usePointNameStore((s) => s.exits[key])
+  const setName = usePointNameStore((s) => s.setPointName)
+  const setExit = usePointNameStore((s) => s.setPointExit)
+  const builtIn = map ? builtInExits(map)[nodeId] : undefined
+  const destinations = Object.keys(MAIN_MAP_COORDS).filter((id) => id !== mapId).sort((a, b) => placeLabel(a).localeCompare(placeLabel(b), 'it'))
+  return <fieldset className="interaction-point-name" aria-label="Nome e uscita del pallino">
+    <legend>Pallino sulla mappa del giocatore</legend>
+    <label>Nome visibile<input maxLength={MAX_POINT_NAME_LENGTH} value={name} placeholder="Automatico: interazione, uscita o «Sentiero»"
+      onChange={(e) => setName(mapId, nodeId, e.target.value)} /></label>
+    <label>Uscita verso<select value={exit === undefined ? 'auto' : exit === '' ? 'none' : exit} onChange={(e) => {
+      const value = e.target.value
+      setExit(mapId, nodeId, value === 'auto' ? null : value === 'none' ? '' : value)
+    }}>
+      <option value="auto">{builtIn ? `Come nel gioco: ${placeLabel(builtIn)}` : 'Come nel gioco: nessuna uscita'}</option>
+      <option value="none">Nessuna uscita</option>
+      {destinations.map((id) => <option key={id} value={id}>{placeLabel(id)}</option>)}
+    </select></label>
+    <p className="interaction-note">Il giocatore vede il nome, mai il numero del pallino. Senza un nome scelto vale il titolo dell’interazione, poi l’uscita, poi «Sentiero» o «Strada». Nome e uscita restano in questo browser e non entrano nel pacchetto della campagna.</p>
+  </fieldset>
+}
 
 const maps = Object.values(LOCAL_MAPS)
 const createDraft = (mapId: string, nodeId: string) => newInteractionDefinition(mapId, nodeId, `interaction-${crypto.randomUUID()}`)
@@ -24,6 +55,23 @@ function download(filename: string, content: string) {
 /** Un tipo di oggetto per costo o premio: quello già scelto, altrimenti il Sacchettino Supremo. */
 function sectionItem(items: Partial<Record<ShopItemId, number>>): ShopItemId {
   return (Object.keys(items).find((id) => isShopItemId(id)) as ShopItemId | undefined) ?? 'masterball'
+}
+
+/** Destinazioni dei viaggi: luoghi dipinti della mappa principale, senza luoghi nascosti né l'apertura. */
+const travelMaps = maps.filter((entry) => entry.id in MAIN_MAP_COORDS && !getHiddenLocation(entry.id) && entry.id !== OPENING_TOWN_ID)
+const REPEATABLE_KINDS: readonly InteractionAction['kind'][] = ['dialogue', 'heal', 'shop', 'travel', 'hold', 'penalty', 'check']
+
+/** Monete, percentuale e un oggetto: ciò che il giocatore perde in un furto o in una prova fallita. */
+function LossFields({ legend, loss, onChange }: { legend: string; loss: InteractionLoss; onChange: (loss: InteractionLoss) => void }) {
+  const item = sectionItem(loss.items)
+  return <fieldset><legend>{legend}</legend>
+    <label>Monete fisse<input type="number" min={0} max={1000000} value={loss.coins} onChange={(e) => onChange({ ...loss, coins: Number(e.target.value) })} /></label>
+    <label>Percentuale delle monete possedute<input type="number" min={0} max={100} value={loss.coinsPercent} onChange={(e) => onChange({ ...loss, coinsPercent: Number(e.target.value) })} /></label>
+    <label>Oggetto<select value={item} onChange={(e) => onChange({ ...loss, items: (loss.items[item] ?? 0) > 0 ? { [e.target.value]: loss.items[item] } : {} })}>
+      {SHOP_ITEMS.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>
+    <label>Quantità<input type="number" min={0} max={999} value={loss.items[item] ?? 0} onChange={(e) => onChange({ ...loss, items: Number(e.target.value) > 0 ? { [item]: Number(e.target.value) } : {} })} /></label>
+    <p className="interaction-note">Si toglie solo ciò che il giocatore possiede: monete e oggetti non scendono sotto zero.</p>
+  </fieldset>
 }
 
 export function AdminInteractionEditor() {
@@ -54,9 +102,15 @@ export function AdminInteractionEditor() {
     setDraft(existing ? structuredClone(existing) : createDraft(mapId, nodeId)); setMessage('')
   }
   const chooseAction = (kind: InteractionAction['kind']) => {
+    const destination = travelMaps.find((entry) => entry.id !== mapId) ?? travelMaps[0]
     const action: InteractionAction = kind === 'trainer' ? { kind, trainerId: trainers[0]?.id ?? 0 }
-      : kind === 'bush' ? { kind, bush: bushes[0] ?? 'A' } : kind === 'encounter' ? { kind, speciesId: POKEMON_BASE[0].id, level: 5 } : { kind }
-    change({ action, repeatable: kind === 'shop' || ((kind === 'dialogue' || kind === 'heal') && draft.repeatable),
+      : kind === 'bush' ? { kind, bush: bushes[0] ?? 'A' } : kind === 'encounter' ? { kind, speciesId: POKEMON_BASE[0].id, level: 5 }
+      : kind === 'hold' ? { kind, turns: 1 }
+      : kind === 'travel' ? { kind, mapId: destination.id, nodeId: destination.startNode }
+      : kind === 'penalty' ? { kind, loss: { ...emptyLoss(), coinsPercent: 50 } }
+      : kind === 'check' ? { kind, die: 20, target: 11, successText: '', failureText: '', failure: emptyLoss(), failureHoldTurns: 0 }
+      : { kind }
+    change({ action, repeatable: kind === 'shop' || (REPEATABLE_KINDS.includes(kind) && draft.repeatable),
       ...(kind === 'shop' ? { cost: { coins: 0, items: {} }, reward: { coins: 0, items: {} } } : {}) })
   }
   const pointName = (id: string) => map.nodes.find((node) => node.id === id)?.label ?? id
@@ -80,6 +134,7 @@ export function AdminInteractionEditor() {
     </div>
     <div className="interaction-editor-fields">
       <label>Pallino<select value={draft.nodeId} onChange={(e) => selectPoint(e.target.value)}>{map.nodes.map((node) => <option key={node.id} value={node.id}>{node.label ?? node.id} · {node.id}</option>)}</select></label>
+      <PointNameFields mapId={mapId} nodeId={draft.nodeId} />
       <label>Interazione esistente<select value={interactions.some((entry) => entry.id === draft.id) ? draft.id : ''} onChange={(e) => {
         const entry = interactions.find((item) => item.id === e.target.value)
         if (entry) setDraft(structuredClone(entry)); else setDraft(createDraft(mapId, draft.nodeId))
@@ -90,11 +145,47 @@ export function AdminInteractionEditor() {
         <option value="player">Indipendente per ogni giocatore</option><option value="shared">Condiviso: completa il primo giocatore</option>
       </select></label>
       <p className="interaction-note">Nel completamento condiviso il premio va soltanto al giocatore che completa per primo. I requisiti riguardano sempre il giocatore che agisce.</p>
+      <label>Quando parte<select value={interactionTrigger(draft)} onChange={(e) => {
+        const arrival = e.target.value === 'arrival'
+        const allowed = ARRIVAL_ACTION_KINDS.includes(draft.action.kind)
+        change({ trigger: arrival ? 'arrival' : 'interact', ...(arrival ? { cost: { coins: 0, items: {} } } : { arrivalNeedsBothPlayers: undefined }) })
+        if (arrival && !allowed) chooseAction('dialogue')
+      }}>
+        <option value="interact">Col comando «Interagisci» (conclude il turno)</option>
+        <option value="arrival">Da solo, all’arrivo sul pallino (non consuma azioni)</option>
+      </select></label>
+      {interactionTrigger(draft) === 'arrival' && <label className="interaction-check"><input type="checkbox" checked={!!draft.arrivalNeedsBothPlayers} onChange={(e) => change({ arrivalNeedsBothPlayers: e.target.checked || undefined })} />Solo quando anche l’altro giocatore è già in questo luogo</label>}
       <label>Attività<select value={draft.action.kind} onChange={(e) => chooseAction(e.target.value as InteractionAction['kind'])}>
         <option value="dialogue">Dialogo / missione / ricompensa</option>{/* Infermerie rimosse (21 novembre 2026): la cura avviene a fine battaglia. Resta visibile solo per le voci già salvate. */}{draft.action.kind === 'heal' && <option value="heal">Cura della squadra (non più necessaria)</option>}
         <option value="shop" disabled={!hasArkaStore(mapId)}>Arkastore</option>
-        <option value="trainer" disabled={!trainers.length}>Allenatore esistente</option><option value="bush" disabled={!bushes.length}>Cespuglio esistente</option><option value="encounter">Incontro definito dalla regia</option>
+        <option value="trainer" disabled={!trainers.length || interactionTrigger(draft) === 'arrival'}>Allenatore esistente</option><option value="bush" disabled={!bushes.length || interactionTrigger(draft) === 'arrival'}>Cespuglio esistente</option><option value="encounter" disabled={interactionTrigger(draft) === 'arrival'}>Incontro definito dalla regia</option>
+        <option value="hold">Fermo (salta dei turni)</option>
+        <option value="travel" disabled={interactionTrigger(draft) === 'arrival'}>Viaggio verso un altro luogo</option>
+        <option value="penalty">Furto o multa</option>
+        <option value="check">Prova col dado</option>
       </select></label>
+      {draft.action.kind === 'hold' && <label>Turni da saltare<input type="number" min={1} max={5} value={draft.action.turns} onChange={(e) => { if (draft.action.kind === 'hold') change({ action: { ...draft.action, turns: Number(e.target.value) } }) }} /></label>}
+      {draft.action.kind === 'travel' && (() => {
+        const destination = LOCAL_MAPS[draft.action.mapId]
+        return <>
+          <label>Luogo di arrivo<select value={draft.action.mapId} onChange={(e) => change({ action: { kind: 'travel', mapId: e.target.value, nodeId: LOCAL_MAPS[e.target.value].startNode } })}>
+            {travelMaps.filter((entry) => entry.id !== mapId).map((entry) => <option key={entry.id} value={entry.id}>{placeLabel(entry.id)}</option>)}</select></label>
+          <label>Pallino di arrivo<select value={draft.action.nodeId} onChange={(e) => { if (draft.action.kind === 'travel') change({ action: { ...draft.action, nodeId: e.target.value } }) }}>
+            {destination?.nodes.map((node) => <option key={node.id} value={node.id}>{node.label}</option>)}</select></label>
+          <p className="interaction-note">Il costo del biglietto si indica in «Costo all’avvio». Il viaggio conclude il turno e mostra il luogo di arrivo.</p>
+        </>
+      })()}
+      {draft.action.kind === 'penalty' && <LossFields legend="Che cosa perde il giocatore" loss={draft.action.loss} onChange={(loss) => change({ action: { kind: 'penalty', loss } })} />}
+      {draft.action.kind === 'check' && <>
+        <label>Dado<select value={draft.action.die} onChange={(e) => { if (draft.action.kind === 'check') { const die = Number(e.target.value) as 6 | 20; change({ action: { ...draft.action, die, target: Math.min(draft.action.target, die) } }) } }}>
+          <option value={6}>d6</option><option value={20}>d20</option></select></label>
+        <label>Riesce con un tiro di almeno<input type="number" min={1} max={draft.action.die} value={draft.action.target} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, target: Number(e.target.value) } }) }} /></label>
+        <label>Testo della riuscita<textarea maxLength={1000} value={draft.action.successText} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, successText: e.target.value } }) }} /></label>
+        <label>Testo del fallimento<textarea maxLength={1000} value={draft.action.failureText} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, failureText: e.target.value } }) }} /></label>
+        <LossFields legend="In caso di fallimento il giocatore perde" loss={draft.action.failure} onChange={(failure) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, failure } }) }} />
+        <label>Turni di fermo in caso di fallimento<input type="number" min={0} max={5} value={draft.action.failureHoldTurns} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, failureHoldTurns: Number(e.target.value) } }) }} /></label>
+        <p className="interaction-note">La ricompensa al completamento va solo a chi riesce la prova.</p>
+      </>}
       {draft.action.kind === 'trainer' && <label>Allenatore<select value={draft.action.trainerId} onChange={(e) => change({ action: { kind: 'trainer', trainerId: Number(e.target.value) } })}>{trainers.map((trainer) => <option value={trainer.id} key={trainer.id}>{trainer.nome} · {trainer.tipo}</option>)}</select></label>}
       {draft.action.kind === 'bush' && <label>Cespuglio<select value={draft.action.bush} onChange={(e) => change({ action: { kind: 'bush', bush: e.target.value } })}>{bushes.map((bush) => <option key={bush}>{bush}</option>)}</select></label>}
       {draft.action.kind === 'encounter' && <>
@@ -102,7 +193,7 @@ export function AdminInteractionEditor() {
         <label>Livello incontro<input type="number" min={5} max={100} value={draft.action.level} onChange={(e) => { if (draft.action.kind === 'encounter') change({ action: { ...draft.action, level: Number(e.target.value) } }) }} /></label>
       </>}
       <label className="interaction-check"><input type="checkbox" checked={draft.enabled} onChange={(e) => change({ enabled: e.target.checked })} />Disponibile nel gioco</label>
-      <label className="interaction-check"><input type="checkbox" disabled={draft.action.kind !== 'dialogue' && draft.action.kind !== 'heal'} checked={draft.repeatable} onChange={(e) => change({ repeatable: e.target.checked })} />Ripetibile (dialoghi, cure e Arkastore, senza premio)</label>
+      <label className="interaction-check"><input type="checkbox" disabled={!REPEATABLE_KINDS.includes(draft.action.kind) || draft.action.kind === 'shop'} checked={draft.repeatable} onChange={(e) => change({ repeatable: e.target.checked })} />Ripetibile, senza premio (non per battaglie, cespugli e incontri)</label>
       <fieldset><legend>Requisiti, controllati prima di consumare il turno</legend>
         <label>Livello minimo in squadra<input type="number" min={0} max={100} value={draft.requirements.minLevel} onChange={(e) => change({ requirements: { ...draft.requirements, minLevel: Number(e.target.value) } })} /></label>
         <label>Monete minime possedute<input type="number" min={0} max={1000000} value={draft.requirements.minCoins} onChange={(e) => change({ requirements: { ...draft.requirements, minCoins: Number(e.target.value) } })} /></label>
@@ -110,12 +201,13 @@ export function AdminInteractionEditor() {
         <div>Medaglie richieste</div>{ALLENATORI.filter((trainer) => trainer.tipo === 'Capopalestra').map((trainer) => <label key={trainer.id} className="interaction-check"><input type="checkbox" checked={draft.requirements.gymIds.includes(trainer.id)} onChange={(e) => change({ requirements: { ...draft.requirements, gymIds: e.target.checked ? [...draft.requirements.gymIds, trainer.id] : draft.requirements.gymIds.filter((id) => id !== trainer.id) } })} />{trainer.luogo}</label>)}
         <div>Tappe precedenti (anche in altre città)</div><p className="interaction-note">Sono selezionabili solo attività che registrano un completamento. Dialoghi e cure ripetibili, come i negozi, non possono essere prerequisiti.</p>{completionPrerequisiteOptions(interactions, draft).map((entry) => <label key={entry.id} className="interaction-check"><input type="checkbox" checked={draft.requirements.completedInteractions.includes(entry.id)} onChange={(e) => change({ requirements: { ...draft.requirements, completedInteractions: e.target.checked ? [...draft.requirements.completedInteractions, entry.id] : draft.requirements.completedInteractions.filter((id) => id !== entry.id) } })} />{entry.mapId.replace(/_/g, ' ')} · {entry.title}{entry.repeatable ? ' · Requisito storico impossibile: deselezionalo per correggerlo.' : ''}</label>)}
       </fieldset>
-      {(['cost', 'reward'] as const).map((section) => <fieldset key={section} disabled={draft.action.kind === 'shop'}><legend>{section === 'cost' ? 'Costo all’avvio' : 'Ricompensa al completamento'}</legend>
+      {(['cost', 'reward'] as const).map((section) => <fieldset key={section} disabled={draft.action.kind === 'shop' || (section === 'cost' && interactionTrigger(draft) === 'arrival')}><legend>{section === 'cost' ? 'Costo all’avvio' : 'Ricompensa al completamento'}</legend>
         <label>{section === 'cost' ? 'Monete da spendere' : 'Monete da assegnare'}<input type="number" min={0} max={1000000} value={draft[section].coins} onChange={(e) => changeNumber(section, 'coins', e.target.value)} /></label>
         <label>{section === 'cost' ? 'Oggetto da spendere' : 'Oggetto da assegnare'}<select value={sectionItem(draft[section].items)} onChange={(e) => changeNumber(section, 'items', String(draft[section].items[sectionItem(draft[section].items)] ?? 0), e.target.value as ShopItemId)}>
           {SHOP_ITEMS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <label>Quantità<input type="number" min={0} max={999} value={draft[section].items[sectionItem(draft[section].items)] ?? 0} onChange={(e) => changeNumber(section, 'items', e.target.value)} /></label>
       </fieldset>)}
+      <p className="interaction-note">Gli eventi all’arrivo partono una volta sola (salvo se ripetibili), senza consumare azioni e senza costo; un fermo chiude subito il turno. Chi è fermo comincia i turni successivi senza azioni e può solo passarli.</p>
       <p className="interaction-note">L’interazione conclude il turno: due movimenti oppure un movimento e un’interazione. L’Arkastore si apre gratuitamente; solo l’acquisto del carrello conclude il turno. Negli incontri il costo viene speso all’avvio; il premio aggiuntivo arriva solo alla vittoria o cattura. Restano le ricompense ordinarie degli allenatori.</p>
       <div className="interaction-actions"><button className="arka-button" disabled={!!recovery} onClick={() => setMessage(save(draft) ?? 'Interazione salvata.')}>Salva interazione</button>
         <button className="arka-button-secondary" onClick={() => { setDraft(createDraft(mapId, draft.nodeId)); setMessage('Nuova interazione sul pallino selezionato.') }}>Nuova sul pallino</button>

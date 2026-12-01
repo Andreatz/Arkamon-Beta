@@ -269,8 +269,9 @@ html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-card-tools >
 html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-card-tools > .game-button[aria-pressed="true"] { border-color: #70e4f5 !important; }
 html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-menu { grid-column: auto; grid-row: auto; min-height: 40px; font-size: 15px; }
 
-/* ---------- Schermi medi ---------- */
-@media (max-width: 1280px) {
+/* ---------- Schermi medi ----------
+   Fino a 1520 px (29 novembre 2026): a 1366 px la fascia «Turno di» restava schiacciata a «TUR M». */
+@media (max-width: 1520px) {
   html .local-map-scene--stage[data-reference-ui="aurora"] > .local-map-toolbar { grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto auto; padding-right: 72px; }
   html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-back { grid-row: 2; grid-column: 1; justify-self: start; }
   html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-players { display: none; }
@@ -329,3 +330,15 @@ html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-passage {
   text-align: center;
 }
 html .local-map-scene--stage[data-reference-ui="aurora"] .ref-local-passage * { white-space: normal; }
+
+/* 29 novembre 2026: direzione nei pulsanti dei vicini e pallino già usato nella scheda. */
+.local-map-neighbour-arrow { display: inline-block; margin-right: 0.4em; color: var(--arka-ui-cyan, rgb(109 241 255)); font-size: 1.15em; line-height: 1; }
+html .local-map-scene--stage[data-reference-ui="aurora"] .local-map-point-info .local-map-point-consumed {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 1px 10px;
+  border: 1px solid var(--stage-gold);
+  border-radius: 999px;
+  color: var(--stage-gold-bright);
+  font-size: 13px;
+}

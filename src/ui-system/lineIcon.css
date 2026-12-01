@@ -1,0 +1,4 @@
+/* Icone a tratto (29 novembre 2026): maschera colorata con il colore del testo, riempie il contenitore. */
+.line-icon { display: block; width: 100%; height: 100%; background-color: currentColor; -webkit-mask: var(--line-icon-mask) center / contain no-repeat; mask: var(--line-icon-mask) center / contain no-repeat; }
+.pu-kit-icon-line, .ref-icon-line { display: inline-grid; place-items: center; line-height: 0; }
+.pu-kit-icon-line > .line-icon, .ref-icon-line > .line-icon { filter: drop-shadow(0 1px 1px rgb(0 0 0 / .55)); }

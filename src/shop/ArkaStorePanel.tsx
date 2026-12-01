@@ -4,6 +4,7 @@ import { useGameStore } from '@/store/gameStore'
 import { MAX_SHOP_QUANTITY, shopItemsAt, type ShopCart } from './catalog'
 import { shopAvailabilityMessage, shopCartTotal, type ShopPurchaseResult } from './purchase'
 import './shop.css'
+import { conta } from '@/utils/plural'
 
 export interface ArkaStorePanelProps {
   location: string
@@ -58,7 +59,7 @@ export function ArkaStorePanel({ location, inputBlocked = false, onPurchase }: A
       })}
     </div>
     <div className="arka-store-checkout">
-      <p><strong>Carrello: {quantity} oggetti · {total} ₳</strong><span>Saldo dopo l’acquisto: {Math.max(0, player.monete - total)} ₳</span></p>
+      <p><strong>Carrello: {conta(quantity, 'oggetto', 'oggetti')} · {total} ₳</strong><span>Saldo dopo l’acquisto: {Math.max(0, player.monete - total)} ₳</span></p>
       {insufficient && <p className="arka-store-warning">Ti mancano {total - player.monete} monete.</p>}
       <div className="arka-store-actions">
         <button className="arka-button-secondary" type="button" disabled={!quantity} onClick={() => { setCart({}); setMessage('') }}>Svuota carrello</button>

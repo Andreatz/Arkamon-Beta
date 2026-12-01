@@ -7,11 +7,14 @@ import { expect, type Page } from '@playwright/test'
 export async function walkToLaboratory(page: Page) {
   await expect(page.locator('[data-presented-scene="citta:Pordenone"]')).toHaveAttribute('aria-busy', 'false')
   await expect(page.getByRole('heading', { name: 'Pordenone', exact: true })).toBeVisible()
-  const step = (name: string) => page.getByRole('navigation', { name: 'Punti raggiungibili' }).getByRole('button', { name: `Vai a ${name} · 1 azione`, exact: true }).click()
-  await step('Punto 3')
-  await step('Punto 5')
+  // I numeri dei pallini restano interni: i pulsanti mostrano i nomi, il test usa l'identificatore.
+  const step = (nodeId: string) => page.getByRole('navigation', { name: 'Punti raggiungibili' }).locator(`[data-node-id="${nodeId}"]`).click()
+  await expect(page.getByRole('navigation', { name: 'Punti raggiungibili' }).getByRole('button', { name: /^Vai a Laboratorio del Professore/ })).toHaveCount(0)
+  await step('n3')
+  await expect(page.getByRole('navigation', { name: 'Punti raggiungibili' }).getByRole('button', { name: /^Vai a Laboratorio del Professore, .* · 1 azione$/ })).toBeVisible()
+  await step('n5')
   await page.getByRole('button', { name: 'Passa turno', exact: true }).click()
-  await step('Punto 4')
-  await step('Punto 5')
+  await step('n4')
+  await step('n5')
   await expect(page.locator('[data-presented-scene="laboratorio"]')).toHaveAttribute('aria-busy', 'false')
 }

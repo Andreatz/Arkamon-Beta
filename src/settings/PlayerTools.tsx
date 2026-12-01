@@ -19,6 +19,7 @@ const ESCAPE_MENU_SCENES = new Set<SceneId>(['mappa-principale', 'citta', 'batta
 const GrassOpeningOverlay = lazy(() => import('@/motion/encounter/GrassOpening').then(module => ({ default: module.GrassOpeningOverlay })))
 // Budget di avvio: l'annuncio della fusione si carica solo quando serve.
 const FusionNotice = lazy(() => import('@/components/fusion/FusionNotice').then(module => ({ default: module.FusionNotice })))
+const InteractionNoticeDialog = lazy(() => import('@/interactions/InteractionNoticeDialog').then(module => ({ default: module.InteractionNoticeDialog })))
 const PlayerUi = lazy(() => import('@/player-ui/PlayerUi').then(module => ({ default: module.PlayerUi })))
 export function PlayerTools() {
   const [open, setOpen] = useState(false)
@@ -26,6 +27,7 @@ export function PlayerTools() {
   // è smontato solo mentre quella scena è montata (Start del gamepad apre il menù via evento).
   const launcherHidden = useGlobalLauncherHidden()
   const fusionPending = useGameStore(state => (state.avvisoFusione?.length ?? 0) > 0)
+  const interactionNoticePending = useGameStore(state => (state.avvisoInterazione?.length ?? 0) > 0)
   const [request, setRequest] = useState<PlayerUiOpenRequest & { auxiliary?: PlayerUiAuxiliary; revision: number }>({ screen: 'partita', revision: 0 })
   useEffect(() => {
     const handleOpen = (event: Event) => {
@@ -71,6 +73,7 @@ export function PlayerTools() {
     {createPortal(<SaveRecoveryNotice onOpenBackup={() => openDefault('backup')} />, document.body)}
     {!open && createPortal(<TeamRuleNotice />, document.body)}
     {fusionPending && createPortal(<Suspense fallback={null}><FusionNotice /></Suspense>, document.body)}
+    {!fusionPending && interactionNoticePending && createPortal(<Suspense fallback={null}><InteractionNoticeDialog /></Suspense>, document.body)}
     <Suspense fallback={null}><GrassOpeningOverlay /></Suspense>
     {!launcherHidden && createPortal(<GameButton aria-haspopup="dialog" aria-expanded={open} onClick={() => openDefault()} data-player-tools-launcher className="player-tools-launcher fixed bottom-3 left-3 z-[950] text-sm">Partita</GameButton>, document.body)}
     {open ? <GameDialog title="La tua partita" className="player-ui-dialog" showCloseButton={false} onClose={() => setOpen(false)}>

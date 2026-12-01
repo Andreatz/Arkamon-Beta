@@ -67,6 +67,6 @@ export function currentRaceProgress(game: GameSaveState) {
     const progress = game.league.players[id]
     return { id, name: player.nome, place: position.luogo ?? position.mappaId, team: player.squadra.length,
       badges: gyms.filter(gym => player.allenatoriSconfitti.has(gym.id)).length, totalBadges: gyms.length,
-      leagueStages: progress.completedStages.length, leagueTotal: game.league.config ? leagueOpponents(game.league.config).length : 4, leagueStatus: progress.status }
+      leagueStages: progress.completedStages.length, leagueTotal: game.league.config ? leagueOpponents(game.league.config, id).length : 4, leagueStatus: progress.status }
   })
 }

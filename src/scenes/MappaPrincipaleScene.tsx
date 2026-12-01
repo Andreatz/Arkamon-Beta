@@ -34,6 +34,8 @@ import { GameArt, hasGameArt } from '@/ui-system/GameArt'
 import './worldMapAurora.css'
 import { MainMapAvatar } from '@/components/map/MainMapAvatar'
 import { getMainMapJourney } from '@/components/map/mapJourney'
+import { nextJournalObjective } from '@/journal/journalModel'
+import { RaceBar } from '@/components/overworld/RaceBar'
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { isRouteLocation } from '@/data/routeLocation'
@@ -192,6 +194,9 @@ function getMainMapNodeName(position: { mappaId: string; luogo?: string }): stri
     : MAIN_MAP_START_NODE
 }
 
+/** Nomi scritti a destra del pallino: sotto Pordenone sta l'avatar di chi è a Venezia (29 novembre 2026). */
+const LABELS_ON_THE_RIGHT = new Set(['Pordenone'])
+
 function isRouteNode(tipo: Tipo): boolean {
   return tipo === 'percorso'
 }
@@ -264,6 +269,12 @@ export function MappaPrincipaleScene() {
   const blockContext = roadBlockContextFor({ giocatore1: blockPlayer1, giocatore2: blockPlayer2, interactionProgress: blockProgress, league: blockLeague }, giocatoreAttivo)
   const closedRoad = (from: string, to: string) => mainRoadBlock(roadBlocks, blockContext, from, to, MAIN_MAP_BLOCK_ID)
   const reachableNodeNames = getAdjacentMainMapNodes(activeNodeName).filter((name) => !closedRoad(activeNodeName, name))
+  // Strada verso l'obiettivo del diario (29 novembre 2026): tratteggio sulla mappa, non solo testo.
+  const objectiveInteractions = useInteractionStore((s) => s.interactions)
+  const objectiveBattle = useGameStore((s) => s.battaglia)
+  const objective = nextJournalObjective({ ...useGameStore.getState(), giocatore1: blockPlayer1, giocatore2: blockPlayer2, posizione1, posizione2,
+    battaglia: objectiveBattle, interactionProgress: blockProgress, league: blockLeague }, giocatoreAttivo, objectiveInteractions, roadBlocks)
+  const objectiveRoute = objective.route && objective.route.length > 1 && objective.route[0] === activeNodeName ? objective.route : null
   const movimentoDisponibile = turnoOverworld.azioniRimaste > 0
   const interazioneDisponibile = turnoOverworld.azioniRimaste > 0
   const aperturaDisponibile = !!getLocalMap(activeNodeName) || interazioneDisponibile
@@ -654,6 +665,21 @@ export function MappaPrincipaleScene() {
           </g>
         ))}
       </svg>
+      {objectiveRoute && !layoutEditing && <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none"
+        aria-hidden="true" data-main-map-objective-route={objectiveRoute[objectiveRoute.length - 1]}>
+        <path className="world-map-objective-route" fill="none" vectorEffect="non-scaling-stroke"
+          d={roadPath(objectiveRoute.slice(1).flatMap((name, index) => {
+            const leg = getMainMapJourney(roadRenderItems, objectiveRoute[index], name)
+            return index ? leg.slice(1) : leg
+          }))} />
+      </svg>}
+      {objectiveRoute && !layoutEditing && (() => {
+        const target = objectiveRoute[objectiveRoute.length - 1]
+        const position = nodePositions[target] ?? COORDS[target]
+        return position ? <span className="world-map-objective-flag" style={{ left: `${position.x}%`, top: `${position.y}%` }} aria-hidden="true">
+          <span className="world-map-objective-flag-label">Obiettivo</span>
+        </span> : null
+      })()}
       {previewDestination && reachableNodeNames.includes(previewDestination) && movimentoDisponibile && !layoutEditing && <svg
         className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"
         data-main-map-road-preview={previewDestination}>
@@ -734,7 +760,7 @@ export function MappaPrincipaleScene() {
                   draggable={false}
                 />
               </div>
-              <span className={`world-map-node-label arka-layout-content arka-readable-text text-white font-bold whitespace-nowrap leading-tight ${isCurrent || isReachable ? 'is-important' : ''}${coord.tipo === 'percorso' ? ' world-map-node-label--route' : ''}`}>
+              <span className={`world-map-node-label arka-layout-content arka-readable-text text-white font-bold whitespace-nowrap leading-tight ${isCurrent || isReachable ? 'is-important' : ''}${coord.tipo === 'percorso' ? ' world-map-node-label--route' : ''}${LABELS_ON_THE_RIGHT.has(luogo.nome) ? ' world-map-node-label--right' : ''}`}>
                 {placeLabel(luogo.nome)}
               </span>
             </motion.button>
@@ -897,6 +923,8 @@ export function MappaPrincipaleScene() {
       </aside>}
 
 
+      {!layoutEditing && <RaceBar className="world-map-race" />}
+
       <AdminLayoutItem
         rootSelector="[data-main-map-root]"
         label="Legenda"
@@ -905,7 +933,7 @@ export function MappaPrincipaleScene() {
         onChange={(rect) => updateMainMapUiLayout('legend', rect)}
         zIndex={35}
       >
-        <div className="world-map-legend arka-panel flex h-full w-full flex-col justify-center overflow-hidden px-3 py-2 text-xs">
+        <div className="world-map-legend arka-panel flex h-full w-full min-w-max flex-col justify-center overflow-hidden whitespace-nowrap px-3 py-2 text-xs">
           <div className="arka-layout-content mb-1 flex items-center gap-2">
             <img src={assetUrl('/ui/start_location.png')} alt="" className="h-4 w-4 object-contain" /> Start
           </div>
@@ -919,7 +947,7 @@ export function MappaPrincipaleScene() {
             <img src={assetUrl('/ui/route.png')} alt="" className="h-4 w-4 object-contain" /> Percorso
           </div>
           <div className="arka-layout-content mt-1 flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full ring-2 ring-sky-300" /> Raggiungibile
+            <span className="h-3 w-3 shrink-0 rounded-full ring-2 ring-sky-300" /> Raggiungibile
           </div>
         </div>
       </AdminLayoutItem>
