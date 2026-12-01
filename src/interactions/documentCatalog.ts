@@ -7,8 +7,14 @@ import type { DocumentContent } from './builtInCatalog'
 import { BUILT_IN_INTERACTIONS } from './builtInCatalog'
 import { MAIN_MAP_BLOCK_ID, type InteractionDefinition, type RoadBlockDefinition } from './types'
 import data from './documentInteractions.json'
+import documentUpdates from './documentUpdates.json'
 
-export const DOCUMENT_REVISION = 2
+/**
+ * Revisione 3 (1° dicembre 2026): meccanismi mancanti (sfide fra i giocatori, monete degli allenatori tirchi,
+ * Retino, furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
+ * cataloghi salvati solo se identiche alla revisione 2.
+ */
+export const DOCUMENT_REVISION = 3
 
 const interactions = data as InteractionDefinition[]
 
@@ -34,7 +40,7 @@ export const DOCUMENT_CONTENT: DocumentContent = {
   revision: DOCUMENT_REVISION,
   interactions,
   roadBlocks,
-  updates: [{
+  updates: [...(documentUpdates as { before: InteractionDefinition; after: InteractionDefinition }[]), {
     before: postazione,
     after: { ...postazione, scope: 'shared', dialogue: 'Il tastierino accetta il codice alfanumerico raccolto dai luogotenenti: N, I, P, O. Le porte del quartier generale si aprono.',
       requirements: { ...postazione.requirements, completedInteractions: lieutenants } },

@@ -29,7 +29,7 @@ export function StoreScreen({ playerId, inputBlocked = false, shopInteractionId 
   const [selectedId, setSelectedId] = usePlayerUiMemory<ShopItemId>(playerId, 'store.item', SHOP_ITEMS[0].id)
   const [category, setCategory] = usePlayerUiMemory<StoreCategory>(playerId, 'store.category', 'all')
   const reference = true
-  const inCategory = forSale.filter(item => category === 'all' || (category === 'heal' ? item.effect.kind === 'heal' || item.effect.kind === 'revive' : category === 'capture' ? item.effect.kind === 'capture' : category === 'status' ? item.effect.kind === 'status' : ['boost', 'scent', 'vehicle'].includes(item.effect.kind)))
+  const inCategory = forSale.filter(item => category === 'all' || (category === 'heal' ? item.effect.kind === 'heal' || item.effect.kind === 'revive' : category === 'capture' ? item.effect.kind === 'capture' : category === 'status' ? item.effect.kind === 'status' : ['boost', 'scent', 'vehicle', 'retry', 'teleport', 'quest'].includes(item.effect.kind)))
   const catalogItems = (reference ? inCategory : forSale).length ? (reference ? inCategory : forSale) : SHOP_ITEMS.slice(0, 1)
   const [cart, setCart] = useState<ShopCart>({})
   const [message, setMessage] = useState('')

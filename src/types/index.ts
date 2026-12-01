@@ -154,6 +154,8 @@ export type OggettoId = 'potion' | 'super-potion' | 'hyper-potion' | 'max-potion
   | 'sacchettino' | 'mega-sacchettino' | 'ultra-sacchettino' | 'masterball' | 'boost-speed' | 'boost-damage' | 'special-scent' | 'bicycle' | 'scooter'
   /** Missione dei volantini del negozio Bici & Monopattino (1° dicembre 2026). */
   | 'volantino' | 'volantino-consegnato'
+  /** Meccanismi del documento INTERAZIONI (1° dicembre 2026). */
+  | 'retino' | 'abbonamento-spostamenti' | 'verbale-bicicletta' | 'verbale-monopattino' | 'cornetto-capobranco' | 'maglia-lazio' | 'libro-chrollo'
 
 /** Stato di un singolo giocatore */
 export interface StatoGiocatore {
@@ -183,6 +185,11 @@ export interface StatoBattaglia {
   seeded?: SeededRandomState
   challengeActionCount?: number
   tipo: TipoBattaglia
+  /**
+   * Sfida 1 contro 1 fra i giocatori (1° dicembre 2026): lato A è lo sfidante, lato B una copia della squadra
+   * dell'altro giocatore, che sceglie le sue mosse. Niente EXP e niente monete; a fine lotta entrambe le squadre sono in forma.
+   */
+  duello?: { sfidante: 1 | 2; avversario: 1 | 2 }
   /** Lato A = giocatore principale, lato B = avversario */
   pokemonA: PokemonIstanza
   pokemonB: PokemonIstanza

@@ -74,6 +74,11 @@ def bushes(pairs):
     return [E(p=p, k='bush', slug=f'cespuglio-{b.lower()}', title=f'Cespuglio {b}', bush=b) for p, b in pairs]
 
 def vendor(punto, what='Profumo speciale', price=300):
+    # 1° dicembre 2026: il Retino è un oggetto vero (cattura fallita senza perdere il Sacchettino).
+    if what == 'Retino':
+        return E(p=punto, k='vendor', slug='venditore', title='Venditore ambulante · Retino', npc='Venditore ambulante',
+                 text=f'Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa {price} monete.',
+                 price=price, items={'retino': 1}, bought='Compri un Retino.')
     return E(p=punto, k='vendor', slug='venditore', title=f'Venditore ambulante · {what}', npc='Venditore ambulante',
              text=f'Vende il {what}: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa {price} monete.',
              price=price, items={'special-scent': 1})
@@ -141,7 +146,7 @@ R['Percorso_1'] = [
     item(18, 'Pozione', {'potion': 1}), item(25, 'Sacchettino', {'sacchettino': 1}),
     item(35, 'Pozione', {'potion': 1}), item(42, 'Sacchettino', {'sacchettino': 1}),
 ]
-NOTES['Percorso_1'] = ['Il Retino non esiste come oggetto: il venditore vende il Profumo speciale, che permette di riprovare un cespuglio. Prezzo provvisorio 300 monete («a scelta del Master»).',
+NOTES['Percorso_1'] = ['Il venditore vende il Retino (cattura fallita senza perdere il Sacchettino). Prezzo provvisorio 300 monete («a scelta del Master»).',
                        'Sinistri 6 al 5: nessuna battuta nel documento, ne ho messa una neutra.']
 
 # PIACENZA
@@ -220,7 +225,7 @@ R['Milano'] = [
     E(p=49, k='trainer', tid=217, slug='valeria', title='Valeria, guida turistica', npc='Valeria guida turistica',
       text=('«Benvenuti a Milano! Se vi piacciono le leggende metropolitane, si dice che Voider, una creatura misteriosa di cui nessuno '
             'conosce l’origine, si nasconda lassù tra le montagne sopra Milano… ma al momento i sentieri alpini sono inaccessibili.»')),
-    E(p=33, k='trainer', tid=216, slug='salvatore', title='Salvatore, turista maleducato', npc='Salvatore turista maleducato',
+    E(p=33, k='trainer', tid=216, slug='salvatore', title='Salvatore, turista maleducato', npc='Salvatore turista maleducato', coins={'win': 0, 'loss': -200},
       text='Un turista arrogante e nervosissimo dopo i disagi nella metropolitana blocca il passaggio e ti sfida.',
       outcome='«L’Erba soffre il Fuoco, e lo sanno tutti!»'),
     E(p=12, k='trainer', tid=218, slug='luca', title='Luca del Team Towers', npc='Luca (Team Towers)', req_gyms=[203],
@@ -236,6 +241,10 @@ R['Milano'] = [
     market(48),
     E(p=30, k='place', slug='negozio-vestiti', title='Negozio di vestiti · Moda & Meme', repeatable=True,
       text='Sono esposti pezzi unici creati su misura: il Libro di Chrollo per Melia, la Maglia della Lazio per Maggi e altri accessori a tema.'),
+    E(p=30, k='vendor', slug='maglia-lazio', title='Moda & Meme · Maglia della Lazio', npc='Commesso di Moda & Meme', price=500, items={'maglia-lazio': 1},
+      text='La Maglia della Lazio cucita su misura per Maggi. Costa 500 monete.', bought='Compri la Maglia della Lazio: i passanti milanesi smettono di prenderti in giro.'),
+    E(p=30, k='vendor', slug='libro-chrollo', title='Moda & Meme · Libro di Chrollo', npc='Commesso di Moda & Meme', price=500, items={'libro-chrollo': 1},
+      text='Il Libro di Chrollo rilegato a mano per Melia. Costa 500 monete.', bought='Compri il Libro di Chrollo: i passanti milanesi smettono di prenderti in giro.'),
     E(p=6, k='npc', slug='passante-maggi', title='Passante snob', npc='Passante milanese snob', repeatable=True,
       text='«Ma che fai, vai a giro nudo? Vatti a comprare qualcosa da mettere addosso!»'),
     E(p=14, k='npc', slug='passante-melia', title='Passante snob', npc='Passante milanese snob', repeatable=True,
@@ -252,8 +261,8 @@ R['Milano'] = [
     item(1, 'Superpozione', {'super-potion': 1}), item(16, 'Sacchettino', {'sacchettino': 1}),
     item(51, 'Superpozione', {'super-potion': 1}), item(56, 'Sacchettino', {'sacchettino': 1}),
 ]
-NOTES['Milano'] = ['Salvatore «ruba il doppio dei soldi» se perdi: la sconfitta nel gioco toglie la cifra normale; il raddoppio resta al Master.',
-                   'Gli oggetti del negozio di vestiti (Libro di Chrollo, Maglia della Lazio) non sono oggetti del gioco: il negozio è un dialogo.',
+NOTES['Milano'] = ['Salvatore «ruba il doppio dei soldi» se perdi: alla sconfitta toglie altre 200 monete.',
+                   'Negozio di vestiti (30): Maglia della Lazio e Libro di Chrollo sono oggetti della borsa, 500 monete ciascuno (prezzo provvisorio). I passanti insultano ancora: il complimento resta al Master.',
                    'Le battute 6, 14, 40 e 46 sono distribuite sui pallini d’interazione della foto nell’ordine del documento.']
 
 # PERCORSO 3 / LEGGENDARI: chiusi, nessun contenuto nuovo.
@@ -325,10 +334,10 @@ R['Torino'] = [
       text='Michela ti sfida.', outcome='«L’Arkamon più forte di Asso è Boomrock.»'),
     E(p=42, k='trainer', tid=230, slug='martina', title='Martina', npc='Martina',
       text='Martina ti sfida.', outcome='«L’Arkamon più forte di Eddy è Frostpaw.»'),
-    E(p=38, k='trainer', tid=231, slug='eddy', title='Eddy al Mercato Nero', npc='Tabernacolo (Eddy)', scope='shared', req=['casa-asso'],
+    E(p=38, k='trainer', tid=231, slug='eddy', title='Eddy al Mercato Nero', npc='Tabernacolo (Eddy)', scope='shared', req=['casa-asso'], with_other=True,
       text=('Le due auto di lusso sono nascoste sotto dei teloni. Eddy si passa una mano sul pizzetto: «Relax, Paz. Sono solo due turisti che hanno '
             'sbagliato vicolo. Ehi, voi due: queste bellezze sono “merce d’importazione”. Girate i tacchi prima che vi rovini la giornata.»')),
-    E(p=38, k='trainer', tid=232, slug='paz', title='Paz al Mercato Nero', npc='Bradipop (Paz)', scope='shared', req=['casa-asso'],
+    E(p=38, k='trainer', tid=232, slug='paz', title='Paz al Mercato Nero', npc='Bradipop (Paz)', scope='shared', req=['casa-asso'], with_other=True,
       text='«Te l’avevo detto, Eddy, che nascondere qui le auto non sarebbe servito a niente! Dai, sbrighiamoci a sistemarli prima che quel capopalestra fissato coi motori capisca dove siamo!»'),
     E(p=38, k='npc', slug='arrivo-asso', title='Arriva Asso', npc='Asso (Capopalestra)', scope='shared', req=['eddy', 'paz'],
       text=('Asso arriva di corsa: aveva letto l’edizione del mattino. Recupera le sue due macchine, consegna Eddy e Paz alle guardie che li '
@@ -347,7 +356,7 @@ R['Torino'] = [
     item(8, 'Mega Sacchettino', {'mega-sacchettino': 1}), item(23, 'Mega Sacchettino', {'mega-sacchettino': 1}),
     item(41, 'Cura totale', {'full-heal': 1}), item(51, 'Boost velocità', {'boost-speed': 1}),
 ]
-NOTES['Torino'] = ['Il blocco «chi va da solo nel quartiere» non si può automatizzare: la vedetta lo dice e il Master lo fa rispettare.',
+NOTES['Torino'] = ['Mercato Nero (38): Eddy e Paz si sfidano solo quando entrambi i giocatori sono sul pallino.',
                    'Eddy e Paz e l’arrivo di Asso sono una volta per la partita (uno per giocatore); la palestra si apre dopo l’arrivo di Asso.',
                    'Pallino 48 della foto: nessuna battuta nel documento.',
                    'Gli oggetti 8, 23, 41, 51 vengono dalla schedatura precedente (il documento non li ripete).']
@@ -355,10 +364,10 @@ NOTES['Torino'] = ['Il blocco «chi va da solo nel quartiere» non si può autom
 # PERCORSO 5
 R['Percorso_5'] = [
     sinistri(27, 'Six'),
-    E(p=10, k='trainer', tid=234, slug='mauro', title='Mauro il Tirchio', npc='Mauro il Tirchio',
+    E(p=10, k='trainer', tid=234, slug='mauro', title='Mauro il Tirchio', npc='Mauro il Tirchio', coins={'win': -200, 'loss': 0},
       text='Mauro ti indica come attraversare il ponte e ti sfida.',
       outcome='Se lo batti si tocca le tasche: «Ottima lotta! Purtroppo oggi ho solo carte di credito bloccate, niente contanti… ciao!»'),
-    E(p=14, k='trainer', tid=235, slug='sofia', title='Sofia la Tirchia', npc='Sofia la Tirchia',
+    E(p=14, k='trainer', tid=235, slug='sofia', title='Sofia la Tirchia', npc='Sofia la Tirchia', coins={'win': -200, 'loss': 0},
       text='«Attraverso quel ponte si possono visitare tantissime città diverse!»',
       outcome='«…Come? La ricompensa per la lotta? Mi dispiace, ho investito tutto in criptovalute Arkamon, sono al verde!»'),
     E(p=21, k='trainer', tid=238, slug='leonardo', title='Leonardo, inventore', npc='Leonardo Inventore',
@@ -376,7 +385,7 @@ R['Percorso_5'] = [
 ]
 NOTES['Percorso_5'] = ['Il documento mette al 23 sia un Profumo sia una Superpozione: c’è solo il Profumo. Il 51 non esiste sulla mappa (44 pallini): Superpozione non inserita.',
                        'Gli oggetti agli 8 e 41 sono anche uscite (verso Grosseto e il Percorso 4): inseriti comunque.',
-                       'Mauro e Sofia «non danno soldi se sconfitti»: il gioco paga comunque la vincita normale; da sistemare nel motore se serve.',
+                       'Mauro e Sofia «non danno soldi se sconfitti»: la vittoria non paga le 200 monete.',
                        'Six (Sinistri 6) al 27: nessuna battuta nel documento.']
 
 # GROSSETO
@@ -385,7 +394,7 @@ R['Grosseto'] = [
     item(31, 'Iperpozione', {'hyper-potion': 1}), item(48, 'Mega Sacchettino', {'mega-sacchettino': 1}),
     market(55),
     flyer_npc(78, 'volantino-1'), flyer_npc(87, 'volantino-2'),
-    E(p=62, k='trainer', tid=240, slug='matteo-politico', title='Matteo, politico', npc='Matteo Politico',
+    E(p=62, k='trainer', tid=240, slug='matteo-politico', title='Matteo, politico', npc='Matteo Politico', coins={'win': -80, 'loss': 0},
       text='Ti sfida con fare istituzionale.',
       outcome='Sconfitto, sorride sornione e tira fuori un modulo fiscale: «Bella vittoria, davvero una svolta buona! Però mi dispiace dirtelo: te sei troppo vecchio per il bonus degli 80 euro!»'),
     E(p=44, k='trainer', tid=241, slug='margherita', title='Margherita, astrofisica', npc='Margherita Astrofisica',
@@ -404,7 +413,7 @@ R['Grosseto'] = [
       text='La capopalestra, ancora furiosa per essere stata «scammata» nell’ultima lotta, ti accoglie con grinta.'),
     *safari(42, 'Grosseto', 242, 'AB'),
 ]
-NOTES['Grosseto'] = ['Matteo il politico «toglie 80 monete dalla vincita»: il gioco non ha premi negativi dopo una battaglia; resta al Master.',
+NOTES['Grosseto'] = ['Matteo il politico «toglie 80 monete dalla vincita»: la vittoria paga 120 monete invece di 200.',
                      'Stazione: nessun pallino indicato.']
 
 # CIVITAVECCHIA
@@ -429,11 +438,17 @@ R['Civitavecchia'] = [
             '3. Se mi nutri con legno e carta cresco e ruggisco come una belva scarlatta; ma se mi offri da bere, svanisco all’istante in un sospiro bianco. Cosa sono?»'),
       outcome='«Impressionante. La pietra si è frantumata e Redkorg è libero: corre lungo le correnti sotterranee verso il luogo dell’unione finale…»',
       solutions='ROMA (AMOR) · Vento, Acqua, Terra, Fuoco · il Fuoco'),
+    E(p=13, k='duel', slug='fontana', title='Comizio alla Fontana · Bici contro Monopattino', npc='Il Trono del Muori (sindaco)', scope='shared',
+      rewards={'challenger': {'bicycle': 1}, 'opponent': {'scooter': 1}},
+      text=('Il sindaco Il Trono del Muori arringa la folla: «Con la nostra Pista Ciclabile fino a Roma cambieremo il volto di questa nazione!» Dalla piazza: '
+            '«E perché non ai monopattini?!» Scoppia il dibattito e il sindaco decreta: «Serve una dimostrazione! Un rappresentante per fazione!» Tutti fanno '
+            'un passo indietro e restate soli al centro della piazza. Chi lancia la sfida rappresenta la Bicicletta, l’altro il Monopattino.'),
+      outcome='Il sindaco consegna i mezzi: a ciascuno quello della propria fazione, comunque sia finita.'),
     E(p=6, k='travel', slug='traghetto', title='Biglietteria del traghetto', price=500, to=('Percorso_7', 23),
       text='Traghetto per la Sardegna: paghi il biglietto e sbarchi sul Percorso 7, verso Cagliari.'),
 ]
 NOTES['Civitavecchia'] = ['Prezzo del traghetto «a scelta del Master»: provvisorio 500 monete.',
-                          'Comizio alla Fontana e sfida Bici contro Monopattino fra Melia e Maggi: il documento non indica il pallino e il gioco non ha battaglie fra i due giocatori. Non inserito: i mezzi si ottengono con i volantini.',
+                          'Comizio alla Fontana (13, pallino scelto da me: spostalo dall’Admin se serve): sfida 1 contro 1, una volta per la partita, con entrambi i giocatori sul pallino. Chi sfida prende la Bicicletta, l’altro il Monopattino (ognuno il mezzo della propria fazione, come nel documento). Il rimborso al negozio 29 per chi aveva già il mezzo resta al Master.',
                           'Trono e Veronica (allenatori PvP del Database a Civitavecchia) non compaiono nel documento: non inseriti.']
 
 # PERCORSO 7
@@ -498,6 +513,8 @@ R['Palermo'] = [
     E(p=25, k='trainer', tid=255, slug='mhanz', title='Mhanz', npc='Mhanz',
       text=('Un osservatore attentissimo che tiene traccia della competizione: tira fuori un taccuino e fa il recap di Melia e Maggi '
             '(medaglie, Arkamon catturati, volantini consegnati, sfide vinte).')),
+    E(p=25, k='recap', slug='recap', title='Mhanz · il Gran Recap', npc='Mhanz',
+      text='Mhanz sfoglia il taccuino e fa il punto della gara fra i due giocatori.'),
     E(p=48, k='trainer', tid=256, slug='edo', title='Edo', npc='Edo',
       text='«Ehi, Melia! Ho sentito parlare dei tuoi progressi… ma per affrontare la Lega non basta la fortuna. Vediamo se hai davvero i requisiti per reggere il passo dei migliori!» (sfida consigliata a Melia)'),
     E(p=52, k='trainer', tid=257, slug='luchino', title='Luchino', npc='Luchino',
@@ -506,7 +523,7 @@ R['Palermo'] = [
       text='«Nel mezzo del cammin di nostra lotta… “Lasciate ogne speranza, voi ch’intrate”… ma no, scherzo! Vediamo se i vostri Arkamon sono degni di attraversare questo girone!»'),
     *safari(1, 'Palermo', 258, 'ABCD'),
 ]
-NOTES['Palermo'] = ['Mhanz fa un riepilogo dei due giocatori: nel gioco è una battuta, il riepilogo lo fa il Master (o il diario).',
+NOTES['Palermo'] = ['Mhanz: battaglia del Database al 25, più il «Gran Recap» sullo stesso pallino (riepilogo automatico di medaglie, allenatori, Arkamon, volantini e monete dei due giocatori, ripetibile).',
                     'Edo è il rivale del Database (lo slot 1 è lo starter scartato).']
 
 # PERCORSO 9
@@ -514,7 +531,7 @@ R['Percorso_9'] = [
     *bushes([(122, 'A'), (105, 'B'), (50, 'C'), (25, 'D')]),
     item(30, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(67, 'Ultra Sacchettino', {'ultra-sacchettino': 1}),
     item(78, 'Cura totale', {'full-heal': 1}), item(85, 'Boost velocità', {'boost-speed': 1}),
-    vendor(114),
+    vendor(114, 'Retino'),
     E(p=82, k='trainer', tid=259, slug='dario', title='Escursionista Dario', npc='Escursionista Dario',
       text='Dario ti sfida.', outcome='«La prossima sfida ufficiale sarà a Foggia, non a Reggio.»'),
     E(p=100, k='trainer', tid=260, slug='giulia', title='Geologa Giulia', npc='Geologa Giulia',
@@ -531,7 +548,7 @@ R['Percorso_9'] = [
       text='«Alt! Questa strada verso l’Etna è inaccessibile per forte attività vulcanica! È tutto chiuso per la vostra sicurezza, sparite e andate via!»'),
     sinistri(118),
 ]
-NOTES['Percorso_9'] = ['Retino/Profumo al 114: venditore di Profumo speciale a 300 monete (provvisorio).',
+NOTES['Percorso_9'] = ['Retino/Profumo al 114: venditore di Retino a 300 monete (provvisorio).',
                        'Il passaggio verso il Nascondiglio si apre col colloquio con Beniamino a Reggio Calabria (divise del Team Towers).']
 
 # REGGIO CALABRIA
@@ -615,9 +632,12 @@ R['Nascondiglio_Team_Towers'] = [
                'liberano i due Draghi Leggendari. Melia e Maggi li calmano, dimostrando di non volerli usare: i Draghi si placano e volano verso il '
                'Mulinello e il Vesuvio. «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» All’uscita il Team Towers viene '
                'arrestato e la capopalestra di Grosseto è libera. AnimeeTopi della Lega vi consegna l’Abbonamento a Vita sugli Spostamenti.')),
+    E(p=72, k='place', slug='abbonamento', title='Abbonamento a Vita sugli Spostamenti', npc='AnimeeTopi (Superquattro)', req=['risveglio'], reward={'abbonamento-spostamenti': 1},
+      text='AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme: ecco il premio riservato ai migliori.»',
+      outcome='Ricevi l’Abbonamento a Vita sugli Spostamenti: dalla mappa principale puoi teletrasportarti in un luogo già visitato, al costo di un movimento.'),
 ]
 NOTES['Nascondiglio_Team_Towers'] = ['Ogni coppia di luogotenenti: due battaglie (una per giocatore), una volta per la partita. La postazione del codice (111) richiede le quattro coppie.',
-                                     'Premio «Teletrasporto» (Abbonamento a Vita sugli Spostamenti): non esiste nel gioco, resta una battuta.',
+                                     'Premio «Teletrasporto»: dopo il risveglio ognuno ritira l’Abbonamento a Vita sugli Spostamenti al 72 (comando «Teletrasporto» sulla mappa principale).',
                                      'La prigioniera di Grosseto e la riunione con Vik, Ben e AnimeeTopi sono nel testo del risveglio.']
 
 # PERCORSO 10
@@ -626,6 +646,9 @@ R['Percorso_10'] = [
       text=('Squillano i telefoni di entrambi: «Melia, Maggi! La nascita di Triniton ha generato un’eco naturale in tutto il Sud: sono state avvistate '
             'vere e proprie Fusioni selvatiche nei dintorni di Foggia e Napoli! Facciamo una gara amichevole: il primo che ne cattura una avrà una '
             'ricompensa speciale. State attenti: sono molto più forti del normale!»')),
+    E(p=1, k='capture_event', slug='gara-fusioni', title='Gara del Prof · la prima Fusione', npc='Prof. Arkamon', scope='shared', req=['telefonata-prof'], coins=1500,
+      text='Il primo dei due che cattura (o ottiene) una Fusione «(luce)» vince la gara del Prof. Arkamon.',
+      outcome='Il telefono squilla: «Ce l’hai fatta, una Fusione! Ti ho mandato la ricompensa promessa: 1.500 monete!»'),
     *bushes([(6, 'A'), (106, 'B'), (51, 'C'), (27, 'D')]),
     item(35, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(44, 'Ultra Sacchettino', {'ultra-sacchettino': 1}),
     item(89, 'Iperpozione', {'hyper-potion': 1}), item(103, 'Iperpozione', {'hyper-potion': 1}),
@@ -672,11 +695,27 @@ R['Foggia'] = [
     E(p=29, k='gym', tid=287, slug='palestra', title='Palestra di Foggia · Falsh', npc='Falsh (Capopalestra)',
       text='Il capopalestra di Foggia accoglie gli sfidanti con spirito avventuroso e disciplina marziale: tipo Elettro.'),
     *safari(47, 'Foggia', 287, 'ABCD'),
+    E(p=29, k='victory_event', slug='furto-bicicletta', title='Furto della Bicicletta', scope='shared', req_items={'bicycle': 1},
+      loss={'bicycle': 1}, reward={'verbale-bicicletta': 1},
+      text='Esci dalla palestra con la medaglia… e dove avevi parcheggiato la Bicicletta trovi solo la catena tagliata per terra!',
+      outcome='Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.'),
+    E(p=29, k='victory_event', slug='furto-monopattino', title='Furto del Monopattino', scope='shared', req_items={'scooter': 1},
+      loss={'scooter': 1}, reward={'verbale-monopattino': 1},
+      text='Esci dalla palestra con la medaglia… e dove avevi parcheggiato il Monopattino trovi solo la catena tagliata per terra!',
+      outcome='Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.'),
+    E(p=32, k='place', slug='recupero-bicicletta', title='Asciugamano · recupera la Bicicletta', npc='Asciugamano (ricettatore)',
+      cost_items={'verbale-bicicletta': 1}, reward={'bicycle': 1}, coins=300,
+      text='Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.',
+      outcome='Il ladruncolo scappa terrorizzato e abbandona la Bicicletta sul marciapiede. In Questura ti premiano con 300 monete.'),
+    E(p=32, k='place', slug='recupero-monopattino', title='Asciugamano · recupera il Monopattino', npc='Asciugamano (ricettatore)',
+      cost_items={'verbale-monopattino': 1}, reward={'scooter': 1}, coins=300,
+      text='Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.',
+      outcome='Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete.'),
     E(p=34, k='place', slug='questura', title='Questura', repeatable=True,
       text=('L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica '
             'vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»')),
 ]
-NOTES['Foggia'] = ['Furto del mezzo al primo che esce dalla palestra e recupero da Asciugamano: il gioco non ha un evento «all’uscita dalla battaglia». La questura dà l’indizio; il furto e il recupero restano al Master.',
+NOTES['Foggia'] = ['Furto del mezzo: evento automatico dopo la vittoria in palestra, al primo vincitore che possiede la Bicicletta o il Monopattino (se li ha entrambi, li perde entrambi). Il verbale si consegna ad Asciugamano al negozio 32, che restituisce il mezzo con 300 monete della Questura.',
                    'Volantini ai pallini 22 e 26 (schedatura precedente: il documento non li cita a Foggia).']
 
 # PERCORSO 11
@@ -698,7 +737,7 @@ R['Percorso_12'] = [
     E(p=100, k='trainer', tid=291, slug='raffaele', title='Osservatore Raffaele', npc='Osservatore Raffaele',
       text='Raffaele ti sfida.', outcome='«Il primo Arkamon del capopalestra di Napoli ha una mossa Elettro.»'),
 ]
-NOTES['Percorso_12'] = ['Gara del Prof (1.500 monete al primo che cattura una Fusione): il gioco non riconosce la cattura di una Fusione come evento; resta al Master.',
+NOTES['Percorso_12'] = ['Gara del Prof: evento automatico, dopo la telefonata, al primo che cattura una Fusione «(luce)» (anche con la fusione di Axolux): 1.500 monete.',
                         'Ggino (Sinistri 6) al 115: nessuna battuta.']
 
 # NAPOLI
@@ -773,7 +812,7 @@ R['Pescara'] = [
     item(20, 'Iperpozione', {'hyper-potion': 1}), item(33, 'Iperpozione', {'hyper-potion': 1}),
     market(3),
     *bike_shop(8, 'Pescara'),
-    E(p=17, k='npc', slug='arena', title='Arena di Pescara', npc='Annunciatore dell’Arena', scope='shared',
+    E(p=17, k='duel', slug='arena', title='Arena di Pescara', npc='Annunciatore dell’Arena', scope='shared',
       text=('«I migliori sfidanti si sfideranno nell’Arena!» Non c’è un capopalestra: Melia e Maggi si affrontano 1 contro 1. Il vincitore entra nel '
             'Percorso 15 dalla corsia prioritaria, il perdente dall’uscita secondaria… dove lo aspetta Poggio.'),
       outcome='La sfida dell’Arena è conclusa: il Safari della città è aperto.'),
@@ -803,7 +842,7 @@ R['Pescara'] = [
             'strani fenomeni: chi si avvicina ai cespugli sente sussurri e vede miraggi di Arkamon mai esistiti. Le autorità sconsigliano l’accesso a '
             'chi non possiede almeno sei medaglie.')),
 ]
-NOTES['Pescara'] = ['Arena (17): niente capopalestra né battaglia del gioco; la sfida Melia contro Maggi la gestisce il Master. Il Safari si apre dopo aver segnato l’Arena come conclusa.',
+NOTES['Pescara'] = ['Arena (17): sfida 1 contro 1 fra i giocatori, una volta per la partita, con entrambi sul pallino. Conclusa la sfida (comunque finisca) il Safari è aperto. L’ingresso al Percorso 15 (vincitore al 9, perdente al 1) resta al Master.',
                     'Concerto e giornale: il documento dice «casella a scelta del Master». Ho scelto i pallini 26 (concerto) e 44 (giornale): spostali dall’Admin se preferisci.',
                     'Chi resta fuori dallo stadio ascolta gratis: non serve un’interazione.']
 
@@ -864,9 +903,15 @@ R['Roma'] = [
     E(p=44, k='trainer', tid=331, slug='carmen', title='Centurione Carmen', npc='Carmen (centurione)',
       text='«Volevo tornare verso Civitavecchia dall’uscita 33, ma c’è ancora mezzo cantiere aperto per quella benedetta pista ciclabile… almeno qui in città c’è il negozio di Cicciogamer a tenerci su di morale!»'),
     E(p=10, k='place', slug='stadio', title='Stadio di Roma', repeatable=True,
-      text='L’imponente stadio della Capitale risuona dei cori dei tifosi. (Se Maggi indossa la Maglia della Lazio, i tifosi gli battono il cinque: «Daje, uno dei nostri!»)'),
+      text='L’imponente stadio della Capitale risuona dei cori dei tifosi.'),
+    E(p=10, k='place', slug='stadio-maglia', title='Stadio di Roma · i tifosi della Lazio', npc='Tifoso della Lazio', req_items={'maglia-lazio': 1}, reward={'boost-speed': 1},
+      text='Fuori dai cancelli i tifosi notano la Maglia della Lazio: «Daje, uno dei nostri!»',
+      outcome='Ti battono il cinque e ti regalano un Boost velocità.'),
     E(p=48, k='npc', slug='cicciogamer', title='Negozio di Cicciogamer', npc='Cicciogamer', repeatable=True,
       text='«Bella ragazzi, benvenuti! Qui ci si prepara come veri capibranco!» Gadget, cornetti caldi e trofei di caccia, come il «Cornetto del Capobranco».'),
+    E(p=48, k='vendor', slug='cornetto', title='Cicciogamer · Cornetto del Capobranco', npc='Cicciogamer', price=700, items={'cornetto-capobranco': 1},
+      text='Il Cornetto del Capobranco: tutti gli HP e nessuno status, come Pozione Max e Cura totale insieme. Prezzo scontato: 700 monete.',
+      bought='Compri un Cornetto del Capobranco, ancora caldo.'),
     E(p=31, k='place', slug='biblioteca', title='Biblioteca di Roma', repeatable=True,
       text=('«Quattro creature supreme reggono gli equilibri del mondo da prima che esistessero le Leghe. Due appartengono alla Terra e alle Acque: i '
             'Draghi Gemelli, uno custode degli abissi del Mulinello e l’altro signore della brace sotto il Vesuvio. Uniti aiutano chi ha cuore puro, ma '
@@ -889,8 +934,8 @@ R['Roma'] = [
       outcome='Sorpresa per Qualche_D_Uno: il Master attiva il link segreto preparato da Andrea.'),
 ]
 NOTES['Roma'] = ['I tre puzzle si completano quando il Master conferma la risposta (il giocatore preme «Interagisci» dopo aver risposto). Il Puzzle 2 non ha ancora la risposta nel documento.',
-                 'Negozio di Cicciogamer: il «Cornetto del Capobranco» non esiste come oggetto; è un dialogo.',
-                 'Stadio: il regalo a Maggi con la Maglia della Lazio resta al Master (la maglia non è un oggetto del gioco).']
+                 'Negozio di Cicciogamer (48): vende il Cornetto del Capobranco a 700 monete, una volta a testa (prezzo provvisorio).',
+                 'Stadio (10): chi possiede la Maglia della Lazio riceve dai tifosi un Boost velocità, una volta.']
 
 NOTES['Pordenone'] = ['Apertura del gioco: case 1 e 2 e laboratorio 5 già nel gioco. La casa chiusa di Poggio e le mamme fuori dal laboratorio non hanno un pallino indicato; dopo il laboratorio Pordenone non si riapre. Non inserite.']
 NOTES['Lega'] = ['La Lega resta la sequenza di battaglie da Roma: Superquattro dal Database (lato sinistro: Damiano, Ceccio, Anime e Topi, Giorgia Falci; lato destro: Brenda, Paradox, Daniele, Massmediologo). Testa o croce sul lato e scontro finale fra i due giocatori o contro Poggio restano al Master.']

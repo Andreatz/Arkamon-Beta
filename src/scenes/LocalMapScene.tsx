@@ -131,6 +131,10 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const [overview, setOverview] = useState(false)
   const [interactionOpen, setInteractionOpen] = useState(false)
   const closeInteraction = useCallback(() => setInteractionOpen(false), [])
+  // Sfida libera 1 contro 1 (1° dicembre 2026): solo con l'altro giocatore sullo stesso pallino.
+  const [duelOpen, setDuelOpen] = useState(false)
+  const [duelMessage, setDuelMessage] = useState<string | null>(null)
+  const closeDuel = useCallback(() => { setDuelOpen(false); setDuelMessage(null) }, [])
   const samePlace = (world: typeof world1) => world.mappaId === 'mappa-principale' && world.luogo === map.id
   const allowedPlayer = (world: typeof world1, player: typeof player1) => samePlace(world)
     && (!getHiddenLocation(map.id) || canAccessSecretLocation(player, world, map.id))
@@ -141,6 +145,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     setSelected(null)
     setActivitiesOpen(false)
     setInteractionOpen(false)
+    setDuelOpen(false)
   }, [map.id, world1.luogo, world1.mappaId, world2.luogo, world2.mappaId, initialize, actor])
 
   const players: LocalMapPlayer[] = []
@@ -240,6 +245,15 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
         {direction && <span className="local-map-neighbour-arrow" aria-hidden="true">{direction.arrow}</span>}{nodeLabel(id)} · 1 azione</GameButton>
     })}
   </nav>
+  const rival = players.find((p) => p.id !== actor)
+  const rivalPlayer = actor === 1 ? player2 : player1
+  const canDuel = !!current && !!rival && rival.nodeId === current.nodeId && remaining > 0 && !blocked && !battle
+  const startDuel = () => {
+    const result = useGameStore.getState().sfidaGiocatore(actor)
+    if (result.ok) closeDuel()
+    else setDuelMessage(result.message)
+  }
+  const duel = canDuel && <GameButton data-free-duel onClick={() => { setDuelMessage(null); setDuelOpen(true) }}>Sfida {rivalPlayer.nome || `Giocatore ${rivalPlayer.id}`}</GameButton>
   const interact = pointInteractions.length > 0 && <GameButton tone={stage ? 'primary' : undefined} disabled={blocked} onClick={() => setInteractionOpen(true)}>Interagisci sul punto</GameButton>
   // Audit fase 2: sei posti fissi (come la fila della squadra nel Deposito), ritratto grande, KO e status visibili.
   const squad = <div className="ref-local-squad" aria-label={`Squadra di ${player.nome}`} data-squad-slots="6">{player.squadra.map(pokemon=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined} onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
@@ -286,6 +300,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
           {currentKind && <span className="sr-only">Tipo del punto: {LOCAL_NODE_KIND_LABELS[currentKind]}</span>}
         </div>
         {interact}
+        {duel}
         {neighbours}
         <div className="ref-local-card-tools">
           <GameButton aria-pressed={overview} onClick={() => setOverview((value) => !value)}>{overview ? 'Segui la pedina' : 'Mappa intera'}</GameButton>
@@ -297,6 +312,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       {pointInfo}
       {neighbours}
       {interact}
+      {duel}
       <p>{remaining > 0 ? 'Due movimenti, oppure un movimento e un’interazione.' : 'Turno concluso. Passa il controllo all’altro giocatore.'}</p>
       <TurnSummary />
     </footer>}
@@ -304,5 +320,12 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     {currentNode && <ActivityDialog open={interactionOpen} onClose={closeInteraction} kicker="Interazioni del punto" title={`${nodeLabel(currentNode.id)} · ${placeName}`}>
       <ConfiguredInteractionPanel mapId={map.id} nodeId={currentNode.id} inputBlocked={blocked} onShopOpened={closeInteraction} />
     </ActivityDialog>}
+    <ActivityDialog open={duelOpen} onClose={closeDuel} kicker="Sfida fra i giocatori" title={`${player.nome || `Giocatore ${actor}`} contro ${rivalPlayer.nome || `Giocatore ${rivalPlayer.id}`}`}>
+      <div className="local-map-duel" role="group" aria-label="Sfida 1 contro 1">
+        <p>Le due squadre si affrontano qui, una mossa per lato: chi è sfidato sceglie le proprie mosse quando gli passi il controllo. Nessuna moneta, nessuna EXP: a fine battaglia entrambe le squadre tornano come prima. La sfida usa l’interazione del turno.</p>
+        {duelMessage && <p role="alert">{duelMessage}</p>}
+        <GameButton tone="primary" disabled={!canDuel} onClick={startDuel}>Inizia la sfida</GameButton>
+      </div>
+    </ActivityDialog>
   </section>
 }

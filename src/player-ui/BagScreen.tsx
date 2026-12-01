@@ -33,7 +33,7 @@ export function BagScreen({ playerId, onPlayerChange, showPlayerPicker = true }:
   const player = state[viewPlayerId === 1 ? 'giocatore1' : 'giocatore2']
   const squad = currentRoster(player.squadra, state.battaglia)
   const owned = SHOP_ITEMS.filter((item) => (player.inventario[item.id] ?? 0) > 0)
-  const filtered = owned.filter((item) => category === 'all' || (category === 'heal' ? item.effect.kind === 'heal' || item.effect.kind === 'revive' : category === 'tools' ? ['boost', 'scent', 'vehicle'].includes(item.effect.kind) : item.effect.kind === category))
+  const filtered = owned.filter((item) => category === 'all' || (category === 'heal' ? item.effect.kind === 'heal' || item.effect.kind === 'revive' : category === 'tools' ? ['boost', 'scent', 'vehicle', 'retry', 'teleport', 'quest'].includes(item.effect.kind) : item.effect.kind === category))
   const selected = filtered.find((item) => item.id === selectedId) ?? filtered[0]
   const [targetId, setTargetId] = usePlayerUiMemory<string>(viewPlayerId, 'bag.target', () => usePlayerUiSession.getState().selection[viewPlayerId]?.instanceId ?? player.squadra[0]?.istanzaId ?? '')
   usePublishPlayerUiSelection(viewPlayerId, { instanceId: targetId, itemId: selected?.id })

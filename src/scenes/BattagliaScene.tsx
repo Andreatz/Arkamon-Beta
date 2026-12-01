@@ -151,6 +151,9 @@ export function BattagliaScene() {
   const battaglia = useGameStore((s) => s.battaglia)
   const challengeContext = useGameStore((s) => s.challengeContext)
   const isChallenge = !!challengeContext
+  const isDuel = useGameStore((s) => !!s.battaglia?.duello)
+  const giocatore1Nome = useGameStore((s) => s.giocatore1.nome)
+  const giocatore2Nome = useGameStore((s) => s.giocatore2.nome)
   const randomState = useRef(battaglia?.seeded)
   const challengeActions = useRef(battaglia?.challengeActionCount ?? 0)
   const battleRng = useCallback(() => {
@@ -349,7 +352,8 @@ export function BattagliaScene() {
   const paused = useRegiaStore(state => state.paused)
   // In un incontro selvatico non c'è alcun rivale: il turno è dell'Arkamon selvatico.
   const wildDisplayName = battaglia?.tipo === 'Selvatico' && pkmnB ? `${getPokemon(pkmnB.specieId)?.nome ?? 'Arkamon'} selvatico` : null
-  const rivalDisplayName = battaglia?.leagueOpponent?.nome ?? getAllenatore(battaglia?.allenatoreId ?? 0)?.nome ?? wildDisplayName ?? 'Rivale'
+  const duelOpponentName = battaglia?.duello ? (battaglia.duello.avversario === 1 ? giocatore1Nome : giocatore2Nome) : undefined
+  const rivalDisplayName = duelOpponentName ?? battaglia?.leagueOpponent?.nome ?? getAllenatore(battaglia?.allenatoreId ?? 0)?.nome ?? wildDisplayName ?? 'Rivale'
   const controlStatus = paused ? 'Pausa di regia' : terminata ? 'Battaglia finita'
     : pendingCaptureSave ? 'Cattura in attesa di salvataggio'
     : audienceChoice ? audienceChoice.request.channel === 'boss' ? `Sceglie l’ospite (${audienceChoice.request.trainer.name})` : 'Vota il pubblico'
@@ -470,7 +474,7 @@ export function BattagliaScene() {
     const durable = battaglia?.cronaca
     if (!isChallenge && battaglia?.checkpoint?.phase === 'ended' && battaglia.checkpoint.outcome === esito
       && durable?.events.some(event => event.kind === 'outcome'))
-      useBattleArchiveStore.getState().archiveBattle({ chronicle: durable, outcome: esito, playerId: giocatoreAttivo, location: luogoRitornoRef.current, battleType: battaglia.tipo, title: `${giocatore.nome} · ${battaglia.leagueOpponent?.nome ?? (battaglia.allenatoreId ? getAllenatore(battaglia.allenatoreId)?.nome ?? 'Allenatore' : 'Incontro selvatico')}` })
+      useBattleArchiveStore.getState().archiveBattle({ chronicle: durable, outcome: esito, playerId: giocatoreAttivo, location: luogoRitornoRef.current, battleType: battaglia.tipo, title: `${giocatore.nome} · ${duelOpponentName ?? battaglia.leagueOpponent?.nome ?? (battaglia.allenatoreId ? getAllenatore(battaglia.allenatoreId)?.nome ?? 'Allenatore' : 'Incontro selvatico')}` })
   }, [terminata, esito, appendChronicle, chronicleRef, giocatoreAttivo, giocatore.nome, battaglia?.tipo, battaglia?.allenatoreId, battaglia?.cronaca, battaglia?.checkpoint, isChallenge])
 
   useEffect(() => {
@@ -959,7 +963,7 @@ export function BattagliaScene() {
     useBattleArchiveStore.getState().archiveBattle({
       chronicle: chronicleRef.current, outcome: esito, playerId: giocatoreAttivo,
       location: luogoRitorno, battleType: battaglia?.tipo ?? 'Selvatico',
-      title: `${giocatore.nome} · ${battaglia?.leagueOpponent?.nome ?? (battaglia?.allenatoreId ? getAllenatore(battaglia.allenatoreId)?.nome ?? 'Allenatore' : 'Incontro selvatico')}`,
+      title: `${giocatore.nome} · ${duelOpponentName ?? battaglia?.leagueOpponent?.nome ?? (battaglia?.allenatoreId ? getAllenatore(battaglia.allenatoreId)?.nome ?? 'Allenatore' : 'Incontro selvatico')}`,
     })
   }
 
@@ -1095,6 +1099,8 @@ export function BattagliaScene() {
     sconfittoPrima: PokemonIstanza,
     sconfittoDopo: PokemonIstanza
   ): PokemonIstanza => {
+    // Sfida fra i giocatori: nessuno guadagna EXP.
+    if (isDuel) return attivo
     const xpRes = applicaXPDopoKO(attivo, sconfittoPrima, sconfittoDopo, teamProgressionLimit(squadraA, attivo.istanzaId))
     appendChronicle(xpEvent(attivo, xpRes, 'A', `${beginAction()}:xp`))
     if (xpRes.xpAssegnata) presentaPremioXP(attivo, xpRes)
@@ -1209,7 +1215,7 @@ export function BattagliaScene() {
     const ris = risultatoBase && useGameStore.getState().battaglia?.boost?.danno ? applyDamageBoost(risultatoBase) : risultatoBase
     if (!ris) return
 
-    const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge)
+    const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge, !isDuel)
     let nuovoB = settlement.defenderAfterImpact
     let nuovaSquadraB = updateInSquadra(squadraB, nuovoB)
     eseguiSequenzaOffensiva(
@@ -1346,7 +1352,7 @@ export function BattagliaScene() {
     })
   }
 
-  /** Cattura con un Sacchettino della borsa: il sacchetto si consuma sempre, insieme all'esito salvato. */
+  /** Cattura con un Sacchettino della borsa: il sacchetto si consuma sempre (salvo un Retino alla cattura fallita), insieme all'esito salvato. */
   const eseguiCattura = (itemId: CaptureItemId) => {
     if (!haSpazioPokemon(giocatore, pkmnB)) {
       mostraMessaggi(['Nessun posto disponibile per questo Arkamon: libera uno slot nel deposito o una posizione compatibile in squadra.'])
@@ -1359,7 +1365,9 @@ export function BattagliaScene() {
       const ris = tentaCatturaSacchettino(pkmnB, tier, battleRng)
       // Riuscita: il Sacchettino si consuma insieme alla cattura (un salvataggio rifiutato non toglie nulla).
       // Fallita: si consuma subito, prima della scena; se il browser rifiuta, il lancio non avviene.
-      if (!ris.riuscita && !useGameStore.getState().spendiOggetto(giocatoreAttivo, itemId)) {
+      // Retino (1° dicembre 2026): alla cattura fallita si consuma il Retino e il Sacchettino resta nella borsa.
+      const retino = !ris.riuscita && (useGameStore.getState()[giocatoreAttivo === 1 ? 'giocatore1' : 'giocatore2'].inventario.retino ?? 0) > 0
+      if (!ris.riuscita && !useGameStore.getState().spendiOggetto(giocatoreAttivo, retino ? 'retino' : itemId)) {
         mostraMessaggi([`${item.name} non usato: il browser non può salvare la partita.`])
         return
       }
@@ -1370,7 +1378,7 @@ export function BattagliaScene() {
       mostraMessaggi([...statusMessages, `Lanci un ${item.name}...`])
       const plan = ris.roll === null ? planMasterCapture() : planD20Capture({ roll: ris.roll, soglia: ris.soglia!, riuscita: ris.riuscita })
       presentaCattura(plan, itemId, () => {
-        mostraMessaggi([`${pkmnB.nome} è scappato dal ${item.name}!`])
+        mostraMessaggi([`${pkmnB.nome} è scappato dal ${item.name}!`, ...(retino ? [`Il Retino si strappa, ma il ${item.name} resta nella borsa.`] : [])])
         passaTurnoAaB(pkmnB, 0)
       }, () => mostraMessaggi([`${pkmnB.nome} è stato catturato!`]))
     }, undefined, false)
@@ -1574,7 +1582,7 @@ export function BattagliaScene() {
       passaTurnoBaA()
       return
     }
-    const settlement = resolveBattleAttack(ris, 'B', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnA.istanzaId), isChallenge ? teamProgressionLimit(squadraB, bEffettivo.istanzaId) : 100, isChallenge)
+    const settlement = resolveBattleAttack(ris, 'B', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnA.istanzaId), isChallenge ? teamProgressionLimit(squadraB, bEffettivo.istanzaId) : 100, isChallenge, !isDuel)
     const nuovoA = settlement.defenderAfterImpact
     const nuovaSquadraA = updateInSquadra(squadraA, nuovoA)
     eseguiSequenzaOffensiva(
@@ -2055,8 +2063,9 @@ export function BattagliaScene() {
             className="arka-button h-full w-full text-base px-6 py-3 shadow-lg"
           >
             <span className="arka-layout-content">
-              ▶ Passa il controllo al{' '}
-              {attesaPassaggio.direzione === 'A→B' ? 'Rivale' : 'Giocatore'}
+              {duelOpponentName
+                ? `▶ Passa il controllo a ${attesaPassaggio.direzione === 'A→B' ? duelOpponentName : giocatore.nome}`
+                : <>▶ Passa il controllo al{' '}{attesaPassaggio.direzione === 'A→B' ? 'Rivale' : 'Giocatore'}</>}
             </span>
           </motion.button>
         </BattleLayoutItem>

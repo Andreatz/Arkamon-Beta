@@ -221,6 +221,9 @@ function restoreBattle(value: unknown, warn: Warn): StatoBattaglia | null {
       ? { istanzaId: value.evoluzioneInAttesa.istanzaId, nuovaSpecieId: value.evoluzioneInAttesa.nuovaSpecieId } : null,
     ...(finite(value.allenatoreId) ? { allenatoreId: value.allenatoreId } : {}),
     ...(value.ricompenseApplicate === true ? { ricompenseApplicate: true } : {}),
+    // Sfida fra i giocatori (1° dicembre 2026).
+    ...(isSaveRecord(value.duello) && (value.duello.sfidante === 1 || value.duello.sfidante === 2) && value.duello.avversario === (value.duello.sfidante === 1 ? 2 : 1)
+      ? { duello: { sfidante: value.duello.sfidante, avversario: value.duello.avversario as 1 | 2 } } : {}),
     ...(isSaveRecord(value.boost) && (value.boost.velocita === true || value.boost.danno === true)
       ? { boost: { ...(value.boost.velocita === true ? { velocita: true } : {}), ...(value.boost.danno === true ? { danno: true } : {}) } } : {}),
     ...(Array.isArray(value.squadraA) ? { squadraA: roster(value.squadraA) } : {}),

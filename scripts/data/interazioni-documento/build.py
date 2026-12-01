@@ -16,9 +16,11 @@ from maps import all_maps
 import openpyxl
 
 MAPS = all_maps()
+# Fusioni «(luce)» per la gara del Prof (Axolux 130 è la specie di partenza, non una Fusione).
 DB = ROOT / 'data-source/Database.xlsx'
 wb = openpyxl.load_workbook(DB, data_only=True)
 species = {int(r[0]): r[1] for r in wb['Pokemon_Base'].iter_rows(min_row=2, values_only=True) if r[0]}
+FUSIONS = sorted(i for i, name in species.items() if '(luce)' in str(name))
 trainers = {}
 for r in wb['Allenatori_NPC'].iter_rows(min_row=2, values_only=True):
     if r[0] is None: continue
@@ -73,8 +75,11 @@ for m, entries in R.items():
             text, outcome = e['locked'], join(text, outcome)
         d['dialogue'] = text
         if outcome: d['outcome'] = outcome
+        if e.get('with_other'): d['requirements']['withOtherPlayer'] = True
+        if e.get('req_items'): d['requirements']['items'] = dict(e['req_items'])
         if k in ('trainer', 'gym'):
             d['action'] = {'kind': 'trainer', 'trainerId': e['tid']}
+            if e.get('coins'): d['action']['coins'] = dict(e['coins'])
         elif k == 'item':
             d['scope'] = 'shared'; d['reward']['items'] = dict(e['items'])
             d['dialogue'] = 'Qualcosa luccica a terra: lo prende chi arriva per primo.'
@@ -91,7 +96,7 @@ for m, entries in R.items():
             d['cost']['coins'] = 200
         elif k in ('vendor', 'scam'):
             d['cost']['coins'] = e['price']
-            if e.get('items'): d['reward']['items'] = dict(e['items']); d['outcome'] = 'Compri un Profumo speciale.'
+            if e.get('items'): d['reward']['items'] = dict(e['items']); d['outcome'] = e.get('bought', 'Compri un Profumo speciale.')
         elif k == 'event':
             d['trigger'] = 'arrival'
             if e.get('both'): d['arrivalNeedsBothPlayers'] = True
@@ -111,10 +116,22 @@ for m, entries in R.items():
             to_map, to_p = e['to']
             d['action'] = {'kind': 'travel', 'mapId': to_map, 'nodeId': node(to_map, to_p)}; d['cost']['coins'] = e['price']
         elif k in ('npc', 'place', 'riddle'):
-            pass
+            if e.get('cost_items'): d['cost']['items'] = dict(e['cost_items'])
+            if e.get('coins'): d['reward']['coins'] = e['coins']
+        # 1° dicembre 2026: meccanismi mancanti del documento.
+        elif k == 'duel':
+            r = e.get('rewards', {})
+            d['action'] = {'kind': 'duel', 'rewards': {role: {'coins': 0, 'items': dict(r.get(role, {}))} for role in ('winner', 'loser', 'challenger', 'opponent')}}
+        elif k == 'recap':
+            d['action'] = {'kind': 'recap'}; d['repeatable'] = True
+        elif k == 'capture_event':
+            d['trigger'] = 'capture'; d['captureSpecies'] = FUSIONS; d['reward']['coins'] = e['coins']
+        elif k == 'victory_event':
+            d['trigger'] = 'victory'
+            d['action'] = {'kind': 'penalty', 'loss': {'coins': 0, 'coinsPercent': 0, 'items': dict(e['loss'])}}
         else:
             raise SystemExit('kind? ' + k)
-        if e.get('reward') and k == 'place': d['reward']['items'] = dict(e['reward'])
+        if e.get('reward') and k in ('place', 'victory_event'): d['reward']['items'] = dict(e['reward'])
         # Battute ripetibili: solo dialoghi senza premi, costi o tappe successive.
         if k in ('npc', 'place') and e.get('repeatable') and _id not in required and not e.get('reward') and d['scope'] == 'player':
             d['repeatable'] = True
@@ -129,10 +146,19 @@ for d in out:
 check = '--check' in sys.argv
 text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
+# Revisione 3 (1° dicembre 2026): le voci cambiate rispetto alla revisione 2 si aggiornano nei cataloghi salvati
+# soltanto se la regia non le ha modificate (confronto con la copia della revisione 2).
+previous = {d['id']: d for d in json.loads((HERE / 'revision-2.json').read_text())}
+missing = sorted(set(previous) - {d['id'] for d in out})
+if missing: raise SystemExit('voci della revisione 2 scomparse: ' + ', '.join(missing))
+updates = [{'before': previous[d['id']], 'after': d} for d in out if d['id'] in previous and previous[d['id']] != d]
+updates_text = json.dumps(updates, ensure_ascii=False, indent=1) + '\n'
+updates_target = ROOT / 'src/interactions/documentUpdates.json'
 if check:
-    if not target.exists() or target.read_text() != text:
-        raise SystemExit('documentInteractions.json non aggiornato: rilancia lo script.')
+    if not target.exists() or target.read_text() != text or not updates_target.exists() or updates_target.read_text() != updates_text:
+        raise SystemExit('documentInteractions.json o documentUpdates.json non aggiornati: rilancia lo script.')
 else:
-    target.write_text(text)
+    target.write_text(text); updates_target.write_text(updates_text)
+print('aggiornate rispetto alla revisione 2:', [u['after']['id'] for u in updates])
 counts = collections.Counter(d['action']['kind'] for d in out)
 print(len(out), dict(counts))

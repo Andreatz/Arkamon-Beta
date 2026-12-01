@@ -14,6 +14,7 @@ const PRIORITY: LocalNodeKind[] = ['gym', 'shop', 'heal', 'trainer', 'grass', 'e
 export function nodeKindOf(action: InteractionAction, isGymLeader: (trainerId: number) => boolean): LocalNodeKind {
   switch (action.kind) {
     case 'trainer': return isGymLeader(action.trainerId) ? 'gym' : 'trainer'
+    case 'duel': return 'trainer'
     case 'bush': return 'grass'
     case 'encounter': return 'encounter'
     case 'heal': return 'heal'

@@ -7,6 +7,8 @@ export interface InteractionRequirements {
   minCoins: number
   items: Partial<Record<OggettoId, number>>
   completedInteractions: string[]
+  /** 1° dicembre 2026: anche l'altro giocatore deve trovarsi sullo stesso pallino (Mercato Nero, sfide 1 contro 1). */
+  withOtherPlayer?: boolean
 }
 export interface InteractionResources {
   coins: number
@@ -23,7 +25,11 @@ export type InteractionAction =
   | { kind: 'dialogue' }
   | { kind: 'heal' }
   | { kind: 'shop' }
-  | { kind: 'trainer'; trainerId: number }
+  /**
+   * `coins` (1° dicembre 2026): monete in più o in meno rispetto alla vincita o alla sconfitta normale
+   * (Mauro e Sofia non pagano, Matteo il politico toglie 80 monete, Salvatore ruba il doppio).
+   */
+  | { kind: 'trainer'; trainerId: number; coins?: TrainerCoinAdjustment }
   | { kind: 'bush'; bush: string }
   | { kind: 'encounter'; speciesId: number; level: number }
   // 29 novembre 2026: azioni per i contenuti del documento «Interazioni».
@@ -35,12 +41,37 @@ export type InteractionAction =
   | { kind: 'penalty'; loss: InteractionLoss }
   /** Prova col dado: riuscita con un tiro ≥ `target`; la ricompensa va alla riuscita, la perdita e il fermo al fallimento. */
   | { kind: 'check'; die: 6 | 20; target: number; successText: string; failureText: string; failure: InteractionLoss; failureHoldTurns: number }
+  // 1° dicembre 2026
+  /** Sfida 1 contro 1 fra i due giocatori, sullo stesso pallino. Chi interagisce è lo sfidante. */
+  | { kind: 'duel'; rewards: DuelRewards }
+  /** Riepilogo della gara fra i due giocatori (Mhanz a Palermo): medaglie, catture, allenatori, volantini. */
+  | { kind: 'recap' }
 /**
  * Quando parte l'interazione: con il comando «Interagisci» (consuma l'azione) oppure da sola,
  * appena il giocatore arriva sul pallino (non consuma azioni, salvo il fermo che chiude il turno).
  */
-export type InteractionTrigger = 'interact' | 'arrival'
-/** Attività possibili all'arrivo: niente battaglie, negozi o viaggi a sorpresa. */
+export type InteractionTrigger = 'interact' | 'arrival' | 'victory' | 'capture'
+/**
+ * Monete aggiunte (o tolte, se negative) alla vincita o alla sconfitta normale contro un allenatore.
+ * Le monete del giocatore non scendono mai sotto zero.
+ */
+export interface TrainerCoinAdjustment { win: number; loss: number }
+/** Premi di una sfida fra i giocatori: per esito (vincitore e sconfitto) e per ruolo (chi sfida e chi è sfidato). */
+export interface DuelRewards {
+  winner: InteractionResources
+  loser: InteractionResources
+  challenger: InteractionResources
+  opponent: InteractionResources
+}
+export function emptyDuelRewards(): DuelRewards {
+  return { winner: { coins: 0, items: {} }, loser: { coins: 0, items: {} }, challenger: { coins: 0, items: {} }, opponent: { coins: 0, items: {} } }
+}
+/**
+ * Eventi automatici. «arrival»: all'arrivo sul pallino. «victory» (1° dicembre 2026): dopo una battaglia vinta,
+ * avviata da un'interazione dello stesso pallino (il furto del mezzo a Foggia). «capture»: alla cattura di una
+ * delle specie di `captureSpecies`, ovunque (la gara delle Fusioni del Prof).
+ * Attività possibili in automatico: niente battaglie, negozi o viaggi a sorpresa.
+ */
 export const ARRIVAL_ACTION_KINDS: readonly InteractionAction['kind'][] = ['dialogue', 'heal', 'hold', 'penalty', 'check']
 export function emptyLoss(): InteractionLoss { return { coins: 0, coinsPercent: 0, items: {} } }
 export interface InteractionDefinition {
@@ -65,6 +96,8 @@ export interface InteractionDefinition {
   trigger?: InteractionTrigger
   /** Solo per gli eventi all'arrivo: partono quando anche l'altro giocatore è già in questo luogo. */
   arrivalNeedsBothPlayers?: boolean
+  /** Solo per gli eventi «capture»: specie che li fanno partire. */
+  captureSpecies?: number[]
 }
 /** Mappa principale come destinazione di un blocco stradale (le strade fra luoghi). */
 export const MAIN_MAP_BLOCK_ID = 'mappa-principale'
@@ -113,6 +146,12 @@ export interface PendingInteractionBattle {
   nodeId: string
   scope: InteractionScope
   reward: InteractionResources
+  /** Monete in più o in meno a fine battaglia (allenatori del documento). */
+  coins?: TrainerCoinAdjustment
+  /** Sfida fra i giocatori: premi e giocatore sfidato. */
+  duel?: { rewards: DuelRewards; opponentId: 1 | 2 }
+  /** Interazione ripetibile (sfida libera): il completamento non si registra. */
+  repeatable?: boolean
 }
 export interface InteractionProgress {
   completed1: string[]
@@ -129,7 +168,11 @@ export function emptyInteractionProgress(): InteractionProgress {
   return { completed1: [], completed2: [], completedShared: [], log1: [], log2: [], pendingBattle: null }
 }
 export function interactionTrigger(definition: Pick<InteractionDefinition, 'trigger'>): InteractionTrigger {
-  return definition.trigger === 'arrival' ? 'arrival' : 'interact'
+  return definition.trigger === 'arrival' || definition.trigger === 'victory' || definition.trigger === 'capture' ? definition.trigger : 'interact'
+}
+/** Gli eventi che partono da soli (all'arrivo, dopo una vittoria, a una cattura). */
+export function isAutomaticTrigger(trigger: InteractionTrigger): boolean {
+  return trigger !== 'interact'
 }
 export function newInteractionDefinition(mapId: string, nodeId: string, id: string): InteractionDefinition {
   return {
@@ -140,4 +183,21 @@ export function newInteractionDefinition(mapId: string, nodeId: string, id: stri
 }
 export function newRoadBlockDefinition(mapId: string, id: string): RoadBlockDefinition {
   return { id, mapId, title: '', message: '', enabled: true, roads: [], nodes: [], unlock: { league: false, gymIds: [], completedInteractions: [] } }
+}
+
+/** Sfida libera fra i giocatori (1° dicembre 2026): id riservato, mai salvato nel catalogo. */
+export const FREE_DUEL_ID = 'duello-libero'
+/**
+ * Definizione sintetica della sfida libera: su qualunque pallino dove si trovano entrambi i giocatori,
+ * ripetibile, senza premi. Consuma il turno come ogni interazione.
+ */
+export function freeDuelDefinition(mapId: string, nodeId: string): InteractionDefinition {
+  return {
+    id: FREE_DUEL_ID, mapId, nodeId, title: 'Sfida 1 contro 1',
+    dialogue: '',
+    scope: 'player', enabled: true, repeatable: true,
+    requirements: { gymIds: [], minLevel: 0, minCoins: 0, items: {}, completedInteractions: [], withOtherPlayer: true },
+    cost: { coins: 0, items: {} }, reward: { coins: 0, items: {} },
+    action: { kind: 'duel', rewards: emptyDuelRewards() },
+  }
 }

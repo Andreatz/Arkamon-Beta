@@ -35,6 +35,8 @@ export function resolveItemEffect(pokemon: PokemonIstanza, itemId: unknown, rng?
   if (effect.kind === 'scent') return { ok: false, message: 'Il Profumo speciale si usa su un cespuglio già esplorato.' }
   if (effect.kind === 'vehicle') return { ok: false, message: `${item.name}: oggetto chiave, è sempre attivo quando lo possiedi.` }
   if (effect.kind === 'quest') return { ok: false, message: `${item.name}: si consegna con le interazioni dei pallini, non si usa sugli Arkamon.` }
+  if (effect.kind === 'retry') return { ok: false, message: 'Il Retino si consuma da solo quando una cattura fallisce: il Sacchettino resta nella borsa.' }
+  if (effect.kind === 'teleport') return { ok: false, message: `${item.name}: si usa dalla mappa principale, con il comando «Teletrasporto».` }
   const hpMax = calcolaHPMax(pokemon)
   if (pokemon.hp > hpMax) return { ok: false, message: 'Gli HP di questo Arkamon superano il massimo.' }
   if (effect.kind === 'revive') {
@@ -44,7 +46,10 @@ export function resolveItemEffect(pokemon: PokemonIstanza, itemId: unknown, rng?
   }
   if (pokemon.hp === 0) return { ok: false, message: 'Questo Arkamon è KO: serve un Rianimatore.' }
   if (effect.kind === 'heal') {
-    if (pokemon.hp >= hpMax) return { ok: false, message: `${pokemon.nome} ha già tutti gli HP.` }
+    // Cornetto del Capobranco (1° dicembre 2026): cura anche lo status.
+    const cure = effect.cureStatus && pokemon.stato
+    if (pokemon.hp >= hpMax && !cure) return { ok: false, message: `${pokemon.nome} ha già tutti gli HP.` }
+    if (cure) { const { stato: _status, ...clean } = pokemon; pokemon = clean }
     const hp = Math.min(hpMax, pokemon.hp + healAmount(effect, hpMax, rng))
     const range = !rng ? healRangeLabel(effect) : null
     return { ok: true, message: range ? `${pokemon.nome} recupera da ${range} HP (tiro al momento dell’uso).` : `${pokemon.nome} recupera ${hp - pokemon.hp} HP.`,

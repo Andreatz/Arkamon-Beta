@@ -1,21 +1,25 @@
 # Contenuti del documento INTERAZIONI (1° dicembre 2026)
 
-Il documento INTERAZIONI.pdf dell'utente, con il Database del 1° dicembre, è ora contenuto del gioco: 429 interazioni su 33 mappe, più 2 strade bloccate e la postazione del codice dell'Etna aggiornata.
+Il documento INTERAZIONI.pdf dell'utente, con il Database del 1° dicembre, è ora contenuto del gioco: 441 interazioni su 33 mappe (revisione 3, con i meccanismi descritti sotto), più 2 strade bloccate e la postazione del codice dell'Etna aggiornata.
 
 | Tipo | Quante |
 | --- | ---: |
 | Battaglie (allenatori, capipalestra, luogotenenti, capi del Team Towers) | 129 |
-| Dialoghi, luoghi, oggetti a terra, edicole, venditori, eventi | 189 |
+| Dialoghi, luoghi, oggetti a terra, edicole, venditori, eventi | 196 |
 | Cespugli e Safari | 82 |
 | Fermi (volantini, carcere, concerto) | 16 |
 | Arkamarket | 12 |
+| Sfide fra i giocatori (Fontana di Civitavecchia, Arena di Pescara) | 2 |
+| Furti dopo la vittoria (Foggia) | 2 |
 | Viaggio (traghetto di Civitavecchia) | 1 |
+| Riepilogo della gara (Mhanz) | 1 |
 
 ## Da dove vengono
 
 - **Schedatura**: `scripts/data/interazioni-documento/spec.py`, mappa per mappa, con i numeri dei pallini delle foto «Interazioni». Dove il documento dà lettere (Venezia, Piacenza, Milano, Torino) i numeri vengono dalla schedatura precedente (`claude/arkamon-interazioni-per-mappa.md` del progetto).
 - **Generazione**: `python3 scripts/data/interazioni-documento/build.py` scrive `src/interactions/documentInteractions.json` (`--check` verifica). Non modificare il JSON a mano.
 - **Caricamento**: `src/interactions/documentCatalog.ts` è un pezzo separato (circa 215 KB), caricato dopo il catalogo salvato. Il budget di avvio resta rispettato (entry 492 KB su 500).
+- **Revisione 3 dei contenuti** (meccanismi, sotto): `build.py` confronta il risultato con `revision-2.json` (copia della revisione 2) e scrive in `src/interactions/documentUpdates.json` le 11 voci cambiate. Un catalogo salvato le riceve solo se la voce è identica alla revisione 2; le voci nuove si aggiungono come sempre.
 - **Revisione 2 dei contenuti**: lo store ricorda `builtInRevision`. Un catalogo alla revisione 1 riceve una volta le voci con id mancante; dopo, le eliminazioni della regia restano. La postazione del codice (pallino 111) riceve le quattro coppie di luogotenenti solo se la regia non l'ha modificata. Backup e pacchetti della campagna scrivono ancora la revisione 1: ripristinandoli, le voci del documento eliminate dalla regia tornano.
 
 ## Regole di costruzione
@@ -24,7 +28,7 @@ Il documento INTERAZIONI.pdf dell'utente, con il Database del 1° dicembre, è o
 - **Oggetti a terra**: una volta per la partita, a chi arriva per primo.
 - **Edicole**: 200 monete; l'articolo è nell'esito. Il cestino di Venezia dà gratis il giornale di ieri.
 - **Safari**: cespugli della città nel Database, solo con la medaglia della città (Pescara: dopo l'Arena).
-- **Venditori** di Retino o Profumo: vendono il Profumo speciale a 300 monete (prezzo provvisorio: il documento dice «a scelta del Master»). Il Retino non esiste come oggetto.
+- **Venditori** di Retino (Percorsi 1, 9 e 13) e di Profumo (gli altri): 300 monete, prezzo provvisorio («a scelta del Master»).
 - **Missione dei volantini**: due oggetti nuovi, *Volantino* e *Ricevuta del volantino*. Eleonora (Piacenza 30) dà 5 volantini; ogni cittadino interessato ne prende uno dopo 2 turni di fermo e lascia una ricevuta; con 5 ricevute un negozio di bici e monopattini regala Bicicletta o Monopattino.
 - **Storia dell'Etna**: Ettore e Marco Cugia a Reggio (una battaglia ciascuno, una volta per la partita) → Beniamino confessa (riapre l'uscita 22 di Reggio e il passaggio Percorso 9 → Nascondiglio) → luogotenenti (N, I, P, O) → postazione 111 → Luca e Matteo (72) → *Il risveglio dei Draghi*. Dopo il risveglio si aprono i cespugli del Percorso 8 e i guardiani di Gildbird (Piacenza 43), Redkorg (Civitavecchia 21) e Bluewing (Reggio 26).
 - **Torino**: casa di Asso → Eddy e Paz al Mercato Nero (38) → arrivo di Asso → palestra.
@@ -51,12 +55,24 @@ Nomi di allenatori, capipalestra e Superquattro, e alcune squadre aggiornate. L'
 - tratta come Superquattro gli allenatori della Lega che non sono il rivale; la Lega li accoppia per id (332–333, 334–335, …);
 - il foglio non ha più la colonna Tasso_Cattura: restano i tassi già in gioco.
 
+## Meccanismi (revisione 3, 1° dicembre 2026)
+
+- **Sfida 1 contro 1 fra i giocatori**. Azione `duel`: battaglia PvP fra le squadre dei due giocatori, chi interagisce è lo sfidante e l'altro sceglie le mosse quando gli si passa il controllo. Serve che entrambi siano sullo stesso pallino. Niente EXP, niente monete del motore; la squadra dell'avversario è una copia e non cambia. I premi possono andare per esito (vincitore, sconfitto) e per ruolo (sfidante, sfidato); una sfida non ripetibile si completa comunque finisca. Su ogni pallino dove ci sono entrambi compare anche **«Sfida …»**: la sfida libera (id riservato `duello-libero`, ripetibile, senza premi), che usa l'interazione del turno.
+- **Fontana di Civitavecchia (13, pallino scelto da me)**: sfida una volta per la partita; lo sfidante prende la Bicicletta, l'altro il Monopattino (ognuno il mezzo della propria fazione).
+- **Arena di Pescara (17)**: la sfida fra i giocatori; conclusa, apre il Safari. L'ingresso al Percorso 15 (vincitore al 9, perdente al 1) resta al Master.
+- **Monete degli allenatori** (`coins` dell'azione allenatore, sommate alla vincita o alla sconfitta normale, mai sotto zero): Mauro e Sofia −200 alla vittoria (non pagano), Matteo il politico −80, Salvatore −200 in più alla sconfitta.
+- **Eventi automatici nuovi**: «dopo una vittoria» sul pallino della battaglia e «alla cattura» di certe specie (`captureSpecies`; vale anche una Fusione ottenuta con Axolux). Come gli arrivi, solo dialoghi, cure, fermi, furti e prove.
+- **Furto a Foggia**: dopo la vittoria in palestra (29), al primo vincitore che possiede il mezzo, la Bicicletta o il Monopattino spariscono e arriva il verbale. Asciugamano al negozio 32 prende il verbale, restituisce il mezzo e la Questura paga 300 monete. Chi ha entrambi i mezzi li perde entrambi.
+- **Gara del Prof** (Percorso 10, dopo la telefonata): 1.500 monete al primo che cattura una Fusione «(luce)».
+- **Retino**: alla cattura fallita si strappa il Retino e il Sacchettino resta nella borsa.
+- **Teletrasporto**: dopo il risveglio dei Draghi ognuno ritira l'Abbonamento a Vita sugli Spostamenti (Nascondiglio 72). Sulla mappa principale il comando «Teletrasporto · 1 movimento» porta in una città o in un percorso di cui si è aperta la mappa (non Pordenone né i luoghi nascosti).
+- **Mhanz (Palermo 25)**: oltre alla battaglia, il Gran Recap ripetibile con medaglie, allenatori, Arkamon, volantini e monete dei due giocatori.
+- **Eddy e Paz (Torino 38)**: si sfidano solo con entrambi i giocatori sul pallino (requisito `withOtherPlayer`).
+- **Oggetti nuovi**: Retino, Abbonamento, Verbale della Bicicletta e del Monopattino, Cornetto del Capobranco (Cicciogamer, Roma 48, 700 monete: Pozione Max e Cura totale insieme), Maglia della Lazio e Libro di Chrollo (Moda e Meme, Milano 30, 500 monete). Con la Maglia i tifosi dello Stadio di Roma (10) regalano un Boost velocità. Prezzi provvisori.
+
 ## Non inseriti o adattati
 
 Le note complete, mappa per mappa, sono in `NOTES` di `spec.py`. Le principali:
-- Comizio della Fontana di Civitavecchia e sfida Melia–Maggi (nessun pallino indicato, nessuna battaglia fra i giocatori nel gioco). Trono e Veronica restano fuori.
-- Effetti sul denaro dopo una battaglia: Salvatore che ruba il doppio, Matteo il politico che toglie 80 monete, Mauro e Sofia che non pagano.
-- Furto del mezzo a Foggia e recupero da Asciugamano (manca un evento «all'uscita dalla battaglia»): resta la questura con l'indizio.
-- Gara del Prof sulle Fusioni (1.500 monete), Teletrasporto dopo l'Etna, Cornetto del Capobranco, Maglia della Lazio.
+- Trono e Veronica (allenatori PvP del Database a Civitavecchia) restano fuori. Il rimborso al negozio 29 per chi ha già il mezzo e i complimenti dei passanti milanesi restano al Master.
 - Pordenone dopo il laboratorio (mamme, casa di Poggio), Percorso 3, Percorso 11, leggendari, Lega con lato sinistro/destro.
 - Sinistri 6 senza battuta (tutti tranne Zeccarossa): una battuta neutra.

@@ -6,6 +6,8 @@ import { resolveWorldMapHudLayout } from '@/components/map/worldMapHudLayout'
 import { RpgWindow } from '@/components/rpg'
 import './worldMapRpg.css'
 import { GameButton } from '@/components/ui/GameButton'
+import { GameDialog } from '@/components/ui/GameDialog'
+import { teleportDestinations } from '@/engine/teleport'
 import { useGameStore } from '@store/gameStore'
 import { TurnSummary } from '@/journal/TurnSummary'
 import { useAdminStore } from '@store/adminStore'
@@ -233,6 +235,13 @@ export function MappaPrincipaleScene() {
   const passaTurnoOverworld = useGameStore((s) => s.passaTurnoOverworld)
   const muoviAvatarMappaPrincipale = useGameStore((s) => s.muoviAvatarMappaPrincipale)
   const attraversaPassaggioSegreto = useGameStore((s) => s.attraversaPassaggioSegreto)
+  const teletrasporta = useGameStore((s) => s.teletrasporta)
+  // Teletrasporto (1° dicembre 2026): Abbonamento a Vita sugli Spostamenti, verso i luoghi già visitati.
+  const [teleportOpen, setTeleportOpen] = useState(false)
+  const teleportTargets = useGameStore((s) => {
+    const id = s.turnoOverworld.giocatoreAttivo
+    return teleportDestinations(s[id === 1 ? 'giocatore1' : 'giocatore2'], s[id === 1 ? 'posizione1' : 'posizione2'], s[id === 1 ? 'posizioniLocali1' : 'posizioniLocali2']).join('|')
+  })
   const interagisciLuogoMappaPrincipale = useGameStore(
     (s) => s.interagisciLuogoMappaPrincipale
   )
@@ -680,6 +689,17 @@ export function MappaPrincipaleScene() {
           <span className="world-map-objective-flag-label">Obiettivo</span>
         </span> : null
       })()}
+      {teleportTargets && !layoutEditing && <GameButton data-teleport
+        className="absolute right-3 top-[54%] z-[35] min-w-36 px-4 py-3"
+        disabled={!movimentoDisponibile} onClick={() => setTeleportOpen(true)}>Teletrasporto · 1 movimento</GameButton>}
+      {teleportOpen && <GameDialog title="Teletrasporto" className="world-map-teleport max-w-lg" onClose={() => setTeleportOpen(false)}>
+        <p>L’Abbonamento a Vita sugli Spostamenti porta {giocatore.nome || `Giocatore ${giocatoreAttivo}`} in un luogo già visitato, al costo di un movimento.</p>
+        <nav aria-label="Luoghi già visitati" className="world-map-teleport-list">
+          {(teleportTargets ? teleportTargets.split('|') : []).sort((a, b) => placeLabel(a).localeCompare(placeLabel(b), 'it')).map((place) => <GameButton key={place} disabled={!movimentoDisponibile}
+            onClick={() => { if (teletrasporta(giocatoreAttivo, place)) { setTeleportOpen(false); setSelectedDestination(null); setPreviewDestination(null) } }}>{placeLabel(place)}</GameButton>)}
+        </nav>
+      </GameDialog>}
+
       {previewDestination && reachableNodeNames.includes(previewDestination) && movimentoDisponibile && !layoutEditing && <svg
         className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"
         data-main-map-road-preview={previewDestination}>

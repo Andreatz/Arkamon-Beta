@@ -1,0 +1,184 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { getLocalMap } from '@/data/localMaps'
+import { ALLENATORI } from '@/data'
+import { useGameStore, creaIstanza } from '@/store/gameStore'
+import { canTeleport, teleportDestinations } from '@/engine/teleport'
+import { resolveItemEffect } from '@/shop/itemEffects'
+import { useInteractionStore } from '../interactionStore'
+import { emptyDuelRewards, emptyInteractionProgress, FREE_DUEL_ID, freeDuelDefinition, newInteractionDefinition, type InteractionDefinition } from '../types'
+import { recapMessage } from '../runtime'
+import { validateCatalog, validateInteraction } from '../schema'
+import type { BattleCheckpoint } from '@/types'
+import { mergeDocumentContent } from '../builtInCatalog'
+import { DOCUMENT_CONTENT } from '../documentCatalog'
+
+vi.hoisted(() => {
+  const values = new Map<string, string>()
+  vi.stubGlobal('localStorage', { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => values.set(key, value), removeItem: (key: string) => values.delete(key) })
+})
+
+const map = getLocalMap('Venezia')!
+const store = () => useGameStore.getState()
+const ended = (outcome: 'vittoria' | 'sconfitta'): BattleCheckpoint => ({ version: 1, initialPriority: 'A', actedThisRound: [], phase: 'ended', openingComplete: true, outcome, evolutions: [], rivalMessages: [] })
+
+function entry(id: string, patch: Partial<InteractionDefinition> = {}): InteractionDefinition {
+  return { ...newInteractionDefinition(map.id, map.startNode, id), title: `Prova ${id}`, ...patch }
+}
+function save(definition: InteractionDefinition) {
+  expect(useInteractionStore.getState().saveInteraction(definition)).toBeNull()
+}
+function finish(outcome: 'vittoria' | 'sconfitta') {
+  store().aggiornaBattaglia({ checkpoint: ended(outcome) })
+  return store().concludiBattaglia(outcome)
+}
+
+describe('meccanismi del documento (1° dicembre 2026)', () => {
+  beforeEach(() => {
+    store().reset()
+    const state = store()
+    useGameStore.setState({
+      giocatore1: { ...state.giocatore1, nome: 'Maggi', monete: 300, squadra: [creaIstanza(1, 5)!] },
+      giocatore2: { ...state.giocatore2, nome: 'Melia', monete: 100, squadra: [creaIstanza(5, 5)!] },
+      posizione1: { mappaId: 'mappa-principale', luogo: map.id, x: 0, y: 0, direzione: 'S' },
+      posizione2: { mappaId: 'mappa-principale', luogo: map.id, x: 0, y: 0, direzione: 'S' },
+      posizioniLocali1: { [map.id]: map.startNode }, posizioniLocali2: { [map.id]: map.startNode },
+      giocatoreAttivo: 1, turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 },
+      scenaCorrente: { scena: 'citta', payload: { luogo: map.id } },
+      interactionProgress: emptyInteractionProgress(),
+    })
+    useInteractionStore.setState({ interactions: [], roadBlocks: [] })
+  })
+
+  it('la sfida libera richiede l’altro giocatore sul pallino e non assegna premi', () => {
+    useGameStore.setState({ posizioniLocali2: { [map.id]: 'n1' } })
+    expect(store().sfidaGiocatore(1)).toMatchObject({ ok: false, message: 'Serve anche l’altro giocatore su questo pallino.' })
+    useGameStore.setState({ posizioniLocali2: { [map.id]: map.startNode } })
+    expect(store().sfidaGiocatore(1).ok).toBe(true)
+    const battle = store().battaglia!
+    expect(battle.tipo).toBe('PVP')
+    expect(battle.duello).toEqual({ sfidante: 1, avversario: 2 })
+    expect(battle.squadraB?.[0].specieId).toBe(5)
+    expect(store().turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+    expect(finish('vittoria').ok).toBe(true)
+    expect(store().giocatore1.monete).toBe(300)
+    expect(store().giocatore2.monete).toBe(100)
+    expect(store().giocatore2.squadra[0].istanzaId).toBe(useGameStore.getState().giocatore2.squadra[0].istanzaId)
+    expect(store().interactionProgress.completed1).toEqual([])
+    expect(store().interactionProgress.log2.slice(-1)[0]?.message).toBe('Maggi vince la sfida.')
+  })
+
+  it('l’id della sfida libera è riservato nel catalogo', () => {
+    const duel = freeDuelDefinition(map.id, map.startNode)
+    expect(validateInteraction(duel)).toBeNull()
+    expect(validateCatalog({ version: 1, interactions: [duel] }).error).toContain(FREE_DUEL_ID)
+  })
+
+  it('una sfida con premi paga ruolo ed esito a entrambi, comunque finisca, una volta', () => {
+    const rewards = { ...emptyDuelRewards(), challenger: { coins: 0, items: { bicycle: 1 } }, opponent: { coins: 0, items: { scooter: 1 } }, winner: { coins: 50, items: {} } }
+    save(entry('fontana', { scope: 'shared', action: { kind: 'duel', rewards } }))
+    expect(store().eseguiInterazioneConfigurata(1, 'fontana').ok).toBe(true)
+    expect(finish('sconfitta').ok).toBe(true)
+    expect(store().giocatore1.inventario.bicycle).toBe(1)
+    expect(store().giocatore2.inventario.scooter).toBe(1)
+    expect(store().giocatore2.monete).toBe(150)
+    expect(store().giocatore1.monete).toBe(300)
+    expect(store().interactionProgress.completedShared).toContain('fontana')
+    useGameStore.setState({ giocatoreAttivo: 1, turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 }, scenaCorrente: { scena: 'citta', payload: { luogo: map.id } } })
+    expect(store().eseguiInterazioneConfigurata(1, 'fontana')).toMatchObject({ ok: false })
+  })
+
+  it('una sfida ripetibile non può assegnare premi', () => {
+    expect(validateInteraction(entry('x', { repeatable: true, action: { kind: 'duel', rewards: { ...emptyDuelRewards(), winner: { coins: 10, items: {} } } } }))).toContain('ripetibile')
+  })
+
+  it('gli allenatori tirchi tolgono monete alla vincita normale', () => {
+    const trainer = ALLENATORI.find((item) => item.tipo === 'NPC' && getLocalMap(item.luogo))!
+    const trainerMap = getLocalMap(trainer.luogo)!
+    useGameStore.setState({ posizione1: { ...store().posizione1, luogo: trainerMap.id }, posizioniLocali1: { [trainerMap.id]: trainerMap.startNode } })
+    save({ ...entry('tirchio'), mapId: trainerMap.id, nodeId: trainerMap.startNode, action: { kind: 'trainer', trainerId: trainer.id, coins: { win: -200, loss: 0 } } })
+    expect(store().eseguiInterazioneConfigurata(1, 'tirchio').ok).toBe(true)
+    expect(finish('vittoria').ok).toBe(true)
+    expect(store().giocatore1.monete).toBe(300)
+    expect(store().giocatore1.allenatoriSconfitti.has(trainer.id)).toBe(true)
+  })
+
+  it('dopo una vittoria sul pallino scatta il furto del mezzo, una volta per la partita', () => {
+    useGameStore.setState({ giocatore1: { ...store().giocatore1, inventario: { bicycle: 1 } } })
+    save(entry('palestra', { action: { kind: 'encounter', speciesId: 20, level: 5 } }))
+    save(entry('furto', { trigger: 'victory', scope: 'shared', requirements: { ...entry('a').requirements, items: { bicycle: 1 } },
+      action: { kind: 'penalty', loss: { coins: 0, coinsPercent: 0, items: { bicycle: 1 } } }, reward: { coins: 0, items: { 'verbale-bicicletta': 1 } } }))
+    expect(store().eseguiInterazioneConfigurata(1, 'furto')).toMatchObject({ ok: false })
+    expect(store().eseguiInterazioneConfigurata(1, 'palestra').ok).toBe(true)
+    expect(finish('vittoria').ok).toBe(true)
+    expect(store().giocatore1.inventario.bicycle).toBe(0)
+    expect(store().giocatore1.inventario['verbale-bicicletta']).toBe(1)
+    expect(store().avvisoInterazione?.[0]).toMatchObject({ playerId: 1, title: 'Prova furto' })
+    expect(store().interactionProgress.completedShared).toContain('furto')
+  })
+
+  it('la cattura di una specie indicata fa partire l’evento condiviso una sola volta', () => {
+    save(entry('gara', { trigger: 'capture', scope: 'shared', captureSpecies: [131], reward: { coins: 1500, items: {} } }))
+    const wild = (specieId: number) => {
+      const pokemon = creaIstanza(specieId, 5)!
+      useGameStore.setState({ battaglia: { tipo: 'Selvatico', pokemonA: store().giocatore1.squadra[0], pokemonB: pokemon, hpMaxA: 12, hpMaxB: 12,
+        turnoCorrente: 'A', luogoRitorno: map.id, log: [], evoluzioneInAttesa: null } })
+      return pokemon
+    }
+    const first = wild(20)
+    expect(store().concludiCattura(1, first, { checkpoint: ended('vittoria') })).toBe(true)
+    expect(store().giocatore1.monete).toBe(300)
+    const fusion = wild(131)
+    expect(store().concludiCattura(1, fusion, { checkpoint: ended('vittoria') })).toBe(true)
+    expect(store().giocatore1.monete).toBe(1800)
+    expect(store().avvisoInterazione?.slice(-1)[0]).toMatchObject({ playerId: 1, title: 'Prova gara' })
+    const again = wild(131)
+    expect(store().concludiCattura(1, again, { checkpoint: ended('vittoria') })).toBe(true)
+    expect(store().giocatore1.monete).toBe(1800)
+  })
+
+  it('l’evento alla cattura richiede le specie e non si lancia a mano', () => {
+    expect(validateInteraction(entry('c', { trigger: 'capture' }))).not.toBeNull()
+    save(entry('c', { trigger: 'capture', captureSpecies: [131] }))
+    expect(store().eseguiInterazioneConfigurata(1, 'c')).toMatchObject({ ok: false })
+  })
+
+  it('il Gran Recap riassume la gara dei due giocatori', () => {
+    save(entry('recap', { repeatable: true, action: { kind: 'recap' }, reward: { coins: 0, items: {} } }))
+    const result = store().eseguiInterazioneConfigurata(1, 'recap')
+    expect(result.ok).toBe(true)
+    expect(result.message).toContain('Maggi: 0 medaglie')
+    expect(recapMessage(store())).toContain('Melia: 0 medaglie, 0 allenatori battuti, 1 Arkamon')
+  })
+
+  it('il Teletrasporto porta in un luogo già visitato per un movimento', () => {
+    useGameStore.setState({ posizioniLocali1: { [map.id]: map.startNode, Percorso_1: 'n1', Pordenone: 'n1', Lega_Roma: 'n1' } })
+    expect(teleportDestinations(store().giocatore1, store().posizione1, store().posizioniLocali1)).toEqual([])
+    expect(store().teletrasporta(1, 'Percorso_1')).toBe(false)
+    useGameStore.setState({ giocatore1: { ...store().giocatore1, inventario: { 'abbonamento-spostamenti': 1 } } })
+    expect(teleportDestinations(store().giocatore1, store().posizione1, store().posizioniLocali1)).toEqual(['Percorso_1'])
+    expect(canTeleport(store().giocatore1, store().posizione1, store().posizioniLocali1, 'Roma')).toBe(false)
+    expect(store().teletrasporta(1, 'Percorso_1')).toBe(true)
+    expect(store().posizione1.luogo).toBe('Percorso_1')
+    expect(store().turnoOverworld.azioniRimaste).toBe(1)
+    expect(store().giocatore1.inventario['abbonamento-spostamenti']).toBe(1)
+  })
+
+  it('il Cornetto del Capobranco cura HP e status insieme', () => {
+    const pokemon = { ...creaIstanza(1, 20)!, hp: 3, stato: { tipo: 'Avvelenato' as const, turniRimanenti: 1 } }
+    const result = resolveItemEffect(pokemon, 'cornetto-capobranco')
+    expect(result.ok).toBe(true)
+    expect(result.pokemon?.stato).toBeUndefined()
+    expect(result.pokemon?.hp).toBeGreaterThan(3)
+  })
+
+  it('la revisione 3 aggiorna le voci della revisione 2 solo se la regia non le ha toccate', () => {
+    const mauro = DOCUMENT_CONTENT.updates.find((update) => update.before.id === 'doc-percorso-5-mauro')!
+    expect(mauro.after.action).toMatchObject({ kind: 'trainer', coins: { win: -200, loss: 0 } })
+    const edited = { ...mauro.before, title: 'Mauro della regia' }
+    const untouched = mergeDocumentContent({ interactions: [structuredClone(mauro.before)], roadBlocks: [] }, DOCUMENT_CONTENT)
+    expect(untouched.interactions.find((entry) => entry.id === mauro.before.id)).toEqual(mauro.after)
+    const kept = mergeDocumentContent({ interactions: [edited], roadBlocks: [] }, DOCUMENT_CONTENT)
+    expect(kept.interactions.find((entry) => entry.id === mauro.before.id)).toEqual(edited)
+    expect(DOCUMENT_CONTENT.interactions.some((entry) => entry.id === 'doc-percorso-10-gara-fusioni' && entry.trigger === 'capture')).toBe(true)
+  })
+})

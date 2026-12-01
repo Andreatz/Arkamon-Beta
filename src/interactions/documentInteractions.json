@@ -598,7 +598,7 @@
   "mapId": "Percorso_1",
   "nodeId": "n28",
   "title": "Venditore ambulante · Retino",
-  "dialogue": "Vende il Retino: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa 300 monete.",
+  "dialogue": "Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa 300 monete.",
   "scope": "player",
   "enabled": true,
   "repeatable": false,
@@ -616,13 +616,13 @@
   "reward": {
    "coins": 0,
    "items": {
-    "special-scent": 1
+    "retino": 1
    }
   },
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Compri un Profumo speciale."
+  "outcome": "Compri un Retino."
  },
  {
   "id": "doc-percorso-1-sinistri-6",
@@ -2018,7 +2018,11 @@
   },
   "action": {
    "kind": "trainer",
-   "trainerId": 216
+   "trainerId": 216,
+   "coins": {
+    "win": 0,
+    "loss": -200
+   }
   },
   "outcome": "«L’Erba soffre il Fuoco, e lo sanno tutti!»"
  },
@@ -2232,6 +2236,68 @@
   "action": {
    "kind": "dialogue"
   }
+ },
+ {
+  "id": "doc-milano-maglia-lazio",
+  "mapId": "Milano",
+  "nodeId": "n39",
+  "title": "Moda & Meme · Maglia della Lazio",
+  "dialogue": "La Maglia della Lazio cucita su misura per Maggi. Costa 500 monete.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 500,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "maglia-lazio": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Compri la Maglia della Lazio: i passanti milanesi smettono di prenderti in giro."
+ },
+ {
+  "id": "doc-milano-libro-chrollo",
+  "mapId": "Milano",
+  "nodeId": "n39",
+  "title": "Moda & Meme · Libro di Chrollo",
+  "dialogue": "Il Libro di Chrollo rilegato a mano per Melia. Costa 500 monete.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 500,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "libro-chrollo": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Compri il Libro di Chrollo: i passanti milanesi smettono di prenderti in giro."
  },
  {
   "id": "doc-milano-passante-maggi",
@@ -3439,7 +3505,8 @@
    "items": {},
    "completedInteractions": [
     "doc-torino-casa-asso"
-   ]
+   ],
+   "withOtherPlayer": true
   },
   "cost": {
    "coins": 0,
@@ -3470,7 +3537,8 @@
    "items": {},
    "completedInteractions": [
     "doc-torino-casa-asso"
-   ]
+   ],
+   "withOtherPlayer": true
   },
   "cost": {
    "coins": 0,
@@ -4033,7 +4101,11 @@
   },
   "action": {
    "kind": "trainer",
-   "trainerId": 234
+   "trainerId": 234,
+   "coins": {
+    "win": -200,
+    "loss": 0
+   }
   },
   "outcome": "Se lo batti si tocca le tasche: «Ottima lotta! Purtroppo oggi ho solo carte di credito bloccate, niente contanti… ciao!»"
  },
@@ -4063,7 +4135,11 @@
   },
   "action": {
    "kind": "trainer",
-   "trainerId": 235
+   "trainerId": 235,
+   "coins": {
+    "win": -200,
+    "loss": 0
+   }
   },
   "outcome": "«…Come? La ricompensa per la lotta? Mi dispiace, ho investito tutto in criptovalute Arkamon, sono al verde!»"
  },
@@ -4704,7 +4780,11 @@
   },
   "action": {
    "kind": "trainer",
-   "trainerId": 240
+   "trainerId": 240,
+   "coins": {
+    "win": -80,
+    "loss": 0
+   }
   },
   "outcome": "Sconfitto, sorride sornione e tira fuori un modulo fiscale: «Bella vittoria, davvero una svolta buona! Però mi dispiace dirtelo: te sei troppo vecchio per il bonus degli 80 euro!»"
  },
@@ -5182,6 +5262,57 @@
    "kind": "dialogue"
   },
   "outcome": "«Io sono Poky, il guardiano designato di Redkorg, il Segugio Scarlatto. Redkorg è uno dei tre pezzi di Triniton: il suo scopo resterà incompiuto finché non avrete risvegliato anche Gildbird a Piacenza con Giovi e Bluewing a Reggio Calabria con Fabio. Superate le sue tre prove:\n1. Letta da sinistra a destra sono la celebre città verso cui portano tutte le strade, anche quando sono bloccate; letta al contrario, in latino, divento la forza che lega un guardiano fedele al proprio compagno. Quale parola sono?\n2. Quattro statue (Fuoco, Terra, Acqua, Vento) in fila dalla posizione 1 alla 4. La Terra è esattamente al centro tra il Fuoco e l’Acqua (tutti e tre vicini); il Vento è immediatamente a sinistra dell’Acqua; il Fuoco è a una delle due estremità. In che ordine sono?\n3. Se mi nutri con legno e carta cresco e ruggisco come una belva scarlatta; ma se mi offri da bere, svanisco all’istante in un sospiro bianco. Cosa sono?»\n\n«Impressionante. La pietra si è frantumata e Redkorg è libero: corre lungo le correnti sotterranee verso il luogo dell’unione finale…»"
+ },
+ {
+  "id": "doc-civitavecchia-fontana",
+  "mapId": "Civitavecchia",
+  "nodeId": "n13",
+  "title": "Comizio alla Fontana · Bici contro Monopattino",
+  "dialogue": "Il sindaco Il Trono del Muori arringa la folla: «Con la nostra Pista Ciclabile fino a Roma cambieremo il volto di questa nazione!» Dalla piazza: «E perché non ai monopattini?!» Scoppia il dibattito e il sindaco decreta: «Serve una dimostrazione! Un rappresentante per fazione!» Tutti fanno un passo indietro e restate soli al centro della piazza. Chi lancia la sfida rappresenta la Bicicletta, l’altro il Monopattino.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "duel",
+   "rewards": {
+    "winner": {
+     "coins": 0,
+     "items": {}
+    },
+    "loser": {
+     "coins": 0,
+     "items": {}
+    },
+    "challenger": {
+     "coins": 0,
+     "items": {
+      "bicycle": 1
+     }
+    },
+    "opponent": {
+     "coins": 0,
+     "items": {
+      "scooter": 1
+     }
+    }
+   }
+  },
+  "outcome": "Il sindaco consegna i mezzi: a ciascuno quello della propria fazione, comunque sia finita."
  },
  {
   "id": "doc-civitavecchia-traghetto",
@@ -6496,6 +6627,34 @@
   }
  },
  {
+  "id": "doc-palermo-recap",
+  "mapId": "Palermo",
+  "nodeId": "n7",
+  "title": "Mhanz · il Gran Recap",
+  "dialogue": "Mhanz sfoglia il taccuino e fa il punto della gara fra i due giocatori.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": true,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "recap"
+  }
+ },
+ {
   "id": "doc-palermo-edo",
   "mapId": "Palermo",
   "nodeId": "n19",
@@ -6950,8 +7109,8 @@
   "id": "doc-percorso-9-venditore",
   "mapId": "Percorso_9",
   "nodeId": "n114",
-  "title": "Venditore ambulante · Profumo speciale",
-  "dialogue": "Vende il Profumo speciale: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa 300 monete.",
+  "title": "Venditore ambulante · Retino",
+  "dialogue": "Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa 300 monete.",
   "scope": "player",
   "enabled": true,
   "repeatable": false,
@@ -6969,13 +7128,13 @@
   "reward": {
    "coins": 0,
    "items": {
-    "special-scent": 1
+    "retino": 1
    }
   },
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Compri un Profumo speciale."
+  "outcome": "Compri un Retino."
  },
  {
   "id": "doc-percorso-9-dario",
@@ -7992,6 +8151,39 @@
   "outcome": "Matteo alza le spalle: «Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia?» In quel momento le macchine liberano i due Draghi Leggendari. Melia e Maggi li calmano, dimostrando di non volerli usare: i Draghi si placano e volano verso il Mulinello e il Vesuvio. «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» All’uscita il Team Towers viene arrestato e la capopalestra di Grosseto è libera. AnimeeTopi della Lega vi consegna l’Abbonamento a Vita sugli Spostamenti."
  },
  {
+  "id": "doc-nascondiglio-team-towers-abbonamento",
+  "mapId": "Nascondiglio_Team_Towers",
+  "nodeId": "n72",
+  "title": "Abbonamento a Vita sugli Spostamenti",
+  "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme: ecco il premio riservato ai migliori.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-risveglio"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "abbonamento-spostamenti": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Ricevi l’Abbonamento a Vita sugli Spostamenti: dalla mappa principale puoi teletrasportarti in un luogo già visitato, al costo di un movimento."
+ },
+ {
   "id": "doc-percorso-10-telefonata-prof",
   "mapId": "Percorso_10",
   "nodeId": "n1",
@@ -8020,6 +8212,48 @@
   },
   "trigger": "arrival",
   "arrivalNeedsBothPlayers": true
+ },
+ {
+  "id": "doc-percorso-10-gara-fusioni",
+  "mapId": "Percorso_10",
+  "nodeId": "n1",
+  "title": "Gara del Prof · la prima Fusione",
+  "dialogue": "Il primo dei due che cattura (o ottiene) una Fusione «(luce)» vince la gara del Prof. Arkamon.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-percorso-10-telefonata-prof"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 1500,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Il telefono squilla: «Ce l’hai fatta, una Fusione! Ti ho mandato la ricompensa promessa: 1.500 monete!»",
+  "trigger": "capture",
+  "captureSpecies": [
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138
+  ]
  },
  {
   "id": "doc-percorso-10-cespuglio-a",
@@ -9113,6 +9347,154 @@
   }
  },
  {
+  "id": "doc-foggia-furto-bicicletta",
+  "mapId": "Foggia",
+  "nodeId": "n41",
+  "title": "Furto della Bicicletta",
+  "dialogue": "Esci dalla palestra con la medaglia… e dove avevi parcheggiato la Bicicletta trovi solo la catena tagliata per terra!",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {
+    "bicycle": 1
+   },
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "verbale-bicicletta": 1
+   }
+  },
+  "action": {
+   "kind": "penalty",
+   "loss": {
+    "coins": 0,
+    "coinsPercent": 0,
+    "items": {
+     "bicycle": 1
+    }
+   }
+  },
+  "outcome": "Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.",
+  "trigger": "victory"
+ },
+ {
+  "id": "doc-foggia-furto-monopattino",
+  "mapId": "Foggia",
+  "nodeId": "n41",
+  "title": "Furto del Monopattino",
+  "dialogue": "Esci dalla palestra con la medaglia… e dove avevi parcheggiato il Monopattino trovi solo la catena tagliata per terra!",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {
+    "scooter": 1
+   },
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "verbale-monopattino": 1
+   }
+  },
+  "action": {
+   "kind": "penalty",
+   "loss": {
+    "coins": 0,
+    "coinsPercent": 0,
+    "items": {
+     "scooter": 1
+    }
+   }
+  },
+  "outcome": "Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.",
+  "trigger": "victory"
+ },
+ {
+  "id": "doc-foggia-recupero-bicicletta",
+  "mapId": "Foggia",
+  "nodeId": "n23",
+  "title": "Asciugamano · recupera la Bicicletta",
+  "dialogue": "Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {
+    "verbale-bicicletta": 1
+   }
+  },
+  "reward": {
+   "coins": 300,
+   "items": {
+    "bicycle": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Il ladruncolo scappa terrorizzato e abbandona la Bicicletta sul marciapiede. In Questura ti premiano con 300 monete."
+ },
+ {
+  "id": "doc-foggia-recupero-monopattino",
+  "mapId": "Foggia",
+  "nodeId": "n23",
+  "title": "Asciugamano · recupera il Monopattino",
+  "dialogue": "Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {
+    "verbale-monopattino": 1
+   }
+  },
+  "reward": {
+   "coins": 300,
+   "items": {
+    "scooter": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete."
+ },
+ {
   "id": "doc-foggia-questura",
   "mapId": "Foggia",
   "nodeId": "n15",
@@ -10134,7 +10516,7 @@
   "mapId": "Percorso_13",
   "nodeId": "n14",
   "title": "Venditore ambulante · Retino",
-  "dialogue": "Vende il Retino: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa 300 monete.",
+  "dialogue": "Vende il Retino: se una cattura fallisce si strappa il Retino e il Sacchettino resta nella borsa. Costa 300 monete.",
   "scope": "player",
   "enabled": true,
   "repeatable": false,
@@ -10152,13 +10534,13 @@
   "reward": {
    "coins": 0,
    "items": {
-    "special-scent": 1
+    "retino": 1
    }
   },
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Compri un Profumo speciale."
+  "outcome": "Compri un Retino."
  },
  {
   "id": "doc-percorso-13-oggetto",
@@ -10994,7 +11376,25 @@
    "items": {}
   },
   "action": {
-   "kind": "dialogue"
+   "kind": "duel",
+   "rewards": {
+    "winner": {
+     "coins": 0,
+     "items": {}
+    },
+    "loser": {
+     "coins": 0,
+     "items": {}
+    },
+    "challenger": {
+     "coins": 0,
+     "items": {}
+    },
+    "opponent": {
+     "coins": 0,
+     "items": {}
+    }
+   }
   },
   "outcome": "La sfida dell’Arena è conclusa: il Safari della città è aperto."
  },
@@ -12662,7 +13062,7 @@
   "mapId": "Roma",
   "nodeId": "n43",
   "title": "Stadio di Roma",
-  "dialogue": "L’imponente stadio della Capitale risuona dei cori dei tifosi. (Se Maggi indossa la Maglia della Lazio, i tifosi gli battono il cinque: «Daje, uno dei nostri!»)",
+  "dialogue": "L’imponente stadio della Capitale risuona dei cori dei tifosi.",
   "scope": "player",
   "enabled": true,
   "repeatable": true,
@@ -12684,6 +13084,39 @@
   "action": {
    "kind": "dialogue"
   }
+ },
+ {
+  "id": "doc-roma-stadio-maglia",
+  "mapId": "Roma",
+  "nodeId": "n43",
+  "title": "Stadio di Roma · i tifosi della Lazio",
+  "dialogue": "Fuori dai cancelli i tifosi notano la Maglia della Lazio: «Daje, uno dei nostri!»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {
+    "maglia-lazio": 1
+   },
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "boost-speed": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Ti battono il cinque e ti regalano un Boost velocità."
  },
  {
   "id": "doc-roma-cicciogamer",
@@ -12712,6 +13145,37 @@
   "action": {
    "kind": "dialogue"
   }
+ },
+ {
+  "id": "doc-roma-cornetto",
+  "mapId": "Roma",
+  "nodeId": "n17",
+  "title": "Cicciogamer · Cornetto del Capobranco",
+  "dialogue": "Il Cornetto del Capobranco: tutti gli HP e nessuno status, come Pozione Max e Cura totale insieme. Prezzo scontato: 700 monete.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 700,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "cornetto-capobranco": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Compri un Cornetto del Capobranco, ancora caldo."
  },
  {
   "id": "doc-roma-biblioteca",

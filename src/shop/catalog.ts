@@ -8,6 +8,9 @@ export const SHOP_ITEM_IDS = [
   'sacchettino', 'mega-sacchettino', 'ultra-sacchettino', 'masterball',
   'boost-speed', 'boost-damage', 'special-scent', 'bicycle', 'scooter',
   'volantino', 'volantino-consegnato',
+  // 1° dicembre 2026: meccanismi del documento INTERAZIONI.
+  'retino', 'abbonamento-spostamenti', 'verbale-bicicletta', 'verbale-monopattino',
+  'cornetto-capobranco', 'maglia-lazio', 'libro-chrollo',
 ] as const
 export type ShopItemId = typeof SHOP_ITEM_IDS[number]
 export type ShopInventory = Partial<Record<ShopItemId, number>>
@@ -16,7 +19,7 @@ export type CaptureTier = 'base' | 'mega' | 'ultra' | 'master'
 
 export type ShopItemEffect =
   /** HP: frazione degli HP massimi, valore fisso, oppure base + dadi d6 (es. Pozione 19 + 1d6 = 20–25). */
-  | { kind: 'heal'; fraction?: number; fixed?: number; base?: number; dice?: number }
+  | { kind: 'heal'; fraction?: number; fixed?: number; base?: number; dice?: number; cureStatus?: boolean }
   | { kind: 'revive'; fraction: number }
   | { kind: 'status'; status: StatoAlterato | 'tutti' }
   | { kind: 'capture'; tier: CaptureTier }
@@ -25,6 +28,10 @@ export type ShopItemEffect =
   | { kind: 'vehicle'; terrain: 'percorso' | 'citta' }
   /** Oggetto di una missione: si riceve e si consegna con le interazioni, non si usa in battaglia. */
   | { kind: 'quest' }
+  /** Retino: se una cattura fallisce, si consuma il Retino e il Sacchettino resta nella borsa. */
+  | { kind: 'retry' }
+  /** Abbonamento a Vita sugli Spostamenti: teletrasporto verso un luogo già visitato, per un movimento. */
+  | { kind: 'teleport' }
 
 export interface ShopItem {
   id: ShopItemId
@@ -62,6 +69,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'volantino', name: 'Volantino', description: 'Volantino del negozio di bici e monopattini da consegnare a un cittadino interessato.', price: null, sinceCity: null, icon: '📄', effect: { kind: 'quest' } },
   { id: 'volantino-consegnato', name: 'Ricevuta del volantino', description: 'Un volantino consegnato. Con 5 ricevute un negozio di bici e monopattini regala la Bicicletta o il Monopattino.', price: null, sinceCity: null, icon: '🧾', effect: { kind: 'quest' } },
   { id: 'scooter', name: 'Monopattino', description: 'Oggetto chiave: nelle città un movimento può superare fino a due pallini.', price: 100000, sinceCity: 'Milano', icon: '🛴', effect: { kind: 'vehicle', terrain: 'citta' } },
+  // 1° dicembre 2026: oggetti dei meccanismi del documento INTERAZIONI (venduti dai personaggi, non dagli Arkastore).
+  { id: 'retino', name: 'Retino', description: 'Salva il Sacchettino da una cattura fallita.', price: null, sinceCity: null, icon: '🥅', effect: { kind: 'retry' } },
+  { id: 'abbonamento-spostamenti', name: 'Abbonamento a Vita sugli Spostamenti', description: 'Teletrasporto nei luoghi già visitati.', price: null, sinceCity: null, icon: '🎫', effect: { kind: 'teleport' } },
+  { id: 'verbale-bicicletta', name: 'Verbale della Bicicletta', description: 'Denuncia del furto a Foggia.', price: null, sinceCity: null, icon: '📋', effect: { kind: 'quest' } },
+  { id: 'verbale-monopattino', name: 'Verbale del Monopattino', description: 'Denuncia del furto a Foggia.', price: null, sinceCity: null, icon: '📋', effect: { kind: 'quest' } },
+  { id: 'cornetto-capobranco', name: 'Cornetto del Capobranco', description: 'Pozione Max e Cura totale insieme.', price: null, sinceCity: null, icon: '🥐', effect: { kind: 'heal', fraction: 1, cureStatus: true } },
+  { id: 'maglia-lazio', name: 'Maglia della Lazio', description: 'Pezzo unico di Moda e Meme, a Milano.', price: null, sinceCity: null, icon: '👕', effect: { kind: 'quest' } },
+  { id: 'libro-chrollo', name: 'Libro di Chrollo', description: 'Pezzo unico di Moda e Meme, a Milano.', price: null, sinceCity: null, icon: '📕', effect: { kind: 'quest' } },
 ]
 
 /** Ordine dei comandi di cattura in battaglia. */
@@ -96,7 +111,8 @@ export function isSoldAt(itemId: ShopItemId, location: string): boolean {
 
 /** Oggetti chiave: si possiedono, non si consumano e non si comprano due volte. */
 export function isKeyItem(itemId: ShopItemId): boolean {
-  return getShopItem(itemId)?.effect.kind === 'vehicle'
+  const kind = getShopItem(itemId)?.effect.kind
+  return kind === 'vehicle' || kind === 'teleport'
 }
 
 /** Salvataggi vecchi e inventari parziali restano validi; nessun oggetto nuovo viene regalato. */
