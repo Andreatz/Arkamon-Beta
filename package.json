@@ -31,7 +31,8 @@
     "assets:catalog:check": "node scripts/build-arkamon-asset-catalog.mjs --check",
     "media:catalog": "node scripts/build-vfx-curation-catalog.mjs --check",
     "media:pin": "node scripts/pin-media-release.mjs",
-    "media:release": "node scripts/package-media-release.mjs"
+    "media:release": "node scripts/package-media-release.mjs",
+    "balance:report": "vitest run src/balance/balanceReport.run.test.ts"
   },
   "dependencies": {
     "framer-motion": "11.18.2",

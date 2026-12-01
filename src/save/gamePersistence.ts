@@ -375,7 +375,7 @@ export function normalizeGameSave(persisted: unknown, fallback: GameSaveState = 
   if (state.battaglia?.leagueBattle) {
     const reference = state.battaglia.leagueBattle
     const progress = state.league.players[reference.playerId]
-    const opponent = state.league.config ? leagueTrainer(state.league.config, reference.stageIndex) : null
+    const opponent = state.league.config ? leagueTrainer(state.league.config, reference.stageIndex, reference.playerId) : null
     if (!opponent || progress.status !== 'running' || progress.runId !== reference.runId || progress.nextStage !== reference.stageIndex
       || state.giocatoreAttivo !== reference.playerId || state.battaglia.tipo !== 'PVP') {
       state.battaglia = null

@@ -23,8 +23,9 @@ function validOpponent(value: unknown): boolean {
 
 /** Accept incomplete authoring drafts, but never silently repair invalid species or rules. */
 export function validatePortableLeague(value: unknown): value is LeagueConfiguration | null {
-  return value === null || object(value) && exactKeys(value, ['version', 'opponents', 'champion', 'defeat', 'betweenBattleItems', 'championEnabled'])
+  return value === null || object(value) && exactKeys(value, ['version', 'opponents', 'opponents2', 'champion', 'defeat', 'betweenBattleItems', 'championEnabled'])
     && value.version === 1 && Array.isArray(value.opponents) && value.opponents.length === 4 && value.opponents.every(validOpponent)
+    && (value.opponents2 === undefined || (Array.isArray(value.opponents2) && value.opponents2.length === 4 && value.opponents2.every(validOpponent)))
     && (value.champion === null || validOpponent(value.champion)) && (value.defeat === null || value.defeat === 'restart' || value.defeat === 'retry-stage')
     && typeof value.betweenBattleItems === 'boolean' && (value.championEnabled === null || typeof value.championEnabled === 'boolean')
 }
@@ -44,8 +45,12 @@ export function parseCampaignPackage(json: string): CampaignPackageResult {
     || !(catalog.catalog!.roadBlocks ?? []).every(block => exactKeys(block as unknown as Record<string, unknown>, ['id', 'mapId', 'title', 'message', 'enabled', 'roads', 'nodes', 'unlock'])
       && exactKeys(block.unlock as unknown as Record<string, unknown>, ['league', 'gymIds', 'completedInteractions'])) || !catalog.catalog!.interactions.every(entry => {
     const row = entry as unknown as Record<string, unknown>
-    const actionKeys = { dialogue: ['kind'], heal: ['kind'], shop: ['kind'], trainer: ['kind', 'trainerId'], bush: ['kind', 'bush'], encounter: ['kind', 'speciesId', 'level'] }
-    return exactKeys(row, ['id', 'mapId', 'nodeId', 'title', 'dialogue', 'scope', 'enabled', 'repeatable', 'requirements', 'cost', 'reward', 'action'])
+    const actionKeys = { dialogue: ['kind'], heal: ['kind'], shop: ['kind'], trainer: ['kind', 'trainerId'], bush: ['kind', 'bush'], encounter: ['kind', 'speciesId', 'level'],
+      hold: ['kind', 'turns'], travel: ['kind', 'mapId', 'nodeId'], penalty: ['kind', 'loss'], check: ['kind', 'die', 'target', 'successText', 'failureText', 'failure', 'failureHoldTurns'] }
+    const action = entry.action
+    const loss = action.kind === 'penalty' ? action.loss : action.kind === 'check' ? action.failure : null
+    return exactKeys(row, ['id', 'mapId', 'nodeId', 'title', 'dialogue', 'scope', 'enabled', 'repeatable', 'requirements', 'cost', 'reward', 'action', 'trigger', 'arrivalNeedsBothPlayers'])
+      && (!loss || exactKeys(loss as unknown as Record<string, unknown>, ['coins', 'coinsPercent', 'items']))
       && exactKeys(entry.requirements as unknown as Record<string, unknown>, ['gymIds', 'minLevel', 'minCoins', 'items', 'completedInteractions'])
       && exactKeys(entry.cost as unknown as Record<string, unknown>, ['coins', 'items']) && exactKeys(entry.reward as unknown as Record<string, unknown>, ['coins', 'items'])
       && exactKeys(entry.action as unknown as Record<string, unknown>, actionKeys[entry.action.kind])

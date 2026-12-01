@@ -10,6 +10,11 @@ export interface LeagueConfiguration {
   version: 1
   /** The four consecutive battles are a confirmed rule. Content remains user configured. */
   opponents: [LeagueOpponent, LeagueOpponent, LeagueOpponent, LeagueOpponent]
+  /**
+   * Superquattro del giocatore 2 (29 novembre 2026, seconda mappa della Lega): se presenti,
+   * `opponents` vale solo per il giocatore 1. Il Campione resta lo stesso per entrambi.
+   */
+  opponents2?: [LeagueOpponent, LeagueOpponent, LeagueOpponent, LeagueOpponent]
   champion: LeagueOpponent | null
   defeat: 'restart' | 'retry-stage' | null
   betweenBattleItems: boolean
@@ -65,7 +70,8 @@ export function normalizeLeagueConfiguration(value: unknown): LeagueConfiguratio
     if (valid) return valid
     return { name: record(v) && typeof v.name === 'string' ? v.name.trim().slice(0, 80) : '', team: [] }
   }
-  return { version: 1, opponents: value.opponents.map(draft) as LeagueConfiguration['opponents'],
+  const opponents2 = Array.isArray(value.opponents2) && value.opponents2.length === 4 ? { opponents2: value.opponents2.map(draft) as LeagueConfiguration['opponents'] } : {}
+  return { version: 1, opponents: value.opponents.map(draft) as LeagueConfiguration['opponents'], ...opponents2,
     champion: value.champion ? draft(value.champion) : null,
     defeat: value.defeat === 'restart' || value.defeat === 'retry-stage' ? value.defeat : null,
     betweenBattleItems: typeof value.betweenBattleItems === 'boolean' ? value.betweenBattleItems : true,
@@ -74,17 +80,23 @@ export function normalizeLeagueConfiguration(value: unknown): LeagueConfiguratio
 
 export function leagueConfigurationProblems(config: LeagueConfiguration | null): string[] {
   if (!config) return ['Configura i quattro Superquattro nell’Admin.']
-  const problems = config.opponents.flatMap((opponent, index) => validateLeagueOpponent(opponent) ? [] : [`Superquattro ${index + 1}: indica nome e squadra.`])
+  const owner = (player: 1 | 2) => config.opponents2 ? ` del giocatore ${player}` : ''
+  const problems = [
+    ...config.opponents.flatMap((opponent, index) => validateLeagueOpponent(opponent) ? [] : [`Superquattro ${index + 1}${owner(1)}: indica nome e squadra.`]),
+    ...(config.opponents2 ?? []).flatMap((opponent, index) => validateLeagueOpponent(opponent) ? [] : [`Superquattro ${index + 1}${owner(2)}: indica nome e squadra.`]),
+  ]
   if (config.defeat === null) problems.push('Scegli la regola dopo una sconfitta.')
   if (config.championEnabled === null) problems.push('Conferma se ci sarà un Campione finale.')
   if (config.championEnabled && !validateLeagueOpponent(config.champion)) problems.push('Indica nome e squadra del Campione finale.')
   return problems
 }
-export function leagueOpponents(config: LeagueConfiguration): LeagueOpponent[] {
-  return config.championEnabled && config.champion ? [...config.opponents, config.champion] : config.opponents
+/** Avversari nell'ordine degli incontri; con Superquattro separati, quelli del giocatore indicato. */
+export function leagueOpponents(config: LeagueConfiguration, playerId: 1 | 2 = 1): LeagueOpponent[] {
+  const four = playerId === 2 && config.opponents2 ? config.opponents2 : config.opponents
+  return config.championEnabled && config.champion ? [...four, config.champion] : four
 }
-export function leagueTrainer(config: LeagueConfiguration, index: number): AllenatoreDef | null {
-  const opponent = leagueOpponents(config)[index]
+export function leagueTrainer(config: LeagueConfiguration, index: number, playerId: 1 | 2 = 1): AllenatoreDef | null {
+  const opponent = leagueOpponents(config, playerId)[index]
   if (!opponent || !validateLeagueOpponent(opponent)) return null
   return { id: 1_000_001 + index, nome: opponent.name, luogo: 'Roma', tipo: index === 4 ? 'Campione' : 'Superquattro', squadra: opponent.team }
 }
@@ -128,7 +140,7 @@ export function normalizeLeagueState(value: unknown, restorePokemon: (v: unknown
 }
 
 export function makeLeagueBattle(config: LeagueConfiguration, progress: LeagueProgress, playerId: 1 | 2, team: PokemonIstanza[], rng = Math.random): StatoBattaglia | null {
-  const trainer = leagueTrainer(config, progress.nextStage)
+  const trainer = leagueTrainer(config, progress.nextStage, playerId)
   const pokemonA = team.find((p) => p.hp > 0)
   if (!trainer || !pokemonA || !progress.runId) return null
   const squadraB = trainer.squadra.map((slot, index) => {
@@ -140,9 +152,36 @@ export function makeLeagueBattle(config: LeagueConfiguration, progress: LeaguePr
   return { tipo: 'PVP', pokemonA, pokemonB, squadraA: team, squadraB, hpMaxA: calcolaHPMax(pokemonA), hpMaxB: calcolaHPMax(pokemonB),
     turnoCorrente: determinaIniziativa(pokemonA.livello, pokemonB.livello, rng, pokemonA.stato?.tipo, pokemonB.stato?.tipo), luogoRitorno: 'lega',
     allenatoreId: trainer.id, leagueOpponent: trainer, leagueBattle: { runId: progress.runId, stageIndex: progress.nextStage, playerId },
-    log: [`Lega · incontro ${progress.nextStage + 1}/${leagueOpponents(config).length}: ${trainer.nome}.`], evoluzioneInAttesa: null }
+    log: [`Lega · incontro ${progress.nextStage + 1}/${leagueOpponents(config, playerId).length}: ${trainer.nome}.`], evoluzioneInAttesa: null }
 }
 
 export function isLeagueTurnLocked(league: LeagueState): boolean {
   return !!league.winner || league.players[1].status === 'running' || league.players[2].status === 'running'
+}
+
+/** Superquattro del Database (`Allenatori_NPC`, luogo «Lega»): due squadre per ciascuno, una per giocatore. */
+export interface DatabaseLeague {
+  players: { 1: LeagueConfiguration['opponents']; 2: LeagueConfiguration['opponents'] }
+  champion: LeagueOpponent | null
+}
+/**
+ * Precompila la Lega dal Database (29 novembre 2026). Per ogni Superquattro la prima squadra
+ * (id più basso) va al giocatore 1, la seconda al giocatore 2. Il rivale della Lega diventa il
+ * Campione: lo slot dello starter scartato si risolve con `rivaleStarterId`, quindi serve che il
+ * rivale abbia già ricevuto lo starter (dopo il laboratorio).
+ */
+export function leagueFromDatabase(trainers: readonly AllenatoreDef[], rivaleStarterId: number | null,
+  resolveTeam: (trainer: AllenatoreDef, starter: number | null) => LeagueOpponent['team']): DatabaseLeague | null {
+  const league = trainers.filter((trainer) => trainer.luogo === 'Lega').sort((a, b) => a.id - b.id)
+  const stages = [1, 2, 3, 4].map((stage) => league.filter((trainer) => trainer.tipo === 'Superquattro' && trainer.nome.trim() === `Superquattro ${stage}`))
+  if (stages.some((pair) => pair.length !== 2)) return null
+  const opponent = (trainer: AllenatoreDef): LeagueOpponent => ({ name: trainer.nome, team: trainer.squadra.map((slot) => ({ ...slot })) })
+  const rival = league.find((trainer) => trainer.rivale)
+  return {
+    players: {
+      1: stages.map(([first]) => opponent(first)) as LeagueConfiguration['opponents'],
+      2: stages.map(([, second]) => opponent(second)) as LeagueConfiguration['opponents'],
+    },
+    champion: rival && rivaleStarterId !== null ? { name: rival.nome, team: resolveTeam(rival, rivaleStarterId) } : null,
+  }
 }

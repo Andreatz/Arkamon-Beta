@@ -25,7 +25,7 @@ export function LeagueScene() {
   const shownPlayerId = league.winner?.playerId ?? (payloadPlayer === 1 || payloadPlayer === 2 ? payloadPlayer : currentPlayerId)
   const player = shownPlayerId === 1 ? player1 : player2, progress = league.players[shownPlayerId]
   const configurationProblems = leagueConfigurationProblems(league.config)
-  const opponents = league.config ? leagueOpponents(league.config) : []
+  const opponents = league.config ? leagueOpponents(league.config, shownPlayerId) : []
   const winner = league.winner
   const running = progress.status === 'running'
   const runAction = (action: () => { ok: boolean; message: string }) => { const result = action(); setMessage(result.message) }
