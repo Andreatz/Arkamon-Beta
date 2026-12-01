@@ -28,6 +28,27 @@ export const LEGACY_LOCAL_MAP_RENAME: Readonly<Record<string, string>> = {
   Percorso_15: 'Via_Vittoria_2',
 }
 
+/**
+ * 1° dicembre 2026 (documento INTERAZIONI, decisione dell'utente): le pitture slittate dalla rinomina
+ * tornano ai loro percorsi. I luoghi non cambiano nome; cambiano le mappe dipinte:
+ * la pittura «Percorso_13» passa dal Percorso 14 al 13, «Percorso_14» dal 15 al 14 e la Parte 1
+ * («Percorso_15-1», finora `Via_Vittoria_2`) diventa la mappa del Percorso 15.
+ * Le interazioni e i nomi dei pallini seguono la pittura; le posizioni sulle tre mappe ripartono
+ * dall'ingresso, perché il luogo in cui si trova il giocatore ora ha un'altra pittura.
+ */
+export const PAINTING_REALIGN_RENAME: Readonly<Record<string, string>> = {
+  Percorso_14: 'Percorso_13',
+  Percorso_15: 'Percorso_14',
+  Via_Vittoria_2: 'Percorso_15',
+}
+export const realignPaintedMap = (id: string): string => PAINTING_REALIGN_RENAME[id] ?? id
+/** Mappe locali i cui pallini salvati non valgono più dopo il riallineamento. */
+export const REALIGNED_LOCAL_POSITION_KEYS: readonly string[] = ['Percorso_14', 'Percorso_15', 'Via_Vittoria_2']
+export function dropRealignedLocalPositions(value: unknown): unknown {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return value
+  return Object.fromEntries(Object.entries(value).filter(([mapId]) => !REALIGNED_LOCAL_POSITION_KEYS.includes(mapId)))
+}
+
 export const renameLegacyLocation = (id: string): string => LEGACY_LOCATION_RENAME[id] ?? id
 export const renameLegacyLocalMap = (id: string): string => LEGACY_LOCAL_MAP_RENAME[id] ?? id
 

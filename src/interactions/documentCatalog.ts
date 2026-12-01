@@ -1,0 +1,44 @@
+/**
+ * Contenuti del documento INTERAZIONI.pdf (1° dicembre 2026), caricati a parte rispetto all'avvio.
+ * Le interazioni sono generate da `scripts/data/interazioni-documento/build.py` (schedatura in
+ * `spec.py`, con i numeri dei pallini delle foto): non modificare a mano il JSON.
+ */
+import type { DocumentContent } from './builtInCatalog'
+import { BUILT_IN_INTERACTIONS } from './builtInCatalog'
+import { MAIN_MAP_BLOCK_ID, type InteractionDefinition, type RoadBlockDefinition } from './types'
+import data from './documentInteractions.json'
+
+export const DOCUMENT_REVISION = 2
+
+const interactions = data as InteractionDefinition[]
+
+const BENIAMINO = 'doc-reggiocalabria-beniamino'
+
+const roadBlocks: RoadBlockDefinition[] = [
+  // «Le uscite 22–20 sono sbarrate» finché il sindaco non confessa: il Punto 22 è `n1`; il 20 è l'ingresso della mappa.
+  { id: 'doc-reggio-uscita-sbarrata', mapId: 'ReggioCalabria', title: 'Uscita sbarrata', enabled: true,
+    message: 'Le pattuglie hanno sigillato la città: nessuno esce fino a nuovo ordine.', roads: [], nodes: ['n1'],
+    unlock: { league: false, gymIds: [], completedInteractions: [BENIAMINO] } },
+  // Il posto di blocco sul Percorso 9 lascia entrare nell'Etna solo con le divise del Team Towers.
+  { id: 'doc-etna-posto-di-blocco', mapId: MAIN_MAP_BLOCK_ID, title: 'Posto di blocco verso l’Etna', enabled: true,
+    message: '«Alt! Questa strada verso l’Etna è inaccessibile per forte attività vulcanica!» Servono le divise del Team Towers.',
+    roads: [['Percorso_9', 'Nascondiglio_Team_Towers']], nodes: [], unlock: { league: false, gymIds: [], completedInteractions: [BENIAMINO] } },
+]
+
+/** La postazione del codice richiede le quattro coppie di luogotenenti (N, I, P, O). */
+const postazione = BUILT_IN_INTERACTIONS.find((entry) => entry.id === 'nascondiglio-postazione-codice')!
+const lieutenants = ['ingiustamente', 'bluedryze', 'bradipop', 'tabernacolo', 'sara', 'marta', 'elena', 'concetto']
+  .map((slug) => `doc-nascondiglio-team-towers-${slug}`)
+
+export const DOCUMENT_CONTENT: DocumentContent = {
+  revision: DOCUMENT_REVISION,
+  interactions,
+  roadBlocks,
+  updates: [{
+    before: postazione,
+    after: { ...postazione, scope: 'shared', dialogue: 'Il tastierino accetta il codice alfanumerico raccolto dai luogotenenti: N, I, P, O. Le porte del quartier generale si aprono.',
+      requirements: { ...postazione.requirements, completedInteractions: lieutenants } },
+  }],
+}
+
+

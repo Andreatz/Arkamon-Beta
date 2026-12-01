@@ -9,6 +9,7 @@ import type { InteractionDefinition, InteractionLogEntry, InteractionLoss, Inter
 import { ARRIVAL_ACTION_KINDS, interactionTrigger } from './types'
 import { isRouteLocation } from '@/data/routeLocation'
 import { getShopItem } from '@/shop/catalog'
+import { contentPlaceOf } from '@/data/contentPlace'
 import type { OggettoId } from '@/types'
 
 /** Structural input lets the game store commit all changes in a single persisted update. */
@@ -32,6 +33,11 @@ export type InteractionPatch = Partial<Pick<InteractionRuntimeState, 'giocatore1
 export interface InteractionResolution { ok: boolean; message: string; patch?: InteractionPatch }
 /** Messaggio da mostrare dopo un evento all'arrivo o all'inizio di un turno saltato. */
 export interface InteractionNotice { playerId: 1 | 2; title: string; message: string }
+/** Battuta e, se c'è, esito privato: quello che legge chi ha completato l'interazione. */
+export function interactionMessage(definition: Pick<InteractionDefinition, 'dialogue' | 'outcome'>, fallback: string): string {
+  const text = [definition.dialogue.trim(), definition.outcome?.trim() ?? ''].filter(Boolean).join('\n\n')
+  return text || fallback
+}
 export function isInteractionComplete(progress: InteractionProgress, definition: Pick<InteractionDefinition, 'id' | 'scope'>, playerId: 1 | 2): boolean {
   return progress.completedShared.includes(definition.id)
     || progress[playerId === 1 ? 'completed1' : 'completed2'].includes(definition.id)
@@ -96,7 +102,7 @@ function makeBattle(state: InteractionRuntimeState, definition: InteractionDefin
     const pokemon = makePokemon(a.speciesId, a.level, `interaction-${definition.id}-${player.id}`)
     if (pokemon) opponents = [pokemon]
   } else if (a.kind === 'bush') {
-    const entries = getIncontri(definition.mapId, a.bush)
+    const entries = getIncontri(contentPlaceOf(definition.mapId), a.bush)
     const weight = (rarity: string) => rarity === 'Comune' ? 60 : rarity === 'Medio' ? 30 : 10
     let choice = Math.min(.99999999, Math.max(0, rng())) * entries.reduce((sum, e) => sum + weight(e.probabilita), 0)
     const entry = entries.find((e) => { choice -= weight(e.probabilita); return choice < 0 })
@@ -141,7 +147,7 @@ interface SpecialOutcome { player: StatoGiocatore; progress: InteractionProgress
 /** Fermo, furto, prova e viaggio: stessa logica per il comando e per l'arrivo. */
 function resolveSpecialAction(definition: InteractionDefinition, player: StatoGiocatore, progress: InteractionProgress, playerId: 1 | 2, rng: () => number): SpecialOutcome | null {
   const a = definition.action
-  const lead = definition.dialogue.trim()
+  const lead = interactionMessage(definition, '')
   const join = (...parts: string[]) => parts.filter(Boolean).join(' ')
   if (a.kind === 'hold') return { player, progress: hold(progress, playerId, a.turns), message: join(lead, `Resti fermo per ${turnsLabel(a.turns)}.`), endsTurn: true, rewarded: true }
   if (a.kind === 'penalty') {
@@ -236,10 +242,10 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
     }) }
     updatedPlayer = changeResources(updatedPlayer, definition.reward, 1)
     if (!definition.repeatable) progress = complete(progress, pending)
-    progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId: map.id, nodeId: definition.nodeId, message: definition.dialogue || (a.kind === 'heal' ? 'La squadra è stata curata.' : 'Interazione completata.') })
+    progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId: map.id, nodeId: definition.nodeId, message: interactionMessage(definition, a.kind === 'heal' ? 'La squadra è stata curata.' : 'Interazione completata.').slice(0, 4000) })
   }
   return {
-    ok: true, message: useScent ? 'Usi un Profumo speciale: il cespuglio si anima di nuovo.' : definition.dialogue || (battle ? 'La sfida ha inizio.' : a.kind === 'heal' ? 'La squadra è stata curata.' : 'Interazione completata.'),
+    ok: true, message: useScent ? 'Usi un Profumo speciale: il cespuglio si anima di nuovo.' : interactionMessage(definition, battle ? 'La sfida ha inizio.' : a.kind === 'heal' ? 'La squadra è stata curata.' : 'Interazione completata.'),
     patch: {
       [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: nuovoTurno(playerId),
       ...(battle ? { battaglia: battle, scenaPrecedente: state.scenaCorrente, scenaCorrente: { scena: 'battaglia' as const } } : {}),
@@ -309,7 +315,7 @@ export function resolveArrivalInteractions(
         return { ...clean, hp: calcolaHPMax(clean) }
       }) }
       player = changeResources(player, definition.reward, 1)
-      message = definition.dialogue || (definition.action.kind === 'heal' ? 'La squadra è stata curata.' : definition.title)
+      message = interactionMessage(definition, definition.action.kind === 'heal' ? 'La squadra è stata curata.' : definition.title)
     }
     if (!definition.repeatable) progress = complete(progress, { interactionId: definition.id, playerId, scope: definition.scope })
     progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId, nodeId, message: message.slice(0, 4000) })

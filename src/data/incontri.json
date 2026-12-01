@@ -1922,7 +1922,7 @@
   {
     "luogo": "Percorso_11",
     "cespuglio": "A",
-    "pokemonId": 130,
+    "pokemonId": 129,
     "probabilita": "Comune",
     "livelloMin": 45,
     "livelloMax": 45
@@ -1962,7 +1962,7 @@
   {
     "luogo": "Percorso_11",
     "cespuglio": "B",
-    "pokemonId": 130,
+    "pokemonId": 129,
     "probabilita": "Comune",
     "livelloMin": 45,
     "livelloMax": 45
@@ -2122,7 +2122,7 @@
   {
     "luogo": "Percorso_13",
     "cespuglio": "A",
-    "pokemonId": 148,
+    "pokemonId": 130,
     "probabilita": "Comune",
     "livelloMin": 56,
     "livelloMax": 56
@@ -2146,7 +2146,7 @@
   {
     "luogo": "Percorso_13",
     "cespuglio": "B",
-    "pokemonId": 190,
+    "pokemonId": 130,
     "probabilita": "Comune",
     "livelloMin": 56,
     "livelloMax": 56

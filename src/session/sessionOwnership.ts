@@ -31,6 +31,15 @@ export function useSessionOwnership(): SessionOwnershipStatus {
 }
 export const getSessionOwnership = () => coordinator?.getSnapshot() ?? unmanaged
 export function isCampaignWritable(): boolean { return coordinator?.canWrite() ?? true }
+/** Esegue `callback` appena questa scheda può scrivere la campagna (subito, se può già). */
+export function whenCampaignWritable(callback: () => void): void {
+  if (!coordinator || coordinator.canWrite()) { callback(); return }
+  const stop = coordinator.subscribe(() => {
+    if (!coordinator.canWrite()) return
+    stop()
+    callback()
+  })
+}
 export function isCampaignCheckpointCurrent(key: string): boolean { return coordinator?.canCommit(key) ?? true }
 export function sessionOwnershipMessage(): string { return coordinator?.getSnapshot().reason ?? '' }
 export function requestSessionControl(): Promise<boolean> { return coordinator?.acquire() ?? Promise.resolve(true) }

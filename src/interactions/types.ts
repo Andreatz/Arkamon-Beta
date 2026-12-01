@@ -49,6 +49,11 @@ export interface InteractionDefinition {
   nodeId: string
   title: string
   dialogue: string
+  /**
+   * Esito (1° dicembre 2026): testo mostrato solo a chi completa l'interazione (giornale comprato,
+   * informazione dell'allenatore, risposta di un indovinello). La scheda del pallino mostra solo `dialogue`.
+   */
+  outcome?: string
   scope: InteractionScope
   enabled: boolean
   repeatable: boolean

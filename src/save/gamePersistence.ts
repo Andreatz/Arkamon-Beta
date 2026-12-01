@@ -1,5 +1,5 @@
-import { DATABASE_TRAINERS_VERSION, GAME_DATA_VERSION, LOCATION_RENAME_VERSION, migrateDefeatedTrainers, migrateTrainerReference } from '@/data/trainerMigration'
-import { renameLegacySaveLocations } from '@/data/locationRename'
+import { DATABASE_TRAINERS_VERSION, GAME_DATA_VERSION, LOCATION_RENAME_VERSION, PAINTING_REALIGN_VERSION, migrateDefeatedTrainers, migrateTrainerReference } from '@/data/trainerMigration'
+import { dropRealignedLocalPositions, renameLegacySaveLocations } from '@/data/locationRename'
 import type { NavigazioneScena, PokemonIstanza, PosizioneAvatar, PosizioniMappeLocali, SceneId, StatoBattaglia, StatoGiocatore, StatoTurnoOverworld } from '@/types'
 import { getPokemon } from '@/data'
 import { MAIN_MAP_START_NODE, getAdjacentMainMapNodes } from '@/data/mainMapRoads'
@@ -340,7 +340,11 @@ export function normalizeGameSave(persisted: unknown, fallback: GameSaveState = 
   const warn: Warn = (message) => { if (!warnings.includes(message)) warnings.push(message) }
   const savedVersion = isSaveRecord(persisted) && typeof persisted.dataVersion === 'number' ? persisted.dataVersion : 0
   // Rinomina dei luoghi sul salvataggio grezzo: le posizioni si validano poi contro le mappe attuali.
-  const p = isSaveRecord(persisted) ? (savedVersion < LOCATION_RENAME_VERSION ? renameLegacySaveLocations(persisted) : persisted) : {}
+  const renamed = isSaveRecord(persisted) ? (savedVersion < LOCATION_RENAME_VERSION ? renameLegacySaveLocations(persisted) : persisted) : {}
+  // Pitture dei Percorsi 13–15 riallineate (1° dicembre 2026): quelle tre mappe ripartono dall'ingresso.
+  const p = isSaveRecord(persisted) && savedVersion < PAINTING_REALIGN_VERSION
+    ? { ...renamed, posizioniLocali1: dropRealignedLocalPositions(renamed.posizioniLocali1), posizioniLocali2: dropRealignedLocalPositions(renamed.posizioniLocali2) }
+    : renamed
   if (persisted !== undefined && !isSaveRecord(persisted)) warn('Il salvataggio non era valido: recuperate le impostazioni iniziali.')
   const turn = isSaveRecord(p.turnoOverworld) ? p.turnoOverworld : {}
   const turnoOverworld: StatoTurnoOverworld = {

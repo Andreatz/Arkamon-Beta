@@ -8,13 +8,16 @@ import type { InteractionDefinition } from '@/interactions/types'
  */
 /**
  * Versione dei dati di gioco nei salvataggi e nei cataloghi delle interazioni:
- * 2 = allenatori del Database (16 novembre 2026); 3 = rinomina dei luoghi (18 novembre 2026).
+ * 2 = allenatori del Database (16 novembre 2026); 3 = rinomina dei luoghi (18 novembre 2026);
+ * 4 = pitture dei Percorsi 13–15 riallineate (1° dicembre 2026).
  */
-export const GAME_DATA_VERSION = 3
+export const GAME_DATA_VERSION = 4
 /** Prima versione con gli allenatori del Database: sotto questa si convertono gli allenatori storici. */
 export const DATABASE_TRAINERS_VERSION = 2
 /** Prima versione con i luoghi rinominati (Molisnt → Percorso 13 e seguenti). */
 export const LOCATION_RENAME_VERSION = 3
+/** Prima versione con le pitture dei Percorsi 13, 14 e 15 ai loro percorsi (documento INTERAZIONI). */
+export const PAINTING_REALIGN_VERSION = 4
 
 /** ID del vecchio catalogo (31 allenatori). */
 export const LEGACY_TRAINER_IDS: ReadonlySet<number> = new Set([

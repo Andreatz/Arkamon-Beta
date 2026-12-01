@@ -141,6 +141,7 @@ export function AdminInteractionEditor() {
       }}><option value="">Nuova interazione</option>{interactions.filter((entry) => entry.mapId === mapId).map((entry) => <option key={entry.id} value={entry.id}>{pointName(entry.nodeId)} · {entry.title}</option>)}</select></label>
       <label>Titolo<input maxLength={120} value={draft.title} onChange={(e) => change({ title: e.target.value })} /></label>
       <label>Dialogo o istruzioni<textarea rows={4} maxLength={4000} value={draft.dialogue} onChange={(e) => change({ dialogue: e.target.value })} /></label>
+      <label>Esito (solo per chi completa: giornale, informazione, risposta)<textarea rows={3} maxLength={4000} value={draft.outcome ?? ''} onChange={(e) => change({ outcome: e.target.value || undefined })} /></label>
       <label>Completamento<select value={draft.scope} onChange={(e) => change({ scope: e.target.value as InteractionDefinition['scope'] })}>
         <option value="player">Indipendente per ogni giocatore</option><option value="shared">Condiviso: completa il primo giocatore</option>
       </select></label>

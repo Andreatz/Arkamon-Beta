@@ -150,6 +150,12 @@ def main() -> int:
     # specie storiche. Leggendarie 1; varianti "(luce)" 2; stadi 5/4/3; specie singole 3.
     previous_stage = {s['evoluzioneId']: s['id'] for s in species if s['evoluzioneId']}
     rates_from_sheet = {number(r.get('ID')): number(r.get('Tasso_Cattura')) for r in species_rows}
+    # Il foglio del 1° dicembre 2026 non ha più la colonna Tasso_Cattura: restano i tassi già in gioco.
+    if not any(rates_from_sheet.values()):
+        rates_from_sheet = {sid: s.get('tassoCattura') for sid, s in game_species.items()}
+        for s in species:
+            if game_species.get(s['id'], {}).get('tassoCattura'):
+                s['tassoCattura'] = game_species[s['id']]['tassoCattura']
     for s in species:
         if rates_from_sheet.get(s['id']):
             continue
@@ -271,13 +277,16 @@ def main() -> int:
         raw_name = str(r.get('Nome Allenatore') or '').strip()
         raw_kind = str(r.get('Tipo') or '').strip()
         rival = raw_name.startswith('Rivale') or '(rivale)' in raw_name.lower()
+        # Dal 1° dicembre 2026 il foglio dà i nomi: «Pelle (capopalestra)», «Edo (rivale)».
+        gym_leader = raw_name.startswith('Capopalestra') or '(capopalestra)' in raw_name.lower()
+        raw_name = re.sub(r'\s*\((capopalestra|rivale)\)\s*$', '', raw_name, flags=re.IGNORECASE).strip()
         if not raw_name:
             unnamed[luogo] = unnamed.get(luogo, 0) + 1
             label = luogo.replace('_', ' ').replace('ReggioCalabria', 'Reggio Calabria')
             raw_name = f'Allenatore di {label} {unnamed[luogo]}'
-        if raw_name.startswith('Capopalestra'):
+        if gym_leader:
             kind = 'Capopalestra'
-        elif raw_name.startswith('Superquattro'):
+        elif raw_name.startswith('Superquattro') or (luogo == 'Lega' and not rival):
             kind = 'Superquattro'
         elif raw_kind == 'PVP':
             kind = 'PVP'

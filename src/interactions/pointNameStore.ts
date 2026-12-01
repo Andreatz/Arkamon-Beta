@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import { isUiStudioPreview, uiPreviewCampaignStorage } from '@/ui-studio/previewMode'
 import { MAX_POINT_NAME_LENGTH } from '@/components/map/pointNames'
 import { MAIN_MAP_COORDS } from '@/data/mainMapCoords'
+import { realignPaintedMap } from '@/data/locationRename'
 
 /**
  * Nomi visibili e uscite dei pallini scelti dalla regia (29 novembre 2026). Le chiavi sono
@@ -14,6 +15,19 @@ export interface PointNameState {
   exits: Record<string, string>
   setPointName: (mapId: string, nodeId: string, name: string) => void
   setPointExit: (mapId: string, nodeId: string, destination: string | null) => void
+}
+
+/** Chiavi `mappa:pallino` dei nomi e delle uscite spostate con la loro pittura. */
+export function realignPointNames(saved: unknown): unknown {
+  if (!saved || typeof saved !== 'object') return saved
+  const record = saved as Record<string, unknown>
+  const move = (entries: unknown) => entries && typeof entries === 'object' && !Array.isArray(entries)
+    ? Object.fromEntries(Object.entries(entries).map(([key, value]) => {
+      const at = key.indexOf(':')
+      return [at > 0 ? `${realignPaintedMap(key.slice(0, at))}${key.slice(at)}` : key, value]
+    }))
+    : entries
+  return { ...record, names: move(record.names), exits: move(record.exits) }
 }
 
 export const pointKey = (mapId: string, nodeId: string) => `${mapId}:${nodeId}`
@@ -49,7 +63,9 @@ export const usePointNameStore = create<PointNameState>()(persist((set, get) => 
     set({ exits })
   },
 }), {
-  name: 'arkamon-point-names-v1', version: 1,
+  // Versione 2 (1° dicembre 2026): i nomi seguono le pitture dei Percorsi 13–15 riallineate.
+  name: 'arkamon-point-names-v1', version: 2,
+  migrate: (saved, version) => version < 2 ? realignPointNames(saved) : saved,
   storage: createJSONStorage(() => isUiStudioPreview() ? uiPreviewCampaignStorage : localStorage),
   partialize: ({ names, exits }) => ({ names, exits }),
   merge: (saved, current) => ({ ...current, ...normalizePointNames(saved) }),

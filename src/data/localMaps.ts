@@ -6,9 +6,9 @@ import { Milano } from './localMaps/Milano'
 import { Napoli } from './localMaps/Napoli'
 import { Palermo } from './localMaps/Palermo'
 import { Percorso1 } from './localMaps/Percorso_1'
+import { Percorso13 } from './localMaps/Percorso_13'
 import { Percorso14 } from './localMaps/Percorso_14'
 import { Percorso15 } from './localMaps/Percorso_15'
-import { ViaVittoria2 } from './localMaps/Via_Vittoria_2'
 import { Percorso2 } from './localMaps/Percorso_2'
 import { Percorso4 } from './localMaps/Percorso_4'
 import { Piacenza } from './localMaps/Piacenza'
@@ -44,10 +44,11 @@ export const LOCAL_MAPS: Readonly<Record<string, LocalMapDefinition>> = {
   'Napoli': Napoli,
   'Palermo': Palermo,
   'Percorso_1': Percorso1,
+  // 1° dicembre 2026 (documento INTERAZIONI): le pitture tornano ai loro percorsi. Percorso 13 e 14
+  // hanno le pitture «Percorso_13» e «Percorso_14»; il Percorso 15 è la Parte 1 («Percorso_15-1»).
+  'Percorso_13': Percorso13,
   'Percorso_14': Percorso14,
   'Percorso_15': Percorso15,
-  // Seconda mappa di Via Vittoria: registrata per l'editor delle interazioni, non ancora raggiungibile.
-  'Via_Vittoria_2': ViaVittoria2,
   'Percorso_2': Percorso2,
   'Percorso_4': Percorso4,
   'Piacenza': Piacenza,
@@ -71,6 +72,7 @@ export const LOCAL_MAPS: Readonly<Record<string, LocalMapDefinition>> = {
   'Percorso_10': Percorso10,
   'Percorso_12': Percorso12,
   'Pescara': Pescara,
+  // Parte 2 del Percorso 15 («Percorso_15-2»): luogo nascosto raggiunto dal Percorso 15.
   'Via_Vittoria_3': ViaVittoria3,
   // Reti del 28 novembre 2026: Percorsi 3 e 11, Pordenone (apertura del gioco, fuori dalla mappa
   // principale) e seconda mappa della Lega, registrata per l'editor ma non ancora raggiungibile.

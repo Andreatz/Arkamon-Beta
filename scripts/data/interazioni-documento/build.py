@@ -1,0 +1,138 @@
+# -*- coding: utf-8 -*-
+"""Genera i contenuti del documento INTERAZIONI.pdf (1° dicembre 2026) per il gioco.
+
+    python3 scripts/data/interazioni-documento/build.py          # scrive src/interactions/documentInteractions.json
+    python3 scripts/data/interazioni-documento/build.py --check  # verifica senza scrivere
+
+La schedatura è in spec.py, con i numeri dei pallini delle foto «Interazioni».
+"""
+import json, re, sys, collections
+import pathlib
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+from spec import R, NOTES
+from maps import all_maps
+import openpyxl
+
+MAPS = all_maps()
+DB = ROOT / 'data-source/Database.xlsx'
+wb = openpyxl.load_workbook(DB, data_only=True)
+species = {int(r[0]): r[1] for r in wb['Pokemon_Base'].iter_rows(min_row=2, values_only=True) if r[0]}
+trainers = {}
+for r in wb['Allenatori_NPC'].iter_rows(min_row=2, values_only=True):
+    if r[0] is None: continue
+    team = [f'{species.get(int(r[i]), "?") if r[i] else "starter scartato"} Lv {int(r[i+1])}' for i in range(4, 16, 2) if r[i+1]] if any(r[4:16]) else []
+    trainers[int(r[0])] = {'nome': r[1], 'tipo': r[2], 'luogo': r[3], 'team': team}
+
+PLACE = {'Percorso_13': 'Percorso 13', 'Percorso_14': 'Percorso 14', 'Percorso_15': 'Percorso 15 · Parte 1',
+         'Via_Vittoria_3': 'Percorso 15 · Parte 2', 'ReggioCalabria': 'Reggio Calabria', 'Nascondiglio_Team_Towers': 'Etna · Nascondiglio del Team Towers'}
+def place(m): return PLACE.get(m, m.replace('_', ' '))
+ORDER = ['Venezia', 'Percorso_1', 'Piacenza', 'Percorso_2', 'Milano', 'Percorso_3', 'Percorso_4', 'Percorso_6', 'Torino', 'Percorso_5', 'Grosseto',
+         'Civitavecchia', 'Percorso_7', 'Cagliari', 'Percorso_8', 'Palermo', 'Percorso_9', 'ReggioCalabria', 'Nascondiglio_Team_Towers', 'Percorso_10',
+         'Foggia', 'Percorso_11', 'Percorso_12', 'Napoli', 'Percorso_13', 'Percorso_14', 'Pescara', 'Percorso_15', 'Via_Vittoria_3', 'Roma', 'Pordenone', 'Lega']
+RISVEGLIO = 'doc-nascondiglio-team-towers-risveglio'
+
+def mslug(m): return m.lower().replace('_', '-')
+def iid(m, s): return f'doc-{mslug(m)}-{s}'
+
+def node(m, p):
+    labels = MAPS[m]['labels']
+    if p not in labels: raise SystemExit(f'{m}: pallino {p} inesistente')
+    return labels[p]
+
+def join(*parts): return '\n\n'.join(x for x in parts if x)
+
+out = []
+required = set()
+for m, entries in R.items():
+    for e in entries:
+        for r in e.get('req', []): required.add(RISVEGLIO if r == '@risveglio' else iid(m, r))
+for k in ('riddle',):
+    pass
+
+seen = set()
+for m, entries in R.items():
+    for e in entries:
+        k = e['k']; slug = e['slug']
+        _id = iid(m, slug)
+        if _id in seen:
+            _id = iid(m, f"{slug}-{e['p']}")
+        if _id in seen: raise SystemExit('dup ' + _id)
+        seen.add(_id)
+        e['_id'] = _id
+        d = {'id': _id, 'mapId': m, 'nodeId': node(m, e['p']), 'title': e['title'], 'dialogue': '', 'scope': e.get('scope', 'player'),
+             'enabled': True, 'repeatable': False,
+             'requirements': {'gymIds': list(e.get('req_gyms', [])), 'minLevel': 0, 'minCoins': 0, 'items': {}, 'completedInteractions': []},
+             'cost': {'coins': 0, 'items': {}}, 'reward': {'coins': 0, 'items': {}}, 'action': {'kind': 'dialogue'}}
+        reqs = [RISVEGLIO if r == '@risveglio' else iid(m, r) for r in e.get('req', [])]
+        if k == 'riddle': reqs.append(RISVEGLIO)
+        d['requirements']['completedInteractions'] = reqs
+        text, outcome = e.get('text', ''), e.get('outcome', '')
+        if e.get('locked'):
+            text, outcome = e['locked'], join(text, outcome)
+        d['dialogue'] = text
+        if outcome: d['outcome'] = outcome
+        if k in ('trainer', 'gym'):
+            d['action'] = {'kind': 'trainer', 'trainerId': e['tid']}
+        elif k == 'item':
+            d['scope'] = 'shared'; d['reward']['items'] = dict(e['items'])
+            d['dialogue'] = 'Qualcosa luccica a terra: lo prende chi arriva per primo.'
+            names = e['title'].split(': ', 1)[1]
+            d['outcome'] = f'Raccogli: {names}.'
+        elif k == 'shop':
+            d['action'] = {'kind': 'shop'}; d['repeatable'] = True
+            d['dialogue'] = 'Arkamarket: pozioni, Sacchettini e strumenti da usare solo in battaglia.'
+        elif k in ('safari', 'bush'):
+            d['action'] = {'kind': 'bush', 'bush': e['bush']}
+            if k == 'safari' and e.get('gym'): d['requirements']['gymIds'] = [e['gym']]
+            if k == 'safari': d['dialogue'] = e['text'] if e.get('gym') else 'Nel Safari di Pescara si cattura dopo la sfida dell’Arena.'
+        elif k == 'news':
+            d['cost']['coins'] = 200
+        elif k in ('vendor', 'scam'):
+            d['cost']['coins'] = e['price']
+            if e.get('items'): d['reward']['items'] = dict(e['items']); d['outcome'] = 'Compri un Profumo speciale.'
+        elif k == 'event':
+            d['trigger'] = 'arrival'
+            if e.get('both'): d['arrivalNeedsBothPlayers'] = True
+            if e.get('reward'): d['reward']['items'] = dict(e['reward'])
+        elif k == 'hold':
+            d['action'] = {'kind': 'hold', 'turns': e['turns']}
+        elif k == 'concert':
+            d['action'] = {'kind': 'hold', 'turns': e['turns']}; d['reward']['items'] = dict(e['reward'])
+        elif k == 'flyer':
+            d['action'] = {'kind': 'hold', 'turns': 2}; d['cost']['items'] = {'volantino': 1}; d['reward']['items'] = {'volantino-consegnato': 1}
+        elif k == 'flyer_start':
+            d['reward']['items'] = {'volantino': 5}
+        elif k == 'bike_reward':
+            d['cost']['items'] = {'volantino-consegnato': 5}; d['reward']['items'] = {e['item']: 1}
+            d['dialogue'] = 'Consegna le 5 ricevute dei volantini e ritira il mezzo gratis.'
+        elif k == 'travel':
+            to_map, to_p = e['to']
+            d['action'] = {'kind': 'travel', 'mapId': to_map, 'nodeId': node(to_map, to_p)}; d['cost']['coins'] = e['price']
+        elif k in ('npc', 'place', 'riddle'):
+            pass
+        else:
+            raise SystemExit('kind? ' + k)
+        if e.get('reward') and k == 'place': d['reward']['items'] = dict(e['reward'])
+        # Battute ripetibili: solo dialoghi senza premi, costi o tappe successive.
+        if k in ('npc', 'place') and e.get('repeatable') and _id not in required and not e.get('reward') and d['scope'] == 'player':
+            d['repeatable'] = True
+        out.append(d)
+
+for d in out:
+    for r in d['requirements']['completedInteractions']:
+        assert r in seen or r == RISVEGLIO, r
+    assert len(d['dialogue']) <= 4000 and len(d.get('outcome', '')) <= 4000, d['id']
+    assert len(d['title']) <= 120
+
+check = '--check' in sys.argv
+text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
+target = ROOT / 'src/interactions/documentInteractions.json'
+if check:
+    if not target.exists() or target.read_text() != text:
+        raise SystemExit('documentInteractions.json non aggiornato: rilancia lo script.')
+else:
+    target.write_text(text)
+counts = collections.Counter(d['action']['kind'] for d in out)
+print(len(out), dict(counts))

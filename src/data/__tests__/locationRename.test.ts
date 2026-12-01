@@ -61,14 +61,27 @@ describe('rinomina dei luoghi del 18 novembre 2026', () => {
     const { state, warnings } = normalizeGameSave(save)
     expect(state.posizione1.luogo).toBe('Percorso_15')
     expect(state.posizione2.luogo).toBe('Percorso_13')
-    expect(state.posizioniLocali1).toEqual({ Percorso_15: 'n12' })
+    // La pittura del Percorso 15 è cambiata il 1° dicembre 2026 (versione 4): si riparte dall'ingresso.
+    expect(state.posizioniLocali1).toEqual({})
     expect([...state.giocatore1.allenatoriSconfitti]).toEqual([203, 220])
     expect(state.giocatore1.inventario).toEqual({ potion: 1 })
     expect(warnings.join(' ')).not.toContain('Database')
-    // Il salvataggio successivo è già della versione 3: una seconda lettura non sposta più nulla.
+    // Il salvataggio successivo è già della versione corrente: una seconda lettura non sposta più nulla.
     const again = normalizeGameSave(serializeGameState(state))
     expect(again.state.posizione1.luogo).toBe('Percorso_15')
     expect(again.state.posizione2.luogo).toBe('Percorso_13')
+  })
+
+  it('pitture riallineate (versione 4): le posizioni sui Percorsi 14 e 15 ripartono dall’ingresso, le altre restano', () => {
+    const save = serializeGameState(initialGameSave()) as Record<string, any>
+    save.dataVersion = 3
+    save.posizioniLocali1 = { Percorso_14: 'n12', Percorso_15: 'n4', Via_Vittoria_2: 'n10', Roma: 'n1' }
+    save.posizioniLocali2 = { Percorso_13: 'n3', Venezia: 'n56' }
+    const { state } = normalizeGameSave(save)
+    expect(state.posizioniLocali1).toEqual({ Roma: 'n1' })
+    expect(state.posizioniLocali2).toEqual({ Percorso_13: 'n3', Venezia: 'n56' })
+    const again = normalizeGameSave(serializeGameState({ ...state, posizioniLocali1: { Percorso_15: 'n4' } }))
+    expect(again.state.posizioniLocali1).toEqual({ Percorso_15: 'n4' })
   })
 
   it('il vecchio luogo segreto diventa la Lega: chi aveva le medaglie vi resta, gli altri tornano a Roma', () => {
@@ -85,10 +98,14 @@ describe('rinomina dei luoghi del 18 novembre 2026', () => {
   it('le interazioni dei cataloghi precedenti seguono la mappa dipinta rinominata, una volta sola', () => {
     const entry = (mapId: string) => ({ id: `i-${mapId}`, mapId, nodeId: 'n1', action: { type: 'dialogue' }, requirements: { gymIds: [] } })
     const migrated = migrateCatalogPayload({ version: 1, dataVersion: 2, interactions: [entry('Percorso_13'), entry('Percorso_15'), entry('Roma')] }) as { dataVersion: number; interactions: { mapId: string }[] }
-    expect(migrated.dataVersion).toBe(3)
-    expect(migrated.interactions.map((item) => item.mapId)).toEqual(['Percorso_14', 'Via_Vittoria_2', 'Roma'])
+    // Dal 1° dicembre 2026 (versione 4) le pitture tornano ai loro percorsi: la vecchia rete del
+    // Percorso 13 è di nuovo il Percorso 13, quella del luogo segreto la Parte 1 del Percorso 15.
+    expect(migrated.dataVersion).toBe(4)
+    expect(migrated.interactions.map((item) => item.mapId)).toEqual(['Percorso_13', 'Percorso_15', 'Roma'])
     const again = migrateCatalogPayload(migrated) as { interactions: { mapId: string }[] }
-    expect(again.interactions.map((item) => item.mapId)).toEqual(['Percorso_14', 'Via_Vittoria_2', 'Roma'])
+    expect(again.interactions.map((item) => item.mapId)).toEqual(['Percorso_13', 'Percorso_15', 'Roma'])
+    const v3 = migrateCatalogPayload({ version: 1, dataVersion: 3, interactions: [entry('Percorso_14'), entry('Percorso_15'), entry('Via_Vittoria_2')] }) as { interactions: { mapId: string }[] }
+    expect(v3.interactions.map((item) => item.mapId)).toEqual(['Percorso_13', 'Percorso_14', 'Percorso_15'])
   })
 
   it('il tema Admin salvato con i vecchi nomi sposta nodi e strade; quello nuovo resta invariato', () => {

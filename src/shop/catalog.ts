@@ -7,6 +7,7 @@ export const SHOP_ITEM_IDS = [
   'antidote', 'paralysis-heal', 'awakening', 'full-heal',
   'sacchettino', 'mega-sacchettino', 'ultra-sacchettino', 'masterball',
   'boost-speed', 'boost-damage', 'special-scent', 'bicycle', 'scooter',
+  'volantino', 'volantino-consegnato',
 ] as const
 export type ShopItemId = typeof SHOP_ITEM_IDS[number]
 export type ShopInventory = Partial<Record<ShopItemId, number>>
@@ -22,6 +23,8 @@ export type ShopItemEffect =
   | { kind: 'boost'; boost: 'velocita' | 'danno' }
   | { kind: 'scent' }
   | { kind: 'vehicle'; terrain: 'percorso' | 'citta' }
+  /** Oggetto di una missione: si riceve e si consegna con le interazioni, non si usa in battaglia. */
+  | { kind: 'quest' }
 
 export interface ShopItem {
   id: ShopItemId
@@ -54,6 +57,10 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'boost-damage', name: 'Boost danno', description: 'In battaglia, al posto della mossa: per il resto della sfida i tuoi Arkamon fanno il 25% di danni in più. Non vale contro capipalestra, rivale, Superquattro e Mascherati.', price: 400, sinceCity: 'Cagliari', icon: '🔥', effect: { kind: 'boost', boost: 'danno' } },
   { id: 'special-scent', name: 'Profumo speciale', description: 'Permette di esplorare di nuovo un cespuglio già visitato. Non è in vendita.', price: null, sinceCity: null, icon: '🌸', effect: { kind: 'scent' } },
   { id: 'bicycle', name: 'Bicicletta', description: 'Oggetto chiave: nei percorsi un movimento può superare fino a due pallini.', price: 100000, sinceCity: 'Milano', icon: '🚲', effect: { kind: 'vehicle', terrain: 'percorso' } },
+  // Missione dei volantini (documento INTERAZIONI, 1° dicembre 2026): Eleonora a Piacenza ne dà 5, ogni
+  // cittadino interessato ne prende uno e lascia una ricevuta; 5 ricevute valgono Bicicletta o Monopattino.
+  { id: 'volantino', name: 'Volantino', description: 'Volantino del negozio di bici e monopattini da consegnare a un cittadino interessato.', price: null, sinceCity: null, icon: '📄', effect: { kind: 'quest' } },
+  { id: 'volantino-consegnato', name: 'Ricevuta del volantino', description: 'Un volantino consegnato. Con 5 ricevute un negozio di bici e monopattini regala la Bicicletta o il Monopattino.', price: null, sinceCity: null, icon: '🧾', effect: { kind: 'quest' } },
   { id: 'scooter', name: 'Monopattino', description: 'Oggetto chiave: nelle città un movimento può superare fino a due pallini.', price: 100000, sinceCity: 'Milano', icon: '🛴', effect: { kind: 'vehicle', terrain: 'citta' } },
 ]
 

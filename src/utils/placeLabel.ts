@@ -1,8 +1,8 @@
 /** Nomi propri dei luoghi che non derivano dall'identificatore (rinumerazione del 18 novembre 2026). */
 const PLACE_LABELS: Readonly<Record<string, string>> = {
   Percorso_15: 'Percorso 15 · Via Vittoria',
-  Via_Vittoria_2: 'Via Vittoria · seconda mappa',
-  Via_Vittoria_3: 'Via Vittoria · terza mappa',
+  // 1° dicembre 2026: il Percorso 15 ha due parti (documento INTERAZIONI).
+  Via_Vittoria_3: 'Percorso 15 · Via Vittoria, seconda parte',
   Lega_Roma: 'Lega di Roma',
   Leggendario_Percorso_3: 'Luogo leggendario del Percorso 3',
   Leggendario_Percorso_11: 'Luogo leggendario del Percorso 11',

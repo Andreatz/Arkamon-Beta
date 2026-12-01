@@ -1,4 +1,4 @@
-# Bilanciamento — banco di prova (2026-11-29)
+# Bilanciamento — banco di prova (2026-12-01)
 
 Rapporto generato da `npm run balance:report` (`src/balance/`) sui dati del Database. Ogni lotta usa il motore reale:
 iniziativa, ordine dei round, stati, usi delle mosse, cure, KO e livelli guadagnati in battaglia. Il JSON con tutti i numeri è accanto a questo file.
@@ -15,50 +15,46 @@ iniziativa, ordine dei round, stati, usi delle mosse, cure, KO e livelli guadagn
 
 ## In sintesi
 
-- Scenario completo: 136 sfide; muri 0, dure 0, eque 1, facili 135.
+- Scenario completo: 136 sfide; muri 0, dure 0, eque 0, facili 136.
 - Scenario essenziale: 13 sfide; muri 12, dure 0, eque 0, facili 1.
 - Palestre e Lega: quota dei KO opzionali (allenatori fuori dalle palestre) che serve per arrivare al livello consigliato. Oltre il 100% nemmeno battendo tutti si arriva al livello consigliato; vicino allo 0% bastano cespugli e palestre.
-  - Capopalestra 1 (Venezia, Lv 10): consigliato Lv 5; servono 0%; vittoria nello scenario completo 100%.
-  - Capopalestra 2 (Milano, Lv 18–19): consigliato Lv 17; servono 86%; vittoria nello scenario completo 100%.
-  - Capopalestra 3 (Torino, Lv 25–26): consigliato Lv 21; servono 49%; vittoria nello scenario completo 100%.
-  - Capopalestra 4 (Grosseto, Lv 30–31): consigliato Lv 27; servono 64%; vittoria nello scenario completo 100%.
-  - Capopalestra 5 (Cagliari, Lv 36–37): consigliato Lv 37; servono 82%; vittoria nello scenario completo 100%.
-  - Capopalestra 6 (Palermo, Lv 40): consigliato Lv 42; servono 82%; vittoria nello scenario completo 100%.
-  - Capopalestra 7 (Foggia, Lv 55): consigliato Lv 60; servono 75%; vittoria nello scenario completo 100%.
-  - Capopalestra 8 (Napoli, Lv 60): consigliato Lv 63; servono 66%; vittoria nello scenario completo 100%.
-  - Superquattro 1 (Lega, Lv 80–81): consigliato Lv 81; servono 73%; vittoria nello scenario completo 100%.
-  - Superquattro 2 (Lega, Lv 82–83): consigliato Lv 97; servono 96%; vittoria nello scenario completo 100%.
-  - Superquattro 3 (Lega, Lv 84–85): consigliato Lv 91; servono 87%; vittoria nello scenario completo 96%.
-  - Superquattro 4 (Lega, Lv 86–87): consigliato Lv 86; servono 79%; vittoria nello scenario completo 100%.
+  - Pelle (Venezia, Lv 10): consigliato Lv 5; servono 0%; vittoria nello scenario completo 100%.
+  - Dimitri (Milano, Lv 18–19): consigliato Lv 17; servono 86%; vittoria nello scenario completo 100%.
+  - Asso (Torino, Lv 25–26): consigliato Lv 21; servono 49%; vittoria nello scenario completo 100%.
+  - Sara (Grosseto, Lv 30–31): consigliato Lv 27; servono 64%; vittoria nello scenario completo 100%.
+  - Andrea (Cagliari, Lv 36–37): consigliato Lv 37; servono 82%; vittoria nello scenario completo 100%.
+  - Vik (Palermo, Lv 40): consigliato Lv 42; servono 82%; vittoria nello scenario completo 100%.
+  - Falsh (Foggia, Lv 55): consigliato Lv 61; servono 77%; vittoria nello scenario completo 100%.
+  - Med (Napoli, Lv 60): consigliato Lv 64; servono 68%; vittoria nello scenario completo 100%.
+  - Damiano (Lega, Lv 80–81): consigliato Lv 88; servono 83%; vittoria nello scenario completo 100%.
+  - Ceccio (Lega, Lv 82–83): consigliato Lv 97; servono 96%; vittoria nello scenario completo 100%.
+  - Anime e Topi (Lega, Lv 84–85): consigliato Lv 97; servono 96%; vittoria nello scenario completo 100%.
+  - Massmediologo (Lega, Lv 86–87): consigliato Lv 97; servono 96%; vittoria nello scenario completo 100%.
   - Rivale (Lega, Lv 89–90): consigliato Lv 89; servono 84%; vittoria nello scenario completo 100%.
 - Squadre forti per il loro livello (margine ≥ +3):
-  - Superquattro 2 (Lega): Lv 82–83, consigliato 97 (+14).
-  - Allenatore di Pescara 5 (Pescara): Lv 67, consigliato 79 (+12).
-  - Allenatore di Pescara 6 (Pescara): Lv 67, consigliato 79 (+12).
-  - Allenatore di Percorso 14 3 (Percorso 14): Lv 62, consigliato 73 (+11).
-  - Allenatore di Percorso 14 4 (Percorso 14): Lv 62, consigliato 73 (+11).
-  - Allenatore di Pescara 3 (Pescara): Lv 65, consigliato 76 (+11).
-  - Allenatore di Pescara 4 (Pescara): Lv 65, consigliato 76 (+11).
-  - Allenatore di Percorso 13 3 (Percorso 13): Lv 59, consigliato 69 (+10).
-  - Allenatore di Pescara 1 (Pescara): Lv 64, consigliato 74 (+10).
-  - Allenatore di Pescara 2 (Pescara): Lv 64, consigliato 74 (+10).
-  - Allenatore di Percorso 13 4 (Percorso 13): Lv 59, consigliato 68 (+9).
-  - Allenatore di Percorso 13 6 (Percorso 13): Lv 60, consigliato 69 (+9).
-  - Allenatore di Percorso 13 5 (Percorso 13): Lv 60, consigliato 67 (+7).
-  - Superquattro 3 (Lega): Lv 84–85, consigliato 91 (+6).
-  - Jack (Nascondiglio): Lv 49–50, consigliato 55 (+5).
-  - Frank (Nascondiglio): Lv 49–50, consigliato 55 (+5).
-  - Capopalestra 7 (Foggia): Lv 55, consigliato 60 (+5).
-  - Allenatore di Percorso 13 1 (Percorso 13): Lv 58, consigliato 63 (+5).
-  - Allenatore di Percorso 13 2 (Percorso 13): Lv 58, consigliato 63 (+5).
-  - Allenatore di Percorso 10 5 (Percorso 10): Lv 49–50, consigliato 54 (+4).
-  - Allenatore di Percorso 10 6 (Percorso 10): Lv 49–50, consigliato 54 (+4).
-  - Bradipop (Paz) (Nascondiglio): Lv 45, consigliato 48 (+3).
-  - Capopalestra 8 (Napoli): Lv 60, consigliato 63 (+3).
-  - Allenatore di Percorso 14 1 (Percorso 14): Lv 61, consigliato 64 (+3).
-  - Allenatore di Percorso 14 2 (Percorso 14): Lv 61, consigliato 64 (+3).
-  - Allenatore di Roma 1 (Roma): Lv 77–78, consigliato 81 (+3).
-  - Allenatore di Roma 2 (Roma): Lv 77–78, consigliato 81 (+3).
+  - Massicande (Pescara): Lv 65, consigliato 82 (+17).
+  - Caverna di Platone (Pescara): Lv 65, consigliato 82 (+17).
+  - Giornalista Simone (Percorso 14): Lv 62, consigliato 77 (+15).
+  - Veterana Azzurra (Percorso 14): Lv 62, consigliato 77 (+15).
+  - Ceccio (Lega): Lv 82–83, consigliato 97 (+14).
+  - Anime e Topi (Lega): Lv 84–85, consigliato 97 (+12).
+  - Avventuriera Noemi (Percorso 13): Lv 59, consigliato 69 (+10).
+  - Rob McQuack (Pescara): Lv 64, consigliato 74 (+10).
+  - Il Re (Pescara): Lv 64, consigliato 74 (+10).
+  - Massmediologo (Lega): Lv 86–87, consigliato 97 (+10).
+  - Sfidante Giacomo (Percorso 13): Lv 59, consigliato 68 (+9).
+  - Viaggiatore Davide (Percorso 13): Lv 60, consigliato 68 (+8).
+  - Vulcanologa Elisa (Percorso 13): Lv 60, consigliato 68 (+8).
+  - Abitante di Namek (Pescara): Lv 67, consigliato 75 (+8).
+  - Sommobuta (Pescara): Lv 67, consigliato 75 (+8).
+  - Damiano (Lega): Lv 80–81, consigliato 88 (+7).
+  - Falsh (Foggia): Lv 55, consigliato 61 (+6).
+  - Luca (Nascondiglio): Lv 49–50, consigliato 55 (+5).
+  - Matteo (Nascondiglio): Lv 49–50, consigliato 55 (+5).
+  - Med (Napoli): Lv 60, consigliato 64 (+4).
+  - Carmen (Roma): Lv 77–78, consigliato 82 (+4).
+  - Fattore Ciro (Percorso 10): Lv 49–50, consigliato 53 (+3).
+  - Lempo (Roma): Lv 77–78, consigliato 81 (+3).
 - Nello scenario completo la squadra arriva a Lv 100 già a Percorso 15: 1 KO = 1 livello e la somma dei KO disponibili (623) supera di molto quella che serve.
 
 ## Curva dei livelli per luogo
@@ -109,20 +105,20 @@ iniziativa, ordine dei round, stati, usi delle mosse, cure, KO e livelli guadagn
 | Piacenza | Antonino operaio (208) | NPC | 2 × Lv 9 | 5 (-4) | 6 × Lv 9–10 · 100% ⚪ facile | — |
 | Piacenza | Giustina la vecchietta (209) | NPC | 2 × Lv 9 | 5 (-4) | 6 × Lv 9–10 · 100% ⚪ facile | — |
 | Piacenza | Fausto il vecchietto (210) | NPC | 2 × Lv 10 | 5 (-5) | 6 × Lv 9–10 · 100% ⚪ facile | — |
-| Piacenza | Federica volantini (211) | NPC | 2 × Lv 10 | 5 (-5) | 6 × Lv 10–11 · 100% ⚪ facile | — |
-| Venezia | Capopalestra 1 (203) | Capopalestra | 2 × Lv 10 | 5 (-5) | 6 × Lv 10–11 · 100% ⚪ facile | 6 × Lv 9–10 · 100% ⚪ facile |
+| Piacenza | Eleonora volantini (211) | NPC | 2 × Lv 10 | 5 (-5) | 6 × Lv 10–11 · 100% ⚪ facile | — |
+| Venezia | Pelle (203) | Capopalestra | 2 × Lv 10 | 5 (-5) | 6 × Lv 10–11 · 100% ⚪ facile | 6 × Lv 9–10 · 100% ⚪ facile |
 | Percorso 2 | Alberto lavoratore (212) | NPC | 3 × Lv 10–11 | 5 (-6) | 6 × Lv 11–12 · 100% ⚪ facile | — |
 | Percorso 2 | Francesca manager (213) | NPC | 3 × Lv 10–11 | 5 (-6) | 6 × Lv 11–12 · 100% ⚪ facile | — |
 | Percorso 2 | Rosa fioraia (214) | NPC | 3 × Lv 11–12 | 7 (-5) | 6 × Lv 12–13 · 100% ⚪ facile | — |
 | Percorso 2 | Angelo studente (215) | NPC | 3 × Lv 11–12 | 9 (-3) | 6 × Lv 12–13 · 100% ⚪ facile | — |
-| Milano | Salvatore turista (216) | NPC | 3 × Lv 13–14 | 10 (-4) | 6 × Lv 13–14 · 100% ⚪ facile | — |
+| Milano | Salvatore turista maleducato (216) | NPC | 3 × Lv 13–14 | 10 (-4) | 6 × Lv 13–14 · 100% ⚪ facile | — |
 | Milano | Valeria guida turistica (217) | NPC | 3 × Lv 13–14 | 11 (-3) | 6 × Lv 14 · 100% ⚪ facile | — |
 | Milano | Luca (218) | PVP | 3 × Lv 14–15 | 10 (-5) | 6 × Lv 14–15 · 100% ⚪ facile | — |
 | Milano | Matteo (219) | PVP | 3 × Lv 14–15 | 10 (-5) | 6 × Lv 15 · 100% ⚪ facile | — |
 | Percorso 4 | Erwin Rudolf (221) | NPC | 2 × Lv 18–19 | 12 (-7) | 6 × Lv 16–19 · 100% ⚪ facile | — |
 | Percorso 4 | Josef Alexander (222) | NPC | 2 × Lv 18–19 | 12 (-7) | 6 × Lv 16–19 · 100% ⚪ facile | — |
-| Milano | Capopalestra 2 (220) | Capopalestra | 3 × Lv 18–19 | 17 (-2) | 6 × Lv 17–19 · 100% ⚪ facile | 6 × Lv 11–16 · 1% 🔴 muro |
-| Percorso 4 | Giovy studioso (223) | NPC | 2 × Lv 19–20 | 11 (-9) | 6 × Lv 17–19 · 100% ⚪ facile | — |
+| Milano | Dimitri (220) | Capopalestra | 3 × Lv 18–19 | 17 (-2) | 6 × Lv 17–19 · 100% ⚪ facile | 6 × Lv 11–16 · 1% 🔴 muro |
+| Percorso 4 | Enrico studioso (223) | NPC | 2 × Lv 19–20 | 11 (-9) | 6 × Lv 17–19 · 100% ⚪ facile | — |
 | Percorso 4 | Amalia trekkinista (224) | NPC | 2 × Lv 19–20 | 11 (-9) | 6 × Lv 18–19 · 100% ⚪ facile | — |
 | Percorso 6 | Amedeo vinellista (225) | NPC | 2 × Lv 21–22 | 15 (-7) | 6 × Lv 19–21 · 100% ⚪ facile | — |
 | Percorso 6 | Camilla escursionista (226) | NPC | 2 × Lv 21–22 | 15 (-7) | 6 × Lv 20–21 · 100% ⚪ facile | — |
@@ -130,7 +126,7 @@ iniziativa, ordine dei round, stati, usi delle mosse, cure, KO e livelli guadagn
 | Torino | Martina (230) | NPC | 3 × Lv 22 | 15 (-7) | 6 × Lv 21–22 · 100% ⚪ facile | — |
 | Percorso 6 | Pablo spazzino (227) | NPC | 2 × Lv 22–23 | 12 (-11) | 6 × Lv 22 · 100% ⚪ facile | — |
 | Percorso 6 | Danilo culturista (228) | NPC | 2 × Lv 22–23 | 12 (-11) | 6 × Lv 22–23 · 100% ⚪ facile | — |
-| Percorso 5 | Leonardo Tirchio (234) | NPC | 2 × Lv 23 | 12 (-11) | 6 × Lv 22–23 · 100% ⚪ facile | — |
+| Percorso 5 | Mauro Tirchio (234) | NPC | 2 × Lv 23 | 12 (-11) | 6 × Lv 22–23 · 100% ⚪ facile | — |
 | Percorso 5 | Sofia Tirchia (235) | NPC | 2 × Lv 23 | 12 (-11) | 6 × Lv 23 · 100% ⚪ facile | — |
 | Percorso 5 | Dante Scrittore (236) | NPC | 3 × Lv 23 | 19 (-4) | 6 × Lv 23–24 · 100% ⚪ facile | — |
 | Percorso 5 | Beatrice Musa (237) | NPC | 3 × Lv 23 | 19 (-4) | 6 × Lv 23–24 · 100% ⚪ facile | — |
@@ -138,101 +134,101 @@ iniziativa, ordine dei round, stati, usi delle mosse, cure, KO e livelli guadagn
 | Torino | Bradipop (Paz) (232) | PVP | 3 × Lv 23 | 16 (-7) | 6 × Lv 24–25 · 100% ⚪ facile | — |
 | Percorso 5 | Leonardo Inventore (238) | NPC | 3 × Lv 24 | 19 (-5) | 6 × Lv 25–26 · 100% ⚪ facile | — |
 | Percorso 5 | Massimiliano Esperto Ippico (239) | NPC | 3 × Lv 24 | 19 (-5) | 6 × Lv 26–27 · 100% ⚪ facile | — |
-| Torino | Capopalestra 3 (233) | Capopalestra | 3 × Lv 25–26 | 21 (-5) | 6 × Lv 27–28 · 100% ⚪ facile | 6 × Lv 14–16 · 0% 🔴 muro |
+| Torino | Asso (233) | Capopalestra | 3 × Lv 25–26 | 21 (-5) | 6 × Lv 27–28 · 100% ⚪ facile | 6 × Lv 14–16 · 0% 🔴 muro |
 | Grosseto | Matteo Politico (240) | NPC | 4 × Lv 26–27 | 19 (-8) | 6 × Lv 27–28 · 100% ⚪ facile | — |
 | Grosseto | Margherita Astrofisica (241) | NPC | 4 × Lv 26–27 | 21 (-6) | 6 × Lv 28–29 · 100% ⚪ facile | — |
 | Civitavecchia | Trono (243) | PVP | 4 × Lv 28–29 | 24 (-5) | 6 × Lv 29–30 · 100% ⚪ facile | — |
 | Civitavecchia | Veronica (244) | PVP | 4 × Lv 28–29 | 23 (-6) | 6 × Lv 29–30 · 100% ⚪ facile | — |
-| Percorso 7 | Allenatore di Percorso 7 1 (245) | NPC | 3 × Lv 30 | 22 (-8) | 6 × Lv 31–32 · 100% ⚪ facile | — |
-| Percorso 7 | Allenatore di Percorso 7 2 (246) | NPC | 3 × Lv 30 | 22 (-8) | 6 × Lv 31–32 · 100% ⚪ facile | — |
-| Percorso 7 | Allenatore di Percorso 7 3 (247) | NPC | 3 × Lv 31 | 25 (-6) | 6 × Lv 32–33 · 100% ⚪ facile | — |
-| Percorso 7 | Allenatore di Percorso 7 4 (248) | NPC | 3 × Lv 31 | 25 (-6) | 6 × Lv 32–33 · 100% ⚪ facile | — |
-| Grosseto | Capopalestra 4 (242) | Capopalestra | 4 × Lv 30–31 | 27 (-4) | 6 × Lv 33–34 · 100% ⚪ facile | 6 × Lv 16–17 · 0% 🔴 muro |
-| Cagliari | Allenatore di Cagliari 1 (249) | NPC | 4 × Lv 32 | 26 (-6) | 6 × Lv 34–35 · 100% ⚪ facile | — |
-| Cagliari | Allenatore di Cagliari 2 (250) | NPC | 4 × Lv 32 | 26 (-6) | 6 × Lv 34–35 · 100% ⚪ facile | — |
+| Percorso 7 | Marinaio Sisinnio (245) | NPC | 3 × Lv 30 | 22 (-8) | 6 × Lv 31–32 · 100% ⚪ facile | — |
+| Percorso 7 | Pastore Antonio (246) | NPC | 3 × Lv 30 | 22 (-8) | 6 × Lv 31–32 · 100% ⚪ facile | — |
+| Percorso 7 | Studiosa Minca (247) | NPC | 3 × Lv 31 | 25 (-6) | 6 × Lv 32–33 · 100% ⚪ facile | — |
+| Percorso 7 | Montanaro Pasquale (248) | NPC | 3 × Lv 31 | 25 (-6) | 6 × Lv 32–33 · 100% ⚪ facile | — |
+| Grosseto | Sara (242) | Capopalestra | 4 × Lv 30–31 | 27 (-4) | 6 × Lv 33–34 · 100% ⚪ facile | 6 × Lv 16–17 · 0% 🔴 muro |
+| Cagliari | Volontaria Maddalena (249) | NPC | 4 × Lv 32 | 26 (-6) | 6 × Lv 34–35 · 100% ⚪ facile | — |
+| Cagliari | Programmatore Gavino (250) | NPC | 4 × Lv 32 | 26 (-6) | 6 × Lv 34–35 · 100% ⚪ facile | — |
 | Cagliari | Ettore (251) | PVP | 5 × Lv 32–33 | 30 (-3) | 6 × Lv 35–36 · 100% ⚪ facile | — |
 | Cagliari | Marco Cugia (252) | PVP | 5 × Lv 32–33 | 29 (-4) | 6 × Lv 36–37 · 100% ⚪ facile | — |
-| Palermo | Allenatore di Palermo 1 (254) | NPC | 4 × Lv 34 | 28 (-6) | 6 × Lv 37–38 · 100% ⚪ facile | — |
-| Palermo | Allenatore di Palermo 2 (255) | NPC | 4 × Lv 34 | 27 (-7) | 6 × Lv 38–39 · 100% ⚪ facile | — |
-| Palermo | Edo (rivale) (256) | PVP | 4 × Lv 35 | 29 (-6) | 6 × Lv 39–40 · 100% ⚪ facile | — |
+| Palermo | Carmine (254) | NPC | 4 × Lv 34 | 28 (-6) | 6 × Lv 37–38 · 100% ⚪ facile | — |
+| Palermo | Mhanz (255) | NPC | 4 × Lv 34 | 27 (-7) | 6 × Lv 38–39 · 100% ⚪ facile | — |
+| Palermo | Edo (256) | PVP | 4 × Lv 35 | 29 (-6) | 6 × Lv 39–40 · 100% ⚪ facile | — |
 | Palermo | Luchino (257) | PVP | 4 × Lv 35 | 30 (-5) | 6 × Lv 39–40 · 100% ⚪ facile | — |
-| Cagliari | Capopalestra 5 (253) | Capopalestra | 5 × Lv 36–37 | 37 (0) | 6 × Lv 41–42 · 100% ⚪ facile | 6 × Lv 18–19 · 0% 🔴 muro |
-| Percorso 9 | Allenatore di Percorso 9 1 (259) | NPC | 5 × Lv 38 | 34 (-4) | 6 × Lv 42 · 100% ⚪ facile | — |
-| Percorso 9 | Allenatore di Percorso 9 2 (260) | NPC | 5 × Lv 38 | 34 (-4) | 6 × Lv 42–43 · 100% ⚪ facile | — |
-| Percorso 9 | Allenatore di Percorso 9 3 (261) | NPC | 5 × Lv 39 | 39 (0) | 6 × Lv 43–44 · 100% ⚪ facile | — |
-| Percorso 9 | Allenatore di Percorso 9 4 (262) | NPC | 5 × Lv 39 | 37 (-2) | 6 × Lv 44–45 · 100% ⚪ facile | — |
-| Percorso 9 | Allenatore di Percorso 9 5 (263) | NPC | 5 × Lv 40 | 37 (-3) | 6 × Lv 45–46 · 100% ⚪ facile | — |
-| Percorso 9 | Allenatore di Percorso 9 6 (264) | NPC | 5 × Lv 40 | 36 (-4) | 6 × Lv 46–47 · 100% ⚪ facile | — |
-| Palermo | Capopalestra 6 (258) | Capopalestra | 5 × Lv 40 | 42 (+2) | 6 × Lv 47 · 100% ⚪ facile | 6 × Lv 19–20 · 0% 🔴 muro |
-| ReggioCalabria | Allenatore di Reggio Calabria 1 (265) | NPC | 5 × Lv 42–43 | 42 (-1) | 6 × Lv 48–49 · 100% ⚪ facile | — |
-| ReggioCalabria | Allenatore di Reggio Calabria 2 (266) | NPC | 5 × Lv 42–43 | 42 (-1) | 6 × Lv 49–50 · 100% ⚪ facile | — |
-| Nascondiglio | Luca (267) | PVP | 6 × Lv 44 | 45 (+1) | 6 × Lv 50–51 · 100% ⚪ facile | — |
-| Nascondiglio | Matteo (268) | PVP | 6 × Lv 44 | 45 (+1) | 6 × Lv 51–52 · 100% ⚪ facile | — |
-| Nascondiglio | Bradipop (Paz) (269) | PVP | 6 × Lv 45 | 48 (+3) | 6 × Lv 52–53 · 100% ⚪ facile | — |
-| Nascondiglio | Tabernacolo (Eddy) (270) | PVP | 6 × Lv 45 | 47 (+2) | 6 × Lv 53–54 · 100% ⚪ facile | — |
-| Nascondiglio | Sciortino (271) | PVP | 6 × Lv 46 | 46 (0) | 6 × Lv 54–55 · 100% ⚪ facile | — |
-| Nascondiglio | Maronn (272) | PVP | 6 × Lv 46 | 46 (0) | 6 × Lv 55–56 · 100% ⚪ facile | — |
-| Percorso 10 | Allenatore di Percorso 10 1 (277) | NPC | 4 × Lv 48 | 42 (-6) | 6 × Lv 57–58 · 100% ⚪ facile | — |
-| Percorso 10 | Allenatore di Percorso 10 2 (278) | NPC | 4 × Lv 48 | 42 (-6) | 6 × Lv 57–58 · 100% ⚪ facile | — |
+| Cagliari | Andrea (253) | Capopalestra | 5 × Lv 36–37 | 37 (0) | 6 × Lv 41–42 · 100% ⚪ facile | 6 × Lv 18–19 · 0% 🔴 muro |
+| Percorso 9 | Escursionista Dario (259) | NPC | 5 × Lv 38 | 34 (-4) | 6 × Lv 42 · 100% ⚪ facile | — |
+| Percorso 9 | Geologa Giulia (260) | NPC | 5 × Lv 38 | 34 (-4) | 6 × Lv 42–43 · 100% ⚪ facile | — |
+| Percorso 9 | Camionista Rocco (261) | NPC | 5 × Lv 39 | 39 (0) | 6 × Lv 43–44 · 100% ⚪ facile | — |
+| Percorso 9 | Fotografa Chiara (262) | NPC | 5 × Lv 39 | 37 (-2) | 6 × Lv 44–45 · 100% ⚪ facile | — |
+| Percorso 9 | Allenatore Saverio (263) | NPC | 5 × Lv 40 | 37 (-3) | 6 × Lv 45–46 · 100% ⚪ facile | — |
+| Percorso 9 | Anziano Peppino (264) | NPC | 5 × Lv 40 | 36 (-4) | 6 × Lv 46–47 · 100% ⚪ facile | — |
+| Palermo | Vik (258) | Capopalestra | 5 × Lv 40 | 42 (+2) | 6 × Lv 47 · 100% ⚪ facile | 6 × Lv 19–20 · 0% 🔴 muro |
+| ReggioCalabria | Ettore (265) | PVP | 5 × Lv 42–43 | 38 (-5) | 6 × Lv 48–49 · 100% ⚪ facile | — |
+| ReggioCalabria | Marco Cugia (266) | PVP | 5 × Lv 42–43 | 35 (-8) | 6 × Lv 49–50 · 100% ⚪ facile | — |
+| Nascondiglio | Ingiustamente (267) | PVP | 6 × Lv 44 | 45 (+1) | 6 × Lv 50–51 · 100% ⚪ facile | — |
+| Nascondiglio | Bluedryze (268) | PVP | 6 × Lv 44 | 45 (+1) | 6 × Lv 51–52 · 100% ⚪ facile | — |
+| Nascondiglio | Bradipop (Paz) (269) | PVP | 6 × Lv 45 | 47 (+2) | 6 × Lv 52–53 · 100% ⚪ facile | — |
+| Nascondiglio | Tabernacolo (Eddy) (270) | PVP | 6 × Lv 45 | 46 (+1) | 6 × Lv 53–54 · 100% ⚪ facile | — |
+| Nascondiglio | Elena (271) | PVP | 6 × Lv 46 | 46 (0) | 6 × Lv 54–55 · 100% ⚪ facile | — |
+| Nascondiglio | Concetto (272) | PVP | 6 × Lv 46 | 46 (0) | 6 × Lv 55–56 · 100% ⚪ facile | — |
+| Percorso 10 | Elettricista Gennaro (277) | NPC | 4 × Lv 48 | 41 (-7) | 6 × Lv 57–58 · 100% ⚪ facile | — |
+| Percorso 10 | Marinaia Serena (278) | NPC | 4 × Lv 48 | 41 (-7) | 6 × Lv 57–58 · 100% ⚪ facile | — |
 | Nascondiglio | Sara (273) | PVP | 6 × Lv 47–48 | 48 (0) | 6 × Lv 58–59 · 100% ⚪ facile | — |
-| Nascondiglio | Abicocca (274) | PVP | 6 × Lv 47–48 | 48 (0) | 6 × Lv 59–60 · 100% ⚪ facile | — |
-| Percorso 10 | Allenatore di Percorso 10 3 (279) | NPC | 4 × Lv 49 | 41 (-8) | 6 × Lv 60–61 · 100% ⚪ facile | — |
-| Percorso 10 | Allenatore di Percorso 10 4 (280) | NPC | 4 × Lv 49 | 42 (-7) | 6 × Lv 61–62 · 100% ⚪ facile | — |
-| Percorso 10 | Allenatore di Percorso 10 5 (281) | NPC | 6 × Lv 49–50 | 54 (+4) | 6 × Lv 61–62 · 100% ⚪ facile | — |
-| Percorso 10 | Allenatore di Percorso 10 6 (282) | NPC | 6 × Lv 49–50 | 54 (+4) | 6 × Lv 62–63 · 100% ⚪ facile | — |
-| Nascondiglio | Jack (275) | PVP | 6 × Lv 49–50 | 55 (+5) | 6 × Lv 63–64 · 100% ⚪ facile | — |
-| Nascondiglio | Frank (276) | PVP | 6 × Lv 49–50 | 55 (+5) | 6 × Lv 64–65 · 100% ⚪ facile | — |
-| Foggia | Allenatore di Foggia 1 (283) | NPC | 6 × Lv 51–52 | 54 (+2) | 6 × Lv 66–67 · 100% ⚪ facile | — |
-| Foggia | Allenatore di Foggia 2 (284) | NPC | 6 × Lv 51–52 | 54 (+2) | 6 × Lv 67–68 · 100% ⚪ facile | — |
-| Foggia | Allenatore di Foggia 3 (285) | NPC | 6 × Lv 52–53 | 55 (+2) | 6 × Lv 68–69 · 100% ⚪ facile | — |
-| Foggia | Allenatore di Foggia 4 (286) | NPC | 6 × Lv 52–53 | 55 (+2) | 6 × Lv 69–70 · 100% ⚪ facile | — |
-| Percorso 12 | Allenatore di Percorso 12 1 (288) | NPC | 3 × Lv 54–55 | 43 (-12) | 6 × Lv 71–72 · 100% ⚪ facile | — |
-| Percorso 12 | Allenatore di Percorso 12 2 (289) | NPC | 3 × Lv 54–55 | 44 (-11) | 6 × Lv 71–72 · 100% ⚪ facile | — |
-| Foggia | Capopalestra 7 (287) | Capopalestra | 6 × Lv 55 | 60 (+5) | 6 × Lv 72–73 · 100% ⚪ facile | 6 × Lv 23–24 · 0% 🔴 muro |
-| Percorso 12 | Allenatore di Percorso 12 3 (290) | NPC | 3 × Lv 55–56 | 41 (-15) | 6 × Lv 73–74 · 100% ⚪ facile | — |
-| Percorso 12 | Allenatore di Percorso 12 4 (291) | NPC | 3 × Lv 55–56 | 41 (-15) | 6 × Lv 74 · 100% ⚪ facile | — |
-| Napoli | Allenatore di Napoli 1 (292) | NPC | 4 × Lv 56 | 52 (-4) | 6 × Lv 74–75 · 100% ⚪ facile | — |
-| Napoli | Allenatore di Napoli 2 (293) | NPC | 4 × Lv 56 | 52 (-4) | 6 × Lv 75–76 · 100% ⚪ facile | — |
-| Napoli | Allenatore di Napoli 3 (294) | NPC | 4 × Lv 56 | 56 (0) | 6 × Lv 75–76 · 100% ⚪ facile | — |
-| Napoli | Allenatore di Napoli 4 (295) | NPC | 4 × Lv 56 | 56 (0) | 6 × Lv 76–77 · 100% ⚪ facile | — |
-| Percorso 13 | Allenatore di Percorso 13 1 (297) | NPC | 5 × Lv 58 | 63 (+5) | 6 × Lv 77–78 · 100% ⚪ facile | — |
-| Percorso 13 | Allenatore di Percorso 13 2 (298) | NPC | 5 × Lv 58 | 63 (+5) | 6 × Lv 78 · 100% ⚪ facile | — |
-| Percorso 13 | Allenatore di Percorso 13 3 (299) | NPC | 6 × Lv 59 | 69 (+10) | 6 × Lv 78–79 · 100% ⚪ facile | — |
-| Percorso 13 | Allenatore di Percorso 13 4 (300) | NPC | 6 × Lv 59 | 68 (+9) | 6 × Lv 79–80 · 100% ⚪ facile | — |
-| Percorso 13 | Allenatore di Percorso 13 5 (301) | NPC | 6 × Lv 60 | 67 (+7) | 6 × Lv 80–81 · 100% ⚪ facile | — |
-| Percorso 13 | Allenatore di Percorso 13 6 (302) | NPC | 6 × Lv 60 | 69 (+9) | 6 × Lv 81–82 · 100% ⚪ facile | — |
-| Napoli | Capopalestra 8 (296) | Capopalestra | 6 × Lv 60 | 63 (+3) | 6 × Lv 82–83 · 100% ⚪ facile | 6 × Lv 24–25 · 0% 🔴 muro |
-| Percorso 14 | Allenatore di Percorso 14 1 (303) | NPC | 5 × Lv 61 | 64 (+3) | 6 × Lv 83–84 · 100% ⚪ facile | — |
-| Percorso 14 | Allenatore di Percorso 14 2 (304) | NPC | 5 × Lv 61 | 64 (+3) | 6 × Lv 84–85 · 100% ⚪ facile | — |
-| Percorso 14 | Allenatore di Percorso 14 3 (305) | NPC | 6 × Lv 62 | 73 (+11) | 6 × Lv 85–86 · 100% ⚪ facile | — |
-| Percorso 14 | Allenatore di Percorso 14 4 (306) | NPC | 6 × Lv 62 | 73 (+11) | 6 × Lv 86–87 · 100% ⚪ facile | — |
-| Pescara | Allenatore di Pescara 1 (307) | NPC | 6 × Lv 64 | 74 (+10) | 6 × Lv 88–89 · 100% ⚪ facile | — |
-| Pescara | Allenatore di Pescara 2 (308) | NPC | 6 × Lv 64 | 74 (+10) | 6 × Lv 89–90 · 100% ⚪ facile | — |
-| Pescara | Allenatore di Pescara 3 (309) | NPC | 6 × Lv 65 | 76 (+11) | 6 × Lv 90–91 · 100% ⚪ facile | — |
-| Pescara | Allenatore di Pescara 4 (310) | NPC | 6 × Lv 65 | 76 (+11) | 6 × Lv 91–92 · 100% ⚪ facile | — |
-| Pescara | Allenatore di Pescara 5 (311) | NPC | 6 × Lv 67 | 79 (+12) | 6 × Lv 93–94 · 100% ⚪ facile | — |
-| Pescara | Allenatore di Pescara 6 (312) | NPC | 6 × Lv 67 | 79 (+12) | 6 × Lv 94–95 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 1 (314) | NPC | 3 × Lv 70 | 60 (-10) | 6 × Lv 97–98 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 2 (315) | NPC | 3 × Lv 70 | 61 (-9) | 6 × Lv 97–98 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 3 (316) | NPC | 3 × Lv 70 | 61 (-9) | 6 × Lv 98–99 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 4 (317) | NPC | 3 × Lv 70 | 61 (-9) | 6 × Lv 98–99 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 5 (318) | NPC | 3 × Lv 71 | 63 (-8) | 6 × Lv 99–100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 6 (319) | NPC | 3 × Lv 71 | 64 (-7) | 6 × Lv 99–100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 7 (320) | NPC | 3 × Lv 71 | 67 (-4) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 8 (321) | NPC | 3 × Lv 71 | 66 (-5) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Nascondiglio | Marta (274) | PVP | 6 × Lv 47–48 | 47 (-1) | 6 × Lv 59–60 · 100% ⚪ facile | — |
+| Percorso 10 | Allenatore Lorenzo (279) | NPC | 4 × Lv 49 | 42 (-7) | 6 × Lv 60–61 · 100% ⚪ facile | — |
+| Percorso 10 | Agricoltore Nicola (280) | NPC | 4 × Lv 49 | 42 (-7) | 6 × Lv 61–62 · 100% ⚪ facile | — |
+| Percorso 10 | Esploratrice Nadia (281) | NPC | 6 × Lv 49–50 | 52 (+2) | 6 × Lv 61–62 · 100% ⚪ facile | — |
+| Percorso 10 | Fattore Ciro (282) | NPC | 6 × Lv 49–50 | 53 (+3) | 6 × Lv 62–63 · 100% ⚪ facile | — |
+| Nascondiglio | Luca (275) | PVP | 6 × Lv 49–50 | 55 (+5) | 6 × Lv 63–64 · 100% ⚪ facile | — |
+| Nascondiglio | Matteo (276) | PVP | 6 × Lv 49–50 | 55 (+5) | 6 × Lv 64–65 · 100% ⚪ facile | — |
+| Foggia | Allenatore Nicola (283) | NPC | 6 × Lv 51–52 | 52 (0) | 6 × Lv 66–67 · 100% ⚪ facile | — |
+| Foggia | Violinista Stefania (284) | NPC | 6 × Lv 51–52 | 52 (0) | 6 × Lv 67–68 · 100% ⚪ facile | — |
+| Foggia | Fruttivendola Antonia (285) | NPC | 6 × Lv 52–53 | 55 (+2) | 6 × Lv 68–69 · 100% ⚪ facile | — |
+| Foggia | Tifoso Pio (286) | NPC | 6 × Lv 52–53 | 55 (+2) | 6 × Lv 69–70 · 100% ⚪ facile | — |
+| Percorso 12 | Allenatore Valerio (288) | NPC | 3 × Lv 54–55 | 43 (-12) | 6 × Lv 71–72 · 100% ⚪ facile | — |
+| Percorso 12 | Stratega Claudia (289) | NPC | 3 × Lv 54–55 | 42 (-13) | 6 × Lv 71–72 · 100% ⚪ facile | — |
+| Foggia | Falsh (287) | Capopalestra | 6 × Lv 55 | 61 (+6) | 6 × Lv 72–73 · 100% ⚪ facile | 6 × Lv 23–24 · 0% 🔴 muro |
+| Percorso 12 | Ricercatrice Irene (290) | NPC | 3 × Lv 55–56 | 41 (-15) | 6 × Lv 73–74 · 100% ⚪ facile | — |
+| Percorso 12 | Osservatore Raffaele (291) | NPC | 3 × Lv 55–56 | 41 (-15) | 6 × Lv 74 · 100% ⚪ facile | — |
+| Napoli | Allenatrice Assunta (292) | NPC | 4 × Lv 56 | 54 (-2) | 6 × Lv 74–75 · 100% ⚪ facile | — |
+| Napoli | Allenatore Aniello (293) | NPC | 4 × Lv 56 | 54 (-2) | 6 × Lv 75–76 · 100% ⚪ facile | — |
+| Napoli | Tifoso Gennaro (294) | NPC | 4 × Lv 56 | 56 (0) | 6 × Lv 75–76 · 100% ⚪ facile | — |
+| Napoli | Compare Gaetano (295) | NPC | 4 × Lv 56 | 56 (0) | 6 × Lv 76–77 · 100% ⚪ facile | — |
+| Percorso 13 | Collezionsta Mattia (297) | NPC | 5 × Lv 58 | 58 (0) | 6 × Lv 77–78 · 100% ⚪ facile | — |
+| Percorso 13 | Allenatore Samuele (298) | NPC | 5 × Lv 58 | 58 (0) | 6 × Lv 78 · 100% ⚪ facile | — |
+| Percorso 13 | Sfidante Giacomo (299) | NPC | 6 × Lv 59 | 68 (+9) | 6 × Lv 78–79 · 100% ⚪ facile | — |
+| Percorso 13 | Avventuriera Noemi (300) | NPC | 6 × Lv 59 | 69 (+10) | 6 × Lv 79–80 · 100% ⚪ facile | — |
+| Percorso 13 | Viaggiatore Davide (301) | NPC | 6 × Lv 60 | 68 (+8) | 6 × Lv 80–81 · 100% ⚪ facile | — |
+| Percorso 13 | Vulcanologa Elisa (302) | NPC | 6 × Lv 60 | 68 (+8) | 6 × Lv 81–82 · 100% ⚪ facile | — |
+| Napoli | Med (296) | Capopalestra | 6 × Lv 60 | 64 (+4) | 6 × Lv 82–83 · 100% ⚪ facile | 6 × Lv 24–25 · 0% 🔴 muro |
+| Percorso 14 | Sfidante Alessio (303) | NPC | 5 × Lv 61 | 61 (0) | 6 × Lv 83–84 · 100% ⚪ facile | — |
+| Percorso 14 | Acrobata Greta (304) | NPC | 5 × Lv 61 | 61 (0) | 6 × Lv 84–85 · 100% ⚪ facile | — |
+| Percorso 14 | Giornalista Simone (305) | NPC | 6 × Lv 62 | 77 (+15) | 6 × Lv 85–86 · 100% ⚪ facile | — |
+| Percorso 14 | Veterana Azzurra (306) | NPC | 6 × Lv 62 | 77 (+15) | 6 × Lv 86–87 · 100% ⚪ facile | — |
+| Pescara | Rob McQuack (307) | NPC | 6 × Lv 64 | 74 (+10) | 6 × Lv 88–89 · 100% ⚪ facile | — |
+| Pescara | Il Re (308) | NPC | 6 × Lv 64 | 74 (+10) | 6 × Lv 89–90 · 100% ⚪ facile | — |
+| Pescara | Massicande (309) | NPC | 6 × Lv 65 | 82 (+17) | 6 × Lv 90–91 · 100% ⚪ facile | — |
+| Pescara | Caverna di Platone (310) | NPC | 6 × Lv 65 | 82 (+17) | 6 × Lv 91–92 · 100% ⚪ facile | — |
+| Pescara | Abitante di Namek (311) | NPC | 6 × Lv 67 | 75 (+8) | 6 × Lv 93–94 · 100% ⚪ facile | — |
+| Pescara | Sommobuta (312) | NPC | 6 × Lv 67 | 75 (+8) | 6 × Lv 94–95 · 100% ⚪ facile | — |
+| Percorso 15 | Allenatore Claudio (314) | NPC | 3 × Lv 70 | 61 (-9) | 6 × Lv 97–98 · 100% ⚪ facile | — |
+| Percorso 15 | Studiosa Lavinia (315) | NPC | 3 × Lv 70 | 60 (-10) | 6 × Lv 97–98 · 100% ⚪ facile | — |
+| Percorso 15 | Veterano Ruggero (316) | NPC | 3 × Lv 70 | 61 (-9) | 6 × Lv 98–99 · 100% ⚪ facile | — |
+| Percorso 15 | Astronomo Niccolò (317) | NPC | 3 × Lv 70 | 61 (-9) | 6 × Lv 98–99 · 100% ⚪ facile | — |
+| Percorso 15 | Tattico Gregorio (318) | NPC | 3 × Lv 71 | 63 (-8) | 6 × Lv 99–100 · 100% ⚪ facile | — |
+| Percorso 15 | Erborista Viola (319) | NPC | 3 × Lv 71 | 64 (-7) | 6 × Lv 99–100 · 100% ⚪ facile | — |
+| Percorso 15 | Illusionista Riccardo (320) | NPC | 3 × Lv 71 | 67 (-4) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Arbitro Maurizio (321) | NPC | 3 × Lv 71 | 66 (-5) | 6 × Lv 100 · 100% ⚪ facile | — |
 | Percorso 15 | Rivale (313) | PVP | 6 × Lv 70–71 | 71 (0) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 9 (322) | NPC | 3 × Lv 73 | 61 (-12) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 10 (323) | NPC | 3 × Lv 73 | 61 (-12) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 11 (324) | NPC | 3 × Lv 73 | 65 (-8) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 12 (325) | NPC | 3 × Lv 73 | 64 (-9) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 13 (326) | NPC | 4 × Lv 75–76 | 75 (-1) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 14 (327) | NPC | 4 × Lv 75–76 | 75 (-1) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 15 (328) | NPC | 4 × Lv 75–76 | 75 (-1) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Percorso 15 | Allenatore di Percorso 15 16 (329) | NPC | 4 × Lv 75–76 | 70 (-6) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Roma | Allenatore di Roma 1 (330) | NPC | 6 × Lv 77–78 | 81 (+3) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Roma | Allenatore di Roma 2 (331) | NPC | 6 × Lv 77–78 | 81 (+3) | 6 × Lv 100 · 100% ⚪ facile | — |
-| Lega | Superquattro 1 (332) | Superquattro | 6 × Lv 80–81 | 81 (0) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 29–30 · 0% 🔴 muro |
-| Lega | Superquattro 2 (334) | Superquattro | 6 × Lv 82–83 | 97 (+14) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 30–31 · 0% 🔴 muro |
-| Lega | Superquattro 3 (336) | Superquattro | 6 × Lv 84–85 | 91 (+6) | 6 × Lv 100 · 96% 🟢 equo | 6 × Lv 31–32 · 0% 🔴 muro |
-| Lega | Superquattro 4 (338) | Superquattro | 6 × Lv 86–87 | 86 (-1) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 32–33 · 0% 🔴 muro |
+| Percorso 15 | Sfiduciato Manuel (322) | NPC | 3 × Lv 73 | 64 (-9) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Allenatore Mirko (323) | NPC | 3 × Lv 73 | 63 (-10) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Fotoreporter Gaia (324) | NPC | 3 × Lv 73 | 64 (-9) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Analista Filippo (325) | NPC | 3 × Lv 73 | 65 (-8) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Ranger Flavio (326) | NPC | 4 × Lv 75–76 | 75 (-1) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Guardiano Silvano (327) | NPC | 4 × Lv 75–76 | 75 (-1) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Istruttore Corrado (328) | NPC | 4 × Lv 75–76 | 75 (-1) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Percorso 15 | Araldo Ottavio (329) | NPC | 4 × Lv 75–76 | 71 (-5) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Roma | Lempo (330) | NPC | 6 × Lv 77–78 | 81 (+3) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Roma | Carmen (331) | NPC | 6 × Lv 77–78 | 82 (+4) | 6 × Lv 100 · 100% ⚪ facile | — |
+| Lega | Damiano (332) | Superquattro | 6 × Lv 80–81 | 88 (+7) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 29–30 · 0% 🔴 muro |
+| Lega | Ceccio (334) | Superquattro | 6 × Lv 82–83 | 97 (+14) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 30–31 · 0% 🔴 muro |
+| Lega | Anime e Topi (336) | Superquattro | 6 × Lv 84–85 | 97 (+12) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 31–32 · 0% 🔴 muro |
+| Lega | Massmediologo (338) | Superquattro | 6 × Lv 86–87 | 97 (+10) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 32–33 · 0% 🔴 muro |
 | Lega | Rivale (340) | Campione | 6 × Lv 89–90 | 89 (-1) | 6 × Lv 100 · 100% ⚪ facile | 6 × Lv 33–34 · 0% 🔴 muro |
