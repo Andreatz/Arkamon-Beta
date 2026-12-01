@@ -8,6 +8,7 @@ import { StudioCommand, StudioSurface } from '@/components/ui/StudioArtwork'
 import { itemIconId, CreaturePortrait, HealthBar, KitIcon } from './kit'
 import { currentRoster } from './currentRoster'
 import { ProvidedArtwork } from './reference/ProvidedArtwork'
+import { conta } from '@/utils/plural'
 
 type BagCategory = 'all' | 'heal' | 'status' | 'capture' | 'tools'
 const inventoryCenters = [232, 430, 630, 828]
@@ -52,9 +53,9 @@ export function BagScreen({ playerId, onPlayerChange, showPlayerPicker = true }:
         const id = Number(event.target.value) as 1 | 2
         setViewPlayerId(id); onPlayerChange?.(id)
       }}><option value={1}>{state.giocatore1.nome || 'Giocatore 1'}</option><option value={2}>{state.giocatore2.nome || 'Giocatore 2'}</option></select></label>}
-      <p className="pu-inventory-count"><strong>{total} oggetti</strong><span>Scorte di {player.nome || `Giocatore ${viewPlayerId}`}</span></p>
+      <p className="pu-inventory-count"><strong>{conta(total, 'oggetto', 'oggetti')}</strong><span>Scorte di {player.nome || `Giocatore ${viewPlayerId}`}</span></p>
     </div>
-    <div className="pu-live-bag-heading"><div><span>SCORTE DI VIAGGIO</span><h2>La borsa di {player.nome || `Giocatore ${viewPlayerId}`}</h2></div><strong>{total} oggetti<small>{owned.length} articoli</small></strong></div>
+    <div className="pu-live-bag-heading"><div><span>SCORTE DI VIAGGIO</span><h2>La borsa di {player.nome || `Giocatore ${viewPlayerId}`}</h2></div><strong>{conta(total, 'oggetto', 'oggetti')}<small>{conta(owned.length, 'articolo', 'articoli')}</small></strong></div>
     <div className="pu-live-bag-categories" aria-label="Categorie degli oggetti">{([
       ['all', 'Tutti'], ['heal', 'Cure'], ['status', 'Status'], ['capture', 'Cattura'], ['tools', 'Strumenti'],
     ] as const).map(([id, label]) => <StudioCommand key={id} selected={category === id} className="pu-live-bag-category" aria-pressed={category === id} onClick={() => { setCategory(id); setSelectedId(null) }}><KitIcon id={`category-${id}`} />{label}</StudioCommand>)}</div>
@@ -66,7 +67,7 @@ export function BagScreen({ playerId, onPlayerChange, showPlayerPicker = true }:
             const item = filtered[index]
             return <div className={`pu-live-bag-cell${item ? '' : ' is-empty'}`} key={index} data-item-id={item?.id} style={{ '--bag-x': `${inventoryCenters[index % 4] / 10.6}%`, '--bag-y': `${[195, 355, 515][Math.floor(index / 4)] / 6.5}%` } as CSSProperties}>
               {item ? <><button type="button" data-rpg-item className="pu-live-bag-slot" aria-pressed={selected?.id === item.id}
-                aria-label={`${item.name}: ${player.inventario[item.id]} disponibili`} onClick={() => setSelectedId(item.id)}>
+                aria-label={`${item.name}: ${conta(player.inventario[item.id] ?? 0, 'disponibile', 'disponibili')}`} onClick={() => setSelectedId(item.id)}>
                 <ProvidedArtwork className="pu-provided-slot-frame" id={selected?.id === item.id ? 'card-selected' : 'card-normal'} />
                 <KitIcon id={itemIconId(item.id)} /><span className="pu-live-bag-quantity">×{player.inventario[item.id]}</span>
               </button><strong className="pu-live-bag-item-name">{item.name}</strong></> : <span className="pu-live-bag-slot-empty" aria-hidden="true">·</span>}
@@ -80,7 +81,7 @@ export function BagScreen({ playerId, onPlayerChange, showPlayerPicker = true }:
         {selected ? <>
           <div className="pu-live-bag-illustration"><KitIcon id={itemIconId(selected.id)} /></div><span className="pu-kicker">Articolo selezionato</span>
           <h2>{selected.name}</h2><p className="pu-description">{selected.description}</p>
-          <StudioSurface source={studioAsset('box-1')} width={1060} height={320} className="pu-live-bag-stock"><div><span>IN BORSA</span><strong>{player.inventario[selected.id] ?? 0} <small>disponibili</small></strong></div></StudioSurface>
+          <StudioSurface source={studioAsset('box-1')} width={1060} height={320} className="pu-live-bag-stock"><div><span>IN BORSA</span><strong>{player.inventario[selected.id] ?? 0} <small>{(player.inventario[selected.id] ?? 0) === 1 ? 'disponibile' : 'disponibili'}</small></strong></div></StudioSurface>
         </> : <div className="pu-empty"><KitIcon id="icon-bag" /><h2>Pronto per il viaggio</h2><p>Le scorte acquistate e raccolte compariranno nella borsa di questo giocatore.</p></div>}
       </div>
       {selected && <div className="pu-live-bag-use pu-item-use pu-item-use-single" style={{ '--bag-command-art': 'none' } as CSSProperties}>

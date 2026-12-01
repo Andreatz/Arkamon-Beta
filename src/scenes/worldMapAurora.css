@@ -143,3 +143,5 @@
   [data-world-rpg-map] .world-map-status-window,
   [data-world-rpg-map] .world-map-status-window > .arka-layout-content { font-family: var(--world-body) !important; letter-spacing: 0; }
 }
+/* Nome a destra del pallino (vedi LABELS_ON_THE_RIGHT in MappaPrincipaleScene). */
+[data-world-rpg-map] .world-map-node-label.world-map-node-label--right { top: 50%; left: calc(100% + 4px); transform: translateY(-50%); }

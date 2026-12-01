@@ -4,6 +4,7 @@ import { useGameStore } from '@/store/gameStore'
 import { MATCH_EVENT_KINDS, MATCH_EVENT_LABELS, MATCH_LOG_LIMIT, filterMatchEvents, matchEventsAsJson, matchEventsAsText, type MatchEventKind } from './matchLog'
 import './match.css'
 import { HistoryPagination } from '@/components/ui/HistoryPagination'
+import { conta } from '@/utils/plural'
 
 function downloadRegister(text: string, format: 'json' | 'txt'): void {
   const url = URL.createObjectURL(new Blob([text], { type: format === 'json' ? 'application/json' : 'text/plain;charset=utf-8' }))
@@ -37,7 +38,7 @@ export function MatchRegisterPanel({ initialPlayerId }: { initialPlayerId?: 1 | 
     <div className="match-overview"><div className="match-summary">{[player1, player2].filter((entry) => player === 'all' || entry.id === player).map((entry) => <article key={entry.id}>
       <h3>G{entry.id} · {entry.nome || `Giocatore ${entry.id}`}</h3><span>{(entry.id === 1 ? position1 : position2).luogo?.replace(/_/g, ' ') ?? 'Posizione non definita'}</span>
       <span>{entry.monete} monete · {entry.squadra.length} in squadra · {Object.keys(entry.deposito).length} in deposito</span>
-      <span>{[...entry.allenatoriSconfitti].filter((id) => gyms.has(id)).length} medaglie · {entry.allenatoriSconfitti.size} allenatori sconfitti · {entry.cespugliVisitati.size} cespugli esplorati</span>
+      <span>{conta([...entry.allenatoriSconfitti].filter((id) => gyms.has(id)).length, 'medaglia', 'medaglie')} · {conta(entry.allenatoriSconfitti.size, 'allenatore sconfitto', 'allenatori sconfitti')} · {conta(entry.cespugliVisitati.size, 'cespuglio esplorato', 'cespugli esplorati')}</span>
     </article>)}</div>
     <div className="match-filters"><label>Giocatore del registro<select value={player} onChange={(event) => setPlayer(event.target.value === 'all' ? 'all' : Number(event.target.value) as 1 | 2)}><option value="all">Entrambi</option><option value={1}>G1 · {player1.nome}</option><option value={2}>G2 · {player2.nome}</option></select></label>
       <label>Tipo di evento<select value={kind} onChange={(event) => setKind(event.target.value as MatchEventKind | 'all')}><option value="all">Tutti gli eventi</option>{MATCH_EVENT_KINDS.map((eventKind) => <option key={eventKind} value={eventKind}>{MATCH_EVENT_LABELS[eventKind]}</option>)}</select></label>

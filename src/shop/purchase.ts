@@ -5,6 +5,7 @@ import { getLocalMap } from '@/data/localMaps'
 import { validateInteraction } from '@/interactions/schema'
 import { interactionRequirementMessage } from '@/interactions/runtime'
 import { emptyInteractionProgress, type InteractionDefinition, type InteractionProgress } from '@/interactions/types'
+import { conta } from '@/utils/plural'
 
 export type ShopPlayer = Omit<StatoGiocatore, 'inventario'> & { inventario: ShopInventory }
 export interface ShopRuntimeState {
@@ -85,7 +86,7 @@ export function resolveShopPurchase(state: ShopRuntimeState, playerId: 1 | 2, ca
   for (const item of items) inventory[item.id] = (inventory[item.id] ?? 0) + item.quantity
   const receipt: ShopReceipt = { location, playerId, items, total, balance: player.monete - total }
   return {
-    ok: true, message: `Acquisto completato: ${items.reduce((sum, item) => sum + item.quantity, 0)} oggetti per ${total} monete. Il turno è concluso.`,
+    ok: true, message: `Acquisto completato: ${conta(items.reduce((sum, item) => sum + item.quantity, 0), 'oggetto', 'oggetti')} per ${conta(total, 'moneta', 'monete')}. Il turno è concluso.`,
     receipt, patch: { [playerKey]: { ...player, monete: receipt.balance, inventario: inventory }, turnoOverworld: nuovoTurno(playerId) },
   }
 }

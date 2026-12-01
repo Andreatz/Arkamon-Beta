@@ -174,3 +174,6 @@ html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-swap-preview.is-pendi
 /* Gettoni di stato dipinti (lotto 3) dentro le pillole di condizione. */
 html .pu-shell.pu-live-shell[data-ui-concept] .pu-status-pill { display: inline-flex; align-items: center; gap: 5px; }
 html .pu-shell.pu-live-shell[data-ui-concept] .pu-status-pill .pu-status-art { width: 1.5em; height: 1.5em; flex: none; }
+/* Il primo comando sta sul bordo sinistro: la sua etichetta si apre verso destra invece di uscire dallo schermo. */
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-nav .pu-nav-button:first-child .pu-nav-label { left: 0; transform: translate(0, 4px); }
+html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-nav .pu-nav-button:first-child:is(:hover, :focus-visible) .pu-nav-label { transform: translate(0, 0); }

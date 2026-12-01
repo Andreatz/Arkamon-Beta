@@ -304,7 +304,7 @@ export function EvoluzioneScene() {
               di evoluzione.
             </p>
             <RpgCommand tone="primary" onClick={avvia} className="mt-4">
-              <span className="arka-layout-content">✨ Evolvi!</span>
+              <span className="arka-layout-content">Evolvi!</span>
             </RpgCommand>
           </>
         )}

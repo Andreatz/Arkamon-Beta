@@ -52,7 +52,7 @@
    Selettore più specifico degli altri: le caselle non avevano un aspetto proprio, e
    `.pu-shell input` ne azzerava lo sfondo. --toggle-h segue l'altezza scelta altrove
    (l'interruttore dell'audio è grande), così il pomello resta proporzionato. */
-:is(.arka-stage, [data-game-dialog]) input[type='checkbox']:not(.arka-admin-panel *) {
+:is(.arka-stage, [data-game-dialog], .pu-shell) input[type='checkbox']:not(.arka-admin-panel *) {
   --toggle-h: 1.45em;
   appearance: none;
   flex: none;
@@ -68,7 +68,7 @@
   box-shadow: inset 0 2px 6px #0008;
   cursor: pointer;
 }
-:is(.arka-stage, [data-game-dialog]) input[type='checkbox']:checked:not(.arka-admin-panel *) {
+:is(.arka-stage, [data-game-dialog], .pu-shell) input[type='checkbox']:checked:not(.arka-admin-panel *) {
   border-color: var(--arka-control-gold);
   background: radial-gradient(circle at calc(100% - var(--toggle-h) / 2) 50%, var(--arka-control-gold) 0 calc(var(--toggle-h) * 0.34), transparent calc(var(--toggle-h) * 0.37)),
     linear-gradient(180deg, color-mix(in srgb, var(--arka-control-on) 80%, #fff 20%), var(--arka-control-on));
@@ -79,7 +79,7 @@
 .pu-live-shell .game-settings-artwork .game-audio-toggle[data-menu-artwork='css'] > input[type='checkbox'] { --toggle-h: 40px; width: 74px; height: 40px; }
 
 /* Scelta singola: anello dorato con il punto acceso. */
-:is(.arka-stage, [data-game-dialog]) input[type='radio']:not(.arka-admin-panel *) {
+:is(.arka-stage, [data-game-dialog], .pu-shell) input[type='radio']:not(.arka-admin-panel *) {
   appearance: none;
   flex: none;
   width: 1.2em;
@@ -91,7 +91,7 @@
   background: var(--arka-control-bg);
   cursor: pointer;
 }
-:is(.arka-stage, [data-game-dialog]) input[type='radio']:checked:not(.arka-admin-panel *) {
+:is(.arka-stage, [data-game-dialog], .pu-shell) input[type='radio']:checked:not(.arka-admin-panel *) {
   border-color: var(--arka-control-gold);
   background: radial-gradient(circle, var(--arka-control-gold) 0 38%, var(--arka-control-bg) 44%);
 }
