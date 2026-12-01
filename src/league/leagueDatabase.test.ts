@@ -9,7 +9,9 @@ const resolve = (trainer: Parameters<typeof squadraAllenatore>[0], starter: numb
 describe('Lega dal Database e Superquattro separati (29 novembre 2026)', () => {
   it('divide le due squadre di ogni Superquattro fra i giocatori e prende il rivale come Campione', () => {
     const database = leagueFromDatabase(ALLENATORI, 5, resolve)!
-    expect(database.players[1].map((o) => o.name)).toEqual(['Superquattro 1', 'Superquattro 2', 'Superquattro 3', 'Superquattro 4'])
+    // Dal 1° dicembre 2026 i Superquattro hanno un nome proprio: le coppie seguono gli id (332–333, …).
+    expect(database.players[1].map((o) => o.name)).toEqual(['Damiano', 'Ceccio', 'Anime e Topi', 'Massmediologo'])
+    expect(database.players[2].map((o) => o.name)).toEqual(['Brenda', 'Paradox', 'Daniele', 'Giorgia Falci'])
     expect(database.players[1][0].team).toEqual(ALLENATORI.find((t) => t.id === 332)!.squadra)
     expect(database.players[2][0].team).toEqual(ALLENATORI.find((t) => t.id === 333)!.squadra)
     expect(database.players[2][3].team).toEqual(ALLENATORI.find((t) => t.id === 339)!.squadra)

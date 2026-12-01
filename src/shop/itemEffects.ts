@@ -34,6 +34,7 @@ export function resolveItemEffect(pokemon: PokemonIstanza, itemId: unknown, rng?
   if (effect.kind === 'boost') return { ok: false, message: `${item.name}: si usa in battaglia, al posto della mossa.` }
   if (effect.kind === 'scent') return { ok: false, message: 'Il Profumo speciale si usa su un cespuglio già esplorato.' }
   if (effect.kind === 'vehicle') return { ok: false, message: `${item.name}: oggetto chiave, è sempre attivo quando lo possiedi.` }
+  if (effect.kind === 'quest') return { ok: false, message: `${item.name}: si consegna con le interazioni dei pallini, non si usa sugli Arkamon.` }
   const hpMax = calcolaHPMax(pokemon)
   if (pokemon.hp > hpMax) return { ok: false, message: 'Gli HP di questo Arkamon superano il massimo.' }
   if (effect.kind === 'revive') {

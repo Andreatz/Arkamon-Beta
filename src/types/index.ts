@@ -152,6 +152,8 @@ export interface PokemonIstanza {
 /** Identificatori degli oggetti supportati. */
 export type OggettoId = 'potion' | 'super-potion' | 'hyper-potion' | 'max-potion' | 'revive' | 'antidote' | 'paralysis-heal' | 'awakening' | 'full-heal'
   | 'sacchettino' | 'mega-sacchettino' | 'ultra-sacchettino' | 'masterball' | 'boost-speed' | 'boost-damage' | 'special-scent' | 'bicycle' | 'scooter'
+  /** Missione dei volantini del negozio Bici & Monopattino (1° dicembre 2026). */
+  | 'volantino' | 'volantino-consegnato'
 
 /** Stato di un singolo giocatore */
 export interface StatoGiocatore {

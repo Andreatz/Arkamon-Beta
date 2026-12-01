@@ -173,8 +173,11 @@ export interface DatabaseLeague {
 export function leagueFromDatabase(trainers: readonly AllenatoreDef[], rivaleStarterId: number | null,
   resolveTeam: (trainer: AllenatoreDef, starter: number | null) => LeagueOpponent['team']): DatabaseLeague | null {
   const league = trainers.filter((trainer) => trainer.luogo === 'Lega').sort((a, b) => a.id - b.id)
-  const stages = [1, 2, 3, 4].map((stage) => league.filter((trainer) => trainer.tipo === 'Superquattro' && trainer.nome.trim() === `Superquattro ${stage}`))
-  if (stages.some((pair) => pair.length !== 2)) return null
+  // Dal 1° dicembre 2026 i Superquattro hanno un nome proprio: le coppie seguono l'ordine degli id
+  // (332–333, 334–335, …), come prima seguivano «Superquattro 1…4».
+  const members = league.filter((trainer) => trainer.tipo === 'Superquattro')
+  if (members.length !== 8) return null
+  const stages = [0, 1, 2, 3].map((stage) => members.slice(stage * 2, stage * 2 + 2))
   const opponent = (trainer: AllenatoreDef): LeagueOpponent => ({ name: trainer.nome, team: trainer.squadra.map((slot) => ({ ...slot })) })
   const rival = league.find((trainer) => trainer.rivale)
   return {

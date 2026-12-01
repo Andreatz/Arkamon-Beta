@@ -10,6 +10,10 @@ const MAIN_MAP_LOCATIONS = new Set(Object.keys(MAIN_MAP_COORDS))
 import { areMainMapNodesConnected } from '@/data/mainMapRoads'
 import { isSecretLocationConnection } from '@/data/secretLocation'
 import { hasArkaStore, isShopItemId } from '@/shop/catalog'
+import { contentPlaceOf } from '@/data/contentPlace'
+
+/** Massimo di interazioni in un catalogo: 600 fino al 1° dicembre 2026, poi 1.000 per i contenuti del documento. */
+export const MAX_CATALOG_INTERACTIONS = 1000
 
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const integer = (value: unknown, max = 1_000_000): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= max
@@ -40,6 +44,7 @@ export function validateInteraction(value: unknown): string | null {
   if (!map || !map.nodes.some((node) => node.id === value.nodeId)) return 'Mappa o pallino inesistente.'
   if (!text(value.title, 120) || !value.title.trim()) return 'Inserisci un titolo (massimo 120 caratteri).'
   if (!text(value.dialogue, 4000)) return 'Il dialogo può contenere al massimo 4.000 caratteri.'
+  if (value.outcome !== undefined && !text(value.outcome, 4000)) return 'L’esito può contenere al massimo 4.000 caratteri.'
   if (!['player', 'shared'].includes(String(value.scope)) || typeof value.enabled !== 'boolean' || typeof value.repeatable !== 'boolean') return 'Completamento o disponibilità non validi.'
   const r = value.requirements
   if (!object(r) || !integer(r.minLevel, 100) || !integer(r.minCoins) || !Array.isArray(r.gymIds)
@@ -73,9 +78,9 @@ export function validateInteraction(value: unknown): string | null {
   }
   if (a.kind === 'trainer') {
     const trainer = integer(a.trainerId) ? getAllenatore(a.trainerId) : undefined
-    if (!trainer || trainer.luogo !== map.id || !trainer.squadra.length) return 'L’allenatore deve appartenere al luogo selezionato.'
+    if (!trainer || trainer.luogo !== contentPlaceOf(map.id) || !trainer.squadra.length) return 'L’allenatore deve appartenere al luogo selezionato.'
   }
-  if (a.kind === 'bush' && (typeof a.bush !== 'string' || !getIncontri(map.id, a.bush).length)) return 'Il cespuglio scelto non ha incontri definiti in questo luogo.'
+  if (a.kind === 'bush' && (typeof a.bush !== 'string' || !getIncontri(contentPlaceOf(map.id), a.bush).length)) return 'Il cespuglio scelto non ha incontri definiti in questo luogo.'
   if (a.kind === 'encounter' && (!integer(a.speciesId) || !getPokemon(a.speciesId) || !integer(a.level, 100) || a.level < 5)) return 'Seleziona una specie esistente e un livello fra 5 e 100.'
   if (value.repeatable && !REPEATABLE_KINDS.includes(String(a.kind))) return 'Battaglie, cespugli e incontri non possono essere ripetibili.'
   if (value.repeatable && (value.reward.coins > 0 || Object.values(value.reward.items).some((q) => Number(q) > 0))) return 'Le attività ripetibili non possono assegnare ricompense.'
@@ -117,7 +122,7 @@ export function validateRoadBlock(value: unknown, interactions: readonly Interac
 }
 
 export function validateCatalog(value: unknown, options: { allowLegacyRepeatableRequirements?: boolean; legacyInteractions?: readonly InteractionDefinition[] } = {}): { catalog?: InteractionCatalog; error?: string; warning?: string } {
-  if (!object(value) || value.version !== 1 || !Array.isArray(value.interactions) || value.interactions.length > 600) return { error: 'Formato non valido: importa un catalogo Arkamon versione 1 (massimo 600 interazioni).' }
+  if (!object(value) || value.version !== 1 || !Array.isArray(value.interactions) || value.interactions.length > MAX_CATALOG_INTERACTIONS) return { error: `Formato non valido: importa un catalogo Arkamon versione 1 (massimo ${MAX_CATALOG_INTERACTIONS} interazioni).` }
   if (value.roadBlocks !== undefined && (!Array.isArray(value.roadBlocks) || value.roadBlocks.length > 200)) return { error: 'Le strade bloccate devono essere un elenco (massimo 200).' }
   const ids = new Set<string>()
   for (const entry of value.interactions) {

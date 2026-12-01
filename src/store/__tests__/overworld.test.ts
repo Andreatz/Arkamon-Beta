@@ -2,10 +2,18 @@
  * Test per le action overworld dello store: turni, mappa principale e reset.
  * La vecchia mappa a griglia è stata rimossa il 18 novembre 2026.
  */
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useGameStore } from '@store/gameStore'
 import { MAIN_MAP_START_NODE, getAdjacentMainMapNodes } from '@data/mainMapRoads'
 import type { PosizioneAvatar } from '@/types'
+
+// Dal 1° dicembre 2026 ogni luogo della mappa principale ha una pittura: per provare i luoghi senza
+// mappa locale, in questo file il Percorso 13 si comporta come prima, senza pittura.
+vi.mock('@/data/localMaps', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/data/localMaps')>()
+  const LOCAL_MAPS = Object.fromEntries(Object.entries(actual.LOCAL_MAPS).filter(([id]) => id !== 'Percorso_13'))
+  return { ...actual, LOCAL_MAPS, getLocalMap: (id: string) => id === 'Percorso_13' ? undefined : actual.getLocalMap(id) }
+})
 
 const posIn = (x: number, y: number): PosizioneAvatar => ({
   mappaId: 'Percorso_1',
@@ -151,7 +159,7 @@ describe('store overworld — mappa principale', () => {
   })
 
   it('prenota una sola attività nei luoghi fallback senza mappa locale', () => {
-    // Dal 28 novembre 2026 anche il Percorso 11 ha la sua rete: resta senza pittura il Percorso 13.
+    // Luogo senza pittura simulato (vedi in testa al file).
     useGameStore.setState({
       posizione1: { mappaId: 'mappa-principale', x: 0, y: 0, direzione: 'S', luogo: 'Percorso_13' },
       giocatoreAttivo: 1,

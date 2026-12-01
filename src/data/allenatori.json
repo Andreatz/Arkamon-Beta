@@ -25,7 +25,7 @@
   },
   {
     "id": 203,
-    "nome": "Capopalestra 1",
+    "nome": "Pelle",
     "luogo": "Venezia",
     "tipo": "Capopalestra",
     "squadra": [
@@ -153,7 +153,7 @@
   },
   {
     "id": 211,
-    "nome": "Federica volantini",
+    "nome": "Eleonora volantini",
     "luogo": "Piacenza",
     "tipo": "NPC",
     "squadra": [
@@ -249,7 +249,7 @@
   },
   {
     "id": 216,
-    "nome": "Salvatore turista",
+    "nome": "Salvatore turista maleducato",
     "luogo": "Milano",
     "tipo": "NPC",
     "squadra": [
@@ -329,7 +329,7 @@
   },
   {
     "id": 220,
-    "nome": "Capopalestra 2",
+    "nome": "Dimitri",
     "luogo": "Milano",
     "tipo": "Capopalestra",
     "squadra": [
@@ -381,7 +381,7 @@
   },
   {
     "id": 223,
-    "nome": "Giovy studioso",
+    "nome": "Enrico studioso",
     "luogo": "Percorso_4",
     "tipo": "NPC",
     "squadra": [
@@ -557,7 +557,7 @@
   },
   {
     "id": 233,
-    "nome": "Capopalestra 3",
+    "nome": "Asso",
     "luogo": "Torino",
     "tipo": "Capopalestra",
     "squadra": [
@@ -577,7 +577,7 @@
   },
   {
     "id": 234,
-    "nome": "Leonardo Tirchio",
+    "nome": "Mauro Tirchio",
     "luogo": "Percorso_5",
     "tipo": "NPC",
     "squadra": [
@@ -737,7 +737,7 @@
   },
   {
     "id": 242,
-    "nome": "Capopalestra 4",
+    "nome": "Sara",
     "luogo": "Grosseto",
     "tipo": "Capopalestra",
     "squadra": [
@@ -809,7 +809,7 @@
   },
   {
     "id": 245,
-    "nome": "Allenatore di Percorso 7 1",
+    "nome": "Marinaio Sisinnio",
     "luogo": "Percorso_7",
     "tipo": "NPC",
     "squadra": [
@@ -829,7 +829,7 @@
   },
   {
     "id": 246,
-    "nome": "Allenatore di Percorso 7 2",
+    "nome": "Pastore Antonio",
     "luogo": "Percorso_7",
     "tipo": "NPC",
     "squadra": [
@@ -849,7 +849,7 @@
   },
   {
     "id": 247,
-    "nome": "Allenatore di Percorso 7 3",
+    "nome": "Studiosa Minca",
     "luogo": "Percorso_7",
     "tipo": "NPC",
     "squadra": [
@@ -869,7 +869,7 @@
   },
   {
     "id": 248,
-    "nome": "Allenatore di Percorso 7 4",
+    "nome": "Montanaro Pasquale",
     "luogo": "Percorso_7",
     "tipo": "NPC",
     "squadra": [
@@ -889,7 +889,7 @@
   },
   {
     "id": 249,
-    "nome": "Allenatore di Cagliari 1",
+    "nome": "Volontaria Maddalena",
     "luogo": "Cagliari",
     "tipo": "NPC",
     "squadra": [
@@ -913,7 +913,7 @@
   },
   {
     "id": 250,
-    "nome": "Allenatore di Cagliari 2",
+    "nome": "Programmatore Gavino",
     "luogo": "Cagliari",
     "tipo": "NPC",
     "squadra": [
@@ -993,7 +993,7 @@
   },
   {
     "id": 253,
-    "nome": "Capopalestra 5",
+    "nome": "Andrea",
     "luogo": "Cagliari",
     "tipo": "Capopalestra",
     "squadra": [
@@ -1021,7 +1021,7 @@
   },
   {
     "id": 254,
-    "nome": "Allenatore di Palermo 1",
+    "nome": "Carmine",
     "luogo": "Palermo",
     "tipo": "NPC",
     "squadra": [
@@ -1045,7 +1045,7 @@
   },
   {
     "id": 255,
-    "nome": "Allenatore di Palermo 2",
+    "nome": "Mhanz",
     "luogo": "Palermo",
     "tipo": "NPC",
     "squadra": [
@@ -1069,7 +1069,7 @@
   },
   {
     "id": 256,
-    "nome": "Edo (rivale)",
+    "nome": "Edo",
     "luogo": "Palermo",
     "tipo": "PVP",
     "squadra": [
@@ -1118,7 +1118,7 @@
   },
   {
     "id": 258,
-    "nome": "Capopalestra 6",
+    "nome": "Vik",
     "luogo": "Palermo",
     "tipo": "Capopalestra",
     "squadra": [
@@ -1146,7 +1146,7 @@
   },
   {
     "id": 259,
-    "nome": "Allenatore di Percorso 9 1",
+    "nome": "Escursionista Dario",
     "luogo": "Percorso_9",
     "tipo": "NPC",
     "squadra": [
@@ -1174,7 +1174,7 @@
   },
   {
     "id": 260,
-    "nome": "Allenatore di Percorso 9 2",
+    "nome": "Geologa Giulia",
     "luogo": "Percorso_9",
     "tipo": "NPC",
     "squadra": [
@@ -1202,7 +1202,7 @@
   },
   {
     "id": 261,
-    "nome": "Allenatore di Percorso 9 3",
+    "nome": "Camionista Rocco",
     "luogo": "Percorso_9",
     "tipo": "NPC",
     "squadra": [
@@ -1230,7 +1230,7 @@
   },
   {
     "id": 262,
-    "nome": "Allenatore di Percorso 9 4",
+    "nome": "Fotografa Chiara",
     "luogo": "Percorso_9",
     "tipo": "NPC",
     "squadra": [
@@ -1258,7 +1258,7 @@
   },
   {
     "id": 263,
-    "nome": "Allenatore di Percorso 9 5",
+    "nome": "Allenatore Saverio",
     "luogo": "Percorso_9",
     "tipo": "NPC",
     "squadra": [
@@ -1286,7 +1286,7 @@
   },
   {
     "id": 264,
-    "nome": "Allenatore di Percorso 9 6",
+    "nome": "Anziano Peppino",
     "luogo": "Percorso_9",
     "tipo": "NPC",
     "squadra": [
@@ -1314,20 +1314,20 @@
   },
   {
     "id": 265,
-    "nome": "Allenatore di Reggio Calabria 1",
+    "nome": "Ettore",
     "luogo": "ReggioCalabria",
-    "tipo": "NPC",
+    "tipo": "PVP",
     "squadra": [
       {
-        "pokemonId": 48,
+        "pokemonId": 129,
         "livello": 42
       },
       {
-        "pokemonId": 63,
+        "pokemonId": 121,
         "livello": 42
       },
       {
-        "pokemonId": 50,
+        "pokemonId": 161,
         "livello": 42
       },
       {
@@ -1335,27 +1335,27 @@
         "livello": 42
       },
       {
-        "pokemonId": 116,
+        "pokemonId": 154,
         "livello": 43
       }
     ]
   },
   {
     "id": 266,
-    "nome": "Allenatore di Reggio Calabria 2",
+    "nome": "Marco Cugia",
     "luogo": "ReggioCalabria",
-    "tipo": "NPC",
+    "tipo": "PVP",
     "squadra": [
       {
-        "pokemonId": 48,
+        "pokemonId": 129,
         "livello": 42
       },
       {
-        "pokemonId": 63,
+        "pokemonId": 121,
         "livello": 42
       },
       {
-        "pokemonId": 50,
+        "pokemonId": 161,
         "livello": 42
       },
       {
@@ -1363,14 +1363,14 @@
         "livello": 42
       },
       {
-        "pokemonId": 116,
+        "pokemonId": 31,
         "livello": 43
       }
     ]
   },
   {
     "id": 267,
-    "nome": "Luca",
+    "nome": "Ingiustamente",
     "luogo": "Nascondiglio",
     "tipo": "PVP",
     "squadra": [
@@ -1402,7 +1402,7 @@
   },
   {
     "id": 268,
-    "nome": "Matteo",
+    "nome": "Bluedryze",
     "luogo": "Nascondiglio",
     "tipo": "PVP",
     "squadra": [
@@ -1498,7 +1498,7 @@
   },
   {
     "id": 271,
-    "nome": "Sciortino",
+    "nome": "Elena",
     "luogo": "Nascondiglio",
     "tipo": "PVP",
     "squadra": [
@@ -1530,7 +1530,7 @@
   },
   {
     "id": 272,
-    "nome": "Maronn",
+    "nome": "Concetto",
     "luogo": "Nascondiglio",
     "tipo": "PVP",
     "squadra": [
@@ -1594,7 +1594,7 @@
   },
   {
     "id": 274,
-    "nome": "Abicocca",
+    "nome": "Marta",
     "luogo": "Nascondiglio",
     "tipo": "PVP",
     "squadra": [
@@ -1626,7 +1626,7 @@
   },
   {
     "id": 275,
-    "nome": "Jack",
+    "nome": "Luca",
     "luogo": "Nascondiglio",
     "tipo": "PVP",
     "squadra": [
@@ -1658,7 +1658,7 @@
   },
   {
     "id": 276,
-    "nome": "Frank",
+    "nome": "Matteo",
     "luogo": "Nascondiglio",
     "tipo": "PVP",
     "squadra": [
@@ -1690,7 +1690,7 @@
   },
   {
     "id": 277,
-    "nome": "Allenatore di Percorso 10 1",
+    "nome": "Elettricista Gennaro",
     "luogo": "Percorso_10",
     "tipo": "NPC",
     "squadra": [
@@ -1714,7 +1714,7 @@
   },
   {
     "id": 278,
-    "nome": "Allenatore di Percorso 10 2",
+    "nome": "Marinaia Serena",
     "luogo": "Percorso_10",
     "tipo": "NPC",
     "squadra": [
@@ -1738,7 +1738,7 @@
   },
   {
     "id": 279,
-    "nome": "Allenatore di Percorso 10 3",
+    "nome": "Allenatore Lorenzo",
     "luogo": "Percorso_10",
     "tipo": "NPC",
     "squadra": [
@@ -1762,7 +1762,7 @@
   },
   {
     "id": 280,
-    "nome": "Allenatore di Percorso 10 4",
+    "nome": "Agricoltore Nicola",
     "luogo": "Percorso_10",
     "tipo": "NPC",
     "squadra": [
@@ -1786,7 +1786,7 @@
   },
   {
     "id": 281,
-    "nome": "Allenatore di Percorso 10 5",
+    "nome": "Esploratrice Nadia",
     "luogo": "Percorso_10",
     "tipo": "NPC",
     "squadra": [
@@ -1818,7 +1818,7 @@
   },
   {
     "id": 282,
-    "nome": "Allenatore di Percorso 10 6",
+    "nome": "Fattore Ciro",
     "luogo": "Percorso_10",
     "tipo": "NPC",
     "squadra": [
@@ -1850,7 +1850,7 @@
   },
   {
     "id": 283,
-    "nome": "Allenatore di Foggia 1",
+    "nome": "Allenatore Nicola",
     "luogo": "Foggia",
     "tipo": "NPC",
     "squadra": [
@@ -1882,7 +1882,7 @@
   },
   {
     "id": 284,
-    "nome": "Allenatore di Foggia 2",
+    "nome": "Violinista Stefania",
     "luogo": "Foggia",
     "tipo": "NPC",
     "squadra": [
@@ -1914,7 +1914,7 @@
   },
   {
     "id": 285,
-    "nome": "Allenatore di Foggia 3",
+    "nome": "Fruttivendola Antonia",
     "luogo": "Foggia",
     "tipo": "NPC",
     "squadra": [
@@ -1946,7 +1946,7 @@
   },
   {
     "id": 286,
-    "nome": "Allenatore di Foggia 4",
+    "nome": "Tifoso Pio",
     "luogo": "Foggia",
     "tipo": "NPC",
     "squadra": [
@@ -1978,39 +1978,39 @@
   },
   {
     "id": 287,
-    "nome": "Capopalestra 7",
+    "nome": "Falsh",
     "luogo": "Foggia",
     "tipo": "Capopalestra",
     "squadra": [
       {
-        "pokemonId": 44,
+        "pokemonId": 38,
         "livello": 55
       },
       {
-        "pokemonId": 46,
+        "pokemonId": 25,
         "livello": 55
       },
       {
-        "pokemonId": 178,
+        "pokemonId": 124,
         "livello": 55
       },
       {
-        "pokemonId": 55,
+        "pokemonId": 23,
         "livello": 55
       },
       {
-        "pokemonId": 173,
+        "pokemonId": 88,
         "livello": 55
       },
       {
-        "pokemonId": 176,
+        "pokemonId": 132,
         "livello": 55
       }
     ]
   },
   {
     "id": 288,
-    "nome": "Allenatore di Percorso 12 1",
+    "nome": "Allenatore Valerio",
     "luogo": "Percorso_12",
     "tipo": "NPC",
     "squadra": [
@@ -2030,7 +2030,7 @@
   },
   {
     "id": 289,
-    "nome": "Allenatore di Percorso 12 2",
+    "nome": "Stratega Claudia",
     "luogo": "Percorso_12",
     "tipo": "NPC",
     "squadra": [
@@ -2050,7 +2050,7 @@
   },
   {
     "id": 290,
-    "nome": "Allenatore di Percorso 12 3",
+    "nome": "Ricercatrice Irene",
     "luogo": "Percorso_12",
     "tipo": "NPC",
     "squadra": [
@@ -2070,7 +2070,7 @@
   },
   {
     "id": 291,
-    "nome": "Allenatore di Percorso 12 4",
+    "nome": "Osservatore Raffaele",
     "luogo": "Percorso_12",
     "tipo": "NPC",
     "squadra": [
@@ -2090,7 +2090,7 @@
   },
   {
     "id": 292,
-    "nome": "Allenatore di Napoli 1",
+    "nome": "Allenatrice Assunta",
     "luogo": "Napoli",
     "tipo": "NPC",
     "squadra": [
@@ -2114,7 +2114,7 @@
   },
   {
     "id": 293,
-    "nome": "Allenatore di Napoli 2",
+    "nome": "Allenatore Aniello",
     "luogo": "Napoli",
     "tipo": "NPC",
     "squadra": [
@@ -2138,7 +2138,7 @@
   },
   {
     "id": 294,
-    "nome": "Allenatore di Napoli 3",
+    "nome": "Tifoso Gennaro",
     "luogo": "Napoli",
     "tipo": "NPC",
     "squadra": [
@@ -2162,7 +2162,7 @@
   },
   {
     "id": 295,
-    "nome": "Allenatore di Napoli 4",
+    "nome": "Compare Gaetano",
     "luogo": "Napoli",
     "tipo": "NPC",
     "squadra": [
@@ -2186,39 +2186,39 @@
   },
   {
     "id": 296,
-    "nome": "Capopalestra 8",
+    "nome": "Med",
     "luogo": "Napoli",
     "tipo": "Capopalestra",
     "squadra": [
       {
-        "pokemonId": 22,
+        "pokemonId": 44,
         "livello": 60
       },
       {
-        "pokemonId": 25,
+        "pokemonId": 46,
         "livello": 60
       },
       {
-        "pokemonId": 124,
+        "pokemonId": 178,
         "livello": 60
       },
       {
-        "pokemonId": 23,
+        "pokemonId": 55,
         "livello": 60
       },
       {
-        "pokemonId": 88,
+        "pokemonId": 173,
         "livello": 60
       },
       {
-        "pokemonId": 132,
+        "pokemonId": 176,
         "livello": 60
       }
     ]
   },
   {
     "id": 297,
-    "nome": "Allenatore di Percorso 13 1",
+    "nome": "Collezionsta Mattia",
     "luogo": "Percorso_13",
     "tipo": "NPC",
     "squadra": [
@@ -2231,22 +2231,22 @@
         "livello": 58
       },
       {
-        "pokemonId": 118,
-        "livello": 58
-      },
-      {
-        "pokemonId": 131,
-        "livello": 58
-      },
-      {
         "pokemonId": 57,
+        "livello": 58
+      },
+      {
+        "pokemonId": 81,
+        "livello": 58
+      },
+      {
+        "pokemonId": 165,
         "livello": 58
       }
     ]
   },
   {
     "id": 298,
-    "nome": "Allenatore di Percorso 13 2",
+    "nome": "Allenatore Samuele",
     "luogo": "Percorso_13",
     "tipo": "NPC",
     "squadra": [
@@ -2259,33 +2259,25 @@
         "livello": 58
       },
       {
-        "pokemonId": 118,
-        "livello": 58
-      },
-      {
-        "pokemonId": 131,
-        "livello": 58
-      },
-      {
         "pokemonId": 57,
+        "livello": 58
+      },
+      {
+        "pokemonId": 81,
+        "livello": 58
+      },
+      {
+        "pokemonId": 165,
         "livello": 58
       }
     ]
   },
   {
     "id": 299,
-    "nome": "Allenatore di Percorso 13 3",
+    "nome": "Sfidante Giacomo",
     "luogo": "Percorso_13",
     "tipo": "NPC",
     "squadra": [
-      {
-        "pokemonId": 190,
-        "livello": 59
-      },
-      {
-        "pokemonId": 148,
-        "livello": 59
-      },
       {
         "pokemonId": 118,
         "livello": 59
@@ -2295,29 +2287,29 @@
         "livello": 59
       },
       {
-        "pokemonId": 81,
+        "pokemonId": 43,
+        "livello": 59
+      },
+      {
+        "pokemonId": 57,
         "livello": 59
       },
       {
         "pokemonId": 165,
+        "livello": 59
+      },
+      {
+        "pokemonId": 159,
         "livello": 59
       }
     ]
   },
   {
     "id": 300,
-    "nome": "Allenatore di Percorso 13 4",
+    "nome": "Avventuriera Noemi",
     "luogo": "Percorso_13",
     "tipo": "NPC",
     "squadra": [
-      {
-        "pokemonId": 190,
-        "livello": 59
-      },
-      {
-        "pokemonId": 148,
-        "livello": 59
-      },
       {
         "pokemonId": 118,
         "livello": 59
@@ -2327,18 +2319,26 @@
         "livello": 59
       },
       {
-        "pokemonId": 81,
+        "pokemonId": 43,
+        "livello": 59
+      },
+      {
+        "pokemonId": 57,
         "livello": 59
       },
       {
         "pokemonId": 165,
+        "livello": 59
+      },
+      {
+        "pokemonId": 159,
         "livello": 59
       }
     ]
   },
   {
     "id": 301,
-    "nome": "Allenatore di Percorso 13 5",
+    "nome": "Viaggiatore Davide",
     "luogo": "Percorso_13",
     "tipo": "NPC",
     "squadra": [
@@ -2347,15 +2347,15 @@
         "livello": 60
       },
       {
-        "pokemonId": 148,
-        "livello": 60
-      },
-      {
         "pokemonId": 118,
         "livello": 60
       },
       {
         "pokemonId": 131,
+        "livello": 60
+      },
+      {
+        "pokemonId": 81,
         "livello": 60
       },
       {
@@ -2370,7 +2370,7 @@
   },
   {
     "id": 302,
-    "nome": "Allenatore di Percorso 13 6",
+    "nome": "Vulcanologa Elisa",
     "luogo": "Percorso_13",
     "tipo": "NPC",
     "squadra": [
@@ -2379,15 +2379,15 @@
         "livello": 60
       },
       {
-        "pokemonId": 148,
-        "livello": 60
-      },
-      {
         "pokemonId": 118,
         "livello": 60
       },
       {
         "pokemonId": 131,
+        "livello": 60
+      },
+      {
+        "pokemonId": 81,
         "livello": 60
       },
       {
@@ -2402,7 +2402,7 @@
   },
   {
     "id": 303,
-    "nome": "Allenatore di Percorso 14 1",
+    "nome": "Sfidante Alessio",
     "luogo": "Percorso_14",
     "tipo": "NPC",
     "squadra": [
@@ -2419,18 +2419,18 @@
         "livello": 61
       },
       {
-        "pokemonId": 137,
+        "pokemonId": 190,
         "livello": 61
       },
       {
-        "pokemonId": 190,
+        "pokemonId": 148,
         "livello": 61
       }
     ]
   },
   {
     "id": 304,
-    "nome": "Allenatore di Percorso 14 2",
+    "nome": "Acrobata Greta",
     "luogo": "Percorso_14",
     "tipo": "NPC",
     "squadra": [
@@ -2447,25 +2447,21 @@
         "livello": 61
       },
       {
-        "pokemonId": 137,
+        "pokemonId": 190,
         "livello": 61
       },
       {
-        "pokemonId": 190,
+        "pokemonId": 148,
         "livello": 61
       }
     ]
   },
   {
     "id": 305,
-    "nome": "Allenatore di Percorso 14 3",
+    "nome": "Giornalista Simone",
     "luogo": "Percorso_14",
     "tipo": "NPC",
     "squadra": [
-      {
-        "pokemonId": 159,
-        "livello": 62
-      },
       {
         "pokemonId": 198,
         "livello": 62
@@ -2479,25 +2475,25 @@
         "livello": 62
       },
       {
-        "pokemonId": 190,
+        "pokemonId": 118,
         "livello": 62
       },
       {
-        "pokemonId": 148,
+        "pokemonId": 131,
+        "livello": 62
+      },
+      {
+        "pokemonId": 65,
         "livello": 62
       }
     ]
   },
   {
     "id": 306,
-    "nome": "Allenatore di Percorso 14 4",
+    "nome": "Veterana Azzurra",
     "luogo": "Percorso_14",
     "tipo": "NPC",
     "squadra": [
-      {
-        "pokemonId": 159,
-        "livello": 62
-      },
       {
         "pokemonId": 198,
         "livello": 62
@@ -2511,18 +2507,22 @@
         "livello": 62
       },
       {
-        "pokemonId": 190,
+        "pokemonId": 118,
         "livello": 62
       },
       {
-        "pokemonId": 148,
+        "pokemonId": 131,
+        "livello": 62
+      },
+      {
+        "pokemonId": 65,
         "livello": 62
       }
     ]
   },
   {
     "id": 307,
-    "nome": "Allenatore di Pescara 1",
+    "nome": "Rob McQuack",
     "luogo": "Pescara",
     "tipo": "NPC",
     "squadra": [
@@ -2539,7 +2539,7 @@
         "livello": 64
       },
       {
-        "pokemonId": 133,
+        "pokemonId": 159,
         "livello": 64
       },
       {
@@ -2547,14 +2547,14 @@
         "livello": 64
       },
       {
-        "pokemonId": 159,
+        "pokemonId": 136,
         "livello": 64
       }
     ]
   },
   {
     "id": 308,
-    "nome": "Allenatore di Pescara 2",
+    "nome": "Il Re",
     "luogo": "Pescara",
     "tipo": "NPC",
     "squadra": [
@@ -2571,7 +2571,7 @@
         "livello": 64
       },
       {
-        "pokemonId": 133,
+        "pokemonId": 159,
         "livello": 64
       },
       {
@@ -2579,21 +2579,17 @@
         "livello": 64
       },
       {
-        "pokemonId": 159,
+        "pokemonId": 136,
         "livello": 64
       }
     ]
   },
   {
     "id": 309,
-    "nome": "Allenatore di Pescara 3",
+    "nome": "Massicande",
     "luogo": "Pescara",
     "tipo": "NPC",
     "squadra": [
-      {
-        "pokemonId": 65,
-        "livello": 65
-      },
       {
         "pokemonId": 54,
         "livello": 65
@@ -2604,6 +2600,10 @@
       },
       {
         "pokemonId": 133,
+        "livello": 65
+      },
+      {
+        "pokemonId": 137,
         "livello": 65
       },
       {
@@ -2618,14 +2618,10 @@
   },
   {
     "id": 310,
-    "nome": "Allenatore di Pescara 4",
+    "nome": "Caverna di Platone",
     "luogo": "Pescara",
     "tipo": "NPC",
     "squadra": [
-      {
-        "pokemonId": 65,
-        "livello": 65
-      },
       {
         "pokemonId": 54,
         "livello": 65
@@ -2636,6 +2632,10 @@
       },
       {
         "pokemonId": 133,
+        "livello": 65
+      },
+      {
+        "pokemonId": 137,
         "livello": 65
       },
       {
@@ -2650,20 +2650,12 @@
   },
   {
     "id": 311,
-    "nome": "Allenatore di Pescara 5",
+    "nome": "Abitante di Namek",
     "luogo": "Pescara",
     "tipo": "NPC",
     "squadra": [
       {
         "pokemonId": 65,
-        "livello": 67
-      },
-      {
-        "pokemonId": 54,
-        "livello": 67
-      },
-      {
-        "pokemonId": 134,
         "livello": 67
       },
       {
@@ -2677,25 +2669,25 @@
       {
         "pokemonId": 139,
         "livello": 67
+      },
+      {
+        "pokemonId": 158,
+        "livello": 67
+      },
+      {
+        "pokemonId": 138,
+        "livello": 67
       }
     ]
   },
   {
     "id": 312,
-    "nome": "Allenatore di Pescara 6",
+    "nome": "Sommobuta",
     "luogo": "Pescara",
     "tipo": "NPC",
     "squadra": [
       {
         "pokemonId": 65,
-        "livello": 67
-      },
-      {
-        "pokemonId": 54,
-        "livello": 67
-      },
-      {
-        "pokemonId": 134,
         "livello": 67
       },
       {
@@ -2707,7 +2699,15 @@
         "livello": 67
       },
       {
+        "pokemonId": 139,
+        "livello": 67
+      },
+      {
         "pokemonId": 158,
+        "livello": 67
+      },
+      {
+        "pokemonId": 138,
         "livello": 67
       }
     ]
@@ -2747,7 +2747,7 @@
   },
   {
     "id": 314,
-    "nome": "Allenatore di Percorso 15 1",
+    "nome": "Allenatore Claudio",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2767,7 +2767,7 @@
   },
   {
     "id": 315,
-    "nome": "Allenatore di Percorso 15 2",
+    "nome": "Studiosa Lavinia",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2787,7 +2787,7 @@
   },
   {
     "id": 316,
-    "nome": "Allenatore di Percorso 15 3",
+    "nome": "Veterano Ruggero",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2807,7 +2807,7 @@
   },
   {
     "id": 317,
-    "nome": "Allenatore di Percorso 15 4",
+    "nome": "Astronomo Niccolò",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2827,7 +2827,7 @@
   },
   {
     "id": 318,
-    "nome": "Allenatore di Percorso 15 5",
+    "nome": "Tattico Gregorio",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2847,7 +2847,7 @@
   },
   {
     "id": 319,
-    "nome": "Allenatore di Percorso 15 6",
+    "nome": "Erborista Viola",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2867,7 +2867,7 @@
   },
   {
     "id": 320,
-    "nome": "Allenatore di Percorso 15 7",
+    "nome": "Illusionista Riccardo",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2887,7 +2887,7 @@
   },
   {
     "id": 321,
-    "nome": "Allenatore di Percorso 15 8",
+    "nome": "Arbitro Maurizio",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2907,7 +2907,7 @@
   },
   {
     "id": 322,
-    "nome": "Allenatore di Percorso 15 9",
+    "nome": "Sfiduciato Manuel",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2927,7 +2927,7 @@
   },
   {
     "id": 323,
-    "nome": "Allenatore di Percorso 15 10",
+    "nome": "Allenatore Mirko",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2947,7 +2947,7 @@
   },
   {
     "id": 324,
-    "nome": "Allenatore di Percorso 15 11",
+    "nome": "Fotoreporter Gaia",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2967,7 +2967,7 @@
   },
   {
     "id": 325,
-    "nome": "Allenatore di Percorso 15 12",
+    "nome": "Analista Filippo",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -2987,7 +2987,7 @@
   },
   {
     "id": 326,
-    "nome": "Allenatore di Percorso 15 13",
+    "nome": "Ranger Flavio",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -3011,7 +3011,7 @@
   },
   {
     "id": 327,
-    "nome": "Allenatore di Percorso 15 14",
+    "nome": "Guardiano Silvano",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -3035,7 +3035,7 @@
   },
   {
     "id": 328,
-    "nome": "Allenatore di Percorso 15 15",
+    "nome": "Istruttore Corrado",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -3059,7 +3059,7 @@
   },
   {
     "id": 329,
-    "nome": "Allenatore di Percorso 15 16",
+    "nome": "Araldo Ottavio",
     "luogo": "Percorso_15",
     "tipo": "NPC",
     "squadra": [
@@ -3083,7 +3083,7 @@
   },
   {
     "id": 330,
-    "nome": "Allenatore di Roma 1",
+    "nome": "Lempo",
     "luogo": "Roma",
     "tipo": "NPC",
     "squadra": [
@@ -3115,7 +3115,7 @@
   },
   {
     "id": 331,
-    "nome": "Allenatore di Roma 2",
+    "nome": "Carmen",
     "luogo": "Roma",
     "tipo": "NPC",
     "squadra": [
@@ -3147,7 +3147,7 @@
   },
   {
     "id": 332,
-    "nome": "Superquattro 1",
+    "nome": "Damiano",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
@@ -3160,7 +3160,7 @@
         "livello": 80
       },
       {
-        "pokemonId": 181,
+        "pokemonId": 76,
         "livello": 80
       },
       {
@@ -3168,25 +3168,21 @@
         "livello": 81
       },
       {
-        "pokemonId": 145,
+        "pokemonId": 148,
         "livello": 81
       },
       {
-        "pokemonId": 140,
+        "pokemonId": 133,
         "livello": 81
       }
     ]
   },
   {
     "id": 333,
-    "nome": "Superquattro 1",
+    "nome": "Brenda",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
-      {
-        "pokemonId": 137,
-        "livello": 80
-      },
       {
         "pokemonId": 51,
         "livello": 80
@@ -3196,11 +3192,15 @@
         "livello": 80
       },
       {
-        "pokemonId": 133,
+        "pokemonId": 137,
+        "livello": 80
+      },
+      {
+        "pokemonId": 35,
         "livello": 81
       },
       {
-        "pokemonId": 18,
+        "pokemonId": 142,
         "livello": 81
       },
       {
@@ -3211,7 +3211,7 @@
   },
   {
     "id": 334,
-    "nome": "Superquattro 2",
+    "nome": "Ceccio",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
@@ -3243,7 +3243,7 @@
   },
   {
     "id": 335,
-    "nome": "Superquattro 2",
+    "nome": "Paradox",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
@@ -3252,43 +3252,43 @@
         "livello": 82
       },
       {
-        "pokemonId": 202,
-        "livello": 82
-      },
-      {
         "pokemonId": 198,
         "livello": 82
       },
       {
-        "pokemonId": 132,
-        "livello": 83
+        "pokemonId": 204,
+        "livello": 82
       },
       {
-        "pokemonId": 38,
+        "pokemonId": 25,
         "livello": 83
       },
       {
         "pokemonId": 23,
+        "livello": 83
+      },
+      {
+        "pokemonId": 132,
         "livello": 83
       }
     ]
   },
   {
     "id": 336,
-    "nome": "Superquattro 3",
+    "nome": "Anime e Topi",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
+      {
+        "pokemonId": 54,
+        "livello": 84
+      },
       {
         "pokemonId": 97,
         "livello": 84
       },
       {
         "pokemonId": 168,
-        "livello": 84
-      },
-      {
-        "pokemonId": 54,
         "livello": 84
       },
       {
@@ -3300,21 +3300,17 @@
         "livello": 85
       },
       {
-        "pokemonId": 83,
+        "pokemonId": 134,
         "livello": 85
       }
     ]
   },
   {
     "id": 337,
-    "nome": "Superquattro 3",
+    "nome": "Daniele",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
-      {
-        "pokemonId": 136,
-        "livello": 84
-      },
       {
         "pokemonId": 170,
         "livello": 84
@@ -3324,7 +3320,11 @@
         "livello": 84
       },
       {
-        "pokemonId": 134,
+        "pokemonId": 136,
+        "livello": 84
+      },
+      {
+        "pokemonId": 85,
         "livello": 85
       },
       {
@@ -3339,20 +3339,20 @@
   },
   {
     "id": 338,
-    "nome": "Superquattro 4",
+    "nome": "Massmediologo",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
-      {
-        "pokemonId": 81,
-        "livello": 86
-      },
       {
         "pokemonId": 173,
         "livello": 86
       },
       {
-        "pokemonId": 176,
+        "pokemonId": 81,
+        "livello": 86
+      },
+      {
+        "pokemonId": 131,
         "livello": 86
       },
       {
@@ -3360,35 +3360,35 @@
         "livello": 87
       },
       {
-        "pokemonId": 100,
+        "pokemonId": 192,
         "livello": 87
       },
       {
-        "pokemonId": 192,
+        "pokemonId": 41,
         "livello": 87
       }
     ]
   },
   {
     "id": 339,
-    "nome": "Superquattro 4",
+    "nome": "Giorgia Falci",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
       {
-        "pokemonId": 131,
+        "pokemonId": 102,
         "livello": 86
       },
       {
-        "pokemonId": 55,
+        "pokemonId": 119,
         "livello": 86
       },
       {
-        "pokemonId": 129,
+        "pokemonId": 46,
         "livello": 86
       },
       {
-        "pokemonId": 138,
+        "pokemonId": 66,
         "livello": 87
       },
       {
@@ -3396,7 +3396,7 @@
         "livello": 87
       },
       {
-        "pokemonId": 190,
+        "pokemonId": 138,
         "livello": 87
       }
     ]

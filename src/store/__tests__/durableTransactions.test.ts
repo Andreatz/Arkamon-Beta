@@ -13,6 +13,14 @@ import type { PokemonIstanza } from '@/types'
 import { resolveItemEffect } from '@/shop/itemEffects'
 import { normalizeBattleChronicle } from '@/components/battle/battleChronicle'
 
+// Dal 1° dicembre 2026 ogni luogo della mappa principale ha una pittura: per provare i luoghi senza
+// mappa locale, in questo file il Percorso 13 si comporta come prima, senza pittura.
+vi.mock('@/data/localMaps', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/data/localMaps')>()
+  const LOCAL_MAPS = Object.fromEntries(Object.entries(actual.LOCAL_MAPS).filter(([id]) => id !== 'Percorso_13'))
+  return { ...actual, LOCAL_MAPS, getLocalMap: (id: string) => id === 'Percorso_13' ? undefined : actual.getLocalMap(id) }
+})
+
 const disk = vi.hoisted(() => {
   const values = new Map<string, string>(), writes: string[] = [], blocked = new Set<string>()
   vi.stubGlobal('window', {})

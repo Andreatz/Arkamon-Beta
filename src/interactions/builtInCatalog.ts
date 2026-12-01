@@ -68,3 +68,30 @@ export function withRequiredBuiltIns(interactions: InteractionDefinition[], road
   const missing = BUILT_IN_INTERACTIONS.filter((entry) => needed.has(entry.id) && !present.has(entry.id))
   return missing.length ? [...interactions, ...structuredClone(missing)] : interactions
 }
+
+/**
+ * Contenuti del documento INTERAZIONI.pdf (1° dicembre 2026), caricati a parte (`documentCatalog.ts`).
+ * Si aggiungono le voci con id mancante; la postazione del codice riceve i requisiti dei luogotenenti
+ * solo se la regia non l'ha modificata.
+ */
+export interface DocumentContent {
+  revision: number
+  interactions: readonly InteractionDefinition[]
+  roadBlocks: readonly RoadBlockDefinition[]
+  /** Voci del gioco da aggiornare se identiche alla versione precedente. */
+  updates: readonly { before: InteractionDefinition; after: InteractionDefinition }[]
+}
+export function mergeDocumentContent<T extends { interactions: InteractionDefinition[]; roadBlocks: RoadBlockDefinition[] }>(catalog: T, content: DocumentContent): T {
+  const interactionIds = new Set(catalog.interactions.map((entry) => entry.id))
+  const blockIds = new Set(catalog.roadBlocks.map((entry) => entry.id))
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+  const updated = catalog.interactions.map((entry) => {
+    const update = content.updates.find((candidate) => candidate.before.id === entry.id)
+    return update && same(entry, update.before) ? structuredClone(update.after) : entry
+  })
+  return {
+    ...catalog,
+    interactions: [...updated, ...structuredClone(content.interactions.filter((entry) => !interactionIds.has(entry.id)))],
+    roadBlocks: [...catalog.roadBlocks, ...structuredClone(content.roadBlocks.filter((entry) => !blockIds.has(entry.id)))],
+  }
+}

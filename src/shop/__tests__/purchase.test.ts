@@ -153,7 +153,7 @@ describe('catalogo e inventario Arkastore', () => {
   it('has one positive integer price and unique identifier per article', () => {
     expect(new Set(SHOP_ITEMS.map((item) => item.id)).size).toBe(SHOP_ITEMS.length)
     expect(SHOP_ITEMS.every((item) => item.price === null || (Number.isInteger(item.price) && item.price > 0))).toBe(true)
-    expect(SHOP_ITEMS.filter((item) => item.price === null).map((item) => item.id)).toEqual(['masterball', 'special-scent'])
+    expect(SHOP_ITEMS.filter((item) => item.price === null).map((item) => item.id)).toEqual(['masterball', 'special-scent', 'volantino', 'volantino-consegnato'])
     expect(shopCartTotal({ potion: 2, awakening: 3 })).toBe(250)
   })
 

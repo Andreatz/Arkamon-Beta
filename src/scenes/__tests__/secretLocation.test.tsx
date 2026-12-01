@@ -61,7 +61,7 @@ describe('interfaccia del passaggio verso la Lega di Roma', () => {
   it('protegge anche il componente locale usato direttamente prima dello sblocco', () => {
     useGameStore.setState({ posizione1: world('Lega_Roma') })
     // La Lega non ha ancora una rete di nodi: si simula la mappa futura con una rete esistente.
-    const future = { ...getLocalMap('Via_Vittoria_2')!, id: 'Lega_Roma' }
+    const future = { ...getLocalMap('Percorso_15')!, id: 'Lega_Roma' }
     const markup = renderToStaticMarkup(<LocalMapScene map={future} activities={<p>Contenuto segreto</p>} />)
     expect(markup).not.toContain('Contenuto segreto')
     expect(markup).toContain('Luogo non disponibile')
@@ -125,7 +125,7 @@ describe('interfaccia dei luoghi nascosti dei percorsi e di Via Vittoria', () =>
     useGameStore.setState({ posizione1: world('Percorso_15'), scenaCorrente: { scena: 'percorso', payload: { luogo: 'Percorso_15' } } })
     const markup = renderToStaticMarkup(<PercorsoScene />)
     expect(markup).not.toContain('Luogo non disponibile')
-    expect(markup).toContain('/maps/Percorso_14.png')
+    expect(markup).toContain('/maps/Percorso_15-1.png')
     expect(markup).toContain('Percorso 15 · Via Vittoria')
   })
 })

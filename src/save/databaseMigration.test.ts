@@ -23,7 +23,7 @@ describe('salvataggi precedenti al Database', () => {
 
   it('i salvataggi nuovi portano la versione corrente dei dati e non vengono migrati', () => {
     const save = serializeGameState(initialGameSave())
-    expect(save.dataVersion).toBe(3)
+    expect(save.dataVersion).toBe(4)
     expect(normalizeGameSave(save).warnings.join(' ')).not.toContain('Database')
   })
 })

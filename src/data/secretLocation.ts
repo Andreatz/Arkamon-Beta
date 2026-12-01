@@ -26,6 +26,8 @@ export const HIDDEN_LOCATIONS: readonly HiddenLocation[] = [
   { id: 'Nascondiglio_Team_Towers', origin: 'Percorso_9', requiresAllGyms: false },
   { id: 'Leggendario_Percorso_11', origin: 'Percorso_11', requiresAllGyms: false },
   { id: 'Leggendario_Percorso_12', origin: 'Percorso_12', requiresAllGyms: false },
+  // 1° dicembre 2026: la Parte 2 del Percorso 15 (documento INTERAZIONI) si raggiunge dalla Parte 1.
+  { id: 'Via_Vittoria_3', origin: 'Percorso_15', requiresAllGyms: false },
 ]
 
 /** Luogo della Lega di Roma (era il luogo segreto «Percorso_15» fino al 18 novembre 2026). */

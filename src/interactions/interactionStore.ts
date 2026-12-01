@@ -5,8 +5,8 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { InteractionDefinition, RoadBlockDefinition } from './types'
 import { validateCatalog, validateInteraction, validateRoadBlock } from './schema'
-import { BUILT_IN_INTERACTIONS, BUILT_IN_REVISION, BUILT_IN_ROAD_BLOCKS, withBuiltInContent, withRequiredBuiltIns } from './builtInCatalog'
-import { isCampaignWritable, readCampaignCheckpoint, removeCampaignCheckpoint, sessionOwnershipMessage, writeCampaignCheckpoint } from '@/session/sessionOwnership'
+import { BUILT_IN_INTERACTIONS, BUILT_IN_REVISION, BUILT_IN_ROAD_BLOCKS, mergeDocumentContent, withBuiltInContent, withRequiredBuiltIns, type DocumentContent } from './builtInCatalog'
+import { isCampaignWritable, readCampaignCheckpoint, removeCampaignCheckpoint, sessionOwnershipMessage, whenCampaignWritable, writeCampaignCheckpoint } from '@/session/sessionOwnership'
 import { interactionRecoveryMessage, useInteractionRecoveryStatus } from './interactionRecovery'
 
 export const INTERACTION_STORAGE_KEY = 'arkamon-interactions-v1'
@@ -14,6 +14,13 @@ interface InteractionState {
   interactions: InteractionDefinition[]
   /** Strade bloccate del gioco e della regia (24 novembre 2026). */
   roadBlocks: RoadBlockDefinition[]
+  /**
+   * Revisione dei contenuti del gioco già presenti nel catalogo (1° dicembre 2026). Quelli della
+   * revisione 1 arrivano subito; quelli del documento INTERAZIONI (revisione 2) da un pezzo caricato a parte.
+   */
+  builtInRevision: number
+  /** Aggiunge i contenuti del documento se il catalogo non li ha ancora ricevuti. */
+  applyDocumentContent: (content: DocumentContent) => string | null
   saveRoadBlock: (block: RoadBlockDefinition) => string | null
   removeRoadBlock: (id: string) => string | null
   saveInteraction: (interaction: InteractionDefinition) => string | null
@@ -23,8 +30,10 @@ interface InteractionState {
   exportCatalog: () => string
 }
 /** Write the validated catalog before publishing it to subscribers. Quota errors leave both copies unchanged. */
-type CatalogPatch = Pick<InteractionState, 'interactions' | 'roadBlocks'>
-function commitCatalog(interactions: InteractionDefinition[], roadBlocks: RoadBlockDefinition[], set: (patch: CatalogPatch) => void, replaceDamaged = false): string | null {
+type CatalogPatch = Pick<InteractionState, 'interactions' | 'roadBlocks' | 'builtInRevision'>
+function commitCatalog(interactions: InteractionDefinition[], roadBlocks: RoadBlockDefinition[], set: (patch: CatalogPatch) => void, replaceDamaged = false,
+  revision?: number): string | null {
+  const builtInRevision: number = revision ?? currentRevision()
   if (!isCampaignWritable()) return sessionOwnershipMessage()
   const recovery = useInteractionRecoveryStatus.getState().recovery
   if (recovery && !replaceDamaged) return interactionRecoveryMessage
@@ -33,14 +42,14 @@ function commitCatalog(interactions: InteractionDefinition[], roadBlocks: RoadBl
   if (!storage) return 'Il salvataggio delle interazioni non è disponibile in questo browser. La configurazione precedente è stata conservata.'
   try {
     if (recovery && readCampaignCheckpoint(INTERACTION_STORAGE_KEY) !== recovery.raw) return 'Il catalogo originale è cambiato. Rileggi la sessione prima di scegliere il recupero.'
-    const result = storage.setItem(options.name ?? INTERACTION_STORAGE_KEY, { state: { interactions, roadBlocks, dataVersion: GAME_DATA_VERSION, builtInRevision: BUILT_IN_REVISION }, version: options.version ?? 0 })
+    const result = storage.setItem(options.name ?? INTERACTION_STORAGE_KEY, { state: { interactions, roadBlocks, dataVersion: GAME_DATA_VERSION, builtInRevision }, version: options.version ?? 0 })
     // This catalog uses synchronous browser storage. Never publish an unconfirmed asynchronous write.
     if (result instanceof Promise) {
       void result.catch(() => {})
       return 'Il salvataggio delle interazioni richiede un archivio locale disponibile. La configurazione precedente è stata conservata.'
     }
     useInteractionStore.persist.setOptions({ storage: { ...storage, setItem: () => undefined } })
-    try { set({ interactions, roadBlocks }) } finally { useInteractionStore.persist.setOptions({ storage }) }
+    try { set({ interactions, roadBlocks, builtInRevision }) } finally { useInteractionStore.persist.setOptions({ storage }) }
     useInteractionRecoveryStatus.setState({ recovery: null })
     return null
   } catch {
@@ -67,6 +76,9 @@ function readStoredCatalog(key: string): string | null {
   }
   return raw
 }
+function currentRevision(): number {
+  return useInteractionStore.getState().builtInRevision
+}
 /** Un file senza strade bloccate (cataloghi precedenti, Tiled) conserva quelle già presenti. */
 function prepareImportedCatalog(value: unknown, currentBlocks: RoadBlockDefinition[]): { payload: unknown; revision: number } {
   const migrated = migrateCatalogPayload(value)
@@ -84,6 +96,15 @@ function prepareImportedCatalog(value: unknown, currentBlocks: RoadBlockDefiniti
 export const useInteractionStore = create<InteractionState>()(persist((set, get) => ({
   interactions: structuredClone([...BUILT_IN_INTERACTIONS]),
   roadBlocks: structuredClone([...BUILT_IN_ROAD_BLOCKS]),
+  builtInRevision: BUILT_IN_REVISION,
+  applyDocumentContent: (content) => {
+    if (get().builtInRevision >= content.revision) return null
+    if (useInteractionRecoveryStatus.getState().recovery || !isCampaignWritable()) return 'Il catalogo non è scrivibile: i contenuti del documento arriveranno alla prossima apertura.'
+    const merged = mergeDocumentContent({ interactions: get().interactions, roadBlocks: get().roadBlocks }, content)
+    const validated = validateCatalog({ version: 1, interactions: merged.interactions, roadBlocks: merged.roadBlocks }, { allowLegacyRepeatableRequirements: true })
+    if (validated.error) return validated.error
+    return commitCatalog(validated.catalog!.interactions, validated.catalog!.roadBlocks ?? [], set, false, content.revision)
+  },
   saveInteraction: (interaction) => {
     const error = validateInteraction(interaction)
     if (error) return error
@@ -115,7 +136,9 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
       const validated = validateCatalog(prepared.payload)
       if (validated.error) return validated.error
       const catalog = withBuiltInContent({ interactions: validated.catalog!.interactions, roadBlocks: validated.catalog!.roadBlocks ?? [] }, prepared.revision)
-      return commitCatalog(catalog.interactions, catalog.roadBlocks, set)
+      const error = commitCatalog(catalog.interactions, catalog.roadBlocks, set, false, Math.max(prepared.revision, BUILT_IN_REVISION))
+      if (!error) loadDocumentContent()
+      return error
     } catch { return 'Il file non contiene un JSON valido.' }
   },
   replaceDamagedCatalog: (json) => {
@@ -125,7 +148,9 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
       const validated = validateCatalog(prepared.payload)
       if (validated.error) return validated.error
       const catalog = withBuiltInContent({ interactions: validated.catalog!.interactions, roadBlocks: validated.catalog!.roadBlocks ?? [] }, prepared.revision)
-      return commitCatalog(catalog.interactions, catalog.roadBlocks, set, true)
+      const error = commitCatalog(catalog.interactions, catalog.roadBlocks, set, true, Math.max(prepared.revision, BUILT_IN_REVISION))
+      if (!error) loadDocumentContent()
+      return error
     } catch { return 'Il file non contiene un JSON valido.' }
   },
   exportCatalog: () => {
@@ -134,14 +159,15 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
       if (recovery.raw !== null) return recovery.raw
       throw new Error('L’archivio originale non è leggibile. Rileggi la sessione prima di esportarlo.')
     }
-    return JSON.stringify({ version: 1, dataVersion: GAME_DATA_VERSION, builtInRevision: BUILT_IN_REVISION, interactions: get().interactions, roadBlocks: get().roadBlocks }, null, 2)
+    return JSON.stringify({ version: 1, dataVersion: GAME_DATA_VERSION, builtInRevision: get().builtInRevision, interactions: get().interactions, roadBlocks: get().roadBlocks }, null, 2)
   },
 }), {
   name: INTERACTION_STORAGE_KEY,
   storage: createJSONStorage(() => ({ getItem: readStoredCatalog, setItem: writeCampaignCheckpoint, removeItem: removeCampaignCheckpoint })),
-  partialize: (state) => ({ interactions: state.interactions, roadBlocks: state.roadBlocks, dataVersion: GAME_DATA_VERSION, builtInRevision: BUILT_IN_REVISION }),
+  partialize: (state) => ({ interactions: state.interactions, roadBlocks: state.roadBlocks, dataVersion: GAME_DATA_VERSION, builtInRevision: state.builtInRevision }),
   onRehydrateStorage: () => (_state, error) => {
     if (error) recordRecovery('Il catalogo salvato non è leggibile. Le interazioni restano sospese e l’originale viene conservato.')
+    else loadDocumentContent()
   },
   merge: (saved, current) => {
     const hasInteractions = saved && typeof saved === 'object' && 'interactions' in saved
@@ -158,6 +184,19 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
     // I cataloghi precedenti ai contenuti del gioco ricevono una sola volta le voci predefinite.
     const revision = typeof record.builtInRevision === 'number' ? record.builtInRevision : 0
     const catalog = withBuiltInContent({ interactions: validated.catalog.interactions, roadBlocks: validated.catalog.roadBlocks ?? [] }, revision)
-    return { ...current, interactions: catalog.interactions, roadBlocks: catalog.roadBlocks }
+    return { ...current, interactions: catalog.interactions, roadBlocks: catalog.roadBlocks, builtInRevision: Math.max(revision, BUILT_IN_REVISION) }
   },
 }))
+
+/**
+ * Contenuti del documento INTERAZIONI (1° dicembre 2026): un pezzo separato, per non pesare
+ * sull'avvio. Si aggiungono una sola volta, dopo il caricamento del catalogo o un'importazione.
+ * Nei test unitari si applicano solo esplicitamente.
+ */
+export function loadDocumentContent(): Promise<string | null> {
+  if (import.meta.env.MODE === 'test') return Promise.resolve(null)
+  return import('./documentCatalog')
+    // La sessione diventa scrivibile dopo l'idratazione: i contenuti aspettano quel momento.
+    .then(({ DOCUMENT_CONTENT }) => new Promise<string | null>((resolve) => whenCampaignWritable(() => resolve(useInteractionStore.getState().applyDocumentContent(DOCUMENT_CONTENT)))))
+    .catch(() => 'I contenuti del documento non sono stati caricati: riprova alla prossima apertura.')
+}

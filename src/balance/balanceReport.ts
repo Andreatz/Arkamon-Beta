@@ -85,17 +85,14 @@ export function progressionOrder(trainers: readonly AllenatoreDef[], encounters:
 }
 
 /**
- * Allenatori affrontati dal giocatore 1. Nella Lega ogni Superquattro ha due squadre con lo stesso
- * nome: quella con id più basso è del giocatore 1, come nel precompilatore della Lega.
+ * Allenatori affrontati dal giocatore 1. Nella Lega i Superquattro vanno a coppie per id (332–333,
+ * 334–335, …): quello con id più basso di ogni coppia è del giocatore 1, come nel precompilatore
+ * della Lega. Dal 1° dicembre 2026 hanno nomi propri, quindi le coppie non si riconoscono dal nome.
  */
 export function playerOneTrainers(step: ProgressionStep): AllenatoreDef[] {
-  const firstByName = new Map<string, number>()
-  for (const trainer of step.trainers) {
-    if (trainer.tipo !== 'Superquattro') continue
-    const name = trainer.nome.trim()
-    firstByName.set(name, Math.min(firstByName.get(name) ?? Infinity, trainer.id))
-  }
-  return step.trainers.filter((trainer) => trainer.tipo !== 'Superquattro' || firstByName.get(trainer.nome.trim()) === trainer.id)
+  const members = step.trainers.filter((trainer) => trainer.tipo === 'Superquattro').map((trainer) => trainer.id).sort((a, b) => a - b)
+  const playerOne = new Set(members.filter((_, index) => index % 2 === 0))
+  return step.trainers.filter((trainer) => trainer.tipo !== 'Superquattro' || playerOne.has(trainer.id))
 }
 
 interface Member { species: number; level: number }
