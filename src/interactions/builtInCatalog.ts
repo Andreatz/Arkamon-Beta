@@ -80,14 +80,17 @@ export interface DocumentContent {
   roadBlocks: readonly RoadBlockDefinition[]
   /** Voci del gioco da aggiornare se identiche alla versione precedente. */
   updates: readonly { before: InteractionDefinition; after: InteractionDefinition }[]
+  /** Voci tolte dal gioco: spariscono dai cataloghi salvati solo se identiche alla versione pubblicata. */
+  removals?: readonly InteractionDefinition[]
 }
 export function mergeDocumentContent<T extends { interactions: InteractionDefinition[]; roadBlocks: RoadBlockDefinition[] }>(catalog: T, content: DocumentContent): T {
   const interactionIds = new Set(catalog.interactions.map((entry) => entry.id))
   const blockIds = new Set(catalog.roadBlocks.map((entry) => entry.id))
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
-  const updated = catalog.interactions.map((entry) => {
-    const update = content.updates.find((candidate) => candidate.before.id === entry.id)
-    return update && same(entry, update.before) ? structuredClone(update.after) : entry
+  const removals = content.removals ?? []
+  const updated = catalog.interactions.filter((entry) => !removals.some((removed) => removed.id === entry.id && same(entry, removed))).map((entry) => {
+    const update = content.updates.find((candidate) => candidate.before.id === entry.id && same(entry, candidate.before))
+    return update ? structuredClone(update.after) : entry
   })
   return {
     ...catalog,

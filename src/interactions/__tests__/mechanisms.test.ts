@@ -181,4 +181,15 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(kept.interactions.find((entry) => entry.id === mauro.before.id)).toEqual(edited)
     expect(DOCUMENT_CONTENT.interactions.some((entry) => entry.id === 'doc-percorso-10-gara-fusioni' && entry.trigger === 'capture')).toBe(true)
   })
+
+  it('la revisione 4 toglie i Sinistri 6 dei Percorsi 1, 2, 6, 7, 9 e 13, salvo modifiche della regia', () => {
+    const removed = DOCUMENT_CONTENT.removals ?? []
+    expect(removed.map((entry) => entry.mapId).sort()).toEqual(['Percorso_1', 'Percorso_13', 'Percorso_2', 'Percorso_6', 'Percorso_7', 'Percorso_9'])
+    expect(DOCUMENT_CONTENT.interactions.filter((entry) => entry.id.endsWith('sinistri-6')).map((entry) => entry.mapId).sort())
+      .toEqual(['Percorso_10', 'Percorso_12', 'Percorso_14', 'Percorso_4', 'Percorso_5'])
+    const edited = { ...removed[1], title: 'Sinistri 6 della regia' }
+    const merged = mergeDocumentContent({ interactions: [structuredClone(removed[0]), edited], roadBlocks: [] }, DOCUMENT_CONTENT)
+    expect(merged.interactions.some((entry) => entry.id === removed[0].id)).toBe(false)
+    expect(merged.interactions.find((entry) => entry.id === edited.id)).toEqual(edited)
+  })
 })

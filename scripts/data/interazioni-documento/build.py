@@ -11,7 +11,7 @@ import pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-from spec import R, NOTES
+from spec import R, NOTES, REMOVED_IDS
 from maps import all_maps
 import openpyxl
 
@@ -146,19 +146,29 @@ for d in out:
 check = '--check' in sys.argv
 text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
-# Revisione 3 (1° dicembre 2026): le voci cambiate rispetto alla revisione 2 si aggiornano nei cataloghi salvati
-# soltanto se la regia non le ha modificate (confronto con la copia della revisione 2).
-previous = {d['id']: d for d in json.loads((HERE / 'revision-2.json').read_text())}
-missing = sorted(set(previous) - {d['id'] for d in out})
-if missing: raise SystemExit('voci della revisione 2 scomparse: ' + ', '.join(missing))
-updates = [{'before': previous[d['id']], 'after': d} for d in out if d['id'] in previous and previous[d['id']] != d]
-updates_text = json.dumps(updates, ensure_ascii=False, indent=1) + '\n'
-updates_target = ROOT / 'src/interactions/documentUpdates.json'
+# Le voci cambiate rispetto a una revisione precedente si aggiornano nei cataloghi salvati soltanto se la regia
+# non le ha modificate; le voci tolte (REMOVED_IDS di spec.py) si tolgono alla stessa condizione. Il confronto
+# usa le copie delle revisioni pubblicate: revision-2.json e revision-3.json.
+current = {d['id']: d for d in out}
+updates, removals = [], []
+for name in ('revision-2.json', 'revision-3.json'):
+    for before in json.loads((HERE / name).read_text()):
+        if before['id'] in current:
+            if before != current[before['id']] and all(u['before'] != before for u in updates):
+                updates.append({'before': before, 'after': current[before['id']]})
+        elif before['id'] in REMOVED_IDS:
+            if before not in removals: removals.append(before)
+        else:
+            raise SystemExit(f'voce {before["id"]} scomparsa senza essere in REMOVED_IDS')
+if REMOVED_IDS & set(current): raise SystemExit('voci in REMOVED_IDS ancora presenti: ' + ', '.join(sorted(REMOVED_IDS & set(current))))
+changes_text = json.dumps({'updates': updates, 'removals': removals}, ensure_ascii=False, indent=1) + '\n'
+changes_target = ROOT / 'src/interactions/documentUpdates.json'
 if check:
-    if not target.exists() or target.read_text() != text or not updates_target.exists() or updates_target.read_text() != updates_text:
+    if not target.exists() or target.read_text() != text or not changes_target.exists() or changes_target.read_text() != changes_text:
         raise SystemExit('documentInteractions.json o documentUpdates.json non aggiornati: rilancia lo script.')
 else:
-    target.write_text(text); updates_target.write_text(updates_text)
-print('aggiornate rispetto alla revisione 2:', [u['after']['id'] for u in updates])
+    target.write_text(text); changes_target.write_text(changes_text)
+print('aggiornate:', sorted({u['after']['id'] for u in updates}))
+print('tolte:', sorted({r['id'] for r in removals}))
 counts = collections.Counter(d['action']['kind'] for d in out)
 print(len(out), dict(counts))

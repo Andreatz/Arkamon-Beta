@@ -1,11 +1,11 @@
 # Contenuti del documento INTERAZIONI (1° dicembre 2026)
 
-Il documento INTERAZIONI.pdf dell'utente, con il Database del 1° dicembre, è ora contenuto del gioco: 441 interazioni su 33 mappe (revisione 3, con i meccanismi descritti sotto), più 2 strade bloccate e la postazione del codice dell'Etna aggiornata.
+Il documento INTERAZIONI.pdf dell'utente, con il Database del 1° dicembre, è ora contenuto del gioco: 435 interazioni su 33 mappe (revisione 4: i meccanismi descritti sotto e i Sinistri 6 tolti da sei percorsi), più 2 strade bloccate e la postazione del codice dell'Etna aggiornata.
 
 | Tipo | Quante |
 | --- | ---: |
 | Battaglie (allenatori, capipalestra, luogotenenti, capi del Team Towers) | 129 |
-| Dialoghi, luoghi, oggetti a terra, edicole, venditori, eventi | 196 |
+| Dialoghi, luoghi, oggetti a terra, edicole, venditori, eventi | 190 |
 | Cespugli e Safari | 82 |
 | Fermi (volantini, carcere, concerto) | 16 |
 | Arkamarket | 12 |
@@ -19,7 +19,7 @@ Il documento INTERAZIONI.pdf dell'utente, con il Database del 1° dicembre, è o
 - **Schedatura**: `scripts/data/interazioni-documento/spec.py`, mappa per mappa, con i numeri dei pallini delle foto «Interazioni». Dove il documento dà lettere (Venezia, Piacenza, Milano, Torino) i numeri vengono dalla schedatura precedente (`claude/arkamon-interazioni-per-mappa.md` del progetto).
 - **Generazione**: `python3 scripts/data/interazioni-documento/build.py` scrive `src/interactions/documentInteractions.json` (`--check` verifica). Non modificare il JSON a mano.
 - **Caricamento**: `src/interactions/documentCatalog.ts` è un pezzo separato (circa 215 KB), caricato dopo il catalogo salvato. Il budget di avvio resta rispettato (entry 492 KB su 500).
-- **Revisione 3 dei contenuti** (meccanismi, sotto): `build.py` confronta il risultato con `revision-2.json` (copia della revisione 2) e scrive in `src/interactions/documentUpdates.json` le 11 voci cambiate. Un catalogo salvato le riceve solo se la voce è identica alla revisione 2; le voci nuove si aggiungono come sempre.
+- **Revisioni 3 e 4 dei contenuti**: `build.py` confronta il risultato con le copie delle revisioni pubblicate (`revision-2.json`, `revision-3.json`) e scrive in `src/interactions/documentUpdates.json` le voci cambiate (`updates`) e quelle tolte (`removals`, elencate in `REMOVED_IDS` di `spec.py`). Un catalogo salvato le riceve solo se la voce è identica alla versione pubblicata: le modifiche della regia restano. Le voci nuove si aggiungono come sempre.
 - **Revisione 2 dei contenuti**: lo store ricorda `builtInRevision`. Un catalogo alla revisione 1 riceve una volta le voci con id mancante; dopo, le eliminazioni della regia restano. La postazione del codice (pallino 111) riceve le quattro coppie di luogotenenti solo se la regia non l'ha modificata. Backup e pacchetti della campagna scrivono ancora la revisione 1: ripristinandoli, le voci del documento eliminate dalla regia tornano.
 
 ## Regole di costruzione
@@ -74,4 +74,4 @@ Nomi di allenatori, capipalestra e Superquattro, e alcune squadre aggiornate. L'
 Le note complete, mappa per mappa, sono in `NOTES` di `spec.py`. Le principali:
 - Trono e Veronica (allenatori PvP del Database a Civitavecchia) restano fuori. Il rimborso al negozio 29 per chi ha già il mezzo e i complimenti dei passanti milanesi restano al Master.
 - Pordenone dopo il laboratorio (mamme, casa di Poggio), Percorso 3, Percorso 11, leggendari, Lega con lato sinistro/destro.
-- Sinistri 6 senza battuta (tutti tranne Zeccarossa): una battuta neutra.
+- Sinistri 6: dal 3 dicembre 2026 (decisione dell'utente) si incontrano solo Zeccarossa (Percorso 4), Six (5), Juddepi (10), Ggino (12) e Vincent (14); quelli senza nome dei Percorsi 1, 2, 6, 7, 9 e 13 sono tolti. Chi non ha una battuta nel documento ne ha una neutra.
