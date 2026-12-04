@@ -281,6 +281,7 @@ html .local-map-scene--stage[data-reference-ui="aurora"] > .local-map-footer > *
 .local-map-scene--stage .ref-local-squad .pu-health > span { font-size: 12px; }
 
 /* Scheda del punto in basso a destra. */
+.local-map-scene--stage .ref-local-card[data-covered] { visibility: hidden; }
 .local-map-scene--stage .ref-local-card {
   display: grid;
   gap: 10px;

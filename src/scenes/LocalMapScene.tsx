@@ -341,7 +341,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     </div>
     {stage ? <footer className="local-map-footer">
       {squad}
-      <div className="ref-local-card" data-kind={currentKind}>
+      {/* 4 dicembre 2026: sotto il riquadro delle interazioni la scheda ripeterebbe la stessa interazione: si nasconde. */}
+      <div className="ref-local-card" data-kind={currentKind} data-covered={interactionOpen || undefined}>
         <div className="ref-local-card-head">
           <span className="ref-local-card-medal" aria-hidden="true">{currentKind && hasGameArt(`node-${currentKind}`) ? <GameArt id={`node-${currentKind}`} /> : hasGameArt('menu-map') ? <GameArt id="menu-map" className="ref-local-card-place" /> : <KitIcon id="icon-map" />}</span>
           {pointInfo}

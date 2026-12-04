@@ -267,8 +267,15 @@ def main() -> int:
     _, trainer_rows = rows(workbook, 'Allenatori_NPC')
     trainers: list[dict] = []
     unnamed: dict[str, int] = {}
-    game_rival = next((t for t in json.loads((DATA / 'allenatori.json').read_text()) if t['nome'] == 'Rivale'), None)
-    rival_lines = [slot['pokemonId'] for slot in (game_rival or {}).get('squadra', [])][1:]
+    # Squadre del rivale (4 dicembre 2026): l'utente indica gli Arkamon ufficiali; lo starter scartato dai giocatori
+    # è scritto con una specie segnaposto della linea di Vyrath (3, 4…) o lasciato vuoto. In entrambi i casi diventa 0,
+    # che la partita risolve nello starter scartato allo stadio del livello (`squadraAllenatore`).
+    starter_lines: set[int] = set()
+    for first in (1, 5, 9):
+        current = first
+        while current and current in species_by_id and current not in starter_lines:
+            starter_lines.add(current)
+            current = species_by_id[current].get('evoluzioneId') or 0
     for r in trainer_rows:
         tid = number(r.get('ID_Allenatore'))
         if tid is None:
@@ -298,10 +305,8 @@ def main() -> int:
             pid = number(r.get(f'ID_Pokémon_{k}'))
             if level is None:
                 continue
-            if pid is None and rival:
-                # Il foglio lascia libere le specie del rivale: lo slot 1 è lo starter
-                # del rivale (risolto in partita), gli altri riprendono la squadra storica.
-                pid = 0 if k == 1 else (rival_lines[(k - 2) % len(rival_lines)] if rival_lines else 0)
+            if rival and (pid is None or pid in starter_lines):
+                pid = 0
             if pid is None:
                 continue
             if pid and pid not in species_by_id:
