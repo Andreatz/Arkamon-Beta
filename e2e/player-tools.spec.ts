@@ -177,7 +177,7 @@ test('a configured interaction pays once, ends the turn and preserves separate p
   interaction = page.getByRole('dialog', { name: 'Interazioni del punto' })
   await expect(interaction.getByRole('button', { name: 'Completata', exact: true })).toBeDisabled()
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.giocatore1.monete)).toBe(150)
-  const a11y = await new AxeBuilder({ page }).include('.local-map-activities:not([hidden])').analyze()
+  const a11y = await new AxeBuilder({ page }).include('.interaction-popup:not([hidden])').analyze()
   expect(a11y.violations).toEqual([])
   await test.info().attach('Interazione completata sulla mappa', { body: await page.screenshot(), contentType: 'image/png' })
   await page.keyboard.press('Escape')

@@ -1078,15 +1078,15 @@
         "livello": 35
       },
       {
-        "pokemonId": 32,
+        "pokemonId": 202,
         "livello": 35
       },
       {
-        "pokemonId": 21,
+        "pokemonId": 50,
         "livello": 35
       },
       {
-        "pokemonId": 13,
+        "pokemonId": 167,
         "livello": 35
       }
     ],
@@ -2723,23 +2723,23 @@
         "livello": 70
       },
       {
-        "pokemonId": 32,
+        "pokemonId": 202,
         "livello": 70
       },
       {
-        "pokemonId": 21,
+        "pokemonId": 50,
         "livello": 70
       },
       {
-        "pokemonId": 13,
+        "pokemonId": 168,
         "livello": 71
       },
       {
-        "pokemonId": 47,
+        "pokemonId": 162,
         "livello": 71
       },
       {
-        "pokemonId": 56,
+        "pokemonId": 152,
         "livello": 71
       }
     ],
@@ -3179,7 +3179,7 @@
   },
   {
     "id": 333,
-    "nome": "Brenda",
+    "nome": "FedeAsc",
     "luogo": "Lega",
     "tipo": "Superquattro",
     "squadra": [
@@ -3408,27 +3408,27 @@
     "tipo": "PVP",
     "squadra": [
       {
+        "pokemonId": 206,
+        "livello": 89
+      },
+      {
+        "pokemonId": 202,
+        "livello": 89
+      },
+      {
+        "pokemonId": 50,
+        "livello": 89
+      },
+      {
         "pokemonId": 0,
-        "livello": 89
-      },
-      {
-        "pokemonId": 32,
-        "livello": 89
-      },
-      {
-        "pokemonId": 21,
-        "livello": 89
-      },
-      {
-        "pokemonId": 13,
         "livello": 90
       },
       {
-        "pokemonId": 47,
+        "pokemonId": 162,
         "livello": 90
       },
       {
-        "pokemonId": 56,
+        "pokemonId": 152,
         "livello": 90
       }
     ],

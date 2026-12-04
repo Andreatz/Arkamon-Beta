@@ -1,0 +1,153 @@
+/*
+ * Interazioni del pallino come riquadro sopra la mappa (4 dicembre 2026).
+ * La mappa resta visibile: solo il basso si scurisce. Ritratto dell'NPC a sinistra, finestra di dialogo in basso
+ * con la cornice dipinta dei messaggi di battaglia usata come 9-slice (gemme sovrapposte, mai deformate).
+ */
+.interaction-popup {
+  --dialog-scale: 0.3;
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  align-items: end;
+  pointer-events: auto;
+  font-family: var(--arka-ui-font-display);
+  color: var(--arka-ui-ink);
+}
+.interaction-popup[hidden] { display: none; }
+.interaction-popup-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(2 10 18 / .86) 0%, rgb(2 10 18 / .55) 38%, rgb(2 10 18 / .12) 72%, transparent 100%);
+  animation: interaction-popup-fade 220ms ease-out both;
+}
+.interaction-popup-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: end;
+  width: min(1320px, 96vw);
+  margin: 0 auto;
+  padding-bottom: clamp(12px, 3vh, 36px);
+  pointer-events: none;
+}
+.interaction-popup-stage[data-portrait] { grid-template-columns: minmax(0, 0.48fr) minmax(0, 1fr); }
+.interaction-popup-stage > * { pointer-events: auto; }
+
+/* Ritratto: in piedi sopra il bordo inferiore, alle spalle della finestra. */
+.interaction-popup-portrait {
+  align-self: end;
+  justify-self: end;
+  width: auto;
+  max-width: 100%;
+  height: min(80vh, 900px);
+  margin: 0 -9% calc(-1 * clamp(12px, 3vh, 36px)) 0;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / .6));
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 14%);
+  animation: interaction-popup-portrait 420ms cubic-bezier(.2, .8, .2, 1) both;
+  pointer-events: none;
+}
+
+/* Finestra di dialogo: cornice dipinta allungabile. */
+.interaction-popup-box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  max-height: min(64vh, 640px);
+  min-height: 230px;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(150px * var(--dialog-scale)) calc(230px * var(--dialog-scale));
+  border-image: var(--dialog-frame) 150 230 fill / calc(150px * var(--dialog-scale)) calc(230px * var(--dialog-scale)) stretch;
+  padding: 8px 6px 4px;
+  filter: drop-shadow(0 18px 34px rgb(0 0 0 / .65));
+  animation: interaction-popup-rise 320ms cubic-bezier(.2, .8, .2, 1) both;
+}
+.interaction-popup-gem {
+  position: absolute;
+  left: 50%;
+  width: calc(240px * var(--dialog-scale));
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* La gemma sporge di 68 px sopra (60 sotto) nella pittura originale: stessa scala del bordo. */
+.interaction-popup-gem[data-edge="top"] { top: calc(-1 * (150px + 68px) * var(--dialog-scale)); }
+.interaction-popup-gem[data-edge="bottom"] { bottom: calc(-1 * (150px + 60px) * var(--dialog-scale)); }
+
+.interaction-popup-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.interaction-popup-medal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border: 1px solid var(--arka-ui-gold);
+  border-radius: 50%;
+  background: var(--arka-ui-night);
+  color: var(--arka-ui-gold-bright);
+  box-shadow: 0 0 14px var(--arka-ui-cyan-glow);
+}
+.interaction-popup-heading { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.interaction-popup-place { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--arka-ui-cyan); }
+.interaction-popup-heading h2 { margin: 0; font-size: clamp(22px, 2.1vw, 34px); line-height: 1.1; color: var(--arka-ui-gold-bright); text-shadow: 0 2px 0 #0008; }
+.interaction-popup-count { flex: none; padding: 4px 12px; border: 1px solid var(--arka-ui-line); border-radius: var(--arka-ui-radius-pill); font-size: 13px; color: var(--arka-ui-ink-muted); }
+
+.interaction-popup-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.interaction-popup-choices > button {
+  padding: 5px 12px;
+  border: 1px solid var(--arka-ui-line);
+  border-radius: var(--arka-ui-radius-pill);
+  background: rgb(6 23 39 / .7);
+  color: var(--arka-ui-ink-muted);
+  font: 13px var(--arka-ui-font-display);
+  cursor: pointer;
+}
+.interaction-popup-choices > button[aria-pressed="true"] { border-color: var(--arka-ui-gold); background: var(--arka-ui-panel-raised); color: var(--arka-ui-gold-bright); box-shadow: 0 0 10px var(--arka-ui-cyan-glow); }
+.interaction-popup-choices > button[data-done]::after { content: ' ✓'; color: var(--arka-ui-success); }
+.interaction-popup-choices > button:hover { color: var(--arka-ui-ink); }
+
+.interaction-popup-body { display: grid; align-content: start; gap: 10px; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.interaction-popup-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: clamp(16px, 1.35vw, 22px);
+  line-height: 1.55;
+  color: var(--arka-ui-ink);
+  animation: interaction-popup-fade 260ms ease-out both;
+}
+/* Risposta dopo il comando: l'esito privato si legge come la voce dell'NPC. */
+.interaction-popup-text[data-reply] { padding-left: 14px; border-left: 3px solid var(--arka-ui-gold); color: var(--arka-ui-gold-bright); }
+.interaction-popup .configured-interaction-meta { margin: 0; }
+.interaction-popup .configured-interaction-meta > span { font-size: 12px; }
+
+.interaction-popup-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; }
+.interaction-popup-actions > button { min-width: 150px; min-height: 44px; padding: 8px 22px; font-size: 16px; }
+.interaction-popup-actions > button[data-game-button="primary"] { min-width: 220px; }
+
+@keyframes interaction-popup-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes interaction-popup-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes interaction-popup-portrait { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .interaction-popup-scrim, .interaction-popup-portrait, .interaction-popup-box, .interaction-popup-text { animation: none; }
+}
+
+/* Telefono e finestre strette: ritratto sopra la finestra, cornice più sottile. */
+@media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
+  .interaction-popup { --dialog-scale: 0.18; }
+  .interaction-popup-stage[data-portrait] { grid-template-columns: minmax(0, 1fr); }
+  .interaction-popup-portrait { justify-self: center; height: min(39vh, 410px); margin: 0 0 -28px; }
+  .interaction-popup-box { max-height: 58vh; min-height: 0; padding: 4px 2px 2px; }
+  .interaction-popup-medal { width: 42px; height: 42px; padding: 9px; }
+  .interaction-popup-actions > button, .interaction-popup-actions > button[data-game-button="primary"] { flex: 1 1 140px; min-width: 0; }
+}

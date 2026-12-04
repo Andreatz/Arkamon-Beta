@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { GameArt, hasGameArt } from '@/ui-system/GameArt'
 import { animate, motion } from 'framer-motion'
-import { useGameMotionPreferences } from '@/settings/gamePreferences'
+import { getAnimationDuration, useGameMotionPreferences } from '@/settings/gamePreferences'
 import { assetUrl } from '@/utils/assetUrl'
 import { AnimatedSprite } from '../vfx/AnimatedSprite'
 import { BATTLE_DICE_EXIT_MS, getBattleDiceSequence } from './battleDiceAssets'
@@ -9,6 +9,9 @@ import { createBattleDiceReveal } from './battleDiceReveal'
 import { playSfx } from '@/utils/soundManager'
 import { EFFICACY_LABEL, diceCellWidth, type EfficacyTone } from './battleCinematics'
 import './battleDice.css'
+
+/** Quanto restano in vista i dadi posati prima del danno totale, a velocità normale (2 s di carta in tutto). */
+const DICE_SETTLE_MS = 750
 
 const useDiceLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -38,6 +41,16 @@ export function DiceRollOverlay(props: DiceRollOverlayProps) {
 function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPreview = false }: DiceRollOverlayProps) {
   const { reducedMotion, speed } = useGameMotionPreferences()
   const [damageVisible, setDamageVisible] = useState(staticPreview)
+  const tray = hasGameArt('battle-dice-tray')
+  // 4 dicembre 2026 (richiesta dell'utente): nel vassoio prima il lancio, poi solo il danno totale.
+  // I dadi posati restano in vista un attimo, poi lasciano il posto al numero.
+  const [totalPhase, setTotalPhase] = useState(staticPreview)
+  useEffect(() => {
+    if (!tray || !damageVisible || totalPhase) return
+    const timer = window.setTimeout(() => setTotalPhase(true), getAnimationDuration(DICE_SETTLE_MS))
+    return () => window.clearTimeout(timer)
+  }, [tray, damageVisible, totalPhase])
+  const showResult = tray ? totalPhase : damageVisible
   const revealRef = useRef<ReturnType<typeof createBattleDiceReveal> | null>(null)
   const onVisibleRef = useRef(onVisible)
   onVisibleRef.current = onVisible
@@ -77,16 +90,24 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
   const total = roll.rolls.reduce((sum, value) => sum + value, 0)
   // Pochi dadi diventano grandi: sono il momento centrale del turno.
   const cell = diceCellWidth(roll.rolls.length)
+  const columns = Math.max(1, Math.min(roll.rolls.length, 6))
+  const trayColumns = roll.rolls.length > 12 ? 7 : columns
+  const mobileColumns = Math.max(1, Math.min(roll.rolls.length, roll.rolls.length > 9 ? 4 : 3))
   const gridStyle = {
-    '--battle-dice-columns': Math.max(1, Math.min(roll.rolls.length, 6)),
-    '--battle-dice-mobile-columns': Math.max(1, Math.min(roll.rolls.length, roll.rolls.length > 9 ? 4 : 3)),
+    '--battle-dice-columns': columns,
+    '--battle-dice-mobile-columns': mobileColumns,
+    // Righe della griglia: nel vassoio i dadi si rimpiccioliscono per starci tutti, senza allungarlo.
+    '--battle-dice-rows': Math.max(1, Math.ceil(roll.rolls.length / columns)),
+    // Nel vassoio, oltre i 12 dadi, sette per riga: tre righe più grandi invece di quattro.
+    '--battle-dice-tray-columns': trayColumns,
+    '--battle-dice-tray-rows': Math.max(1, Math.ceil(roll.rolls.length / trayColumns)),
+    '--battle-dice-mobile-rows': Math.max(1, Math.ceil(roll.rolls.length / mobileColumns)),
     '--battle-dice-cell-width': `${cell.desktop}px`,
     '--battle-dice-mobile-cell-width': `${cell.mobile}px`,
   } as CSSProperties
   const tone = roll.tone ?? 'normal'
   const toneLabel = EFFICACY_LABEL[tone]
 
-  const tray = hasGameArt('battle-dice-tray')
   return (
     <div
       className="battle-dice-layer pointer-events-none absolute inset-0 z-[var(--battle-z-dice)] flex items-center justify-center"
@@ -101,13 +122,19 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
         onAnimationComplete={() => revealRef.current?.panelVisible()}
         className="battle-dice-panel rounded-md border border-white/20 px-5 py-4 text-center text-white shadow-2xl"
         data-dice-tray={tray || undefined}
+        data-dice-phase={tray ? (totalPhase ? 'total' : 'dice') : undefined}
       >
         {/* Fase U6: il vassoio dipinto del lotto 3 al posto del pannello rettangolare. */}
         {tray && <GameArt id="battle-dice-tray" className="battle-dice-tray" data-ui-asset-decoration="" />}
+        {/* 4 dicembre 2026: nel vassoio il contenuto sta sul velluto, a proporzioni fisse; il vassoio non si allunga più. */}
+        <div className="battle-dice-felt">
+        <header className="battle-dice-heading">
         <p className="battle-dice-kicker font-black uppercase text-blue-300 arka-letter-outline">
           {roll.side === 'A' ? 'Lancio giocatore' : 'Lancio avversario'}
         </p>
         <h3 className="battle-dice-move mt-1 font-black">{roll.moveName}</h3>
+        </header>
+        <div className="battle-dice-well">
         <div className="battle-dice-grid" style={gridStyle}>
           {roll.rolls.map((value, index) => (
             <BattleDie
@@ -119,19 +146,23 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
             />
           ))}
         </div>
+        </div>
+        <div className="battle-dice-outcome">
         <p className="battle-dice-sum mt-3 font-bold leading-relaxed text-slate-200">
           Dadi: {roll.rolls.join(' + ')}
           {roll.increment > 0 ? ` + ${roll.increment}` : ''}
           {' = '}{total + roll.increment}
         </p>
         <div className="battle-dice-result mt-1 min-h-6" data-dice-tone={tone} aria-live="polite">
-          {damageVisible ? (
+          {showResult ? (
             <>
               <DiceDamageCounter value={roll.damage} animated={!staticPreview} />
               <p className="battle-dice-result-label font-black">Danno finale: {roll.damage}</p>
               {toneLabel && <p className="battle-dice-result-tone font-black uppercase">{toneLabel}</p>}
             </>
           ) : null}
+        </div>
+        </div>
         </div>
       </motion.div>
     </div>

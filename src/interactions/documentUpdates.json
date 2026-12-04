@@ -668,6 +668,192 @@
   },
   {
    "before": {
+    "id": "doc-via-vittoria-3-riccardo",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n11",
+    "title": "Illusionista Riccardo",
+    "dialogue": "Riccardo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 320
+    },
+    "outcome": "«Il primo Superquattro è Brenda, e ha almeno un Arkamon di tipo Fuoco.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-riccardo",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n11",
+    "title": "Illusionista Riccardo",
+    "dialogue": "Riccardo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 320
+    },
+    "outcome": "«Il primo Superquattro è FedeAsc, e ha almeno un Arkamon di tipo Fuoco.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-manuel",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n18",
+    "title": "Sfiduciato Manuel",
+    "dialogue": "Manuel ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 322
+    },
+    "outcome": "«L’Arkamon più forte di Brenda è Tecton.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-manuel",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n18",
+    "title": "Sfiduciato Manuel",
+    "dialogue": "Manuel ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 322
+    },
+    "outcome": "«L’Arkamon più forte di FedeAsc è Tecton.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-silvano",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n42",
+    "title": "Guardiano Silvano",
+    "dialogue": "Silvano ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 327
+    },
+    "outcome": "«Dopo Brenda, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-silvano",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n42",
+    "title": "Guardiano Silvano",
+    "dialogue": "Silvano ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 327
+    },
+    "outcome": "«Dopo FedeAsc, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»"
+   }
+  },
+  {
+   "before": {
     "id": "doc-roma-stadio",
     "mapId": "Roma",
     "nodeId": "n43",
