@@ -12,6 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 from spec import R, NOTES, REMOVED_IDS
+import portraits as P
 from maps import all_maps
 import openpyxl
 
@@ -54,6 +55,8 @@ for k in ('riddle',):
     pass
 
 seen = set()
+portrait_of = {}  # id dell'interazione -> ritratto dell'NPC
+npc_without_image = collections.OrderedDict()
 for m, entries in R.items():
     for e in entries:
         k = e['k']; slug = e['slug']
@@ -136,6 +139,9 @@ for m, entries in R.items():
         if k in ('npc', 'place') and e.get('repeatable') and _id not in required and not e.get('reward') and d['scope'] == 'player':
             d['repeatable'] = True
         out.append(d)
+        npc = e.get('npc')
+        if npc in P.NPC: portrait_of[_id] = P.NPC[npc]
+        elif npc and npc not in P.WITHOUT_IMAGE_OK: npc_without_image.setdefault(npc, []).append(f'{place(m)} {e["p"]}')
 
 for d in out:
     for r in d['requirements']['completedInteractions']:
@@ -148,10 +154,10 @@ text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
 # Le voci cambiate rispetto a una revisione precedente si aggiornano nei cataloghi salvati soltanto se la regia
 # non le ha modificate; le voci tolte (REMOVED_IDS di spec.py) si tolgono alla stessa condizione. Il confronto
-# usa le copie delle revisioni pubblicate: revision-2.json e revision-3.json.
+# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json e revision-4.json.
 current = {d['id']: d for d in out}
 updates, removals = [], []
-for name in ('revision-2.json', 'revision-3.json'):
+for name in ('revision-2.json', 'revision-3.json', 'revision-4.json'):
     for before in json.loads((HERE / name).read_text()):
         if before['id'] in current:
             if before != current[before['id']] and all(u['before'] != before for u in updates):
@@ -170,5 +176,22 @@ else:
     target.write_text(text); changes_target.write_text(changes_text)
 print('aggiornate:', sorted({u['after']['id'] for u in updates}))
 print('tolte:', sorted({r['id'] for r in removals}))
+# Ritratti degli NPC (4 dicembre 2026): per interazione e per allenatore del Database.
+missing_files = sorted(set(P.NPC.values()) - set(P.FILES))
+if missing_files: raise SystemExit('ritratti senza file: ' + ', '.join(missing_files))
+by_trainer = {}
+for d in out:
+    if d['action']['kind'] == 'trainer' and d['id'] in portrait_of: by_trainer.setdefault(str(d['action']['trainerId']), portrait_of[d['id']])
+for tid, t in trainers.items():
+    if t['nome'] in P.TRAINERS: by_trainer.setdefault(str(tid), P.TRAINERS[t['nome']])
+portraits_text = json.dumps({'interactions': dict(sorted(portrait_of.items())), 'trainers': dict(sorted(by_trainer.items(), key=lambda x: int(x[0])))},
+                            ensure_ascii=False, indent=1) + '\n'
+portraits_target = ROOT / 'src/data/npcPortraits.json'
+if check:
+    if not portraits_target.exists() or portraits_target.read_text() != portraits_text: raise SystemExit('npcPortraits.json non aggiornato: rilancia lo script.')
+else:
+    portraits_target.write_text(portraits_text)
+print('NPC senza immagine:', '; '.join(f'{k} ({", ".join(v)})' for k, v in npc_without_image.items()))
+print('allenatori del Database senza ritratto:', ', '.join(f'{tid} {t["nome"]}' for tid, t in trainers.items() if str(tid) not in by_trainer))
 counts = collections.Counter(d['action']['kind'] for d in out)
 print(len(out), dict(counts))

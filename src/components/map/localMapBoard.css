@@ -222,6 +222,11 @@
     width calc(var(--motion-scale, 1) * 420ms) ease, height calc(var(--motion-scale, 1) * 420ms) ease;
 }
 .local-map-board--stage[data-camera='overview'] > .local-map-plane { box-shadow: 0 0 0 1px #00000080, 0 18px 60px #000a; }
+/* Trascinamento della mappa ingrandita (4 dicembre 2026): la mano segue il puntatore senza ritardo. */
+.local-map-board--stage[data-pannable='true'] { cursor: grab; touch-action: none; }
+.local-map-board--stage[data-dragging='true'] { cursor: grabbing; }
+.local-map-board--stage[data-dragging='true'] > .local-map-plane { transition: none; }
+.local-map-board--stage[data-dragging='true'] .local-map-node { cursor: grabbing; }
 /* Oltre i bordi della mappa resta la stessa illustrazione, sfocata e meno scura, sotto l'HUD. */
 .local-map-board--stage[data-camera='follow'] > .local-map-ambient { filter: blur(16px) saturate(0.9) brightness(0.62); }
 .local-map-board--stage[data-camera='follow'] > .local-map-plane { box-shadow: 0 0 24px 2px rgb(2 12 26 / 0.35); }
@@ -458,3 +463,17 @@
 }
 .local-map-route-bubble strong { font-weight: 400; color: var(--arka-ui-gold-bright, rgb(244 220 160)); }
 @media (prefers-reduced-motion: reduce) { .local-map-route-ghost { animation: none; } }
+
+/* Pupazzetti degli NPC (4 dicembre 2026): il personaggio sta in piedi dietro il suo pallino, sotto le pedine. */
+.local-map-figure {
+  position: absolute;
+  z-index: 1;
+  height: clamp(48px, 6cqw, 130px);
+  width: auto;
+  transform: translate(-50%, -92%);
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.55));
+}
+.local-map-figure[data-shared='true'] { transform: translate(-8%, -92%); }
+.local-map-figure[data-consumed] { filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.55)) saturate(0.55) brightness(0.85); }

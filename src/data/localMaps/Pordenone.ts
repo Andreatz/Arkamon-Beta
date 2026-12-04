@@ -1,13 +1,16 @@
 import { decodeLocalMap } from './codec'
 
-/** Pordenone, prima mappa del gioco (28 novembre 2026): i giocatori partono dalle case ai Punti 1 e 2 e raggiungono il laboratorio al Punto 5. */
+/**
+ * Pordenone, prima mappa del gioco (28 novembre 2026): i giocatori partono dalle case ai Punti 1 e 2 e raggiungono il laboratorio al Punto 5.
+ * Dal 4 dicembre 2026 la pittura dell'utente è pulita, senza pallini dipinti: li disegna il gioco (`*`).
+ */
 export const Pordenone = decodeLocalMap({
   id: 'Pordenone',
   image: '/maps/Pordenone.png',
   startNode: 'n1',
   nodes:
-    '1,15556,12255|2,84506,12358|3,31543,18641|4,68395,18435|5,49877,28939|6,29815,33883|7,37284,43460|'
-    + '8,37222,61277|9,49938,74356|10,62840,61277|11,62654,43460|12,70123,33883',
+    '1,15556,12255,,*|2,84506,12358,,*|3,31543,18641,,*|4,68395,18435,,*|5,49877,28939,,*|6,29815,33883,,*|7,37284,43460,,*|'
+    + '8,37222,61277,,*|9,49938,74356,,*|10,62840,61277,,*|11,62654,43460,,*|12,70123,33883,,*',
   roads:
     '1,3,17901,13903,24136,16581|3,5,43025,18023,46235,18641,47407,19670,49136,22657,49815,25335|'
     + '2,4,74506,18229|4,5,56173,18126,54630,18744,53333,19979,51420,23687|'

@@ -30,7 +30,7 @@ export function useBattleAssetReadiness(active: readonly number[], reserves: rea
     setReady(false)
     const requests = plan.current.flatMap(id => (getPokemon(id)?.mosse ?? []).flatMap(moveId => {
       const move = getMossa(moveId)
-      return move ? [prepareMoveVfxPlayback(move, 0, false, id)] : []
+      return move ? [prepareMoveVfxPlayback(move, 0, false)] : []
     }))
     void Promise.all(requests).then(() => { if (!cancelled) setReady(true) })
     const next = () => {

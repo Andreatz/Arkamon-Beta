@@ -9,6 +9,7 @@ import './interactions.css'
 import { openPlayerUi } from '@/player-ui/navigation'
 import { GameButton } from '@/components/ui/GameButton'
 import { LineIcon } from '@/ui-system/LineIcon'
+import { interactionPortrait, portraitUrl } from '@/data/npcPortraits'
 
 /** Icona del tipo di interazione nella scheda. */
 const INTERACTION_ICONS: Record<string, string> = {
@@ -47,7 +48,13 @@ export function ConfiguredInteractionPanel({ mapId, nodeId, inputBlocked = false
       const cost = resources(entry.cost)
       const encounter = ['trainer', 'bush', 'encounter'].includes(entry.action.kind)
       return <article key={entry.id} className="configured-interaction" data-kind={entry.action.kind}>
-        <span className="configured-interaction-icon" aria-hidden="true"><LineIcon id={INTERACTION_ICONS[entry.action.kind] ?? 'icon-activity'} /></span>
+        {(() => {
+          // Ritratto dell'NPC (4 dicembre 2026) al posto dell'icona del tipo, quando c'è.
+          const portrait = interactionPortrait(entry)
+          return portrait
+            ? <img className="configured-interaction-portrait" src={portraitUrl(portrait)} alt="" aria-hidden="true" draggable={false} />
+            : <span className="configured-interaction-icon" aria-hidden="true"><LineIcon id={INTERACTION_ICONS[entry.action.kind] ?? 'icon-activity'} /></span>
+        })()}
         <h3>{entry.title}</h3>
         {entry.dialogue && <p className="configured-interaction-dialogue">{entry.dialogue}</p>}
         <div className="configured-interaction-meta">

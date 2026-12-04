@@ -12,8 +12,8 @@ const mapDefinitions = Object.values(LOCAL_MAPS)
 const LIGHT_MARKER_MAPS = new Set(['Leggendario_Percorso_3', 'Leggendario_Percorso_11', 'Nascondiglio_Team_Towers', 'Pescara'])
 /** Pallini che le foto aggiungono e il gioco disegna: non sono nella pittura. */
 const GAME_DRAWN_MARKERS = new Set(['Pescara/n54', 'Percorso_3/n12', 'Percorso_11/n9', 'Lega_2/n9'])
-/** Case dei giocatori a Pordenone: pallini dipinti in azzurro. */
-const HOME_MARKERS = new Set(['Pordenone/n1', 'Pordenone/n2'])
+/** Pitture pulite, senza pallini dipinti: li disegna il gioco (Pordenone, 4 dicembre 2026). */
+const CLEAN_PAINTINGS = new Set(['Pordenone'])
 
 /** Dimensioni del disegno, per confrontare distanze in pixel senza distorcere gli assi. */
 function distanceToSegment(point: LocalMapPoint, from: LocalMapPoint, to: LocalMapPoint): number {
@@ -95,18 +95,13 @@ describe('mappe locali disegnate', () => {
         continue
       }
       // Pallini aggiunti dalle foto (Pescara 24 novembre, Percorsi 3 e 11 e Lega 2 28 novembre): li disegna il gioco.
-      if (GAME_DRAWN_MARKERS.has(`${map.id}/${node.id}`)) {
+      if (GAME_DRAWN_MARKERS.has(`${map.id}/${node.id}`) || CLEAN_PAINTINGS.has(map.id)) {
         expect(node.drawMarker).toBe(true)
         continue
       }
       const x = Math.round(node.x / 100 * info.width)
       const y = Math.round(node.y / 100 * info.height)
       const offset = (y * info.width + x) * info.channels
-      if (HOME_MARKERS.has(`${map.id}/${node.id}`)) {
-        expect(data[offset + 2], `${map.id}/${node.id}: azzurro`).toBeGreaterThan(200)
-        expect(data[offset], `${map.id}/${node.id}: azzurro`).toBeLessThan(80)
-        continue
-      }
       expect(data[offset], `${map.id}/${node.id}: rosso`).toBeGreaterThan(145)
       // Le pitture dei luoghi nascosti e la Pescara notturna hanno pallini chiari, rosa o arancioni invece che rossi.
       if (LIGHT_MARKER_MAPS.has(map.id)) continue

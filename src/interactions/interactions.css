@@ -22,6 +22,9 @@
 .configured-interactions > .configured-interactions-empty { margin: 0; padding: 18px; border: 1px dashed var(--arka-ui-line); border-radius: var(--arka-ui-radius-md); color: var(--arka-ui-ink-muted); text-align: center; }
 .configured-interaction { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 4px 16px; align-items: start; padding: 16px 18px; border: var(--arka-ui-frame-soft); border-radius: var(--arka-ui-radius-md); background: var(--arka-ui-tile); box-shadow: var(--arka-ui-shadow-sm); }
 .configured-interaction-icon { grid-row: span 4; display: grid; place-items: center; width: 52px; height: 52px; padding: 11px; border: 1px solid var(--arka-ui-gold); border-radius: 50%; background: var(--arka-ui-night); color: var(--arka-ui-gold-bright); box-shadow: 0 0 12px var(--arka-ui-cyan-glow); }
+.configured-interaction:has(> .configured-interaction-portrait) { grid-template-columns: 96px minmax(0,1fr); }
+/* Ritratto dell'NPC (4 dicembre 2026): mezzo busto dentro il medaglione della scheda. */
+.configured-interaction-portrait { grid-row: span 4; width: 96px; height: 120px; object-fit: cover; object-position: 50% 0; border: 1px solid var(--arka-ui-gold); border-radius: var(--arka-ui-radius-md); background: var(--arka-ui-night); box-shadow: 0 0 12px var(--arka-ui-cyan-glow); }
 .configured-interaction h3 { margin: 0; font-size: 19px; line-height: 1.2; color: var(--arka-ui-ink); }
 .configured-interaction-dialogue { margin: 2px 0 4px; padding-left: 12px; border-left: 2px solid var(--arka-ui-gold-deep); white-space: pre-wrap; font-size: 14px; line-height: 1.5; color: var(--arka-ui-ink); font-style: italic; }
 .configured-interaction-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }

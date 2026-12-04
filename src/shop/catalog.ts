@@ -58,22 +58,22 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'mega-sacchettino', name: 'Mega Sacchettino', description: 'Sacchettino più capiente: soglie di cattura più basse.', price: 150, sinceCity: 'Torino', icon: '👝', effect: { kind: 'capture', tier: 'mega' } },
   { id: 'ultra-sacchettino', name: 'Ultra Sacchettino', description: 'Il Sacchettino più potente in vendita: soglie di cattura molto basse.', price: 300, sinceCity: 'Cagliari', icon: '👝', effect: { kind: 'capture', tier: 'ultra' } },
   { id: 'masterball', name: 'Sacchettino Supremo', description: 'Cattura garantita di un Arkamon selvatico. Non è in vendita: arriva dopo la Lega o come premio.', price: null, sinceCity: null, icon: '🔮', effect: { kind: 'capture', tier: 'master' } },
-  { id: 'boost-speed', name: 'Boost velocità', description: 'In battaglia, al posto della mossa: per il resto della sfida i tuoi Arkamon agiscono per primi (la paralisi resta più forte). Non vale contro capipalestra, rivale, Superquattro e Mascherati.', price: 300, sinceCity: 'Torino', icon: '🪽', effect: { kind: 'boost', boost: 'velocita' } },
+  { id: 'boost-speed', name: 'Boost velocità', description: 'In battaglia, al posto della mossa: per il resto della sfida i tuoi Arkamon agiscono per primi (non contro la paralisi). Non vale contro capipalestra, rivale, Superquattro e Mascherati.', price: 300, sinceCity: 'Torino', icon: '🪽', effect: { kind: 'boost', boost: 'velocita' } },
   { id: 'boost-damage', name: 'Boost danno', description: 'In battaglia, al posto della mossa: per il resto della sfida i tuoi Arkamon fanno il 25% di danni in più. Non vale contro capipalestra, rivale, Superquattro e Mascherati.', price: 400, sinceCity: 'Cagliari', icon: '🔥', effect: { kind: 'boost', boost: 'danno' } },
   { id: 'special-scent', name: 'Profumo speciale', description: 'Permette di esplorare di nuovo un cespuglio già visitato. Non è in vendita.', price: null, sinceCity: null, icon: '🌸', effect: { kind: 'scent' } },
   { id: 'bicycle', name: 'Bicicletta', description: 'Oggetto chiave: nei percorsi un movimento può superare fino a due pallini.', price: 100000, sinceCity: 'Milano', icon: '🚲', effect: { kind: 'vehicle', terrain: 'percorso' } },
   // Missione dei volantini (documento INTERAZIONI, 1° dicembre 2026): Eleonora a Piacenza ne dà 5, ogni
   // cittadino interessato ne prende uno e lascia una ricevuta; 5 ricevute valgono Bicicletta o Monopattino.
-  { id: 'volantino', name: 'Volantino', description: 'Volantino del negozio di bici e monopattini da consegnare a un cittadino interessato.', price: null, sinceCity: null, icon: '📄', effect: { kind: 'quest' } },
-  { id: 'volantino-consegnato', name: 'Ricevuta del volantino', description: 'Un volantino consegnato. Con 5 ricevute un negozio di bici e monopattini regala la Bicicletta o il Monopattino.', price: null, sinceCity: null, icon: '🧾', effect: { kind: 'quest' } },
+  { id: 'volantino', name: 'Volantino', description: 'Volantino del negozio di bici, da consegnare a un cittadino.', price: null, sinceCity: null, icon: '📄', effect: { kind: 'quest' } },
+  { id: 'volantino-consegnato', name: 'Ricevuta del volantino', description: 'Ricevuta di un volantino consegnato: 5 valgono una Bicicletta o un Monopattino.', price: null, sinceCity: null, icon: '🧾', effect: { kind: 'quest' } },
   { id: 'scooter', name: 'Monopattino', description: 'Oggetto chiave: nelle città un movimento può superare fino a due pallini.', price: 100000, sinceCity: 'Milano', icon: '🛴', effect: { kind: 'vehicle', terrain: 'citta' } },
   // 1° dicembre 2026: oggetti dei meccanismi del documento INTERAZIONI (venduti dai personaggi, non dagli Arkastore).
   { id: 'abbonamento-spostamenti', name: 'Abbonamento a Vita sugli Spostamenti', description: 'Teletrasporto nei luoghi già visitati.', price: null, sinceCity: null, icon: '🎫', effect: { kind: 'teleport' } },
   { id: 'verbale-bicicletta', name: 'Verbale della Bicicletta', description: 'Denuncia del furto a Foggia.', price: null, sinceCity: null, icon: '📋', effect: { kind: 'quest' } },
   { id: 'verbale-monopattino', name: 'Verbale del Monopattino', description: 'Denuncia del furto a Foggia.', price: null, sinceCity: null, icon: '📋', effect: { kind: 'quest' } },
   { id: 'cornetto-capobranco', name: 'Cornetto del Capobranco', description: 'Pozione Max e Cura totale insieme.', price: null, sinceCity: null, icon: '🥐', effect: { kind: 'heal', fraction: 1, cureStatus: true } },
-  { id: 'maglia-lazio', name: 'Maglia della Lazio', description: 'Pezzo unico di Moda e Meme, a Milano.', price: null, sinceCity: null, icon: '👕', effect: { kind: 'quest' } },
-  { id: 'libro-chrollo', name: 'Libro di Chrollo', description: 'Pezzo unico di Moda e Meme, a Milano.', price: null, sinceCity: null, icon: '📕', effect: { kind: 'quest' } },
+  { id: 'maglia-lazio', name: 'Maglia della Lazio', description: 'Pezzo unico di Moda e Meme.', price: null, sinceCity: null, icon: '👕', effect: { kind: 'quest' } },
+  { id: 'libro-chrollo', name: 'Libro di Chrollo', description: 'Pezzo unico di Moda e Meme.', price: null, sinceCity: null, icon: '📕', effect: { kind: 'quest' } },
 ]
 
 /** Ordine dei comandi di cattura in battaglia. */

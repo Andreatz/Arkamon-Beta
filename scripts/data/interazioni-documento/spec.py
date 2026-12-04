@@ -79,15 +79,16 @@ def vendor(punto, what='Profumo speciale', price=300):
              text=f'Vende il {what}: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa {price} monete.',
              price=price, items={'special-scent': 1})
 
-# 3 dicembre 2026 (decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i Sinistri 6;
-# restano solo i cinque con nome (Zeccarossa, Six, Juddepi, Ggino, Vincent).
-REMOVED_IDS = {f'doc-percorso-{n}-sinistri-6' for n in (1, 2, 6, 7, 9, 13)}
+# 3 dicembre 2026 (decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i membri senza nome.
+# 4 dicembre 2026 (decisione dell'utente): il gruppo non esiste più nel gioco; Zeccarossa, Six, Juddepi, Ggino, Vincent
+# e Aut (Percorso 2, punto 40 del documento) sono individui singoli, con id nuovi.
+REMOVED_IDS = ({f'doc-percorso-{n}-sinistri-6' for n in (1, 2, 6, 7, 9, 13)}
+               | {f'doc-percorso-{n}-sinistri-6' for n in (4, 5, 10, 12, 14)})
 
 
-def sinistri(punto, nome=None, text=None):
-    return E(p=punto, k='npc', slug='sinistri-6', title=f'Sinistri 6{(" · " + nome) if nome else ""}',
-             npc=f'Sinistri 6{(" · " + nome) if nome else " (membro senza nome)"}',
-             text=text or 'Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.')
+def wanderer(punto, nome, text):
+    """Uno dei sei «scappati di casa» di cui parla Vigno: un individuo, non un gruppo."""
+    return E(p=punto, k='npc', slug=nome.lower(), title=nome, npc=nome, text=text)
 
 # ---------------------------------------------------------------------------
 # VENEZIA
@@ -147,7 +148,9 @@ R['Percorso_1'] = [
     item(35, 'Pozione', {'potion': 1}), item(42, 'Sacchettino', {'sacchettino': 1}),
 ]
 NOTES['Percorso_1'] = ['Il «Retino» del documento è il Profumo speciale: il venditore lo vende a 300 monete (prezzo provvisorio, «a scelta del Master»).',
-                       'Sinistri 6 al 5 tolto (decisione dell’utente del 3 dicembre 2026).']
+                       'Il personaggio senza nome al 5 è tolto (decisione dell’utente del 3 dicembre 2026).']
+
+NOTES['Percorso_2'] = ['Aut al 40 (punto 40 del documento): un individuo col passamontagna, battuta mia (4 dicembre 2026).']
 
 # PIACENZA
 R['Piacenza'] = [
@@ -214,6 +217,7 @@ R['Percorso_2'] = [
       text='Francesca ti sfida.', outcome='«Il primo Arkamon del capopalestra di Milano è Weedrug.»'),
     E(p=36, k='trainer', tid=214, slug='rosa', title='Rosa, fioraia', npc='Rosa fioraia',
       text='Rosa ti sfida.', outcome='«L’Arkamon più forte del capopalestra di Milano è Leafrex.»'),
+    wanderer(40, 'Aut', 'Una figura col passamontagna ti sbarra la strada, ti fissa per un lungo istante e sparisce tra gli alberi.'),
     *bushes([(9, 'A'), (26, 'B'), (15, 'C'), (31, 'D')]),
     item(17, 'Pozione', {'potion': 1}), item(22, 'Profumo speciale', {'special-scent': 1}),
     item(24, 'Sveglia', {'awakening': 1}), item(38, 'Antiparalisi', {'paralysis-heal': 1}), item(43, 'Antidoto', {'antidote': 1}),
@@ -277,7 +281,7 @@ R['Percorso_4'] = [
       text='Fissa la stessa scatola dal lato opposto: «Lo sai che Shrody non entra mai completamente dentro la sua scatola?»'),
     E(p=43, k='trainer', tid=224, slug='amalia', title='Amalia, trekkinista', npc='Amalia trekkinista',
       text='Amalia ti sfida.', outcome='«Il Percorso 5 è momentaneamente bloccato.»'),
-    sinistri(21, 'Zeccarossa',
+    wanderer(21, 'Zeccarossa',
       "«Caro, ma non lo sai che esistono diversi tipi di femminismi, e che dire \"le femministe\" in generale è intrinsecamente sbagliato? "
       "Di che femministe parli, caro? Di quelle della prima ondata, tra il 1800 e 1900, che combatterono per il diritto di voto? Scommetto che "
       "le chiami suffragette invece di suffragiste, e che non sai che nascondevano le asce nei mazzi di fiori e si lanciavano tra le ruote "
@@ -361,7 +365,7 @@ NOTES['Torino'] = ['Mercato Nero (38): Eddy e Paz si sfidano solo quando entramb
 
 # PERCORSO 5
 R['Percorso_5'] = [
-    sinistri(27, 'Six'),
+    wanderer(27, 'Six', 'Six barcolla verso di te con un boccale di birra in mano, borbotta qualcosa di incomprensibile, singhiozza e riprende il suo zig-zag.'),
     E(p=10, k='trainer', tid=234, slug='mauro', title='Mauro il Tirchio', npc='Mauro il Tirchio', coins={'win': -200, 'loss': 0},
       text='Mauro ti indica come attraversare il ponte e ti sfida.',
       outcome='Se lo batti si tocca le tasche: «Ottima lotta! Purtroppo oggi ho solo carte di credito bloccate, niente contanti… ciao!»'),
@@ -384,7 +388,7 @@ R['Percorso_5'] = [
 NOTES['Percorso_5'] = ['Il documento mette al 23 sia un Profumo sia una Superpozione: c’è solo il Profumo. Il 51 non esiste sulla mappa (44 pallini): Superpozione non inserita.',
                        'Gli oggetti agli 8 e 41 sono anche uscite (verso Grosseto e il Percorso 4): inseriti comunque.',
                        'Mauro e Sofia «non danno soldi se sconfitti»: la vittoria non paga le 200 monete.',
-                       'Six (Sinistri 6) al 27: nessuna battuta nel documento.']
+                       'Six al 27: nessuna battuta nel documento; la battuta dell’ubriacone è mia (4 dicembre 2026).']
 
 # GROSSETO
 R['Grosseto'] = [
@@ -649,7 +653,7 @@ R['Percorso_10'] = [
     item(35, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(44, 'Ultra Sacchettino', {'ultra-sacchettino': 1}),
     item(89, 'Iperpozione', {'hyper-potion': 1}), item(103, 'Iperpozione', {'hyper-potion': 1}),
     vendor(22),
-    sinistri(63, 'Juddepi'),
+    wanderer(63, 'Juddepi', 'Juddepi alza lo sguardo dal blocco da disegno: «Ferma lì, non muoverti: ti sto facendo un ritratto!» Qualche tratto di china, gira pagina e se ne va soddisfatta.'),
     E(p=14, k='trainer', tid=277, slug='gennaro', title='Elettricista Gennaro', npc='Elettricista Gennaro',
       text='Gennaro ti sfida.', outcome='«Il capopalestra di Foggia ha 6 Arkamon.»'),
     E(p=60, k='trainer', tid=278, slug='serena', title='Marinaia Serena', npc='Marinaia Serena',
@@ -665,7 +669,7 @@ R['Percorso_10'] = [
 ]
 NOTES['Percorso_10'] = ['Telefonata del Prof: parte da sola al pallino d’ingresso quando ci sono entrambi i giocatori.',
                         'Gli allenatori sono ai pallini 14, 60, 68, 84, 93, 77 nell’ordine del documento.',
-                        'Juddepi (Sinistri 6) al 63: nessuna battuta.']
+                        'Juddepi al 63: nessuna battuta nel documento; la battuta della mangaka è mia (4 dicembre 2026).']
 
 # FOGGIA
 R['Foggia'] = [
@@ -707,7 +711,7 @@ R['Foggia'] = [
       cost_items={'verbale-monopattino': 1}, reward={'scooter': 1}, coins=300,
       text='Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.',
       outcome='Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete.'),
-    E(p=34, k='place', slug='questura', title='Questura', repeatable=True,
+    E(p=34, k='place', slug='questura', title='Questura', npc='Ispettore della Questura', repeatable=True,
       text=('L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica '
             'vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»')),
 ]
@@ -723,7 +727,7 @@ R['Percorso_12'] = [
     vendor(64),
     item(6, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(75, 'Boost danno', {'boost-damage': 1}),
     item(89, 'Ultra Sacchettino', {'ultra-sacchettino': 1}),
-    sinistri(115, 'Ggino'),
+    wanderer(115, 'Ggino', 'Ggino si liscia i baffoni, ti squadra dall’alto in basso e proclama solenne il nuovo piano quinquennale del Percorso 12. Poi riparte a passo di parata.'),
     E(p=21, k='trainer', tid=288, slug='valerio', title='Allenatore Valerio', npc='Allenatore Valerio',
       text='Valerio ti sfida.', outcome='«Il capopalestra di Napoli usa solo Arkamon di tipo Oscurità.»'),
     E(p=49, k='trainer', tid=289, slug='claudia', title='Stratega Claudia', npc='Stratega Claudia',
@@ -734,7 +738,7 @@ R['Percorso_12'] = [
       text='Raffaele ti sfida.', outcome='«Il primo Arkamon del capopalestra di Napoli ha una mossa Elettro.»'),
 ]
 NOTES['Percorso_12'] = ['Gara del Prof: evento automatico, dopo la telefonata, al primo che cattura una Fusione «(luce)» (anche con la fusione di Axolux): 1.500 monete.',
-                        'Ggino (Sinistri 6) al 115: nessuna battuta.']
+                        'Ggino al 115: nessuna battuta nel documento; la battuta del «piano quinquennale» è mia (4 dicembre 2026).']
 
 # NAPOLI
 R['Napoli'] = [
@@ -780,7 +784,7 @@ R['Percorso_13'] = [
       text='Elisa ti sfida.', outcome='«Alla palestra di Pescara si entra solo in coppia, non da soli.»'),
 ]
 NOTES['Percorso_13'] = ['Allenatori ai pallini 9, 26, 16, 19, 34, 30 della foto nell’ordine del documento.',
-                        'Sinistri 6 al 12 tolto (decisione dell’utente del 3 dicembre 2026).']
+                        'Il personaggio senza nome al 12 è tolto (decisione dell’utente del 3 dicembre 2026).']
 
 # PERCORSO 14 (pittura «Percorso_14.png»)
 R['Percorso_14'] = [
@@ -788,7 +792,7 @@ R['Percorso_14'] = [
     item(11, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(15, 'Boost velocità', {'boost-speed': 1}),
     item(28, 'Boost velocità', {'boost-speed': 1}), item(39, 'Ultra Sacchettino', {'ultra-sacchettino': 1}),
     vendor(45),
-    sinistri(5, 'Vincent'),
+    wanderer(5, 'Vincent', 'Vincent, avvolto nel suo trench, ti fissa in silenzio, sfoglia un grosso libro rosso e se ne va senza dire una parola.'),
     E(p=22, k='trainer', tid=303, slug='alessio', title='Sfidante Alessio', npc='Sfidante Alessio',
       text='Alessio ti sfida.', outcome='«A Pescara ci sono degli allenatori famosissimi da poter sfidare.»'),
     E(p=25, k='trainer', tid=304, slug='greta', title='Acrobata Greta', npc='Acrobata Greta',
@@ -826,9 +830,20 @@ R['Pescara'] = [
     *[E(**{**s, 'req': ['arena'], 'gym': None}) for s in safari(37, 'Pescara', None, 'ABCD')],
     E(p=26, k='concert', slug='concerto', title='Stadio · Concerto delle BLACKPINK', turns=1, reward={'boost-speed': 1},
       text=('Un boato di musica pop arriva dallo Stadio, illuminato di rosa e nero per la tappa italiana del tour mondiale delle BLACKPINK. '
-            'The Man: «Ma quale Arena e quali medaglie?! Perfino quei sei scappati di casa dei Sinistri 6 hanno provato a imbucarsi senza biglietto!» '
-            'W4kk0: «Se entrate sugli spalti attenti alla calca sotto il palco… è impossibile uscire prima della fine del bis!»'),
-      outcome='Resti travolto dallo show fino al bis finale; all’uscita trovi sugli spalti un Boost velocità.'),
+            'Migliaia di fan (Blink) con i lightstick luminosi affollano i cancelli e gli spalti. Entri a vedere il concerto?'),
+      outcome='Resti travolto dallo show fino al bis finale tra coriandoli rosa e neri; all’uscita trovi sugli spalti un Boost velocità.'),
+    # 4 dicembre 2026: i personaggi davanti ai tornelli, prima inglobati nel testo del concerto.
+    E(p=26, k='npc', slug='fuori-ai-cancelli', title='Stadio · Fuori ai cancelli', repeatable=True,
+      text='Resti fuori ai cancelli e ascolti la musica gratis, senza perdere turni: i tuoi Arkamon sembrano persino più carichi del solito!'),
+    E(p=26, k='npc', slug='fan', title='I Fan (Blink)', npc='I Fan (Blink)', repeatable=True,
+      text='Davanti ai tornelli un gruppo di fan esaltatissimi balla e canta a squarciagola, agitando i lightstick rosa e neri.'),
+    E(p=26, k='npc', slug='the-man', title='The Man', npc='The Man', repeatable=True,
+      text=('«Ma quale Arena e quali medaglie?! Stasera ci sono le BLACKPINK allo Stadio di Pescara! Perfino quei sei scappati di casa che girano '
+            'per i percorsi hanno provato a imbucarsi senza biglietto, ma la security li ha rimbalzati all’istante!»')),
+    E(p=26, k='npc', slug='w4kk0', title='W4kk0', npc='W4kk0', repeatable=True,
+      text='«Se entrate sugli spalti attenti alla calca sotto il palco… è impossibile uscire prima della fine del bis!»'),
+    E(p=26, k='npc', slug='bagarino', title='Il Bagarino sospetto', npc='Bagarino sospetto', repeatable=True,
+      text='Un tipo con gli occhiali scuri si avvicina di soppiatto: «Psst! Biglietti sotto il palco, prezzo d’amico… autentici, eh!» Poi, vista la security, sparisce tra la folla.'),
     E(p=44, k='place', slug='giornale', title='Il Corriere della Sera', repeatable=True,
       text=('«RIAPERTO IL PERCORSO 3 SOPRA MILANO, MA È ALLERTA LUCI NEI CIELI» — Dopo l’arresto dei vertici del Team Towers le autorità hanno rimosso i '
             'blocchi sui sentieri alpini sopra Milano. Gli escursionisti segnalano interferenze alle bussole e un bagliore violaceo dalla vetta: un '
@@ -837,7 +852,8 @@ R['Pescara'] = [
             'strani fenomeni: chi si avvicina ai cespugli sente sussurri e vede miraggi di Arkamon mai esistiti. Le autorità sconsigliano l’accesso a '
             'chi non possiede almeno sei medaglie.')),
 ]
-NOTES['Pescara'] = ['Arena (17): sfida 1 contro 1 fra i giocatori, una volta per la partita, con entrambi sul pallino. Conclusa la sfida (comunque finisca) il Safari è aperto. L’ingresso al Percorso 15 (vincitore al 9, perdente al 1) resta al Master.',
+NOTES['Pescara'] = ['Stadio (26): oltre al concerto, i personaggi davanti ai tornelli (I Fan, The Man, W4kk0, il Bagarino sospetto) e l’ascolto gratis fuori ai cancelli. La battuta del Bagarino è mia: il documento lo nomina soltanto. Il premio è il Boost velocità (il documento dice anche «oppure 1 Ultra Sacchettino»).',
+                    'Arena (17): sfida 1 contro 1 fra i giocatori, una volta per la partita, con entrambi sul pallino. Conclusa la sfida (comunque finisca) il Safari è aperto. L’ingresso al Percorso 15 (vincitore al 9, perdente al 1) resta al Master.',
                     'Concerto e giornale: il documento dice «casella a scelta del Master». Ho scelto i pallini 26 (concerto) e 44 (giornale): spostali dall’Admin se preferisci.',
                     'Chi resta fuori dallo stadio ascolta gratis: non serve un’interazione.']
 
