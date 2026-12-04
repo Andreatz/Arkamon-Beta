@@ -59,6 +59,8 @@ export interface LocalMapClosures {
 
 /** Ingrandimento della camera rispetto alla mappa che copre lo schermo. */
 const STAGE_ZOOM = 1.3
+/** Rotellina (4 dicembre 2026): dalla mappa intera fino a tre volte la mappa che copre lo schermo. */
+const STAGE_MAX_ZOOM = 3
 /** Altezza a cui la camera tiene la pedina: un po' sopra il centro, lontano dall'HUD in basso. */
 const STAGE_FOCUS_Y = 0.46
 /** La camera può oltrepassare i bordi quanto l'HUD li copre, così i punti sul margine restano visibili. */
@@ -296,6 +298,10 @@ export function LocalMapBoard({
   }, [activePlayerId, currentNode, map.nodes])
 
   const [pan, setPan] = useState({ x: 0, y: 0 })
+  // Ingrandimento con la rotellina (4 dicembre 2026), rispetto alla vista di partenza; resta quando la pedina si muove.
+  const [zoom, setZoom] = useState(1)
+  const [zooming, setZooming] = useState(false)
+  useEffect(() => { setZoom(1) }, [overview, map.id])
   const [dragging, setDragging] = useState(false)
   const drag = useRef<{ pointer: number; x: number; y: number; pan: { x: number; y: number }; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
@@ -303,8 +309,9 @@ export function LocalMapBoard({
 
   const containWidth = Math.min(bounds.width, bounds.height * imageRatio)
   const coverWidth = Math.max(bounds.width, bounds.height * imageRatio)
-  const width = stage && !overview ? coverWidth * STAGE_ZOOM : containWidth
-  const size = { width, height: width / imageRatio }
+  const baseWidth = stage && !overview ? coverWidth * STAGE_ZOOM : containWidth
+  const zoomLimits = [containWidth, Math.max(containWidth, coverWidth * STAGE_MAX_ZOOM)] as const
+  const width = stage ? clamp(baseWidth * zoom, zoomLimits[0], zoomLimits[1]) : containWidth
   // Camera del palco: tiene la pedina di turno al centro, senza mai mostrare oltre i bordi della mappa.
   const focus = map.nodes.find((node) => node.id === (currentNode ?? players[0]?.nodeId))
   // In verticale (telefono) l'HUD in basso è più alto: la pedina sale e la camera scende di più.
@@ -312,23 +319,64 @@ export function LocalMapBoard({
   const focusY = portrait ? 0.32 : STAGE_FOCUS_Y
   const overscrollBottom = portrait ? 0.3 : STAGE_OVERSCROLL.bottom
   const side = bounds.width * STAGE_OVERSCROLL.side
-  const followX = size.width <= bounds.width ? (bounds.width - size.width) / 2
-    : clamp(bounds.width / 2 - (focus?.x ?? 50) * size.width / 100, bounds.width - size.width - side, side)
-  const followY = size.height <= bounds.height ? (bounds.height - size.height) / 2
-    : clamp(bounds.height * focusY - (focus?.y ?? 50) * size.height / 100,
-      bounds.height - size.height - bounds.height * overscrollBottom, bounds.height * STAGE_OVERSCROLL.top)
-  // Trascinamento libero della mappa ingrandita (4 dicembre 2026): lo spostamento resta entro gli stessi
-  // bordi della camera e si azzera quando la pedina si muove, cambia il turno o si passa alla mappa intera.
-  const panLimits = {
-    x: size.width <= bounds.width ? null : [bounds.width - size.width - side, side] as const,
-    y: size.height <= bounds.height ? null : [bounds.height - size.height - bounds.height * overscrollBottom, bounds.height * STAGE_OVERSCROLL.top] as const,
+  /** Posizione della camera che segue la pedina e bordi del trascinamento, per una certa larghezza della mappa. */
+  const geometry = (planeWidth: number) => {
+    const planeHeight = planeWidth / imageRatio
+    return {
+      followX: planeWidth <= bounds.width ? (bounds.width - planeWidth) / 2
+        : clamp(bounds.width / 2 - (focus?.x ?? 50) * planeWidth / 100, bounds.width - planeWidth - side, side),
+      followY: planeHeight <= bounds.height ? (bounds.height - planeHeight) / 2
+        : clamp(bounds.height * focusY - (focus?.y ?? 50) * planeHeight / 100,
+          bounds.height - planeHeight - bounds.height * overscrollBottom, bounds.height * STAGE_OVERSCROLL.top),
+      // Trascinamento libero della mappa ingrandita (4 dicembre 2026): lo spostamento resta entro gli stessi
+      // bordi della camera e si azzera quando la pedina si muove, cambia il turno o si passa alla mappa intera.
+      panLimits: {
+        x: planeWidth <= bounds.width ? null : [bounds.width - planeWidth - side, side] as const,
+        y: planeHeight <= bounds.height ? null : [bounds.height - planeHeight - bounds.height * overscrollBottom, bounds.height * STAGE_OVERSCROLL.top] as const,
+      },
+    }
   }
+  const size = { width, height: width / imageRatio }
+  const { followX, followY, panLimits } = geometry(width)
   const panAxis = (follow: number, offset: number, limits: readonly [number, number] | null) => limits ? clamp(follow + offset, limits[0], limits[1]) - follow : 0
   const cameraX = followX + panAxis(followX, pan.x, panLimits.x)
   const cameraY = followY + panAxis(followY, pan.y, panLimits.y)
   const canPan = stage && (panLimits.x !== null || panLimits.y !== null)
   const panGeometry = useRef({ followX, followY, panLimits })
   panGeometry.current = { followX, followY, panLimits }
+  // La rotellina ingrandisce attorno al puntatore: il punto della mappa sotto il cursore resta fermo.
+  const wheelGeometry = useRef({ stage, width, baseWidth, zoomLimits, cameraX, cameraY, geometry })
+  wheelGeometry.current = { stage, width, baseWidth, zoomLimits, cameraX, cameraY, geometry }
+  useEffect(() => {
+    const element = root.current
+    if (!element) return
+    let settle = 0
+    const wheel = (event: WheelEvent) => {
+      const current = wheelGeometry.current
+      if (!current.stage || !current.width) return
+      event.preventDefault()
+      const step = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaMode === 2 ? event.deltaY * 400 : event.deltaY
+      const next = clamp(current.width * Math.exp(-clamp(step, -240, 240) * 0.0015), current.zoomLimits[0], current.zoomLimits[1])
+      if (Math.abs(next - current.width) < 0.5) return
+      const rectangle = element.getBoundingClientRect()
+      const anchorX = event.clientX - rectangle.left
+      const anchorY = event.clientY - rectangle.top
+      const ratio = next / current.width
+      const target = current.geometry(next)
+      const cameraX = anchorX - (anchorX - current.cameraX) * ratio
+      const cameraY = anchorY - (anchorY - current.cameraY) * ratio
+      const offset = { x: panAxis(target.followX, cameraX - target.followX, target.panLimits.x), y: panAxis(target.followY, cameraY - target.followY, target.panLimits.y) }
+      // Più scatti prima del disegno successivo si sommano.
+      wheelGeometry.current = { ...current, width: next, cameraX: target.followX + offset.x, cameraY: target.followY + offset.y }
+      setZoom(next / current.baseWidth)
+      setPan(offset)
+      setZooming(true)
+      window.clearTimeout(settle)
+      settle = window.setTimeout(() => setZooming(false), 180)
+    }
+    element.addEventListener('wheel', wheel, { passive: false })
+    return () => { element.removeEventListener('wheel', wheel); window.clearTimeout(settle) }
+  }, [])
   const canChooseCurrent = !inputBlocked
   const movementEnabled = canMove && !inputBlocked
   const nameOf = (node: LocalMapNode, index: number) => pointNames[node.id] ?? node.label ?? `Punto ${index + 1}`
@@ -350,7 +398,7 @@ export function LocalMapBoard({
 
   return (
     <div ref={root} className={`local-map-board${stage ? ' local-map-board--stage' : ''}`} data-local-map-root={map.id} data-camera={stage ? (overview ? 'overview' : 'follow') : undefined}
-      data-pannable={canPan ? 'true' : undefined} data-dragging={dragging ? 'true' : undefined}
+      data-pannable={canPan ? 'true' : undefined} data-dragging={dragging ? 'true' : undefined} data-zooming={zooming ? 'true' : undefined}
       onPointerDown={(event) => {
         if (!canPan || (event.pointerType === 'mouse' && event.button !== 0)) return
         drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, pan, moved: false }

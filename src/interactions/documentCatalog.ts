@@ -4,7 +4,7 @@
  * `spec.py`, con i numeri dei pallini delle foto): non modificare a mano il JSON.
  */
 import type { DocumentContent } from './builtInCatalog'
-import { BUILT_IN_INTERACTIONS } from './builtInCatalog'
+import { BUILT_IN_INTERACTIONS, BUILT_IN_ROAD_BLOCKS } from './builtInCatalog'
 import { MAIN_MAP_BLOCK_ID, type InteractionDefinition, type RoadBlockDefinition } from './types'
 import data from './documentInteractions.json'
 import documentChanges from './documentUpdates.json'
@@ -14,10 +14,12 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 5
+export const DOCUMENT_REVISION = 6
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
+// Revisione 6 (4 dicembre 2026, decisione dell'utente): tutte le interazioni salvate si tolgono e si ricreano dai contenuti
+// del gioco, ognuna sul suo pallino (`reset`). Le modifiche della regia precedenti si perdono.
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 
@@ -43,6 +45,7 @@ const lieutenants = ['ingiustamente', 'bluedryze', 'bradipop', 'tabernacolo', 's
 
 export const DOCUMENT_CONTENT: DocumentContent = {
   revision: DOCUMENT_REVISION,
+  reset: { below: 6, fresh: () => ({ interactions: structuredClone([...BUILT_IN_INTERACTIONS]), roadBlocks: structuredClone([...BUILT_IN_ROAD_BLOCKS]) }) },
   interactions,
   roadBlocks,
   removals: changes.removals,

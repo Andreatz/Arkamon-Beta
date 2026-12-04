@@ -86,7 +86,7 @@ export interface GameState extends GameSaveState {
   abbandonaLega: () => { ok: boolean; message: string }
   /** Publish a compound action only after its complete checkpoint is durable. */
   eseguiTransazione: (operation: (read: () => GameState) => void) => boolean
-  aggiornaStato: (patch: Partial<GameSaveState> & { teamRuleMessage?: string | null }) => boolean
+  aggiornaStato: (patch: Partial<GameSaveState> & { teamRuleMessage?: string | null; avvisoInterazione?: InteractionNotice[] | null }) => boolean
   challengeContext: ChallengeContext | null
   teamRuleMessage: string | null
   dismissTeamRuleMessage: () => void

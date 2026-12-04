@@ -100,7 +100,8 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
   applyDocumentContent: (content) => {
     if (get().builtInRevision >= content.revision) return null
     if (useInteractionRecoveryStatus.getState().recovery || !isCampaignWritable()) return 'Il catalogo non è scrivibile: i contenuti del documento arriveranno alla prossima apertura.'
-    const merged = mergeDocumentContent({ interactions: get().interactions, roadBlocks: get().roadBlocks }, content)
+    const reset = content.reset
+    const merged = mergeDocumentContent(reset && get().builtInRevision < reset.below ? reset.fresh() : { interactions: get().interactions, roadBlocks: get().roadBlocks }, content)
     const validated = validateCatalog({ version: 1, interactions: merged.interactions, roadBlocks: merged.roadBlocks }, { allowLegacyRepeatableRequirements: true })
     if (validated.error) return validated.error
     return commitCatalog(validated.catalog!.interactions, validated.catalog!.roadBlocks ?? [], set, false, content.revision)
