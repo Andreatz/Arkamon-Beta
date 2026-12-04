@@ -225,7 +225,8 @@
 /* Trascinamento della mappa ingrandita (4 dicembre 2026): la mano segue il puntatore senza ritardo. */
 .local-map-board--stage[data-pannable='true'] { cursor: grab; touch-action: none; }
 .local-map-board--stage[data-dragging='true'] { cursor: grabbing; }
-.local-map-board--stage[data-dragging='true'] > .local-map-plane { transition: none; }
+.local-map-board--stage[data-dragging='true'] > .local-map-plane,
+.local-map-board--stage[data-zooming='true'] > .local-map-plane { transition: none; }
 .local-map-board--stage[data-dragging='true'] .local-map-node { cursor: grabbing; }
 /* Oltre i bordi della mappa resta la stessa illustrazione, sfocata e meno scura, sotto l'HUD. */
 .local-map-board--stage[data-camera='follow'] > .local-map-ambient { filter: blur(16px) saturate(0.9) brightness(0.62); }

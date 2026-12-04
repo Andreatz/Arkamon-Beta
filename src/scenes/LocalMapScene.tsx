@@ -35,9 +35,14 @@ import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameSt
 import { interactionTrigger } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
 import { interactionPortrait, portraitUrl } from '@/data/npcPortraits'
+import { resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
+import { campaignActivityBlock } from '@/store/game/commandPolicy'
+import { useLocalMapView } from '@/settings/localMapView'
 
 const gymLeaders = new Set(ALLENATORI.filter(trainer => trainer.tipo === 'Capopalestra').map(trainer => trainer.id))
 const isGymLeader = (trainerId: number) => gymLeaders.has(trainerId)
+/** Uscite di una mappa con le modifiche della regia (letto al momento del clic). */
+const exitsOf: ExitsOf = (target) => mapPointOverrides(usePointNameStore.getState(), target.id, builtInExits(target)).exits
 
 /** Testo della scheda del punto quando l'interazione non ha una battuta propria. */
 const KIND_LINES: Record<LocalNodeKind, string> = {
@@ -131,6 +136,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   // La scheda mostra il proprio comando «Partita»: il pulsante globale si nasconde finché la scena è montata.
   useHideGlobalLauncher(stage)
   const [overview, setOverview] = useState(false)
+  // Pannello della squadra ridotto a icona (4 dicembre 2026), ricordato su questo schermo.
+  const squadCollapsed = useLocalMapView((s) => s.squadCollapsed)
+  const setSquadCollapsed = useLocalMapView((s) => s.setSquadCollapsed)
   const [interactionOpen, setInteractionOpen] = useState(false)
   const closeInteraction = useCallback(() => setInteractionOpen(false), [])
   // Sfida libera 1 contro 1 (1° dicembre 2026): solo con l'altro giocatore sullo stesso pallino.
@@ -243,12 +251,32 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     disabled={!canMove || activitiesOpen || interactionOpen || (!hiddenHere && !!passageBlock)} onClick={() => { if (!blocked) crossSecretPassage(actor) }}>
     {hiddenHere ? `Torna a ${placeLabel(hiddenHere.origin)} · 1 movimento` : passageBlock ? passageBlock.title : `Verso ${placeLabel(hiddenFromHere?.id ?? '')} · 1 movimento`}
   </GameButton>
+  // Uscite percorribili (4 dicembre 2026): dal pallino d'uscita si va nel luogo scritto, con un movimento.
+  const exitHere = currentNode ? pointSettings.exits[currentNode.id] : undefined
+  const exitCheck = exitHere && canMove && !opening
+    ? resolveLocalExit(useGameStore.getState(), actor, exitsOf, roadBlocks, definitions) : undefined
+  const leave = () => {
+    const state = useGameStore.getState()
+    if (blocked || campaignActivityBlock(state)) return
+    const result = resolveLocalExit(state, actor, exitsOf, roadBlocks, definitions)
+    if (!result.ok || !result.patch || !result.destination) return
+    const destination = result.destination
+    state.eseguiTransazione((read) => {
+      if (!read().aggiornaStato(result.notices?.length ? { ...result.patch, avvisoInterazione: [...(read().avvisoInterazione ?? []), ...result.notices] } : result.patch!)) return
+      if (getLocalMap(destination)) navigate(isRouteLocation(destination) ? 'percorso' : 'citta', { luogo: destination })
+      else navigate('mappa-principale')
+    })
+  }
+  const exit = exitHere && <GameButton data-local-exit={exitHere} tone={stage ? 'primary' : undefined} title={exitCheck && !exitCheck.ok ? exitCheck.message : undefined}
+    disabled={!exitCheck?.ok || activitiesOpen || interactionOpen} onClick={leave}>
+    Verso {placeLabel(exitHere)} · 1 movimento</GameButton>
+  const exitNote = exitCheck && !exitCheck.ok && <span className="local-map-closure-note" data-local-exit-note>{exitCheck.message}</span>
   const budget = <span className="local-map-budget" role="status">{remaining} {remaining === 1 ? 'azione' : 'azioni'}</span>
   const pointInfo = <div className="local-map-point-info" role="status">
     {currentNode ? <>{currentFigure && <img className="local-map-point-portrait" src={currentFigure.src} alt="" aria-hidden="true" draggable={false} />}<strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
       ? (stage ? pointInteractions[0]?.dialogue?.trim() || (currentKind ? KIND_LINES[currentKind] : `${pointInteractions.length} interazioni disponibili sul punto`) : `${pointInteractions.length} interazioni disponibili sul punto`)
       : opening && openingNote(currentNode.id, actor) ? openingNote(currentNode.id, actor)
-        : pointSettings.exits[currentNode.id] ? 'Da qui la strada esce dalla mappa: per cambiare luogo torna alla mappa principale.' : 'Qui non c’è nulla da fare.'}</span>
+        : exitHere ? `Da qui la strada porta a ${placeLabel(exitHere)}.` : 'Qui non c’è nulla da fare.'}</span>
       {consumed[currentNode.id] && <span className="local-map-point-consumed" data-consumed={consumed[currentNode.id]}>{CONSUMED_LABELS[consumed[currentNode.id]]}</span>}
       {nearbyClosures.map((block) => <span key={block.id} className="local-map-closure-note" data-road-block={block.id}><strong>{block.title}</strong> {block.message}</span>)}</> : <span>Questo giocatore si trova in un altro luogo.</span>}
   </div>
@@ -270,7 +298,13 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const duel = canDuel && <GameButton data-free-duel onClick={() => { setDuelMessage(null); setDuelOpen(true) }}>Sfida {rivalPlayer.nome || `Giocatore ${rivalPlayer.id}`}</GameButton>
   const interact = pointInteractions.length > 0 && <GameButton tone={stage ? 'primary' : undefined} disabled={blocked} onClick={() => setInteractionOpen(true)}>Interagisci sul punto</GameButton>
   // Audit fase 2: sei posti fissi (come la fila della squadra nel Deposito), ritratto grande, KO e status visibili.
-  const squad = <div className="ref-local-squad" aria-label={`Squadra di ${player.nome}`} data-squad-slots="6">{player.squadra.map(pokemon=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined} onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
+  const lead = player.squadra.find((pokemon) => pokemon.hp > 0) ?? player.squadra[0]
+  const squad = squadCollapsed ? <button type="button" className="ref-local-squad-icon" aria-expanded="false" aria-label={`Mostra la squadra di ${player.nome}`}
+    onClick={() => setSquadCollapsed(false)}>
+    {lead && <CreaturePortrait pokemon={lead} />}<strong>Squadra</strong><span>{player.squadra.filter((pokemon) => pokemon.hp > 0).length}/{player.squadra.length}</span>
+  </button> : <div className="ref-local-squad" aria-label={`Squadra di ${player.nome}`} data-squad-slots="6">
+    <button type="button" className="ref-local-squad-minimize" aria-expanded="true" aria-label="Riduci a icona la squadra" title="Riduci a icona"
+      onClick={() => setSquadCollapsed(true)}><span aria-hidden="true">–</span></button>{player.squadra.map(pokemon=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined} onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
     {Array.from({ length: Math.max(0, 6 - player.squadra.length) }, (_, index) => <span key={`empty-${index}`} className="ref-local-squad-empty" aria-hidden="true" />)}</div>
   const menu = <button type="button" className="ref-local-menu" aria-label="Partita" onClick={()=>openPlayerUi('partita',{playerId:actor})}><KitIcon id="icon-home"/>Partita</button>
 
@@ -314,6 +348,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
           {currentKind && <span className="sr-only">Tipo del punto: {LOCAL_NODE_KIND_LABELS[currentKind]}</span>}
         </div>
         {interact}
+        {exit}
+        {exitNote}
         {duel}
         {neighbours}
         <div className="ref-local-card-tools">
@@ -326,6 +362,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       {pointInfo}
       {neighbours}
       {interact}
+      {exit}
+      {exitNote}
       {duel}
       <p>{remaining > 0 ? 'Due movimenti, oppure un movimento e un’interazione.' : 'Turno concluso. Passa il controllo all’altro giocatore.'}</p>
       <TurnSummary />

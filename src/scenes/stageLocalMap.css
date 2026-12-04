@@ -209,6 +209,52 @@ html .local-map-scene--stage[data-reference-ui="aurora"] > .local-map-footer > *
   box-shadow: inset 0 0 0 3px rgb(10 40 66 / 0.85), 0 8px 22px #0009;
 }
 .local-map-scene--stage .ref-local-squad > button { position: relative; padding: 4px 3px; border-color: #3f6f86; }
+/* 4 dicembre 2026: il pannello si riduce a icona e si riapre con lo stesso gesto. */
+.local-map-scene--stage .ref-local-squad { position: relative; }
+.local-map-scene--stage .ref-local-squad > button.ref-local-squad-minimize {
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--stage-gold);
+  border-radius: 50%;
+  background: var(--stage-panel);
+  box-shadow: 0 3px 8px #0008;
+  color: var(--stage-gold);
+  font: 700 20px/1 var(--arka-ui-font-display);
+}
+.local-map-scene--stage .ref-local-squad > button.ref-local-squad-minimize > span { font: inherit; color: inherit; }
+.local-map-scene--stage .ref-local-squad-minimize:hover,
+.local-map-scene--stage .ref-local-squad-icon:hover { filter: brightness(1.18); }
+.local-map-scene--stage .ref-local-squad-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--stage-gold);
+  border-radius: 999px;
+  background: var(--stage-panel);
+  box-shadow: inset 0 0 0 3px rgb(10 40 66 / 0.85), 0 8px 22px #0009;
+  color: var(--arka-ui-ink);
+  cursor: pointer;
+}
+.local-map-scene--stage .ref-local-squad-icon .pu-creature-portrait {
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgb(4 18 32 / .8);
+}
+.local-map-scene--stage .ref-local-squad-icon strong { font: 600 15px var(--arka-ui-font-display); }
+.local-map-scene--stage .ref-local-squad-icon span { font: 13px var(--arka-ui-font-display); color: rgb(168 221 235 / .85); }
 /* Audit fase 2: sei posti fissi. Un solo Arkamon non occupa più mezza schermata con uno sprite minuscolo. */
 .local-map-scene--stage .ref-local-squad[data-squad-slots] { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .local-map-scene--stage .ref-local-squad-empty {

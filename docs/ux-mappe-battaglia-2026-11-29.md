@@ -29,7 +29,16 @@ I valori stanno in `src/interactions/pointNameStore.ts` (`arkamon-point-names-v1
 - terza mappa di Via Vittoria;
 - Grosseto, Civitavecchia, Foggia e Roma.
 
-Sulla pittura l'uscita ha l'anello ciano e un cartiglio con la freccia verso il bordo e il nome del luogo. Le altre uscite si aggiungono dall'editor. Sono indicazioni: per cambiare luogo si torna sempre alla mappa principale.
+Sulla pittura l'uscita ha l'anello ciano e un cartiglio con la freccia verso il bordo e il nome del luogo. Le altre uscite si aggiungono dall'editor.
+
+Dal 4 dicembre 2026 le uscite si percorrono (`src/interactions/localExit.ts`). Sul pallino d'uscita la scheda offre «Verso *luogo* · 1 movimento»:
+
+- il comando costa un movimento e porta direttamente nel luogo indicato;
+- valgono le strade bloccate della mappa principale fra i due luoghi; da un luogo nascosto si controlla la strada dal suo luogo d'origine;
+- nella mappa d'arrivo il giocatore compare sul pallino la cui uscita riporta da dove viene, altrimenti all'ingresso della mappa;
+- gli eventi all'arrivo di quel pallino partono subito.
+
+La mappa principale resta raggiungibile con «← Mappa principale».
 
 **Pallini già usati** (`src/components/map/consumedPoints.ts`). Un pallino conta come già usato quando tutte le sue interazioni da comando sono non ripetibili e concluse dal giocatore di turno:
 

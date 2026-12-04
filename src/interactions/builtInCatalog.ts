@@ -82,6 +82,11 @@ export interface DocumentContent {
   updates: readonly { before: InteractionDefinition; after: InteractionDefinition }[]
   /** Voci tolte dal gioco: spariscono dai cataloghi salvati solo se identiche alla versione pubblicata. */
   removals?: readonly InteractionDefinition[]
+  /**
+   * Azzeramento (4 dicembre 2026, decisione dell'utente): un catalogo salvato con revisione inferiore a `below` riparte
+   * dai soli contenuti del gioco, ognuno sul suo pallino; voci aggiunte, modificate o eliminate dalla regia si perdono.
+   */
+  reset?: { below: number; fresh: () => { interactions: InteractionDefinition[]; roadBlocks: RoadBlockDefinition[] } }
 }
 export function mergeDocumentContent<T extends { interactions: InteractionDefinition[]; roadBlocks: RoadBlockDefinition[] }>(catalog: T, content: DocumentContent): T {
   const interactionIds = new Set(catalog.interactions.map((entry) => entry.id))
