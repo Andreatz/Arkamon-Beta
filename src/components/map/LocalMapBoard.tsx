@@ -48,6 +48,8 @@ export interface LocalMapBoardProps {
   consumed?: Record<string, ConsumedMark>
   /** Uscite: destinazione (luogo) per pallino. */
   exits?: Record<string, string>
+  /** Pupazzetti degli NPC (4 dicembre 2026): ritratto e nome per pallino. */
+  figures?: Record<string, { src: string; name: string }>
 }
 
 export interface LocalMapClosures {
@@ -253,6 +255,7 @@ export function LocalMapBoard({
   pointNames = {},
   consumed = {},
   exits = {},
+  figures = {},
 }: LocalMapBoardProps) {
   const walkable = walkableMap ?? map
   const { reducedMotion: ambienceStill } = useGameMotionPreferences()
@@ -292,6 +295,12 @@ export function LocalMapBoard({
     if (destination) setCameraShot(shot => ({ seq: (shot?.seq ?? 0) + 1, x: destination.x, y: destination.y }))
   }, [activePlayerId, currentNode, map.nodes])
 
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const [dragging, setDragging] = useState(false)
+  const drag = useRef<{ pointer: number; x: number; y: number; pan: { x: number; y: number }; moved: boolean } | null>(null)
+  const suppressClick = useRef(false)
+  useEffect(() => { setPan({ x: 0, y: 0 }) }, [currentNode, activePlayerId, overview, map.id])
+
   const containWidth = Math.min(bounds.width, bounds.height * imageRatio)
   const coverWidth = Math.max(bounds.width, bounds.height * imageRatio)
   const width = stage && !overview ? coverWidth * STAGE_ZOOM : containWidth
@@ -303,11 +312,23 @@ export function LocalMapBoard({
   const focusY = portrait ? 0.32 : STAGE_FOCUS_Y
   const overscrollBottom = portrait ? 0.3 : STAGE_OVERSCROLL.bottom
   const side = bounds.width * STAGE_OVERSCROLL.side
-  const cameraX = size.width <= bounds.width ? (bounds.width - size.width) / 2
+  const followX = size.width <= bounds.width ? (bounds.width - size.width) / 2
     : clamp(bounds.width / 2 - (focus?.x ?? 50) * size.width / 100, bounds.width - size.width - side, side)
-  const cameraY = size.height <= bounds.height ? (bounds.height - size.height) / 2
+  const followY = size.height <= bounds.height ? (bounds.height - size.height) / 2
     : clamp(bounds.height * focusY - (focus?.y ?? 50) * size.height / 100,
       bounds.height - size.height - bounds.height * overscrollBottom, bounds.height * STAGE_OVERSCROLL.top)
+  // Trascinamento libero della mappa ingrandita (4 dicembre 2026): lo spostamento resta entro gli stessi
+  // bordi della camera e si azzera quando la pedina si muove, cambia il turno o si passa alla mappa intera.
+  const panLimits = {
+    x: size.width <= bounds.width ? null : [bounds.width - size.width - side, side] as const,
+    y: size.height <= bounds.height ? null : [bounds.height - size.height - bounds.height * overscrollBottom, bounds.height * STAGE_OVERSCROLL.top] as const,
+  }
+  const panAxis = (follow: number, offset: number, limits: readonly [number, number] | null) => limits ? clamp(follow + offset, limits[0], limits[1]) - follow : 0
+  const cameraX = followX + panAxis(followX, pan.x, panLimits.x)
+  const cameraY = followY + panAxis(followY, pan.y, panLimits.y)
+  const canPan = stage && (panLimits.x !== null || panLimits.y !== null)
+  const panGeometry = useRef({ followX, followY, panLimits })
+  panGeometry.current = { followX, followY, panLimits }
   const canChooseCurrent = !inputBlocked
   const movementEnabled = canMove && !inputBlocked
   const nameOf = (node: LocalMapNode, index: number) => pointNames[node.id] ?? node.label ?? `Punto ${index + 1}`
@@ -328,7 +349,44 @@ export function LocalMapBoard({
   }
 
   return (
-    <div ref={root} className={`local-map-board${stage ? ' local-map-board--stage' : ''}`} data-local-map-root={map.id} data-camera={stage ? (overview ? 'overview' : 'follow') : undefined}>
+    <div ref={root} className={`local-map-board${stage ? ' local-map-board--stage' : ''}`} data-local-map-root={map.id} data-camera={stage ? (overview ? 'overview' : 'follow') : undefined}
+      data-pannable={canPan ? 'true' : undefined} data-dragging={dragging ? 'true' : undefined}
+      onPointerDown={(event) => {
+        if (!canPan || (event.pointerType === 'mouse' && event.button !== 0)) return
+        drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, pan, moved: false }
+      }}
+      onPointerMove={(event) => {
+        const current = drag.current
+        if (!current || current.pointer !== event.pointerId) return
+        const dx = event.clientX - current.x
+        const dy = event.clientY - current.y
+        if (!current.moved) {
+          if (Math.hypot(dx, dy) < 6) return
+          current.moved = true
+          setDragging(true)
+          setGhostTarget(null)
+          event.currentTarget.setPointerCapture?.(event.pointerId)
+        }
+        const { followX: fx, followY: fy, panLimits: limits } = panGeometry.current
+        setPan({ x: panAxis(fx, current.pan.x + dx, limits.x), y: panAxis(fy, current.pan.y + dy, limits.y) })
+      }}
+      onPointerUp={(event) => {
+        if (drag.current?.pointer !== event.pointerId) return
+        if (drag.current.moved) {
+          suppressClick.current = true
+          window.setTimeout(() => { suppressClick.current = false }, 0)
+        }
+        drag.current = null
+        setDragging(false)
+      }}
+      onPointerCancel={() => { drag.current = null; setDragging(false) }}
+      onClickCapture={(event) => {
+        // Un trascinamento iniziato su un pallino non lo seleziona.
+        if (!suppressClick.current) return
+        suppressClick.current = false
+        event.preventDefault()
+        event.stopPropagation()
+      }}>
       {/* Le bande ai lati diventano la stessa illustrazione, sfocata e scurita. */}
       <div className="local-map-ambient" style={{ backgroundImage: `url("${assetUrl(map.image)}")` }} aria-hidden="true" />
       <p id={instructionsId} className="sr-only">
@@ -446,6 +504,15 @@ export function LocalMapBoard({
               </span>}
             </button>
           )
+        })}
+        {map.nodes.map((node) => {
+          const figure = figures[node.id]
+          if (!figure) return null
+          // Con una pedina sullo stesso pallino il personaggio si sposta di lato.
+          const shared = players.some((player) => player.nodeId === node.id)
+          return <img key={`figure-${node.id}`} className="local-map-figure" data-local-map-figure={node.id} data-shared={shared ? 'true' : undefined}
+            data-consumed={consumed[node.id]} src={figure.src} alt="" aria-hidden="true" draggable={false} loading="lazy"
+            style={{ left: `${node.x}%`, top: `${node.y}%` }} />
         })}
         {!stage && previewNode && movementEnabled && neighbours.includes(previewNode) && <span className="local-map-move-preview" role="status">Movimento · 1 azione</span>}
         {ghostNode && ghostEffort && <span className="local-map-route-bubble" style={{ left: `${ghostNode.x}%`, top: `${ghostNode.y}%` }} role="status" data-local-route-bubble={ghostNode.id}>

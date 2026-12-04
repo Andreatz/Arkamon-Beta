@@ -182,14 +182,20 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(DOCUMENT_CONTENT.interactions.some((entry) => entry.id === 'doc-percorso-10-gara-fusioni' && entry.trigger === 'capture')).toBe(true)
   })
 
-  it('la revisione 4 toglie i Sinistri 6 dei Percorsi 1, 2, 6, 7, 9 e 13, salvo modifiche della regia', () => {
+  it('le revisioni 4 e 5 tolgono il gruppo dei sei, salvo modifiche della regia, e lasciano gli individui', () => {
     const removed = DOCUMENT_CONTENT.removals ?? []
-    expect(removed.map((entry) => entry.mapId).sort()).toEqual(['Percorso_1', 'Percorso_13', 'Percorso_2', 'Percorso_6', 'Percorso_7', 'Percorso_9'])
-    expect(DOCUMENT_CONTENT.interactions.filter((entry) => entry.id.endsWith('sinistri-6')).map((entry) => entry.mapId).sort())
-      .toEqual(['Percorso_10', 'Percorso_12', 'Percorso_14', 'Percorso_4', 'Percorso_5'])
-    const edited = { ...removed[1], title: 'Sinistri 6 della regia' }
+    expect(removed.map((entry) => entry.mapId).sort()).toEqual(['Percorso_1', 'Percorso_10', 'Percorso_12', 'Percorso_13', 'Percorso_14', 'Percorso_2', 'Percorso_4', 'Percorso_5', 'Percorso_6', 'Percorso_7', 'Percorso_9'])
+    expect(DOCUMENT_CONTENT.interactions.some((entry) => /sinistri/i.test(`${entry.id} ${entry.title} ${entry.dialogue}`))).toBe(false)
+    const individuals = ['percorso-4-zeccarossa', 'percorso-5-six', 'percorso-10-juddepi', 'percorso-12-ggino', 'percorso-14-vincent', 'percorso-2-aut']
+    for (const id of individuals) expect(DOCUMENT_CONTENT.interactions.some((entry) => entry.id === `doc-${id}`), id).toBe(true)
+    const edited = { ...removed[1], title: 'Versione della regia' }
     const merged = mergeDocumentContent({ interactions: [structuredClone(removed[0]), edited], roadBlocks: [] }, DOCUMENT_CONTENT)
     expect(merged.interactions.some((entry) => entry.id === removed[0].id)).toBe(false)
     expect(merged.interactions.find((entry) => entry.id === edited.id)).toEqual(edited)
+  })
+
+  it('allo Stadio di Pescara ci sono i personaggi davanti ai tornelli', () => {
+    const titles = DOCUMENT_CONTENT.interactions.filter((entry) => entry.mapId === 'Pescara').map((entry) => entry.title)
+    expect(titles).toEqual(expect.arrayContaining(['I Fan (Blink)', 'The Man', 'W4kk0', 'Il Bagarino sospetto', 'Stadio · Fuori ai cancelli']))
   })
 })

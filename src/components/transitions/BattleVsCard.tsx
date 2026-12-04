@@ -23,6 +23,9 @@ export function BattleVsCard() {
   const model = battleVsModel(battle, playerName, `Giocatore ${activeId}`, getAllenatore)
   const [splashCatalog, setSplashCatalog] = useState<SplashCatalog | null>(null)
   const hasMatchup = model !== null
+  // Ritratto dell'allenatore avversario (4 dicembre 2026), caricato a parte come le illustrazioni.
+  const opponentTrainer = hasMatchup && !model.wild ? battle?.leagueOpponent?.id ?? battle?.allenatoreId : undefined
+  const [trainerArt, setTrainerArt] = useState<string>()
 
   // La rincorsa del suono d'incontro si chiude con il lampo bianco della scheda.
   const { speed } = useGameMotionPreferences()
@@ -40,13 +43,14 @@ export function BattleVsCard() {
       ({ ARKAMON_SPLASH_ARTWORK }) => applyCatalog(ARKAMON_SPLASH_ARTWORK),
       () => applyCatalog({}),
     )
+    if (opponentTrainer !== undefined) void import('@/data/npcPortraits').then((m) => current && setTrainerArt(m.trainerPortraitUrl(opponentTrainer)), () => undefined)
     return () => { current = false }
-  }, [hasMatchup])
+  }, [hasMatchup, opponentTrainer])
 
   return (
     <div className="battle-vs" data-battle-vs={model ? (model.wild ? 'wild' : 'trainer') : 'generic'}>
       {model && <VsSide side={model.player} placement="left" splashCatalog={splashCatalog} />}
-      {model && <VsSide side={model.opponent} placement="right" splashCatalog={splashCatalog} />}
+      {model && <VsSide side={model.opponent} placement="right" splashCatalog={splashCatalog} trainerArt={trainerArt} />}
       <span className="battle-vs__seam" />
       <span className="battle-vs__flash" />
       <span className="battle-vs__emblem">{model ? 'VS' : 'Battaglia!'}</span>
@@ -54,7 +58,7 @@ export function BattleVsCard() {
   )
 }
 
-function VsSide({ side, placement, splashCatalog }: { side: BattleVsSide; placement: 'left' | 'right'; splashCatalog: SplashCatalog | null }) {
+function VsSide({ side, placement, splashCatalog, trainerArt }: { side: BattleVsSide; placement: 'left' | 'right'; splashCatalog: SplashCatalog | null; trainerArt?: string }) {
   const artwork = splashCatalog?.[side.speciesId]
   const source = artwork ? assetUrl(artwork.src) : assetUrl(`/sprites/front_sprites/${side.speciesId}.png`)
   return (
@@ -65,6 +69,7 @@ function VsSide({ side, placement, splashCatalog }: { side: BattleVsSide; placem
             style={{ objectPosition: splashFocusPosition(artwork) } as CSSProperties} />
         )}
       </div>
+      {trainerArt && <img className="battle-vs__trainer" src={trainerArt} alt="" draggable={false} />}
       <div className="battle-vs__plate">
         <span className="battle-vs__kicker">{side.kicker}</span>
         <span className="battle-vs__name">{side.name}</span>

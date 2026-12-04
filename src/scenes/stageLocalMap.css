@@ -345,3 +345,17 @@ html .local-map-scene--stage[data-reference-ui="aurora"] .local-map-point-info .
 
 /* Sfida libera 1 contro 1 (1° dicembre 2026). */
 .local-map-duel { display: grid; gap: .75rem; }
+
+/* Ritratto dell'NPC del pallino nella scheda (4 dicembre 2026). */
+.local-map-point-portrait {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 50%;
+  border: 2px solid var(--arka-primary);
+  background: rgb(0 0 0 / 0.35);
+  align-self: flex-start;
+  margin-bottom: 4px;
+  flex: none;
+}

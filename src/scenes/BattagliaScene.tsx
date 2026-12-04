@@ -1,4 +1,4 @@
-import { battleImpactDelay } from '@/components/vfx/signature/battleSequence'
+import { getMoveVfxImpactDelayMs } from '@/components/vfx/resolveMoveVfxAsset'
 import { AmbientParticles } from '@/motion/ambient/AmbientParticles'
 import { ArkaButton } from '@/ui-system/primitives'
 import { DepthBackground } from '@/motion/depth/DepthBackground'
@@ -764,7 +764,7 @@ export function BattagliaScene() {
     const plan = planBattleAnimationPlayback(
       attackAsset ? (attackAsset.releaseFrame ?? 0) / attackAsset.fps * 1000 : 0,
       dedicatedHit && targetAsset ? (targetAsset.reactionFrame ?? 0) / targetAsset.fps * 1000 : 0,
-      battleImpactDelay(move, attacker.specieId), reducedMotion
+      getMoveVfxImpactDelayMs(move), reducedMotion
     )
     const effectId = ++moveVfxIdRef.current
     const sequence = createBattleVisualSequence({
@@ -824,7 +824,7 @@ export function BattagliaScene() {
     void Promise.all([
       prepareArkamonAnimationPlayback(attacker.specieId, attackerView, 'attack'),
       target ? prepareArkamonAnimationPlayback(target.specieId, targetView, 'hit') : Promise.resolve(),
-      prepareMoveVfxPlayback(move, effectId, false, attacker.specieId),
+      prepareMoveVfxPlayback(move, effectId, false),
     ]).then(() => {
       if (activePlaybackRef.current === active) playback.start()
     })

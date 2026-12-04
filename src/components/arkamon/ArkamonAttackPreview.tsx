@@ -1,6 +1,6 @@
 import { backSpriteBustStyle } from '@/components/battle/backSpriteFraming'
 import { èMossaCura } from '@/engine/battleEngine'
-import { battleImpactDelay } from '@/components/vfx/signature/battleSequence'
+import { getMoveVfxImpactDelayMs } from '@/components/vfx/resolveMoveVfxAsset'
 import { useGameMotionPreferences } from '@/settings/gamePreferences'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { getMossa, getPokemon } from '@/data'
@@ -142,7 +142,7 @@ export function ArkamonAttackPreview({ speciesId, stageStyle, background, onBusy
       await Promise.all([
         prepareArkamonAnimationPlayback(speciesId, attackerSide, 'attack'),
         !self && prepareArkamonAnimationPlayback(targetId, 'front', 'hit'),
-        prepareMoveVfxPlayback(move, id, false, speciesId),
+        prepareMoveVfxPlayback(move, id, false),
       ])
       if (!active()) return
       const attackAsset = getArkamonAnimationAsset(speciesId, attackerSide, 'attack')
@@ -150,7 +150,7 @@ export function ArkamonAttackPreview({ speciesId, stageStyle, background, onBusy
       const plan = planBattleAnimationPlayback(
         attackAsset ? (attackAsset.releaseFrame ?? 0) / attackAsset.fps * 1000 : 0,
         hitAsset ? (hitAsset.reactionFrame ?? 0) / hitAsset.fps * 1000 : 0,
-        battleImpactDelay(move, speciesId), reducedMotion,
+        getMoveVfxImpactDelayMs(move), reducedMotion,
       )
       const timers = new Set<number>()
       const frames = new Set<number>()

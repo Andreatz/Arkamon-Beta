@@ -602,6 +602,72 @@
   },
   {
    "before": {
+    "id": "doc-pescara-concerto",
+    "mapId": "Pescara",
+    "nodeId": "n26",
+    "title": "Stadio · Concerto delle BLACKPINK",
+    "dialogue": "Un boato di musica pop arriva dallo Stadio, illuminato di rosa e nero per la tappa italiana del tour mondiale delle BLACKPINK. The Man: «Ma quale Arena e quali medaglie?! Perfino quei sei scappati di casa dei Sinistri 6 hanno provato a imbucarsi senza biglietto!» W4kk0: «Se entrate sugli spalti attenti alla calca sotto il palco… è impossibile uscire prima della fine del bis!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "boost-speed": 1
+     }
+    },
+    "action": {
+     "kind": "hold",
+     "turns": 1
+    },
+    "outcome": "Resti travolto dallo show fino al bis finale; all’uscita trovi sugli spalti un Boost velocità."
+   },
+   "after": {
+    "id": "doc-pescara-concerto",
+    "mapId": "Pescara",
+    "nodeId": "n26",
+    "title": "Stadio · Concerto delle BLACKPINK",
+    "dialogue": "Un boato di musica pop arriva dallo Stadio, illuminato di rosa e nero per la tappa italiana del tour mondiale delle BLACKPINK. Migliaia di fan (Blink) con i lightstick luminosi affollano i cancelli e gli spalti. Entri a vedere il concerto?",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "boost-speed": 1
+     }
+    },
+    "action": {
+     "kind": "hold",
+     "turns": 1
+    },
+    "outcome": "Resti travolto dallo show fino al bis finale tra coriandoli rosa e neri; all’uscita trovi sugli spalti un Boost velocità."
+   }
+  },
+  {
+   "before": {
     "id": "doc-roma-stadio",
     "mapId": "Roma",
     "nodeId": "n43",
@@ -717,10 +783,66 @@
    }
   },
   {
+   "id": "doc-percorso-4-sinistri-6",
+   "mapId": "Percorso_4",
+   "nodeId": "n35",
+   "title": "Sinistri 6 · Zeccarossa",
+   "dialogue": "«Caro, ma non lo sai che esistono diversi tipi di femminismi, e che dire \"le femministe\" in generale è intrinsecamente sbagliato? Di che femministe parli, caro? Di quelle della prima ondata, tra il 1800 e 1900, che combatterono per il diritto di voto? Scommetto che le chiami suffragette invece di suffragiste, e che non sai che nascondevano le asce nei mazzi di fiori e si lanciavano tra le ruote delle carrozze. Sai cosa avrebbe fatto alle vetrine di Foot Locker Emmeline Pankhurst? Non lo puoi neanche immaginare. O ce l'hai più con le femministe della seconda ondata, quelle della rivoluzione sessuale che bruciavano i reggiseni e ti davano un pugno se dicevi loro di depilarsi? Ammettilo che non ti piace il divorzio, ammettilo che Emma Bonino l'avresti mandata al gabbio. Oppure, la terza ondata, che ci ha donato il femminismo liberale, il femminismo della scelta... ah quello ti piace vero? Giusto il femminismo più borghese ti piace, guarda che caso! Però poi i Monologhi della Vagina non te li leggi, scommetto... ecco alcuni testi che ti consiglio per formarti sul tema, in modo tale che tu possa parlare con cognizione di causa: \"Il femminismo è per tutti\" di Bell Hooks, \"Dalla parte delle bambine\" di Elena Gianini Belotti, \"Sputiamo su Hegel\" di Carla Lonzi, \"Questioni di genere\" di Judith Butler, \"Donne, razza e classe\" di Angela Davis, \"Invisibili. Come il nostro mondo ignora le donne, dati alla mano\" di Carolina Criado Perez, \"Il punto zero della rivoluzione. Lavoro domestico, riproduzione e lotta femminista\" di Silvia Federici, \"Questione di genere. Il femminismo e la sovversione dell'identità\" di Judith Butler, \"Il mostruoso femminile. Il patriarcato e la paura delle donne\" di Jude Ellison…»",
+   "scope": "player",
+   "enabled": true,
+   "repeatable": false,
+   "requirements": {
+    "gymIds": [],
+    "minLevel": 0,
+    "minCoins": 0,
+    "items": {},
+    "completedInteractions": []
+   },
+   "cost": {
+    "coins": 0,
+    "items": {}
+   },
+   "reward": {
+    "coins": 0,
+    "items": {}
+   },
+   "action": {
+    "kind": "dialogue"
+   }
+  },
+  {
    "id": "doc-percorso-6-sinistri-6",
    "mapId": "Percorso_6",
    "nodeId": "n6",
    "title": "Sinistri 6",
+   "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
+   "scope": "player",
+   "enabled": true,
+   "repeatable": false,
+   "requirements": {
+    "gymIds": [],
+    "minLevel": 0,
+    "minCoins": 0,
+    "items": {},
+    "completedInteractions": []
+   },
+   "cost": {
+    "coins": 0,
+    "items": {}
+   },
+   "reward": {
+    "coins": 0,
+    "items": {}
+   },
+   "action": {
+    "kind": "dialogue"
+   }
+  },
+  {
+   "id": "doc-percorso-5-sinistri-6",
+   "mapId": "Percorso_5",
+   "nodeId": "n27",
+   "title": "Sinistri 6 · Six",
    "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
    "scope": "player",
    "enabled": true,
@@ -801,10 +923,94 @@
    }
   },
   {
+   "id": "doc-percorso-10-sinistri-6",
+   "mapId": "Percorso_10",
+   "nodeId": "n63",
+   "title": "Sinistri 6 · Juddepi",
+   "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
+   "scope": "player",
+   "enabled": true,
+   "repeatable": false,
+   "requirements": {
+    "gymIds": [],
+    "minLevel": 0,
+    "minCoins": 0,
+    "items": {},
+    "completedInteractions": []
+   },
+   "cost": {
+    "coins": 0,
+    "items": {}
+   },
+   "reward": {
+    "coins": 0,
+    "items": {}
+   },
+   "action": {
+    "kind": "dialogue"
+   }
+  },
+  {
+   "id": "doc-percorso-12-sinistri-6",
+   "mapId": "Percorso_12",
+   "nodeId": "n115",
+   "title": "Sinistri 6 · Ggino",
+   "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
+   "scope": "player",
+   "enabled": true,
+   "repeatable": false,
+   "requirements": {
+    "gymIds": [],
+    "minLevel": 0,
+    "minCoins": 0,
+    "items": {},
+    "completedInteractions": []
+   },
+   "cost": {
+    "coins": 0,
+    "items": {}
+   },
+   "reward": {
+    "coins": 0,
+    "items": {}
+   },
+   "action": {
+    "kind": "dialogue"
+   }
+  },
+  {
    "id": "doc-percorso-13-sinistri-6",
    "mapId": "Percorso_13",
    "nodeId": "n22",
    "title": "Sinistri 6",
+   "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
+   "scope": "player",
+   "enabled": true,
+   "repeatable": false,
+   "requirements": {
+    "gymIds": [],
+    "minLevel": 0,
+    "minCoins": 0,
+    "items": {},
+    "completedInteractions": []
+   },
+   "cost": {
+    "coins": 0,
+    "items": {}
+   },
+   "reward": {
+    "coins": 0,
+    "items": {}
+   },
+   "action": {
+    "kind": "dialogue"
+   }
+  },
+  {
+   "id": "doc-percorso-14-sinistri-6",
+   "mapId": "Percorso_14",
+   "nodeId": "n21",
+   "title": "Sinistri 6 · Vincent",
    "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
    "scope": "player",
    "enabled": true,

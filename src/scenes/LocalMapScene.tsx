@@ -33,6 +33,8 @@ import { compassDirection, pointNames as buildPointNames } from '@/components/ma
 import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints'
 import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
 import { interactionTrigger } from '@/interactions/types'
+import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
+import { interactionPortrait, portraitUrl } from '@/data/npcPortraits'
 
 const gymLeaders = new Set(ALLENATORI.filter(trainer => trainer.tipo === 'Capopalestra').map(trainer => trainer.id))
 const isGymLeader = (trainerId: number) => gymLeaders.has(trainerId)
@@ -184,6 +186,18 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   } : {}
   const names = buildPointNames({ map, overrides: pointSettings.names, interactionTitles, exits: pointSettings.exits, special, kinds: interactionKinds })
   const consumed = consumedPoints(definitions, map.id, actor === 1 ? player1 : player2, progress, actor)
+  // Pupazzetti degli NPC (4 dicembre 2026): sul pallino compare il personaggio della prima interazione col ritratto,
+  // quando il giocatore di turno può già incontrarlo (o l'ha già incontrato).
+  const figures: Record<string, { src: string; name: string }> = {}
+  for (const entry of definitions) {
+    if (!entry.enabled || entry.mapId !== map.id || figures[entry.nodeId] || interactionTrigger(entry) !== 'interact') continue
+    const portrait = interactionPortrait(entry)
+    if (!portrait) continue
+    const met = isInteractionComplete(progress, entry, actor)
+      || !interactionRequirementMessage({ giocatore1: player1, giocatore2: player2, interactionProgress: progress }, entry, actor)
+    if (met) figures[entry.nodeId] = { src: portraitUrl(portrait), name: entry.title }
+  }
+  const currentFigure = currentNode ? figures[currentNode.id] : undefined
   const nodeLabel = (id: string) => names[id] ?? getLocalMapNode(map, id).label ?? id
   const placeName = placeLabel(map.id)
   const currentKind = currentNode ? interactionKinds[currentNode.id] : undefined
@@ -231,7 +245,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   </GameButton>
   const budget = <span className="local-map-budget" role="status">{remaining} {remaining === 1 ? 'azione' : 'azioni'}</span>
   const pointInfo = <div className="local-map-point-info" role="status">
-    {currentNode ? <><strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
+    {currentNode ? <>{currentFigure && <img className="local-map-point-portrait" src={currentFigure.src} alt="" aria-hidden="true" draggable={false} />}<strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
       ? (stage ? pointInteractions[0]?.dialogue?.trim() || (currentKind ? KIND_LINES[currentKind] : `${pointInteractions.length} interazioni disponibili sul punto`) : `${pointInteractions.length} interazioni disponibili sul punto`)
       : opening && openingNote(currentNode.id, actor) ? openingNote(currentNode.id, actor)
         : pointSettings.exits[currentNode.id] ? 'Da qui la strada esce dalla mappa: per cambiare luogo torna alla mappa principale.' : 'Qui non c’è nulla da fare.'}</span>
@@ -286,7 +300,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     <div className="local-map-play-area">
       <LocalMapBoard map={map} walkableMap={walkable} closures={closures} players={players} activePlayerId={actor} remainingActions={remaining} canMove={canMove} stage={stage} overview={overview}
         inputBlocked={blocked || activitiesOpen || interactionOpen} interactionKinds={interactionKinds} moveRange={moveRange} onMove={moveTo}
-        pointNames={names} consumed={consumed} exits={pointSettings.exits} onSelectNode={(id) => {
+        pointNames={names} consumed={consumed} exits={pointSettings.exits} figures={figures} onSelectNode={(id) => {
           setSelected(id)
           if (definitions.some((entry) => entry.enabled && entry.mapId === map.id && entry.nodeId === id)) setInteractionOpen(true)
         }} />
