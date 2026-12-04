@@ -32,7 +32,7 @@
   padding-bottom: clamp(12px, 3vh, 36px);
   pointer-events: none;
 }
-.interaction-popup-stage[data-portrait] { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); }
+.interaction-popup-stage[data-portrait] { grid-template-columns: minmax(0, 0.48fr) minmax(0, 1fr); }
 .interaction-popup-stage > * { pointer-events: auto; }
 
 /* Ritratto: in piedi sopra il bordo inferiore, alle spalle della finestra. */
@@ -41,7 +41,7 @@
   justify-self: end;
   width: auto;
   max-width: 100%;
-  height: min(74vh, 820px);
+  height: min(80vh, 900px);
   margin: 0 -9% calc(-1 * clamp(12px, 3vh, 36px)) 0;
   object-fit: contain;
   object-position: 50% 100%;
@@ -146,7 +146,7 @@
 @media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
   .interaction-popup { --dialog-scale: 0.18; }
   .interaction-popup-stage[data-portrait] { grid-template-columns: minmax(0, 1fr); }
-  .interaction-popup-portrait { justify-self: center; height: min(34vh, 360px); margin: 0 0 -28px; }
+  .interaction-popup-portrait { justify-self: center; height: min(39vh, 410px); margin: 0 0 -28px; }
   .interaction-popup-box { max-height: 58vh; min-height: 0; padding: 4px 2px 2px; }
   .interaction-popup-medal { width: 42px; height: 42px; padding: 9px; }
   .interaction-popup-actions > button, .interaction-popup-actions > button[data-game-button="primary"] { flex: 1 1 140px; min-width: 0; }

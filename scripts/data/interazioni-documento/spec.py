@@ -884,14 +884,14 @@ NOTES['Percorso_15'] = ['Poggio al pallino 1: il documento lo fa affrontare a ch
 # PERCORSO 15 · Parte 2 (pittura «Percorso_15-2.png»)
 P2 = [(4, 318, 'gregorio', 'Tattico Gregorio', '«Pur essendoci 8 Superquattro, nella scalata per diventare campione ne vanno affrontati solo quattro.»'),
       (7, 319, 'viola', 'Erborista Viola', '«Il primo Superquattro è Damiano, e ha almeno un Arkamon di tipo Terra.»'),
-      (11, 320, 'riccardo', 'Illusionista Riccardo', '«Il primo Superquattro è Brenda, e ha almeno un Arkamon di tipo Fuoco.»'),
+      (11, 320, 'riccardo', 'Illusionista Riccardo', '«Il primo Superquattro è FedeAsc, e ha almeno un Arkamon di tipo Fuoco.»'),
       (14, 321, 'maurizio', 'Arbitro Maurizio', '«L’Arkamon più forte di Damiano è Crawgoyle (luce).»'),
-      (18, 322, 'manuel', 'Sfiduciato Manuel', '«L’Arkamon più forte di Brenda è Tecton.»'),
+      (18, 322, 'manuel', 'Sfiduciato Manuel', '«L’Arkamon più forte di FedeAsc è Tecton.»'),
       (15, 323, 'mirko', 'Allenatore Mirko', '«Da quando è stata istituita la Lega nessuno ha mai superato i Superquattro: non c’è mai stato un campione ufficiale.»'),
       (27, 324, 'gaia', 'Fotoreporter Gaia', None),
       (35, 325, 'filippo', 'Analista Filippo', '«La Via Vittoria è l’ultima zona in cui allenarsi prima della Lega, ed è la più competitiva: qui ci sono allenatori che hanno già affrontato la Lega o hanno abbastanza medaglie per farlo.»'),
       (37, 326, 'flavio', 'Ranger Flavio', '«Dopo Damiano, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Ceccio, che ha almeno un Arkamon di tipo Acqua.»'),
-      (42, 327, 'silvano', 'Guardiano Silvano', '«Dopo Brenda, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»'),
+      (42, 327, 'silvano', 'Guardiano Silvano', '«Dopo FedeAsc, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»'),
       (44, 328, 'corrado', 'Istruttore Corrado', '«L’Arkamon più forte di Ceccio è Volturn.»'),
       (53, 329, 'ottavio', 'Araldo Ottavio', '«L’Arkamon più forte di Paradox è Ampereel (luce).»')]
 R['Via_Vittoria_3'] = [
@@ -949,4 +949,4 @@ NOTES['Roma'] = ['I tre puzzle si completano quando il Master conferma la rispos
                  'Stadio (10): chi possiede la Maglia della Lazio riceve dai tifosi un Boost velocità, una volta.']
 
 NOTES['Pordenone'] = ['Apertura del gioco: case 1 e 2 e laboratorio 5 già nel gioco. La casa chiusa di Poggio e le mamme fuori dal laboratorio non hanno un pallino indicato; dopo il laboratorio Pordenone non si riapre. Non inserite.']
-NOTES['Lega'] = ['La Lega resta la sequenza di battaglie da Roma: Superquattro dal Database (lato sinistro: Damiano, Ceccio, Anime e Topi, Giorgia Falci; lato destro: Brenda, Paradox, Daniele, Massmediologo). Testa o croce sul lato e scontro finale fra i due giocatori o contro Poggio restano al Master.']
+NOTES['Lega'] = ['La Lega resta la sequenza di battaglie da Roma: Superquattro dal Database (lato sinistro: Damiano, Ceccio, Anime e Topi, Giorgia Falci; lato destro: FedeAsc, Paradox, Daniele, Massmediologo). Testa o croce sul lato e scontro finale fra i due giocatori o contro Poggio restano al Master.']
