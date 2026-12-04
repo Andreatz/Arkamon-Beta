@@ -2,7 +2,7 @@ import { decodeLocalMap } from './codec'
 
 export const ReggioCalabria = decodeLocalMap({
   id: 'ReggioCalabria',
-  image: '/maps/Reggio-Calabria.png',
+  image: '/maps/Reggio-Calabria.webp',
   startNode: 'n2',
   nodes:
     '1,65435,2461,22|2,92909,3244,20|3,46838,4078,47|4,40086,9444,46|5,60494,10927,24|6,93014,13059,19|'

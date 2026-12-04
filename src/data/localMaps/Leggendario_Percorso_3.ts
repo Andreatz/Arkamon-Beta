@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Luogo leggendario del Percorso 3: rete dalla foto del 23 novembre 2026. Ingresso al Punto 1; i contenuti attendono le definizioni dell'utente. */
 export const LeggendarioPercorso3 = decodeLocalMap({
   id: 'Leggendario_Percorso_3',
-  image: '/maps/Leggendario_Percorso_3.png',
+  image: '/maps/Leggendario_Percorso_3.webp',
   startNode: 'n1',
   nodes:
     '1,11365,69310|2,18098,76725|3,31223,75489|4,25571,64470|5,31563,58290|6,40611,61071|7,48116,55510|'

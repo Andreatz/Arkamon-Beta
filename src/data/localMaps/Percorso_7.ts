@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 7: rete dalla foto «Interazioni_Percorso_7» del 23 novembre 2026. Ingresso al Punto 23, una delle «entrate 23/36» del documento INTERAZIONI. */
 export const Percorso7 = decodeLocalMap({
   id: 'Percorso_7',
-  image: '/maps/Percorso_7.png',
+  image: '/maps/Percorso_7.webp',
   startNode: 'n23',
   nodes:
     '1,803,12873|2,7566,17199|3,12600,23275|4,10871,32029|5,865,35427|6,22637,14624|7,30914,10505|8,38666,15654|'

@@ -2,7 +2,7 @@ import { decodeLocalMap } from './codec'
 
 export const Foggia = decodeLocalMap({
   id: 'Foggia',
-  image: '/maps/Foggia.png',
+  image: '/maps/Foggia.webp',
   startNode: 'n58',
   nodes:
     '1,59722,865,37|2,21742,3996,14|3,84237,5479,41|4,36553,6076,15|5,36695,11916,16|6,23224,11967,13|'

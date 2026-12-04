@@ -8,7 +8,7 @@ import { decodeLocalMap } from './codec'
  */
 export const Lega2 = decodeLocalMap({
   id: 'Lega_2',
-  image: '/maps/Lega-2.png',
+  image: '/maps/Lega-2.webp',
   startNode: 'n9',
   nodes:
     '1,38419,80350|2,38419,58436|3,38419,36626|4,38419,15741|5,61581,80350|6,61581,58436|7,61581,36626|'

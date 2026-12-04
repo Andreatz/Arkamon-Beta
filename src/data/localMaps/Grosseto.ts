@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Grosseto: rete dalla foto «Interazioni_Grosseto» del 23 novembre 2026. La foto salta il numero 39: non viene inventato un punto. */
 export const Grosseto = decodeLocalMap({
   id: 'Grosseto',
-  image: '/maps/Grosseto.png',
+  image: '/maps/Grosseto.webp',
   startNode: 'n1',
   nodes:
     '1,8030,23996|2,14145,25747|3,19179,29969|4,24521,30896|5,20074,39547|6,18437,47683|7,21927,54995|'

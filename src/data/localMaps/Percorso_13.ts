@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 13 (1° dicembre 2026): la pittura «Percorso_13.png» torna al suo percorso. Dal 18 novembre al 1° dicembre stava sul Percorso 14. */
 export const Percorso13 = decodeLocalMap({
   id: 'Percorso_13',
-  image: '/maps/Percorso_13.png',
+  image: '/maps/Percorso_13.webp',
   startNode: 'n12',
   nodes:
     '1,58765,4202,18|2,44460,8414,19|3,32823,13368,20|4,8511,13553,35|5,54101,14295,17|6,93743,20113,2|'

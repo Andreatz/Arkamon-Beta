@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Via Vittoria, terza mappa (la «parte 2» del documento INTERAZIONI): rete dalla foto «Interazioni_Percorso_15-2» del 24 novembre 2026. Ingresso al Punto 31 («entrata da parte 1»); non ancora collegata alle altre due mappe. */
 export const ViaVittoria3 = decodeLocalMap({
   id: 'Via_Vittoria_3',
-  image: '/maps/Percorso_15-2.png',
+  image: '/maps/Percorso_15-2.webp',
   startNode: 'n31',
   nodes:
     '1,5622,67588|2,12141,78533|3,26705,78533|4,36124,88629|5,49163,93305|6,52781,82784|7,62440,86185|'

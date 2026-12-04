@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 11: rete dalla foto «Interazioni_Percorso_11» del 28 novembre 2026. Il Punto 9 non è dipinto e lo disegna il gioco; i pallini sul bordo della pittura sono le uscite, senza numero. */
 export const Percorso11 = decodeLocalMap({
   id: 'Percorso_11',
-  image: '/maps/Percorso_11.png',
+  image: '/maps/Percorso_11.webp',
   startNode: 'n1',
   nodes:
     '1,14330,31379|2,26374,44239|3,49166,26029|4,71217,34156|5,68067,52469|6,62322,71399|7,43237,77778|'

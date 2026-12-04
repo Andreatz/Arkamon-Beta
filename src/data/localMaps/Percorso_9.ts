@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 9: rete dalla foto «Interazioni_Percorso_9» del 24 novembre 2026. La foto salta il numero 39. Ingresso al Punto 1 («entrate 1/11»). */
 export const Percorso9 = decodeLocalMap({
   id: 'Percorso_9',
-  image: '/maps/Percorso_9.png',
+  image: '/maps/Percorso_9.webp',
   startNode: 'n1',
   nodes:
     '1,3953,28321|2,8771,29145|3,10655,35942|4,6362,42945|5,3706,50463|6,6208,57570|7,11489,60144|8,8863,66735|'

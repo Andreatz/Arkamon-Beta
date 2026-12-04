@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 12: rete dalla foto «Interazioni_Percorso_12» del 24 novembre 2026. Ingresso al Punto 39 («39-31 entrata»). */
 export const Percorso12 = decodeLocalMap({
   id: 'Percorso_12',
-  image: '/maps/Percorso_12.png',
+  image: '/maps/Percorso_12.webp',
   startNode: 'n39',
   nodes:
     '1,3459,30381|2,8091,26262|3,12817,25747|4,14330,33059|5,10377,36354|6,5960,41195|7,4385,48919|8,7134,53450|'

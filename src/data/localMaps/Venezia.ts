@@ -2,7 +2,7 @@ import { decodeLocalMap } from './codec'
 
 export const Venezia = decodeLocalMap({
   id: 'Venezia',
-  image: '/maps/Venezia.png',
+  image: '/maps/Venezia.webp',
   startNode: 'n56',
   nodes:
     '1,28561,1092,47|2,71791,1432,1|3,71062,6962,2|4,28196,7940,46|5,63854,12842,3|6,19154,12935,45|'

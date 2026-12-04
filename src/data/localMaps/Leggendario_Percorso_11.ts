@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Luogo leggendario del Percorso 11: rete dalla foto del 23 novembre 2026. La foto ripete il 63 e salta il 60: il 63 vicino a 59 e 64 diventa Punto 60 (da confermare). */
 export const LeggendarioPercorso11 = decodeLocalMap({
   id: 'Leggendario_Percorso_11',
-  image: '/maps/Leggendario_Percorso_11.png',
+  image: '/maps/Leggendario_Percorso_11.webp',
   startNode: 'n1',
   nodes:
     '1,1235,87333|2,8338,86509|3,14731,79403|4,24089,84140|5,32922,90216|6,40241,86509|7,47622,91967|8,53706,84140|'

@@ -128,7 +128,7 @@ describe('interfaccia dei luoghi nascosti dei percorsi e di Via Vittoria', () =>
     useGameStore.setState({ posizione1: world('Percorso_15'), scenaCorrente: { scena: 'percorso', payload: { luogo: 'Percorso_15' } } })
     const markup = renderToStaticMarkup(<PercorsoScene />)
     expect(markup).not.toContain('Luogo non disponibile')
-    expect(markup).toContain('/maps/Percorso_15-1.png')
+    expect(markup).toContain('/maps/Percorso_15-1.webp')
     expect(markup).toContain('Percorso 15 · Via Vittoria')
   })
 })
