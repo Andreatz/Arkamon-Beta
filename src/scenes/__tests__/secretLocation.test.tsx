@@ -47,7 +47,10 @@ describe('interfaccia del passaggio verso la Lega di Roma', () => {
   it('non offre il passaggio in un’altra città neppure a un giocatore sbloccato', () => {
     unlock(1)
     useGameStore.setState({ posizione1: world('Venezia'), scenaCorrente: { scena: 'citta', payload: { luogo: 'Venezia' } } })
-    expect(renderToStaticMarkup(<CittaScene />)).not.toContain('Verso ')
+    // Dal 4 dicembre 2026 il pallino d'ingresso di Venezia mostra l'uscita «Verso Percorso 1», non un passaggio.
+    const markup = renderToStaticMarkup(<CittaScene />)
+    expect(markup).not.toContain('ref-local-passage')
+    expect(markup).not.toContain('Lega di Roma')
   })
 
   it('un payload forzato non mostra attività della Lega prima dello sblocco', () => {

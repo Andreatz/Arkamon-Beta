@@ -79,6 +79,24 @@ describe('lo store riceve i contenuti del documento una sola volta', () => {
   })
 })
 
+describe('azzeramento della revisione 6 (4 dicembre 2026)', () => {
+  it('un catalogo salvato prima riparte dai soli contenuti del gioco, ognuno sul suo pallino', () => {
+    const old = mergeDocumentContent(fresh(), DOCUMENT_CONTENT)
+    const moved = { ...old.interactions[5], nodeId: 'n1', title: 'Spostata dalla regia' }
+    const extra = { ...old.interactions[6], id: 'regia-vecchia-voce' }
+    useInteractionStore.setState({ interactions: [moved, extra, ...old.interactions.slice(7)], roadBlocks: old.roadBlocks.slice(1), builtInRevision: 5 })
+    expect(useInteractionStore.getState().applyDocumentContent(DOCUMENT_CONTENT)).toBeNull()
+    const state = useInteractionStore.getState()
+    expect(state.builtInRevision).toBe(DOCUMENT_REVISION)
+    expect(state.interactions).toEqual(old.interactions)
+    expect(state.roadBlocks).toEqual(old.roadBlocks)
+    // Dopo l'azzeramento le modifiche della regia restano.
+    expect(state.removeInteraction('doc-venezia-cinema')).toBeNull()
+    expect(useInteractionStore.getState().applyDocumentContent(DOCUMENT_CONTENT)).toBeNull()
+    expect(useInteractionStore.getState().interactions.some((entry) => entry.id === 'doc-venezia-cinema')).toBe(false)
+  })
+})
+
 describe('esito privato e luoghi alias in partita', () => {
   beforeEach(() => {
     store().reset()
