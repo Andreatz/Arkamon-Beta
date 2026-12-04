@@ -77,9 +77,14 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
   const total = roll.rolls.reduce((sum, value) => sum + value, 0)
   // Pochi dadi diventano grandi: sono il momento centrale del turno.
   const cell = diceCellWidth(roll.rolls.length)
+  const columns = Math.max(1, Math.min(roll.rolls.length, 6))
+  const mobileColumns = Math.max(1, Math.min(roll.rolls.length, roll.rolls.length > 9 ? 4 : 3))
   const gridStyle = {
-    '--battle-dice-columns': Math.max(1, Math.min(roll.rolls.length, 6)),
-    '--battle-dice-mobile-columns': Math.max(1, Math.min(roll.rolls.length, roll.rolls.length > 9 ? 4 : 3)),
+    '--battle-dice-columns': columns,
+    '--battle-dice-mobile-columns': mobileColumns,
+    // Righe della griglia: nel vassoio i dadi si rimpiccioliscono per starci tutti, senza allungarlo.
+    '--battle-dice-rows': Math.max(1, Math.ceil(roll.rolls.length / columns)),
+    '--battle-dice-mobile-rows': Math.max(1, Math.ceil(roll.rolls.length / mobileColumns)),
     '--battle-dice-cell-width': `${cell.desktop}px`,
     '--battle-dice-mobile-cell-width': `${cell.mobile}px`,
   } as CSSProperties
@@ -104,10 +109,15 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
       >
         {/* Fase U6: il vassoio dipinto del lotto 3 al posto del pannello rettangolare. */}
         {tray && <GameArt id="battle-dice-tray" className="battle-dice-tray" data-ui-asset-decoration="" />}
+        {/* 4 dicembre 2026: nel vassoio il contenuto sta sul velluto, a proporzioni fisse; il vassoio non si allunga più. */}
+        <div className="battle-dice-felt">
+        <header className="battle-dice-heading">
         <p className="battle-dice-kicker font-black uppercase text-blue-300 arka-letter-outline">
           {roll.side === 'A' ? 'Lancio giocatore' : 'Lancio avversario'}
         </p>
         <h3 className="battle-dice-move mt-1 font-black">{roll.moveName}</h3>
+        </header>
+        <div className="battle-dice-well">
         <div className="battle-dice-grid" style={gridStyle}>
           {roll.rolls.map((value, index) => (
             <BattleDie
@@ -119,6 +129,8 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
             />
           ))}
         </div>
+        </div>
+        <div className="battle-dice-outcome">
         <p className="battle-dice-sum mt-3 font-bold leading-relaxed text-slate-200">
           Dadi: {roll.rolls.join(' + ')}
           {roll.increment > 0 ? ` + ${roll.increment}` : ''}
@@ -132,6 +144,8 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
               {toneLabel && <p className="battle-dice-result-tone font-black uppercase">{toneLabel}</p>}
             </>
           ) : null}
+        </div>
+        </div>
         </div>
       </motion.div>
     </div>

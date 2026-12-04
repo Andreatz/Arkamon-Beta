@@ -14,7 +14,7 @@ import { useGameStore } from '@/store/gameStore'
 import { useSceneInputBlocked } from '@/components/transitions/SceneNavigationContext'
 import { makeDialogBackgroundInert } from '@/components/battle/modalFocus'
 import { useInteractionStore } from '@/interactions/interactionStore'
-import { ConfiguredInteractionPanel } from '@/interactions/ConfiguredInteractionPanel'
+import { InteractionPopup } from '@/interactions/InteractionPopup'
 import { TurnSummary } from '@/journal/TurnSummary'
 import { useAdminStore } from '@/store/adminStore'
 import './localMapScene.css'
@@ -369,9 +369,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       <TurnSummary />
     </footer>}
     <ActivityDialog open={activitiesOpen} onClose={closeActivities} title="Scorciatoie del Game Master">{activities}</ActivityDialog>
-    {currentNode && <ActivityDialog open={interactionOpen} onClose={closeInteraction} kicker="Interazioni del punto" title={`${nodeLabel(currentNode.id)} · ${placeName}`}>
-      <ConfiguredInteractionPanel mapId={map.id} nodeId={currentNode.id} inputBlocked={blocked} onShopOpened={closeInteraction} />
-    </ActivityDialog>}
+    {/* 4 dicembre 2026: riquadro sopra la mappa con il ritratto dell'NPC, non più una finestra a parte. */}
+    {currentNode && <InteractionPopup open={interactionOpen} onClose={closeInteraction} mapId={map.id} nodeId={currentNode.id}
+      placeName={placeName} inputBlocked={blocked} onShopOpened={closeInteraction} />}
     <ActivityDialog open={duelOpen} onClose={closeDuel} kicker="Sfida fra i giocatori" title={`${player.nome || `Giocatore ${actor}`} contro ${rivalPlayer.nome || `Giocatore ${rivalPlayer.id}`}`}>
       <div className="local-map-duel" role="group" aria-label="Sfida 1 contro 1">
         <p>Le due squadre si affrontano qui, una mossa per lato: chi è sfidato sceglie le proprie mosse quando gli passi il controllo. Nessuna moneta, nessuna EXP: a fine battaglia entrambe le squadre tornano come prima. La sfida usa l’interazione del turno.</p>

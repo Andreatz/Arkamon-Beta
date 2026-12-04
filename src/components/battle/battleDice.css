@@ -75,19 +75,67 @@
 
 /* ======================= Fase U6: vassoio dei dadi ======================= */
 /* Il vassoio dipinto sostituisce il pannello rettangolare: i dadi si posano sul velluto. */
+/*
+ * 4 dicembre 2026: il vassoio resta nelle sue proporzioni (1000 × 679). Prima il contenuto ne allungava l'altezza e
+ * `object-fit: fill` deformava la pittura. Ora il pannello prende l'altezza solo dal rapporto e il contenuto sta,
+ * posizionato in assoluto, sul velluto: titolo in alto, dadi a sinistra, somma e danno a destra. Caratteri e dadi
+ * si ridimensionano con il vassoio (unità del contenitore), qualunque sia il numero di dadi.
+ */
+.battle-dice-layer:has(> .battle-dice-panel[data-dice-tray]) { container-type: size; }
 .battle-dice-panel[data-dice-tray] {
   isolation: isolate;
-  width: min(500px, 86%);
-  aspect-ratio: 1407 / 956;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 8% 12% 10%;
+  width: min(860px, 94cqw, 128cqh);
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1000 / 679;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   overflow: visible;
+}
+.battle-dice-panel[data-dice-tray] > .battle-dice-felt {
+  position: absolute;
+  inset: 23% 16% 23% 15%;
+  container-type: size;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "head head" "dice outcome";
+  gap: 3cqh 4cqw;
+  align-items: center;
+}
+.battle-dice-panel[data-dice-tray] .battle-dice-heading { grid-area: head; }
+.battle-dice-panel[data-dice-tray] .battle-dice-kicker { margin: 0; font-size: 6cqh; line-height: 1.1; }
+.battle-dice-panel[data-dice-tray] .battle-dice-move { margin: 0.5cqh 0 0; font-size: 10cqh; line-height: 1.05; }
+.battle-dice-panel[data-dice-tray] .battle-dice-well {
+  grid-area: dice;
+  align-self: stretch;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.battle-dice-panel[data-dice-tray] .battle-dice-grid {
+  --tray-die: min(var(--battle-dice-cell-width), calc((100cqh - (var(--battle-dice-rows) - 1) * 4px) / var(--battle-dice-rows)), calc(100cqw / var(--battle-dice-columns)));
+  width: calc(var(--battle-dice-columns) * var(--tray-die));
+  max-width: 100%;
+  margin: 0;
+  gap: 4px 0;
+}
+.battle-dice-panel[data-dice-tray] .battle-dice-outcome { grid-area: outcome; display: grid; justify-items: center; align-content: center; gap: 1cqh; min-width: 0; padding-right: 3cqw; }
+.battle-dice-panel[data-dice-tray] .battle-dice-sum { margin: 0; font-size: 5.5cqh; line-height: 1.2; overflow-wrap: anywhere; }
+.battle-dice-panel[data-dice-tray] .battle-dice-result { margin: 0; min-height: 0; }
+.battle-dice-panel[data-dice-tray] .battle-dice-total { font-size: 28cqh; }
+.battle-dice-panel[data-dice-tray] .battle-dice-result-label { font-size: 6.5cqh; line-height: 1.15; }
+.battle-dice-panel[data-dice-tray] .battle-dice-result-tone { font-size: 5.5cqh; }
+@media (max-width: 640px) {
+  .battle-dice-panel[data-dice-tray] .battle-dice-grid {
+    --tray-die: min(var(--battle-dice-mobile-cell-width), calc((100cqh - (var(--battle-dice-mobile-rows) - 1) * 4px) / var(--battle-dice-mobile-rows)), calc(100cqw / var(--battle-dice-mobile-columns)));
+    width: calc(var(--battle-dice-mobile-columns) * var(--tray-die));
+    gap: 4px 0;
+  }
 }
 .battle-dice-panel[data-dice-tray] > .battle-dice-tray {
   position: absolute;
@@ -95,7 +143,7 @@
   z-index: -1;
   width: 100%;
   height: 100%;
-  object-fit: fill !important;
+  object-fit: contain !important;
   filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.65));
   pointer-events: none;
 }
