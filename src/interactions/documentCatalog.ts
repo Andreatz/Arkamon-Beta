@@ -7,14 +7,17 @@ import type { DocumentContent } from './builtInCatalog'
 import { BUILT_IN_INTERACTIONS } from './builtInCatalog'
 import { MAIN_MAP_BLOCK_ID, type InteractionDefinition, type RoadBlockDefinition } from './types'
 import data from './documentInteractions.json'
-import documentUpdates from './documentUpdates.json'
+import documentChanges from './documentUpdates.json'
 
 /**
  * Revisione 3 (1° dicembre 2026): meccanismi mancanti (sfide fra i giocatori, monete degli allenatori tirchi,
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 3
+export const DOCUMENT_REVISION = 4
+// Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i Sinistri 6.
+
+const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 
 const interactions = data as InteractionDefinition[]
 
@@ -40,7 +43,8 @@ export const DOCUMENT_CONTENT: DocumentContent = {
   revision: DOCUMENT_REVISION,
   interactions,
   roadBlocks,
-  updates: [...(documentUpdates as { before: InteractionDefinition; after: InteractionDefinition }[]), {
+  removals: changes.removals,
+  updates: [...changes.updates, {
     before: postazione,
     after: { ...postazione, scope: 'shared', dialogue: 'Il tastierino accetta il codice alfanumerico raccolto dai luogotenenti: N, I, P, O. Le porte del quartier generale si aprono.',
       requirements: { ...postazione.requirements, completedInteractions: lieutenants } },

@@ -625,34 +625,6 @@
   "outcome": "Compri un Profumo speciale."
  },
  {
-  "id": "doc-percorso-1-sinistri-6",
-  "mapId": "Percorso_1",
-  "nodeId": "n2",
-  "title": "Sinistri 6",
-  "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
-  "scope": "player",
-  "enabled": true,
-  "repeatable": false,
-  "requirements": {
-   "gymIds": [],
-   "minLevel": 0,
-   "minCoins": 0,
-   "items": {},
-   "completedInteractions": []
-  },
-  "cost": {
-   "coins": 0,
-   "items": {}
-  },
-  "reward": {
-   "coins": 0,
-   "items": {}
-  },
-  "action": {
-   "kind": "dialogue"
-  }
- },
- {
   "id": "doc-percorso-1-cespuglio-a",
   "mapId": "Percorso_1",
   "nodeId": "n10",
@@ -1663,34 +1635,6 @@
    "trainerId": 214
   },
   "outcome": "«L’Arkamon più forte del capopalestra di Milano è Leafrex.»"
- },
- {
-  "id": "doc-percorso-2-sinistri-6",
-  "mapId": "Percorso_2",
-  "nodeId": "n3",
-  "title": "Sinistri 6",
-  "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
-  "scope": "player",
-  "enabled": true,
-  "repeatable": false,
-  "requirements": {
-   "gymIds": [],
-   "minLevel": 0,
-   "minCoins": 0,
-   "items": {},
-   "completedInteractions": []
-  },
-  "cost": {
-   "coins": 0,
-   "items": {}
-  },
-  "reward": {
-   "coins": 0,
-   "items": {}
-  },
-  "action": {
-   "kind": "dialogue"
-  }
  },
  {
   "id": "doc-percorso-2-cespuglio-a",
@@ -3104,34 +3048,6 @@
   "action": {
    "kind": "trainer",
    "trainerId": 228
-  }
- },
- {
-  "id": "doc-percorso-6-sinistri-6",
-  "mapId": "Percorso_6",
-  "nodeId": "n6",
-  "title": "Sinistri 6",
-  "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
-  "scope": "player",
-  "enabled": true,
-  "repeatable": false,
-  "requirements": {
-   "gymIds": [],
-   "minLevel": 0,
-   "minCoins": 0,
-   "items": {},
-   "completedInteractions": []
-  },
-  "cost": {
-   "coins": 0,
-   "items": {}
-  },
-  "reward": {
-   "coins": 0,
-   "items": {}
-  },
-  "action": {
-   "kind": "dialogue"
   }
  },
  {
@@ -5674,34 +5590,6 @@
   "outcome": "«L’Arkamon più forte del capopalestra di Cagliari è Frostpaw.»"
  },
  {
-  "id": "doc-percorso-7-sinistri-6",
-  "mapId": "Percorso_7",
-  "nodeId": "n4",
-  "title": "Sinistri 6",
-  "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
-  "scope": "player",
-  "enabled": true,
-  "repeatable": false,
-  "requirements": {
-   "gymIds": [],
-   "minLevel": 0,
-   "minCoins": 0,
-   "items": {},
-   "completedInteractions": []
-  },
-  "cost": {
-   "coins": 0,
-   "items": {}
-  },
-  "reward": {
-   "coins": 0,
-   "items": {}
-  },
-  "action": {
-   "kind": "dialogue"
-  }
- },
- {
   "id": "doc-cagliari-oggetto",
   "mapId": "Cagliari",
   "nodeId": "n4",
@@ -7320,34 +7208,6 @@
   "scope": "player",
   "enabled": true,
   "repeatable": true,
-  "requirements": {
-   "gymIds": [],
-   "minLevel": 0,
-   "minCoins": 0,
-   "items": {},
-   "completedInteractions": []
-  },
-  "cost": {
-   "coins": 0,
-   "items": {}
-  },
-  "reward": {
-   "coins": 0,
-   "items": {}
-  },
-  "action": {
-   "kind": "dialogue"
-  }
- },
- {
-  "id": "doc-percorso-9-sinistri-6",
-  "mapId": "Percorso_9",
-  "nodeId": "n118",
-  "title": "Sinistri 6",
-  "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
-  "scope": "player",
-  "enabled": true,
-  "repeatable": false,
   "requirements": {
    "gymIds": [],
    "minLevel": 0,
@@ -10603,34 +10463,6 @@
    "kind": "dialogue"
   },
   "outcome": "Raccogli: Boost danno."
- },
- {
-  "id": "doc-percorso-13-sinistri-6",
-  "mapId": "Percorso_13",
-  "nodeId": "n22",
-  "title": "Sinistri 6",
-  "dialogue": "Un tipo dei Sinistri 6 ti sbarra la strada, borbotta qualcosa di incomprensibile e se ne va.",
-  "scope": "player",
-  "enabled": true,
-  "repeatable": false,
-  "requirements": {
-   "gymIds": [],
-   "minLevel": 0,
-   "minCoins": 0,
-   "items": {},
-   "completedInteractions": []
-  },
-  "cost": {
-   "coins": 0,
-   "items": {}
-  },
-  "reward": {
-   "coins": 0,
-   "items": {}
-  },
-  "action": {
-   "kind": "dialogue"
-  }
  },
  {
   "id": "doc-percorso-13-mattia",

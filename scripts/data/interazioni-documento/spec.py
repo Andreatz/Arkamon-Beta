@@ -79,6 +79,11 @@ def vendor(punto, what='Profumo speciale', price=300):
              text=f'Vende il {what}: permette di esplorare di nuovo un cespuglio e ritentare una cattura. Costa {price} monete.',
              price=price, items={'special-scent': 1})
 
+# 3 dicembre 2026 (decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i Sinistri 6;
+# restano solo i cinque con nome (Zeccarossa, Six, Juddepi, Ggino, Vincent).
+REMOVED_IDS = {f'doc-percorso-{n}-sinistri-6' for n in (1, 2, 6, 7, 9, 13)}
+
+
 def sinistri(punto, nome=None, text=None):
     return E(p=punto, k='npc', slug='sinistri-6', title=f'Sinistri 6{(" · " + nome) if nome else ""}',
              npc=f'Sinistri 6{(" · " + nome) if nome else " (membro senza nome)"}',
@@ -137,13 +142,12 @@ R['Percorso_1'] = [
     E(p=48, k='trainer', tid=207, slug='daniele', title='Daniele, seguace', npc='Daniele seguace',
       text='Daniele ti sfida.', outcome='«Esistono 3 tipologie di Arkamon: difensivi, bilanciati e offensivi.»'),
     vendor(40),
-    sinistri(5),
     *bushes([(7, 'A'), (12, 'B'), (33, 'C'), (44, 'D')]),
     item(18, 'Pozione', {'potion': 1}), item(25, 'Sacchettino', {'sacchettino': 1}),
     item(35, 'Pozione', {'potion': 1}), item(42, 'Sacchettino', {'sacchettino': 1}),
 ]
 NOTES['Percorso_1'] = ['Il «Retino» del documento è il Profumo speciale: il venditore lo vende a 300 monete (prezzo provvisorio, «a scelta del Master»).',
-                       'Sinistri 6 al 5: nessuna battuta nel documento, ne ho messa una neutra.']
+                       'Sinistri 6 al 5 tolto (decisione dell’utente del 3 dicembre 2026).']
 
 # PIACENZA
 R['Piacenza'] = [
@@ -210,7 +214,6 @@ R['Percorso_2'] = [
       text='Francesca ti sfida.', outcome='«Il primo Arkamon del capopalestra di Milano è Weedrug.»'),
     E(p=36, k='trainer', tid=214, slug='rosa', title='Rosa, fioraia', npc='Rosa fioraia',
       text='Rosa ti sfida.', outcome='«L’Arkamon più forte del capopalestra di Milano è Leafrex.»'),
-    sinistri(40),
     *bushes([(9, 'A'), (26, 'B'), (15, 'C'), (31, 'D')]),
     item(17, 'Pozione', {'potion': 1}), item(22, 'Profumo speciale', {'special-scent': 1}),
     item(24, 'Sveglia', {'awakening': 1}), item(38, 'Antiparalisi', {'paralysis-heal': 1}), item(43, 'Antidoto', {'antidote': 1}),
@@ -307,7 +310,6 @@ R['Percorso_6'] = [
     E(p=32, k='trainer', tid=228, slug='danilo', title='Danilo, culturista', npc='Danilo culturista',
       text=('Stringe il guinzaglio furibondo: «Non ci crederai mai: passeggiando con il mio cane mi sono imbattuto in una persona molto strana '
             'che gli voleva tirare i calci… deve stare attento che stavolta i calci glieli tiro io!»')),
-    sinistri(6),
     *bushes([(20, 'A'), (15, 'B')]),
     item(18, 'Profumo speciale', {'special-scent': 1}), item(13, 'Superpozione', {'super-potion': 1}),
     item(34, 'Sacchettino', {'sacchettino': 1}), item(37, 'Superpozione', {'super-potion': 1}),
@@ -460,7 +462,6 @@ R['Percorso_7'] = [
       text='Minca ti sfida.', outcome='«Il primo Arkamon del capopalestra di Cagliari è un Wailoom.»'),
     E(p=34, k='trainer', tid=248, slug='pasquale', title='Montanaro Pasquale', npc='Montanaro Pasquale',
       text='Pasquale ti sfida.', outcome='«L’Arkamon più forte del capopalestra di Cagliari è Frostpaw.»'),
-    sinistri(4),
 ]
 NOTES['Percorso_7'] = ['Profumo «acquistabile» al 32: venditore a 300 monete (provvisorio).']
 
@@ -542,7 +543,6 @@ R['Percorso_9'] = [
       text='«Le vecchie leggende dicono che nelle viscere dell’Etna dormano forze antichissime… chi le disturba finisce per far tremare tutta l’Italia.»'),
     E(p=45, k='npc', slug='posto-di-blocco', title='Posto di blocco verso l’Etna', npc='Uomo in divisa da forestale (Team Towers)', repeatable=True,
       text='«Alt! Questa strada verso l’Etna è inaccessibile per forte attività vulcanica! È tutto chiuso per la vostra sicurezza, sparite e andate via!»'),
-    sinistri(118),
 ]
 NOTES['Percorso_9'] = ['Retino/Profumo al 114: venditore di Profumo speciale a 300 monete (provvisorio).',
                        'Il passaggio verso il Nascondiglio si apre col colloquio con Beniamino a Reggio Calabria (divise del Team Towers).']
@@ -766,7 +766,6 @@ R['Percorso_13'] = [
     *bushes([(14, 'A'), (23, 'B')]),
     vendor(22),
     item(18, 'Cura totale', {'full-heal': 1}), item(29, 'Boost danno', {'boost-damage': 1}),
-    sinistri(12),
     E(p=9, k='trainer', tid=297, slug='mattia', title='Collezionista Mattia', npc='Collezionista Mattia',
       text='«Sono qui per catturare la specie nuova!»'),
     E(p=26, k='trainer', tid=298, slug='samuele', title='Allenatore Samuele', npc='Allenatore Samuele',
@@ -781,7 +780,7 @@ R['Percorso_13'] = [
       text='Elisa ti sfida.', outcome='«Alla palestra di Pescara si entra solo in coppia, non da soli.»'),
 ]
 NOTES['Percorso_13'] = ['Allenatori ai pallini 9, 26, 16, 19, 34, 30 della foto nell’ordine del documento.',
-                        'Sinistri 6 al 12 (dalla foto): nessuna battuta.']
+                        'Sinistri 6 al 12 tolto (decisione dell’utente del 3 dicembre 2026).']
 
 # PERCORSO 14 (pittura «Percorso_14.png»)
 R['Percorso_14'] = [
