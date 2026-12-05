@@ -32,7 +32,7 @@ import { builtInExits } from '@/data/localMapExits'
 import { compassDirection, pointNames as buildPointNames } from '@/components/map/pointNames'
 import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints'
 import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
-import { interactionTrigger } from '@/interactions/types'
+import { interactionPublicTitle, interactionTrigger } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
 import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
 import { entryNodeFor, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
@@ -46,7 +46,7 @@ const exitsOf: ExitsOf = (target) => mapPointOverrides(usePointNameStore.getStat
 
 /** Testo della scheda del punto quando l'interazione non ha una battuta propria. */
 const KIND_LINES: Record<LocalNodeKind, string> = {
-  gym: 'La Capopalestra ti aspetta.', trainer: 'Un allenatore cerca una sfida.', grass: 'Un incontro ti attende.',
+  gym: 'La palestra ti aspetta.', trainer: 'Un allenatore cerca una sfida.', grass: 'Un incontro ti attende.',
   encounter: 'Qualcosa si muove qui vicino.', heal: 'Un posto dove far riposare la squadra.', shop: 'L’Arkastore è aperto.',
   dialogue: 'Qualcuno ha qualcosa da dirti.',
 }
@@ -186,7 +186,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const pointSettings = mapPointOverrides({ names: pointOverrides, exits: exitOverrides }, map.id, builtInExits(map))
   const interactionTitles: Record<string, string> = {}
   for (const entry of definitions) {
-    if (entry.enabled && entry.mapId === map.id && interactionTrigger(entry) === 'interact' && !interactionTitles[entry.nodeId]) interactionTitles[entry.nodeId] = entry.title
+    if (entry.enabled && entry.mapId === map.id && interactionTrigger(entry) === 'interact' && !interactionTitles[entry.nodeId]) interactionTitles[entry.nodeId] = interactionPublicTitle(entry.title)
   }
   const special: Record<string, string> = map.id === OPENING_TOWN_ID ? {
     [OPENING_HOME_NODES[1]]: `Casa di ${player1.nome || 'Giocatore 1'}`,
@@ -204,7 +204,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     if (!portrait) continue
     const met = isInteractionComplete(progress, entry, actor)
       || !interactionRequirementMessage({ giocatore1: player1, giocatore2: player2, interactionProgress: progress }, entry, actor)
-    if (met) figures[entry.nodeId] = { src: figureUrl(portrait), portrait: portraitUrl(portrait), name: entry.title }
+    if (met) figures[entry.nodeId] = { src: figureUrl(portrait), portrait: portraitUrl(portrait), name: interactionPublicTitle(entry.title) }
   }
   const currentFigure = currentNode ? figures[currentNode.id] : undefined
   const nodeLabel = (id: string) => names[id] ?? getLocalMapNode(map, id).label ?? id
@@ -274,8 +274,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const exitNote = exitCheck && !exitCheck.ok && <span className="local-map-closure-note" data-local-exit-note>{exitCheck.message}</span>
   const budget = <span className="local-map-budget" role="status">{remaining} {remaining === 1 ? 'azione' : 'azioni'}</span>
   const pointInfo = <div className="local-map-point-info" role="status">
-    {currentNode ? <>{currentFigure && <img className="local-map-point-portrait" src={currentFigure.portrait} alt="" aria-hidden="true" draggable={false} />}<strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
-      ? (stage ? pointInteractions[0]?.dialogue?.trim() || (currentKind ? KIND_LINES[currentKind] : `${pointInteractions.length} interazioni disponibili sul punto`) : `${pointInteractions.length} interazioni disponibili sul punto`)
+    {/* Niente spoiler (5 dicembre 2026): la scheda dice chi o che cosa c'è, non la battuta né il premio; il resto si scopre interagendo. */}
+    {currentNode ? <>{currentFigure && <img className="local-map-point-portrait" src={currentFigure.portrait} alt="" aria-hidden="true" draggable={false} />}<strong>{nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
+      ? (currentKind && (currentKind !== 'dialogue' || currentFigure) ? KIND_LINES[currentKind] : 'C’è qualcosa da scoprire.')
       : opening && openingNote(currentNode.id, actor) ? openingNote(currentNode.id, actor)
         : exitHere ? `Da qui la strada porta a ${placeLabel(exitHere)}.` : 'Qui non c’è nulla da fare.'}</span>
       {consumed[currentNode.id] && <span className="local-map-point-consumed" data-consumed={consumed[currentNode.id]}>{CONSUMED_LABELS[consumed[currentNode.id]]}</span>}
