@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T13:45:58.069Z",
+  "generatedAt": "2026-12-05T17:51:42.389Z",
   "sharp": {
     "aom": "3.15.1",
     "archive": "3.8.9",
@@ -3114,42 +3114,42 @@
     },
     {
       "source": "/sprites/arkamon/81/front/idle.webp",
-      "sourceSha256": "1309fd87ff9ff7565db994701e76d36eea2fabf6931e1610fb995017a93953ac",
+      "sourceSha256": "e88f96a57c00516032639d9d258a7a7d96f2ef33f3441f90fbb947905c4cdc4a",
       "frames": 96,
       "pages": 6,
-      "runtimeEncodedBytes": 4380560,
+      "runtimeEncodedBytes": 4319570,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/81/front/attack.webp",
-      "sourceSha256": "b6911e2512d61960af2bcf93b8d30532056980f0874f3b3a92f8494cf170850a",
+      "sourceSha256": "82c363f088c3674fb19dd116ee7fc25ea7c36bd05ac7486cd09723d140fc3eba",
       "frames": 96,
       "pages": 6,
-      "runtimeEncodedBytes": 6889186,
+      "runtimeEncodedBytes": 6809662,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/81/front/hit.webp",
-      "sourceSha256": "537352136fb1a80ede9c233526c233f0d6a61be820bd6556f0f845f83a73834e",
+      "sourceSha256": "1366422844d69b888e5b54c6169b6fd57ba950437d57d2eb829a2e5e47022649",
       "frames": 96,
       "pages": 6,
-      "runtimeEncodedBytes": 3998698,
+      "runtimeEncodedBytes": 3946048,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/81/front/victory.webp",
-      "sourceSha256": "788f2db7007b6d6ab7e7c5014205bb174e9c9f9040b05c660ff40bfb0f3c55b2",
+      "sourceSha256": "d46ba41a90a99ad21b7dba6be44090463b69c749f59423669a8ea3e6c5ed71e8",
       "frames": 96,
       "pages": 6,
-      "runtimeEncodedBytes": 6053962,
+      "runtimeEncodedBytes": 5898186,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/81/front/ko.webp",
-      "sourceSha256": "767c95a68ed4e840ff21aca1419514c306fab1963f0a60a8e085dbecdb4796e5",
+      "sourceSha256": "6aa1b6ae8d2cff2314e8bd72f41f388ace3220ab12e5f98ff28cd5070a6f46e6",
       "frames": 96,
       "pages": 6,
-      "runtimeEncodedBytes": 5321800,
+      "runtimeEncodedBytes": 5312946,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
@@ -3194,82 +3194,82 @@
     },
     {
       "source": "/sprites/arkamon/79/front/idle.webp",
-      "sourceSha256": "bc381b847a244c5fd3db74f407bfb5b2e9a747c859fd20f3b698880bbdc8c70d",
+      "sourceSha256": "1b1f24d748e5b6eb3bbd2760807d0dc03bd5587c30cf7849c2a52c919d73e35c",
       "frames": 96,
       "pages": 12,
-      "runtimeEncodedBytes": 2668208,
+      "runtimeEncodedBytes": 2651460,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/79/front/attack.webp",
-      "sourceSha256": "11da40805fa453dae257f1a133c8d714df442d9eedf679cfb97cf011d6519ca0",
+      "sourceSha256": "6ff73525f91421a3eff3fea19ded94141d25d749f56c719b4001b978650cf07d",
       "frames": 96,
       "pages": 12,
-      "runtimeEncodedBytes": 3289672,
+      "runtimeEncodedBytes": 3274190,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/79/front/hit.webp",
-      "sourceSha256": "9bd0d78ffd4ed4ea45e9e0438aee25521c8df8388ba0a72a89200124b79d5813",
+      "sourceSha256": "94f46f2514c41a830242c243a63e6e09feef695dfd134819bfc6a0c8d43a33b8",
       "frames": 96,
       "pages": 12,
-      "runtimeEncodedBytes": 2379482,
+      "runtimeEncodedBytes": 2372160,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/79/front/victory.webp",
-      "sourceSha256": "431b4859ddee562ea7e63363a497d1db3d0f8d74627fb6667a0cad58ff281f2c",
+      "sourceSha256": "2b52e1c59fee79aa3515f92245ddd45999a0f2bc0cd7ef8813c8b3aa152a52fa",
       "frames": 95,
       "pages": 12,
-      "runtimeEncodedBytes": 2356420,
+      "runtimeEncodedBytes": 2343720,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/79/front/ko.webp",
-      "sourceSha256": "30b80adc5a0710d7d40be369ce88a6c07f923e293c96c7748c38feb991359405",
+      "sourceSha256": "2094213f63ac159f1861a390bd90ad2506c8389245572441e36db11096e35da7",
       "frames": 96,
       "pages": 12,
-      "runtimeEncodedBytes": 3765120,
+      "runtimeEncodedBytes": 3705614,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/80/front/idle.webp",
-      "sourceSha256": "d37e747f4345c7beecc78f902292e826d94b461c8d5f3e62a8be7b48e7f1f090",
+      "sourceSha256": "22a093b047cbbf0f7609a6e82db659fb7d57913cf14258ad83a0818100df4996",
       "frames": 96,
       "pages": 8,
-      "runtimeEncodedBytes": 3445798,
+      "runtimeEncodedBytes": 3414768,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/80/front/attack.webp",
-      "sourceSha256": "8bdc7506d99ef40a220a04eb3af0e2f1695944955107728cd5364a2b94374685",
+      "sourceSha256": "2bb8496d1290ed82d6bc8d0188a4b49e10a9d12112233b0635cf764499cef9b2",
       "frames": 96,
       "pages": 8,
-      "runtimeEncodedBytes": 5095214,
+      "runtimeEncodedBytes": 5010944,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/80/front/hit.webp",
-      "sourceSha256": "2b0bd3df087fb2b1e9efd24f46f75116752bd13d4c0cd5d8b0306bac2948f7c3",
+      "sourceSha256": "9243758172bc8d086c8ada8de58fe549d1a3728662631599f2f5f60859b6a9fb",
       "frames": 96,
       "pages": 8,
-      "runtimeEncodedBytes": 3372270,
+      "runtimeEncodedBytes": 3363814,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/80/front/victory.webp",
-      "sourceSha256": "045494063c4eed31686211af449fdd83dbfcf19d429fc4d18d49090ccf238197",
+      "sourceSha256": "72be20f4d5496fd1ca43cde377d123e390f9ab332270b3470e701f28285eb63a",
       "frames": 96,
       "pages": 8,
-      "runtimeEncodedBytes": 4212058,
+      "runtimeEncodedBytes": 4102452,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
       "source": "/sprites/arkamon/80/front/ko.webp",
-      "sourceSha256": "9e23eb282eed693deae83a1e3e9b4354e8346f4a9f0be8ca83a95424991eb338",
+      "sourceSha256": "2ab994c8677a7616e40dfe7a6e8f1e2b00ba977692d0100af527504d8a77eb89",
       "frames": 96,
       "pages": 8,
-      "runtimeEncodedBytes": 4773030,
+      "runtimeEncodedBytes": 4738244,
       "allVisibleRgbaPixelsAndAlphaPreserved": true
     },
     {
@@ -8275,8 +8275,8 @@
   ],
   "frames": 97829,
   "pageCount": 10045,
-  "sourceEncodedBytes": 6233931614,
-  "runtimeEncodedBytes": 5366555560,
+  "sourceEncodedBytes": 6235127428,
+  "runtimeEncodedBytes": 5365817860,
   "maxPageDecodedBytes": 16777216,
   "allVisibleRgbaPixelsAndAlphaPreserved": true
 }
