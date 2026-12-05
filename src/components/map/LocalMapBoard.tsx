@@ -9,7 +9,7 @@ import { placeLabel } from '@/utils/placeLabel'
 import { CONSUMED_LABELS, type ConsumedMark } from './consumedPoints'
 import { exitDirection } from './pointNames'
 import { assetUrl } from '@/utils/assetUrl'
-import { GameArt, hasGameArt } from '@/ui-system/GameArt'
+import { GameArt, gameArtAspect, hasGameArt } from '@/ui-system/GameArt'
 import './localMapBoard.css'
 import { LOCAL_NODE_KIND_LABELS, LocalNodeGlyph, type LocalNodeKind } from './localNodeKinds'
 
@@ -138,8 +138,10 @@ function LocalMapAvatar({
   const avatarSize = Math.max(22, Math.min(56, size.width * 0.045))
   // Pedina a figura intera: l'altezza segue la mappa, la larghezza le proporzioni del disegno.
   const pawnHeight = clamp(size.width * 0.05, 60, 180)
-  const pawnWidth = pawnHeight * 0.7
-  const footprint = pawn ? pawnWidth : avatarSize
+  // La sagoma occupa 0,7 dell'altezza; il riquadro si allarga per la posa più larga (il salto), così le due pose
+  // hanno la stessa altezza.
+  const pawnWidth = pawnHeight * Math.max(0.7, ...(['idle', 'jump'] as const).map(pose => gameArtAspect(`pawn-player-${player.id}-${pose}`) ?? 0))
+  const footprint = pawn ? pawnHeight * 0.7 : avatarSize
   const offset = sameNode ? (player.id === 1 ? -footprint * 0.34 : footprint * 0.34) : 0
   const fittedOffset = Math.max(
     footprint / 2 - node.x * size.width / 100,

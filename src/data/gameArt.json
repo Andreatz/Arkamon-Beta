@@ -410,44 +410,44 @@
     {
       "id": "pawn-player-1-idle",
       "file": "pawn-player-1-idle.webp",
-      "width": 479,
+      "width": 293,
       "height": 700,
-      "source": "inbox/pawn-player-1.jpg#0"
+      "source": "inbox/pupazzetti/player-1.png"
     },
     {
       "id": "pawn-player-1-jump",
       "file": "pawn-player-1-jump.webp",
-      "width": 486,
+      "width": 613,
       "height": 700,
-      "source": "inbox/pawn-player-1.jpg#1"
+      "source": "inbox/pupazzetti/player-1-jump.png"
     },
     {
       "id": "pawn-player-2-idle",
       "file": "pawn-player-2-idle.webp",
-      "width": 478,
+      "width": 371,
       "height": 700,
-      "source": "inbox/pawn-player-2.jpg#0"
+      "source": "inbox/pupazzetti/player-2.png"
     },
     {
       "id": "pawn-player-2-jump",
       "file": "pawn-player-2-jump.webp",
-      "width": 480,
+      "width": 666,
       "height": 700,
-      "source": "inbox/pawn-player-2.jpg#1"
+      "source": "inbox/pupazzetti/player-2-jump.png"
     },
     {
       "id": "portrait-player-1",
       "file": "portrait-player-1.webp",
-      "width": 961,
+      "width": 949,
       "height": 1400,
-      "source": "inbox/portrait-player-1.jpg"
+      "source": "inbox/payer-1.png"
     },
     {
       "id": "portrait-player-2",
       "file": "portrait-player-2.webp",
-      "width": 874,
+      "width": 802,
       "height": 1400,
-      "source": "inbox/portrait-player-2.jpg"
+      "source": "inbox/player-2.png"
     },
     {
       "id": "shop-background",

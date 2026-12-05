@@ -20,6 +20,12 @@ export function gameArtUrl(id: string): string | undefined {
   return asset ? assetUrl(`/ui/game-art/${asset.file}`) : undefined
 }
 
+/** Larghezza / altezza dell'illustrazione, o `undefined` se manca. */
+export function gameArtAspect(id: string): number | undefined {
+  const asset = ASSETS.get(id)
+  return asset ? asset.width / asset.height : undefined
+}
+
 export function GameArt({ id, className = '', style, ...props }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'id' | 'src' | 'alt'> & { id: string; style?: CSSProperties }) {
   const asset = ASSETS.get(id)
   if (!asset) return null

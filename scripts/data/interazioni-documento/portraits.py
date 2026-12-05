@@ -84,6 +84,7 @@ FILES = {
     'npc-fan-blink': 'npc-fan-blink.png', 'npc-the-man': 'npc-the-man.png', 'npc-bagarino': 'npc-bagarino.png',
     'npc-asciugamano': 'npc-asciugamano.png', 'npc-ispettore-questura': 'npc-ispettore-questura.png',
     'npc-commesso-moda-meme': 'npc-commesso-moda-meme.png', 'npc-tifoso-lazio': 'npc-tifoso-lazio.png',
+    'npc-cicciogamer': 'npc-cicciogamer.png', 'npc-vincent': 'npc-vincent.png',
     # Capipalestra: l'ordine dei file è quello delle palestre (lotto 1).
     'trainer-pelle': 'trainer-capopalestra-1.png', 'trainer-dimitri': 'trainer-capopalestra-2.png',
     'trainer-asso': 'trainer-capopalestra-3.png', 'trainer-sara-capopalestra': 'trainer-capopalestra-4.png',
@@ -161,7 +162,7 @@ NPC = {
     'AnimeeTopi (Superquattro)': 'trainer-anime-e-topi', 'I Fan (Blink)': 'npc-fan-blink', 'The Man': 'npc-the-man',
     'Bagarino sospetto': 'npc-bagarino', 'Asciugamano (ricettatore)': 'npc-asciugamano',
     'Ispettore della Questura': 'npc-ispettore-questura', 'Commesso di Moda & Meme': 'npc-commesso-moda-meme',
-    'Tifoso della Lazio': 'npc-tifoso-lazio',
+    'Tifoso della Lazio': 'npc-tifoso-lazio', 'Cicciogamer': 'npc-cicciogamer', 'Vincent': 'npc-vincent',
 }
 
 # Allenatori del Database senza un'interazione del documento: Lega, Superquattro, Rivale e il PvP di Civitavecchia.
