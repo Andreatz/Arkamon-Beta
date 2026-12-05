@@ -6,8 +6,8 @@
  * - Valgono le strade bloccate della mappa principale fra i due luoghi; da un luogo nascosto si
  *   controlla la strada dal suo luogo d'origine (la Parte 2 del Percorso 15 esce come il Percorso 15).
  * - I luoghi nascosti richiedono le stesse condizioni del passaggio (le medaglie per la Lega).
- * - Nella mappa d'arrivo il giocatore compare sul pallino la cui uscita riporta da dove viene; se non
- *   c'è (o è chiuso), all'ingresso della mappa. Gli eventi all'arrivo di quel pallino partono subito.
+ * - Nella mappa d'arrivo il giocatore compare sull'accesso verso il luogo da cui viene, nella sua corsia
+ *   (`localMapArrival`); se non c'è (o è chiuso), all'ingresso del documento. Gli eventi all'arrivo partono subito.
  *
  * Logica pura: la scena applica la patch in un'unica transazione.
  */
@@ -16,6 +16,7 @@ import { canEnterHiddenLocation, getHiddenLocation } from '@/data/secretLocation
 import { mainRoadBlock, localRoadBlocks } from '@/engine/roadBlocks'
 import { consumaAzione } from '@/engine/turnoOverworld'
 import { getLocalMapNode } from '@/engine/localMapMovement'
+import { localMapArrivalGroup } from '@/data/localMapExits'
 import { mainMapPosition } from '@/save/gamePersistence'
 import { placeLabel } from '@/utils/placeLabel'
 import type { LocalMapDefinition } from '@/data/localMaps/types'
@@ -35,10 +36,17 @@ export interface LocalExitResult {
   notices?: InteractionNotice[]
 }
 
-/** Pallino d'arrivo: l'uscita della mappa di destinazione che riporta a uno dei luoghi di provenienza. */
-export function exitArrivalNode(map: LocalMapDefinition, exits: Readonly<Record<string, string>>, from: readonly string[], closed: ReadonlySet<string> = new Set()): string {
-  const back = map.nodes.find((node) => !closed.has(node.id) && from.includes(exits[node.id] ?? ''))
-  return back?.id ?? getLocalMapNode(map, undefined).id
+/**
+ * Ingresso di chi apre la mappa locale appena arrivato dalla mappa principale (5 dicembre 2026): l'accesso verso
+ * il luogo di provenienza, nella corsia del giocatore, saltando i pallini chiusi; dopo il pallino d'arrivo gli
+ * altri pallini dello stesso accesso, per gli eventi all'arrivo. Senza mappa: undefined.
+ */
+export function entryNodeFor(state: LocalExitState, playerId: 1 | 2, luogo: string, roadBlocks: readonly RoadBlockDefinition[]): string[] | undefined {
+  const map = getLocalMap(luogo)
+  if (!map) return undefined
+  const from = state[playerId === 1 ? 'posizione1' : 'posizione2'].provenienza
+  const closed = localRoadBlocks(roadBlocks, roadBlockContextFor(state, playerId), luogo).nodes
+  return localMapArrivalGroup(map, [from, getHiddenLocation(from)?.origin], playerId, closed)
 }
 
 export function resolveLocalExit(
@@ -68,9 +76,9 @@ export function resolveLocalExit(
   const target = getLocalMap(destination)
   if (!target) return { ok: true, message: `Verso ${placeLabel(destination)}.`, destination, patch }
   const closed = localRoadBlocks(roadBlocks, context, destination).nodes
-  const arrival = exitArrivalNode(target, exitsOf(target), origin ? [here, origin] : [here], closed)
+  const [arrival, ...siblings] = localMapArrivalGroup(target, [here, origin], playerId, closed)
   const moved = { ...state, ...patch, [positionKey]: { ...state[positionKey], [destination]: arrival } } as LocalExitState
-  const events = resolveArrivalInteractions(moved, interactions, playerId, destination, arrival)
+  const events = resolveArrivalInteractions(moved, interactions, playerId, destination, [arrival, ...siblings])
   return {
     ok: true, message: `Verso ${placeLabel(destination)}.`, destination,
     patch: { ...patch, [positionKey]: moved[positionKey], ...events.patch },

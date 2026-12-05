@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 export const Cagliari = decodeLocalMap({
   id: 'Cagliari',
   image: '/maps/Cagliari.webp',
-  startNode: 'n4',
+  startNode: 'n1',
   nodes:
     '1,31211,5808,18|2,68734,5819,25|3,94101,5911,41|4,6096,5911,1|5,36405,11390,17|6,63428,13100,26|'
     + '7,7906,13708,2|8,90463,13708,40|9,38938,19526,16|10,60531,20206,27|11,51526,23182,19|12,5627,23357,3|'

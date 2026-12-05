@@ -12,5 +12,14 @@ export function migrateBattleLayout(saved?: Partial<AdminBattleLayout>): AdminBa
     const rect = saved?.[key]
     if (rect && sameRect(rect, legacyBattleSprites[key])) layout[key] = { ...rect, ...defaultBattleSprites[key] }
   }
+  // 5 dicembre 2026: il vecchio tema spostava i numeri degli HP del giocatore sul bordo sinistro della barra, sotto
+  // il medaglione. Chi ha ancora quello spostamento torna al centro, come la barra dell'avversario.
+  const hp = layout.playerHp?.contentOffsets?.['pokemon-hp']
+  if (hp && Math.abs(hp.x - LEGACY_PLAYER_HP_OFFSET.x) < 0.01 && Math.abs(hp.y - LEGACY_PLAYER_HP_OFFSET.y) < 0.01) {
+    const { 'pokemon-hp': _legacy, ...offsets } = layout.playerHp.contentOffsets!
+    layout.playerHp = { ...layout.playerHp, contentOffsets: offsets }
+  }
   return layout
 }
+
+const LEGACY_PLAYER_HP_OFFSET = { x: -42.98821786590854, y: -3.9024796959965116 }

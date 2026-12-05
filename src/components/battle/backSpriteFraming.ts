@@ -17,11 +17,14 @@ const PREVIOUS_LIFT = 0.05
 const VISIBLE_SHARE = (1 + PREVIOUS_LIFT) / PREVIOUS_SCALE
 /** 4 dicembre 2026 (richiesta dell'utente): gli Arkamon dei giocatori sono il 30% più piccoli. */
 export const BACK_SPRITE_BUST_SCALE = PREVIOUS_SCALE * 0.7
+/** Il 4 dicembre lo sprite rimpicciolito partiva dal 26,5% della finestra: si vedeva quasi solo la testa. */
+export const PREVIOUS_BUST_LIFT = VISIBLE_SHARE * BACK_SPRITE_BUST_SCALE - 1
 /**
  * Quota del rettangolo di cui lo sprite sale oltre il bordo superiore della finestra (negativa: parte più in basso).
- * Il taglio in fondo resta lo stesso di prima, quindi la testa scende insieme al rimpicciolimento.
+ * 5 dicembre 2026 (richiesta dell'utente): l'inquadratura sale, la testa sta poco sotto il bordo superiore della
+ * finestra e si vede anche buona parte del corpo (circa l'87% dello sprite invece del 66%).
  */
-export const BACK_SPRITE_BUST_LIFT = VISIBLE_SHARE * BACK_SPRITE_BUST_SCALE - 1
+export const BACK_SPRITE_BUST_LIFT = -0.03
 
 export const backSpriteBustStyle: CSSProperties = {
   position: 'absolute',

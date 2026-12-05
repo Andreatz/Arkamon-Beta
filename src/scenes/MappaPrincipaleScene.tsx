@@ -17,6 +17,7 @@ import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, has
 import { mainRoadBlock } from '@/engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
 import { useInteractionStore } from '@/interactions/interactionStore'
+import { entryNodeFor } from '@/interactions/localExit'
 import { MAIN_MAP_BLOCK_ID } from '@/interactions/types'
 import {
   MAIN_MAP_START_NODE,
@@ -317,7 +318,8 @@ export function MappaPrincipaleScene() {
     }
     if (getLocalMap(activeNodeName)) {
       useGameStore.getState().eseguiTransazione(() => {
-        if (useGameStore.getState().apriMappaLocale(giocatoreAttivo, activeNodeName)) {
+        const state = useGameStore.getState()
+        if (state.apriMappaLocale(giocatoreAttivo, activeNodeName, entryNodeFor(state, giocatoreAttivo, activeNodeName, useInteractionStore.getState().roadBlocks))) {
           vaiAScena(locationScene(activeNodeName), { luogo: activeNodeName })
         }
       })
@@ -534,7 +536,8 @@ export function MappaPrincipaleScene() {
         {access && <>
           {painted && <GameButton onClick={() => {
             useGameStore.getState().eseguiTransazione(() => {
-              if (useGameStore.getState().apriMappaLocale(giocatoreAttivo, hiddenHere.id)) vaiAScena('percorso', { luogo: hiddenHere.id })
+              const state = useGameStore.getState()
+              if (state.apriMappaLocale(giocatoreAttivo, hiddenHere.id, entryNodeFor(state, giocatoreAttivo, hiddenHere.id, useInteractionStore.getState().roadBlocks))) vaiAScena('percorso', { luogo: hiddenHere.id })
             })
           }}>Riapri {placeLabel(hiddenHere.id)}</GameButton>}
           <GameButton tone="primary" disabled={!movimentoDisponibile} onClick={() => attraversaPassaggioSegreto(giocatoreAttivo)}>Torna a {placeLabel(hiddenHere.origin)} · 1 movimento</GameButton>

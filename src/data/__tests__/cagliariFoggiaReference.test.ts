@@ -12,9 +12,9 @@ import {
 
 const references = [
   { city: 'Cagliari', nodes: CAGLIARI_REFERENCE_NODES, edges: CAGLIARI_REFERENCE_EDGES,
-    removed: CAGLIARI_REMOVED_SHORTCUTS, added: CAGLIARI_ADDED_CONNECTIONS, startId: 'n4', edgeCount: 44 },
+    removed: CAGLIARI_REMOVED_SHORTCUTS, added: CAGLIARI_ADDED_CONNECTIONS, startId: 'n1', startLabel: 'Punto 18', edgeCount: 44 },
   { city: 'Foggia', nodes: FOGGIA_REFERENCE_NODES, edges: FOGGIA_REFERENCE_EDGES,
-    removed: FOGGIA_REMOVED_SHORTCUTS, added: FOGGIA_ADDED_CONNECTIONS, startId: 'n58', edgeCount: 77 },
+    removed: FOGGIA_REMOVED_SHORTCUTS, added: FOGGIA_ADDED_CONNECTIONS, startId: 'n58', startLabel: 'Punto 1', edgeCount: 77 },
 ]
 const edgeKey = (from: number, to: number) => [from, to].sort((a, b) => a - b).join(':')
 
@@ -28,7 +28,7 @@ describe.each(references)('$city - riferimento indipendente della foto dell’ut
       .sort((a, b) => Number(a[0]) - Number(b[0]))
     expect(actual).toEqual(reference.nodes)
     expect(map.startNode).toBe(reference.startId)
-    expect(getLocalMapNode(map, map.startNode).label).toBe('Punto 1')
+    expect(getLocalMapNode(map, map.startNode).label).toBe(reference.startLabel)
   })
 
   it('include esattamente i collegamenti rosa, senza inventare o perdere strade', () => {

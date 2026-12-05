@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 export const Torino = decodeLocalMap({
   id: 'Torino',
   image: '/maps/Torino.webp',
-  startNode: 'n46',
+  startNode: 'n47',
   nodes:
     '1,20198,2029,41|2,45596,4439,51|3,22242,8249,40|4,4200,8970,38|5,47573,10834,50|6,28326,14470,42|'
     + '7,9975,15139,37|8,71952,16272,12|9,91038,16777,8|10,52625,17364,14|11,76924,19454|12,33731,19516,43|'

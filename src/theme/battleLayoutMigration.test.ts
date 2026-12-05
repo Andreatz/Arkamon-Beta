@@ -22,4 +22,13 @@ describe('migrateBattleLayout', () => {
     expect(playerSprite.x).toBe(0)
     expect(playerSprite.y + playerSprite.h).toBe(100)
   })
+
+  it('riporta al centro della barra gli HP del giocatore spostati dal vecchio tema', () => {
+    const legacy = { 'pokemon-name': { x: 24, y: 35 }, 'pokemon-hp': { x: -42.98821786590854, y: -3.9024796959965116 } }
+    const layout = migrateBattleLayout({ ...defaultBattleLayout, playerHp: { ...defaultBattleLayout.playerHp, contentOffsets: legacy } })
+    expect(layout.playerHp.contentOffsets).toEqual({ 'pokemon-name': { x: 24, y: 35 } })
+    expect('pokemon-hp' in (defaultBattleLayout.playerHp.contentOffsets ?? {})).toBe(false)
+    const custom = { 'pokemon-hp': { x: 5, y: 0 } }
+    expect(migrateBattleLayout({ playerHp: { ...defaultBattleLayout.playerHp, contentOffsets: custom } }).playerHp.contentOffsets).toEqual(custom)
+  })
 })

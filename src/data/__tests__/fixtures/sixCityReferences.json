@@ -1,7 +1,7 @@
 [
   {
     "city": "Napoli",
-    "startNode": "n1",
+    "startNode": "n3",
     "nodes": [
       {
         "id": "n1",
@@ -512,7 +512,7 @@
   },
   {
     "city": "ReggioCalabria",
-    "startNode": "n2",
+    "startNode": "n19",
     "nodes": [
       {
         "id": "n1",
@@ -1134,7 +1134,7 @@
   },
   {
     "city": "Roma",
-    "startNode": "n50",
+    "startNode": "n1",
     "nodes": [
       {
         "id": "n1",
@@ -3208,7 +3208,7 @@
   },
   {
     "city": "Palermo",
-    "startNode": "n1",
+    "startNode": "n4",
     "nodes": [
       {
         "id": "n1",

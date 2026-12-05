@@ -723,7 +723,7 @@ export function MoveButton({
       >
         {mossa.nome}
       </div>
-      <div className="absolute bottom-[14%] left-[8%] flex w-[48%] items-center justify-start">
+      <div className="absolute bottom-[14%] left-[12%] flex w-[48%] items-center justify-start">
         <span
           data-admin-layout-text-key={`${textKeyPrefix}-dice`}
           className="arka-layout-content flex items-center gap-[0.14em] whitespace-nowrap text-[clamp(15px,1.65vw,26px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"

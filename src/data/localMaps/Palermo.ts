@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 export const Palermo = decodeLocalMap({
   id: 'Palermo',
   image: '/maps/Palermo.webp',
-  startNode: 'n1',
+  startNode: 'n4',
   nodes:
     '1,6214,2667,27|2,11347,6550,26|3,4960,6777,28|4,69809,8445,55|5,2390,11112,29|6,61723,12029,54|'
     + '7,19771,14542,25|8,4750,16292,30|9,61637,17497,50|10,25707,18146,24|11,30587,20834,23|12,59067,23738,51|'

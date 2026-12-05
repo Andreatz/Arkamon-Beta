@@ -318,6 +318,8 @@ export interface PosizioneAvatar {
   direzione: 'N' | 'S' | 'E' | 'O'
   /** Nodo occupato quando l'avatar si trova sulla mappa principale. */
   luogo?: string
+  /** Luogo da cui è arrivato: decide l'ingresso della mappa locale (5 dicembre 2026). */
+  provenienza?: string
 }
 
 /** Stato del turno overworld (sequenziale a turni A→B). */
