@@ -173,3 +173,42 @@ describe('durable complete campaign battle conclusion', () => {
     expect(useGameStore.getState().giocatore1.squadra).toEqual([healed(result), healed(reserve)])
   })
 })
+
+describe('vittoria contro un capopalestra (5 dicembre 2026)', () => {
+  function gymFixture(levels: number[], alreadyDefeated = false) {
+    const initial = initialGameSave()
+    const team = levels.map((level, index) => pokemon(`gym-${index}`, level, calcolaHPMax(pokemon('x', level, 1))))
+    const deposit = pokemon('box-1', 9, 1)
+    const enemy = pokemon('gym-enemy', 10, 0)
+    useGameStore.setState({ ...initial, challengeContext: null, campaignRevision: 0, teamRuleMessage: null,
+      giocatore1: { ...initial.giocatore1, squadra: team, deposito: { '1': deposit },
+        allenatoriSconfitti: new Set(alreadyDefeated ? [203] : []) },
+      battaglia: { tipo: 'NPC', allenatoreId: 203, pokemonA: team[0], pokemonB: enemy, squadraA: team, squadraB: [enemy],
+        hpMaxA: calcolaHPMax(team[0]), hpMaxB: calcolaHPMax(enemy), turnoCorrente: 'A', luogoRitorno: 'Venezia', log: [],
+        evoluzioneInAttesa: null, checkpoint: ended },
+      scenaCorrente: { scena: 'battaglia' },
+    })
+  }
+
+  it('tutta la squadra sale di un livello, il deposito no; chi arriva al livello 15 evolve', () => {
+    gymFixture([10, 14, 100])
+    const result = useGameStore.getState().concludiBattaglia('vittoria')
+    expect(result.ok).toBe(true)
+    expect(result.message).toMatch(/sale di un livello/)
+    const state = useGameStore.getState()
+    expect(state.giocatore1.squadra.map(p => p.livello)).toEqual([11, 15, 100])
+    expect(state.giocatore1.squadra.every(p => p.hp === calcolaHPMax(p))).toBe(true)
+    expect(state.giocatore1.deposito['1'].livello).toBe(9)
+    expect(state.scenaCorrente).toMatchObject({ scena: 'evoluzione', payload: { evoluzioni: [{ istanzaId: 'gym-1', oldSpecieId: 1, newSpecieId: 2 }] } })
+  })
+
+  it('nessun livello in più con una sconfitta o con una palestra già vinta', () => {
+    gymFixture([10, 12])
+    useGameStore.getState().aggiornaBattaglia({ checkpoint: { ...ended, outcome: 'sconfitta' } })
+    expect(useGameStore.getState().concludiBattaglia('sconfitta').ok).toBe(true)
+    expect(useGameStore.getState().giocatore1.squadra.map(p => p.livello)).toEqual([10, 12])
+    gymFixture([10, 12], true)
+    expect(useGameStore.getState().concludiBattaglia('vittoria').ok).toBe(true)
+    expect(useGameStore.getState().giocatore1.squadra.map(p => p.livello)).toEqual([10, 12])
+  })
+})

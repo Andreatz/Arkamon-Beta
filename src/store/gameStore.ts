@@ -18,6 +18,7 @@ import { normalizeChallengeContext, scopedGameStorage, ACTIVE_CHALLENGE_STORAGE_
 import { emptyPlayer as giocatoreVuoto, mainMapPosition, normalizeGameSave, serializeGameState, GAME_SAVE_STORAGE_KEY, type GameSaveState } from '@/save/gamePersistence'
 import { emptyInteractionProgress, freeDuelDefinition } from '@/interactions/types'
 import { isOpeningDuelDone, isOpeningDuelPending, openingDuelDefinition } from '@/interactions/openingDuel'
+import { recordMove, undoableMove, type MoveUndoEntry } from './game/moveUndo'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
@@ -109,6 +110,12 @@ export interface GameState extends GameSaveState {
   sfidaGiocatore: (giocatoreId: 1 | 2) => { ok: boolean; message: string }
   /** Teletrasporto con l'Abbonamento a Vita sugli Spostamenti: un movimento verso un luogo già visitato. */
   teletrasporta: (giocatoreId: 1 | 2, luogo: string) => boolean
+  /** Movimenti del turno che si possono ancora annullare (non si salvano). */
+  movimentiAnnullabili: MoveUndoEntry[]
+  /** Registra un movimento composto applicato dalla scena (uscita di un luogo), partito da `prima`. */
+  registraMovimento: (prima: GameState, giocatoreId: 1 | 2) => void
+  /** Riporta il giocatore dove era prima dell'ultimo movimento e gli restituisce il movimento. */
+  annullaUltimoMovimento: () => boolean
   // === STATO GIOCATORI ===
   giocatore1: StatoGiocatore
   giocatore2: StatoGiocatore
@@ -312,6 +319,9 @@ export const useGameStore = create<GameState>()(
         if (denied) return denied
         return set(patch) ? commandApplied(message) : commandFailure('save-failed', 'Operazione non salvata. I dati precedenti restano intatti.')
       }
+      /** Movimento riuscito: si registra per «Annulla movimento» nello stesso salvataggio. */
+      const setMove = (before: GameState, playerId: 1 | 2, patch: Partial<GameState>): boolean =>
+        set({ ...patch, movimentiAnnullabili: recordMove(before.movimentiAnnullabili, before, { ...before, ...patch }, playerId) })
       const reportTeamRule = (message: string) => {
         if (staged) staged = { ...staged, teamRuleMessage: message }
         else publish({ ...getRaw(), teamRuleMessage: message })
@@ -413,6 +423,19 @@ export const useGameStore = create<GameState>()(
       avvisoFusione: null,
       chiudiAvvisoFusione: () => set({ avvisoFusione: null }),
       avvisoInterazione: null,
+      movimentiAnnullabili: [],
+      registraMovimento: (prima, giocatoreId) => { set({ movimentiAnnullabili: recordMove(get().movimentiAnnullabili, prima, get(), giocatoreId) }) },
+      annullaUltimoMovimento: () => {
+        const state = get()
+        const entry = commandWriteBlock() ? null : undoableMove(state)
+        if (!entry) return false
+        let ok = false
+        const written = state.eseguiTransazione(() => {
+          ok = set({ ...entry.before, movimentiAnnullabili: state.movimentiAnnullabili.slice(0, -1) } as Partial<GameState>)
+          if (ok && JSON.stringify(entry.scene) !== JSON.stringify(state.scenaCorrente)) get().vaiAScena(entry.scene.scena, entry.scene.payload)
+        })
+        return ok && written
+      },
       chiudiAvvisoInterazione: () => set((s) => ({ avvisoInterazione: s.avvisoInterazione && s.avvisoInterazione.length > 1 ? s.avvisoInterazione.slice(1) : null })),
       saveRecoveryWarnings: [],
       dismissSaveRecoveryWarnings: () => set({ saveRecoveryWarnings: [] }),
@@ -851,7 +874,7 @@ export const useGameStore = create<GameState>()(
         if (mainRoadBlock(useInteractionStore.getState().roadBlocks, roadBlockContextFor(state, giocatoreId), luogoCorrente, luogoDestinazione, MAIN_MAP_BLOCK_ID)) return false
 
         // Arrivando in un luogo si entra dall'accesso verso il luogo da cui si viene (vedi inizializzaPosizioneLocale).
-        return set({
+        return setMove(state, giocatoreId, {
           [chiavePos]: { ...posizioneMappaPrincipale(luogoDestinazione), provenienza: luogoCorrente },
           giocatoreAttivo: giocatoreId,
           turnoOverworld: {
@@ -867,7 +890,7 @@ export const useGameStore = create<GameState>()(
         if (state.giocatoreAttivo !== giocatoreId || state.turnoOverworld.giocatoreAttivo !== giocatoreId || state.turnoOverworld.azioniRimaste <= 0) return false
         const chiavePos = giocatoreId === 1 ? 'posizione1' : 'posizione2'
         if (!canTeleport(state[giocatoreId === 1 ? 'giocatore1' : 'giocatore2'], state[chiavePos], state[giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'], luogo)) return false
-        return set({
+        return setMove(state, giocatoreId, {
           [chiavePos]: { ...posizioneMappaPrincipale(luogo), provenienza: '' },
           turnoOverworld: { ...state.turnoOverworld, azioniRimaste: state.turnoOverworld.azioniRimaste - 1 },
         } as Partial<GameState>)
@@ -888,9 +911,11 @@ export const useGameStore = create<GameState>()(
           // disegno) si torna alla mappa principale, che mostra il passaggio di ritorno.
           if (get().inizializzaPosizioneLocale(giocatoreId, destinazione) === null) {
             get().vaiAScena('mappa-principale')
+            get().registraMovimento(state, giocatoreId)
             return
           }
           get().vaiAScena(isRouteLocation(destinazione) ? 'percorso' : 'citta', { luogo: destinazione })
+          get().registraMovimento(state, giocatoreId)
         })
         return moved && written
       },
@@ -984,12 +1009,14 @@ export const useGameStore = create<GameState>()(
         } as GameState
         // Eventi all'arrivo: partono nello stesso salvataggio del movimento.
         const arrival = resolveArrivalInteractions(moved, useInteractionStore.getState().interactions, giocatoreId, luogo, nodoDestinazione)
-        return set({
+        const patch = {
           [positionKey]: moved[positionKey],
           turnoOverworld: moved.turnoOverworld,
           ...arrival.patch,
           ...(arrival.notices.length ? { avvisoInterazione: [...(state.avvisoInterazione ?? []), ...arrival.notices] } : {}),
-        } as Partial<GameState>)
+        } as Partial<GameState>
+        // Un evento all'arrivo non si annulla.
+        return arrival.notices.length || Object.keys(arrival.patch).length ? set(patch) : setMove(state, giocatoreId, patch)
       },
 
       consumaInterazioneMappaLocale: (giocatoreId, luogo) => {

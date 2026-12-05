@@ -1,0 +1,17 @@
+/* Slot di salvataggio (5 dicembre 2026). */
+.pu-backup-screen > .save-slots { grid-column: 1 / -1; }
+.save-slots > ol { margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1200px) { .save-slots > ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.save-slots [data-save-slot] { height: 100%; align-content: start; }
+.save-slots [data-save-slot]:not([data-filled]) { opacity: .82; }
+.save-slots [data-save-slot] ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; }
+.save-slot-name {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--arka-ui-gold, #d9b67b);
+  border-radius: 8px;
+  background: rgb(4 22 40 / .85);
+  color: var(--arka-ui-ink, #f7ecd6);
+  font: 14px var(--arka-ui-font-body, Georgia, serif);
+}
+.title-load-dialog { width: min(920px, 92vw); max-height: 86vh; overflow: auto; }

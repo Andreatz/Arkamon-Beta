@@ -1,3 +1,4 @@
+import { MinimizeButton } from '@/components/map/PanelCollapse'
 import { useMemo } from 'react'
 import { useGameStore } from '@/store/gameStore'
 import { raceLeader, raceMetrics } from './raceModel'
@@ -7,7 +8,7 @@ import './raceBar.css'
  * Corsa fra i due giocatori (29 novembre 2026): medaglie, Arkadex e livello medio a confronto.
  * Ogni barra è divisa fra G1 (a sinistra) e G2 (a destra), in proporzione ai valori.
  */
-export function RaceBar({ className = '' }: { className?: string }) {
+export function RaceBar({ className = '', onMinimize }: { className?: string; onMinimize?: () => void }) {
   const giocatore1 = useGameStore((s) => s.giocatore1)
   const giocatore2 = useGameStore((s) => s.giocatore2)
   const arkadex = useGameStore((s) => s.arkadex)
@@ -18,6 +19,7 @@ export function RaceBar({ className = '' }: { className?: string }) {
   const leader = raceLeader(metrics)
   const name = (id: 1 | 2) => (id === 1 ? giocatore1.nome : giocatore2.nome) || `Giocatore ${id}`
   return <section className={`race-bar ${className}`} aria-label="Corsa fra i giocatori" data-race-leader={leader ?? 'pari'}>
+    {onMinimize && <MinimizeButton label="testa a testa" onClick={onMinimize} />}
     <header className="race-bar-head">
       <span className="race-bar-player" data-player="1">{name(1)}</span>
       <span className="race-bar-title">{leader ? `In testa: G${leader}` : 'Testa a testa'}</span>

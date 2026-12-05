@@ -1,7 +1,8 @@
 import { AmbientParticles } from '@/motion/ambient/AmbientParticles'
 import { RpgCommand as GameButton } from '@/components/rpg'
 import './rpgScenes.css'
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { GameDialog } from '@/components/ui/GameDialog'
 import { useGameStore } from '@store/gameStore'
 import { useAdminStore } from '@store/adminStore'
 import { motion } from 'framer-motion'
@@ -13,6 +14,9 @@ import { useConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { SelectionCursor } from '@/motion/ui/SelectionCursor'
 import { TitleKeyArt } from './TitleKeyArt'
 import { openingResumeScene } from '@/data/openingTown'
+
+// Slot di salvataggio (5 dicembre 2026): caricati solo quando si apre «Carica partita».
+const SaveSlotsPanel = lazy(() => import('@/save/SaveSlotsPanel').then((module) => ({ default: module.SaveSlotsPanel })))
 
 // Logo dorato degli atlanti forniti (audit UX/UI); il vecchio logo resta il ripiego.
 const DEFAULT_TITLE_LOGO = '/ui/game-art/logo.webp'
@@ -40,6 +44,7 @@ export function TitoloScene() {
   const [failedBackgroundPath, setFailedBackgroundPath] = useState<string | null>(null)
   // Audit fase 6: un clic o Invio salta l'ingresso animato e porta subito ai comandi.
   const [introSkipped, setIntroSkipped] = useState(false)
+  const [loadOpen, setLoadOpen] = useState(false)
   const instant = reducedMotion || introSkipped
   useEffect(() => {
     const skip = (event: KeyboardEvent) => {
@@ -163,7 +168,13 @@ export function TitoloScene() {
             Continua
           </GameButton>
         )}
+        <GameButton className="text-lg" onClick={() => setLoadOpen(true)}>Carica partita</GameButton>
       </motion.div>
+      {loadOpen && <GameDialog title="Carica partita" className="title-load-dialog" onClose={() => setLoadOpen(false)}>
+        <Suspense fallback={<p role="status">Lettura degli slot…</p>}>
+          <SaveSlotsPanel mode="load" onLoaded={() => setLoadOpen(false)} />
+        </Suspense>
+      </GameDialog>}
       <SelectionCursor scope={commands} />
       {confirmDialog}
     </div>

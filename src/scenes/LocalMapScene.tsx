@@ -37,7 +37,9 @@ import { interactionRequirementMessage, isInteractionComplete } from '@/interact
 import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
 import { entryNodeFor, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
 import { campaignActivityBlock } from '@/store/game/commandPolicy'
-import { useLocalMapView } from '@/settings/localMapView'
+import { useLocalMapView, usePanelCollapse } from '@/settings/localMapView'
+import { MinimizeButton, PanelIcon } from '@/components/map/PanelCollapse'
+import { undoableMove } from '@/store/game/moveUndo'
 
 const gymLeaders = new Set(ALLENATORI.filter(trainer => trainer.tipo === 'Capopalestra').map(trainer => trainer.id))
 const isGymLeader = (trainerId: number) => gymLeaders.has(trainerId)
@@ -139,6 +141,13 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   // Pannello della squadra ridotto a icona (4 dicembre 2026), ricordato su questo schermo.
   const squadCollapsed = useLocalMapView((s) => s.squadCollapsed)
   const setSquadCollapsed = useLocalMapView((s) => s.setSquadCollapsed)
+  // 5 dicembre 2026: anche cartiglio, fascia del turno, giocatori e scheda del pallino si riducono a icona.
+  const [placeCollapsed, setPlaceCollapsed] = usePanelCollapse('local-place')
+  const [turnCollapsed, setTurnCollapsed] = usePanelCollapse('local-turn')
+  const [playersCollapsed, setPlayersCollapsed] = usePanelCollapse('local-players')
+  const [cardCollapsed, setCardCollapsed] = usePanelCollapse('local-card')
+  const undoMove = useGameStore((s) => s.annullaUltimoMovimento)
+  const canUndo = useGameStore((s) => { const entry = undoableMove(s); return !!entry && entry.playerId === s.giocatoreAttivo })
   const [interactionOpen, setInteractionOpen] = useState(false)
   const closeInteraction = useCallback(() => setInteractionOpen(false), [])
   // Sfida libera 1 contro 1 (1° dicembre 2026): solo con l'altro giocatore sullo stesso pallino.
@@ -264,6 +273,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     const destination = result.destination
     state.eseguiTransazione((read) => {
       if (!read().aggiornaStato(result.notices?.length ? { ...result.patch, avvisoInterazione: [...(read().avvisoInterazione ?? []), ...result.notices] } : result.patch!)) return
+      // Un evento all'arrivo non si annulla.
+      if (!result.notices?.length) read().registraMovimento(state, actor)
       if (getLocalMap(destination)) navigate(isRouteLocation(destination) ? 'percorso' : 'citta', { luogo: destination })
       else navigate('mappa-principale')
     })
@@ -272,6 +283,11 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     disabled={!exitCheck?.ok || activitiesOpen || interactionOpen} onClick={leave}>
     Verso {placeLabel(exitHere)} · 1 movimento</GameButton>
   const exitNote = exitCheck && !exitCheck.ok && <span className="local-map-closure-note" data-local-exit-note>{exitCheck.message}</span>
+  // Annulla l'ultimo movimento (5 dicembre 2026): solo quando è possibile, nello stesso turno.
+  const undo = canUndo && <GameButton data-undo-move disabled={blocked} onClick={() => {
+    if (!undoMove()) return
+    setSelected(null)
+  }}>↶ Annulla movimento</GameButton>
   const budget = <span className="local-map-budget" role="status">{remaining} {remaining === 1 ? 'azione' : 'azioni'}</span>
   const pointInfo = <div className="local-map-point-info" role="status">
     {/* Niente spoiler (5 dicembre 2026): la scheda dice chi o che cosa c'è, non la battuta né il premio; il resto si scopre interagendo. */}
@@ -312,25 +328,39 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
 
   return <section className={`local-map-scene${stage ? ' local-map-scene--stage' : ''}`} data-reference-ui="aurora" aria-label={`Esplorazione ${placeName}`}>
     {stage ? <header className="local-map-toolbar">
-      <div className="ref-local-place">
+      {placeCollapsed ? <PanelIcon label={placeName} onClick={() => setPlaceCollapsed(false)}>
+        {hasGameArt('menu-map') ? <GameArt id="menu-map" /> : <KitIcon id="icon-map" />}<strong>{placeName}</strong>
+      </PanelIcon> : <div className="ref-local-place arka-panel-collapsible">
+        <MinimizeButton label="luogo e obiettivo" onClick={() => setPlaceCollapsed(true)} />
         <span className="ref-local-place-emblem" aria-hidden="true">{hasGameArt('menu-map') ? <GameArt id="menu-map" /> : <KitIcon id="icon-map" />}</span>
         <div className="local-map-heading"><h1>{placeName}</h1><span>{isRouteLocation(map.id) ? 'Percorso' : 'Città'} · G{actor} · {player.nome}</span></div>
         <TurnSummary compact />
-      </div>
+      </div>}
       <GameButton className="ref-local-back" disabled={blocked || opening} title={opening ? OPENING_EXIT_HINT : undefined} onClick={() => navigate('mappa-principale')}>{secret ? '← Passaggio di ritorno' : '← Mappa principale'}</GameButton>
-      <div className="ref-local-turn">
+      {turnCollapsed ? <PanelIcon className="ref-local-turn-icon" label="turno" onClick={() => setTurnCollapsed(false)}>
+        <PlayerFace playerId={actor} /><strong>{player.nome || `Giocatore ${actor}`}</strong><small>{remaining} {remaining === 1 ? 'azione' : 'azioni'}</small>
+      </PanelIcon> : <div className="ref-local-turn arka-panel-collapsible">
+        <MinimizeButton label="turno" onClick={() => setTurnCollapsed(true)} />
         <PlayerFace playerId={actor} />
         <p className="ref-local-turn-title" data-long-name={(player.nome ?? '').length > 14 || undefined}><span className="ref-local-turn-kicker">Turno di </span><strong title={player.nome || `Giocatore ${actor}`}>{player.nome || `Giocatore ${actor}`}</strong></p>
         {budget}
-      </div>
-      <div className="ref-local-players" aria-label="Giocatori">{[player1,player2].map(owner=><span key={owner.id} data-active={owner.id===actor}><PlayerFace playerId={owner.id} /><span>{owner.nome || `Giocatore ${owner.id}`} · G{owner.id}<small>{owner.id===actor?'Turno attuale':'In attesa'}</small></span></span>)}</div>
+      </div>}
+      {playersCollapsed ? <PanelIcon className="ref-local-players-icon" label="giocatori" onClick={() => setPlayersCollapsed(false)}>
+        {[player1, player2].map((owner) => <PlayerFace key={owner.id} playerId={owner.id} />)}
+      </PanelIcon> : <div className="ref-local-players arka-panel-collapsible" aria-label="Giocatori">
+        <MinimizeButton label="giocatori" onClick={() => setPlayersCollapsed(true)} />
+        {[player1,player2].map(owner=><span key={owner.id} data-active={owner.id===actor}><PlayerFace playerId={owner.id} /><span>{owner.nome || `Giocatore ${owner.id}`} · G{owner.id}<small>{owner.id===actor?'Turno attuale':'In attesa'}</small></span></span>)}</div>}
       {passage}
-      <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
+      <div className="ref-local-turn-buttons">
+        {undo}
+        <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
+      </div>
     </header> : <header className="local-map-toolbar">
       <GameButton disabled={blocked || opening} title={opening ? OPENING_EXIT_HINT : undefined} onClick={() => navigate('mappa-principale')}>{secret ? '← Passaggio di ritorno' : '← Mappa principale'}</GameButton>
       <div className="local-map-heading"><h1>{placeName}</h1><span>G{actor} · {player.nome}</span></div>
       {budget}
       {passage}
+      {undo}
       <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
     </header>}
     <div className="local-map-play-area">
@@ -344,7 +374,13 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     {stage ? <footer className="local-map-footer">
       {squad}
       {/* 4 dicembre 2026: sotto il riquadro delle interazioni la scheda ripeterebbe la stessa interazione: si nasconde. */}
-      <div className="ref-local-card" data-kind={currentKind} data-covered={interactionOpen || undefined}>
+      {cardCollapsed ? <div className="ref-local-card-collapsed" data-covered={interactionOpen || undefined}>
+        <PanelIcon label="scheda del punto" onClick={() => setCardCollapsed(false)}>
+          {currentKind && hasGameArt(`node-${currentKind}`) ? <GameArt id={`node-${currentKind}`} /> : <KitIcon id="icon-map" />}<strong>{currentNode ? names[currentNode.id] ?? 'Punto' : 'Punto'}</strong>
+        </PanelIcon>
+        {menu}
+      </div> : <div className="ref-local-card arka-panel-collapsible" data-kind={currentKind} data-covered={interactionOpen || undefined}>
+        <MinimizeButton label="scheda del punto" onClick={() => setCardCollapsed(true)} />
         <div className="ref-local-card-head">
           <span className="ref-local-card-medal" aria-hidden="true">{currentKind && hasGameArt(`node-${currentKind}`) ? <GameArt id={`node-${currentKind}`} /> : hasGameArt('menu-map') ? <GameArt id="menu-map" className="ref-local-card-place" /> : <KitIcon id="icon-map" />}</span>
           {pointInfo}
@@ -359,7 +395,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
           <GameButton aria-pressed={overview} onClick={() => setOverview((value) => !value)}>{overview ? 'Segui la pedina' : 'Mappa intera'}</GameButton>
           {menu}
         </div>
-      </div>
+      </div>}
       <p className="sr-only">{remaining > 0 ? 'Due movimenti, oppure un movimento e un’interazione.' : 'Turno concluso. Passa il controllo all’altro giocatore.'}</p>
     </footer> : <footer className="local-map-footer">
       {pointInfo}
