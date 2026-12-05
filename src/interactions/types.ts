@@ -9,6 +9,8 @@ export interface InteractionRequirements {
   completedInteractions: string[]
   /** 1° dicembre 2026: anche l'altro giocatore deve trovarsi sullo stesso pallino (Mercato Nero, sfide 1 contro 1). */
   withOtherPlayer?: boolean
+  /** 5 dicembre 2026: solo per questo giocatore (il passante snob di Milano ha una battuta per ciascuno). Per l'altro non compare. */
+  playerId?: 1 | 2
 }
 export interface InteractionResources {
   coins: number
@@ -98,6 +100,12 @@ export interface InteractionDefinition {
   arrivalNeedsBothPlayers?: boolean
   /** Solo per gli eventi «capture»: specie che li fanno partire. */
   captureSpecies?: number[]
+  /** 5 dicembre 2026: la ricompensa va a entrambi i giocatori (Poggio fuori dalla prima palestra), una sola volta se condivisa. */
+  rewardBothPlayers?: boolean
+}
+/** L'interazione riguarda questo giocatore (requisito `playerId`). */
+export function interactionVisibleTo(definition: Pick<InteractionDefinition, 'requirements'>, playerId: 1 | 2): boolean {
+  return !definition.requirements.playerId || definition.requirements.playerId === playerId
 }
 /** Mappa principale come destinazione di un blocco stradale (le strade fra luoghi). */
 export const MAIN_MAP_BLOCK_ID = 'mappa-principale'

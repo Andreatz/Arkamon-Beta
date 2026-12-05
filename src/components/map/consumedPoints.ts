@@ -1,3 +1,4 @@
+import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
 import { isInteractionComplete } from '@/interactions/runtime'
 import { interactionTrigger, type InteractionDefinition, type InteractionProgress } from '@/interactions/types'
 import type { StatoGiocatore } from '@/types'
@@ -9,9 +10,12 @@ export const CONSUMED_LABELS: Record<ConsumedMark, string> = {
   explored: 'Già esplorato', defeated: 'Già sconfitto', done: 'Già fatto',
 }
 
-function isDone(definition: InteractionDefinition, player: Pick<StatoGiocatore, 'cespugliVisitati' | 'allenatoriSconfitti'>, progress: InteractionProgress, playerId: 1 | 2): boolean {
+function isDone(definition: InteractionDefinition, player: Pick<StatoGiocatore, 'cespugliVisitati' | 'allenatoriSconfitti'>, progress: InteractionProgress, playerId: 1 | 2,
+  other?: Pick<StatoGiocatore, 'allenatoriSconfitti'>): boolean {
   if (definition.action.kind === 'bush' && player.cespugliVisitati.has(`${definition.mapId}:${definition.action.bush}`)) return true
   if (definition.action.kind === 'trainer' && player.allenatoriSconfitti.has(definition.action.trainerId)) return true
+  // 5 dicembre 2026: un allenatore normale battuto dall'altro giocatore non si sfida più.
+  if (definition.action.kind === 'trainer' && other && takenByOtherPlayer(definition.action.trainerId, other)) return true
   return isInteractionComplete(progress, definition, playerId)
 }
 
@@ -31,6 +35,7 @@ export function consumedPoints(
   player: Pick<StatoGiocatore, 'cespugliVisitati' | 'allenatoriSconfitti'>,
   progress: InteractionProgress,
   playerId: 1 | 2,
+  other?: Pick<StatoGiocatore, 'allenatoriSconfitti'>,
 ): Record<string, ConsumedMark> {
   const byNode = new Map<string, InteractionDefinition[]>()
   for (const definition of definitions) {
@@ -39,7 +44,7 @@ export function consumedPoints(
   }
   const result: Record<string, ConsumedMark> = {}
   for (const [nodeId, entries] of byNode) {
-    if (entries.some((entry) => entry.repeatable || !isDone(entry, player, progress, playerId))) continue
+    if (entries.some((entry) => entry.repeatable || !isDone(entry, player, progress, playerId, other))) continue
     const marks = entries.map(markFor)
     result[nodeId] = marks.includes('defeated') ? 'defeated' : marks.includes('explored') ? 'explored' : 'done'
   }

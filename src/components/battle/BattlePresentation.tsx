@@ -298,11 +298,11 @@ export function SquadIndicator({
   squadra: PokemonIstanza[]
 }) {
   return (
-    <div className="relative z-10 flex h-full w-full items-center gap-1">
+    <div className="relative z-10 flex h-full w-full items-center gap-1.5">
       {squadra.map((p) => (
         <div
           key={p.istanzaId}
-          className={`w-3 h-3 rounded-full border border-white/60 ${
+          className={`w-4 h-4 rounded-full border border-white/60 ${
             p.hp > 0 ? 'bg-emerald-400' : 'bg-slate-600'
           }`}
           title={`${p.nome} lv${p.livello} (${p.hp} HP)`}

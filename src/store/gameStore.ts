@@ -19,6 +19,7 @@ import { emptyPlayer as giocatoreVuoto, mainMapPosition, normalizeGameSave, seri
 import { emptyInteractionProgress, freeDuelDefinition } from '@/interactions/types'
 import { isOpeningDuelDone, isOpeningDuelPending, openingDuelDefinition } from '@/interactions/openingDuel'
 import { recordMove, undoableMove, type MoveUndoEntry } from './game/moveUndo'
+import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
@@ -692,7 +693,7 @@ export const useGameStore = create<GameState>()(
           state.giocatoreAttivo === 1 ? state.giocatore1 : state.giocatore2
         if (giocatore.squadra.length === 0) return false
         if (!isTeamWithinLevelCap(giocatore.squadra)) { set({ teamRuleMessage: teamCapMessage(giocatore.squadra) }); return false }
-        if (giocatore.allenatoriSconfitti.has(allenatoreId)) return false
+        if (giocatore.allenatoriSconfitti.has(allenatoreId) || takenByOtherPlayer(allenatoreId, state.giocatoreAttivo === 1 ? state.giocatore2 : state.giocatore1)) return false
         const pokemonA = giocatore.squadra.find((p) => p.hp > 0)
         if (!pokemonA) return false
 

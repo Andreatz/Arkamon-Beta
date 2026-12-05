@@ -4,6 +4,7 @@ import { useGameMotionPreferences } from '@/settings/gamePreferences'
 import { useGameStore } from '@store/gameStore'
 import { getAllenatore } from '@data/index'
 import { assetUrl } from '@/utils/assetUrl'
+import { gameArtUrl } from '@/ui-system/GameArt'
 import type { SplashArtwork } from '@/player-ui/reference/splashArtwork'
 import { splashFocusPosition } from '@/components/battle/splashFocus'
 import { battleVsModel, type BattleVsSide } from './battleVsModel'
@@ -47,10 +48,14 @@ export function BattleVsCard() {
     return () => { current = false }
   }, [hasMatchup, opponentTrainer])
 
+  // 5 dicembre 2026: anche il giocatore compare sulla scheda, col suo ritratto; nella sfida fra giocatori anche l'avversario.
+  const playerArt = hasMatchup ? gameArtUrl(`portrait-player-${battle?.duello?.sfidante ?? activeId}`) : undefined
+  const rivalPlayerArt = hasMatchup && battle?.duello ? gameArtUrl(`portrait-player-${battle.duello.avversario}`) : undefined
+
   return (
     <div className="battle-vs" data-battle-vs={model ? (model.wild ? 'wild' : 'trainer') : 'generic'}>
-      {model && <VsSide side={model.player} placement="left" splashCatalog={splashCatalog} />}
-      {model && <VsSide side={model.opponent} placement="right" splashCatalog={splashCatalog} trainerArt={trainerArt} />}
+      {model && <VsSide side={model.player} placement="left" splashCatalog={splashCatalog} trainerArt={playerArt} />}
+      {model && <VsSide side={model.opponent} placement="right" splashCatalog={splashCatalog} trainerArt={rivalPlayerArt ?? trainerArt} />}
       <span className="battle-vs__seam" />
       <span className="battle-vs__flash" />
       <span className="battle-vs__emblem">{model ? 'VS' : 'Battaglia!'}</span>

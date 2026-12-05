@@ -80,6 +80,42 @@ describe('interazioni configurate: regole, risorse e persistenza atomica', () =>
     expect(useGameStore.getState().giocatore2.monete).toBe(70)
     expect(useGameStore.getState().interactionProgress.completedShared).toEqual([entry.id])
   })
+  // 5 dicembre 2026: Poggio dà i Sacchettini a entrambi i giocatori, una volta sola.
+  it('il premio per entrambi arriva anche all’altro giocatore, una volta', () => {
+    const entry = { ...definition(), scope: 'shared' as const, rewardBothPlayers: true }
+    useInteractionStore.getState().saveInteraction(entry)
+    expect(useGameStore.getState().eseguiInterazioneConfigurata(1, entry.id).ok).toBe(true)
+    expect(useGameStore.getState().giocatore1.monete).toBe(125)
+    expect(useGameStore.getState().giocatore2.monete).toBe(95)
+    expect(useGameStore.getState().giocatore2.inventario.masterball).toBe(1)
+    useGameStore.getState().passaTurnoMappaLocale()
+    expect(useGameStore.getState().eseguiInterazioneConfigurata(2, entry.id).ok).toBe(false)
+    expect(useGameStore.getState().giocatore2.monete).toBe(95)
+  })
+  // 5 dicembre 2026: il passante di Milano ha una battuta diversa per ciascun giocatore.
+  it('un’interazione riservata a un giocatore è rifiutata all’altro', () => {
+    const entry = definition()
+    entry.requirements.playerId = 2
+    expect(resolveConfiguredInteraction(useGameStore.getState(), entry, 1).message).toMatch(/altro giocatore/)
+    useGameStore.getState().passaTurnoMappaLocale()
+    expect(resolveConfiguredInteraction(useGameStore.getState(), entry, 2).ok).toBe(true)
+  })
+  // 5 dicembre 2026: l'allenatore normale battuto da un giocatore non si sfida più dall'altro.
+  it('un allenatore normale battuto dall’altro giocatore non si può sfidare; un capopalestra sì', () => {
+    const trainer = ALLENATORI.find((item) => item.tipo === 'NPC' && getLocalMap(item.luogo))!
+    const trainerMap = getLocalMap(trainer.luogo)!
+    useGameStore.setState({ posizione1: { ...useGameStore.getState().posizione1, luogo: trainerMap.id }, posizioniLocali1: { [trainerMap.id]: trainerMap.startNode } })
+    const entry = { ...definition('trainer-stage'), mapId: trainerMap.id, nodeId: trainerMap.startNode, action: { kind: 'trainer' as const, trainerId: trainer.id } }
+    expect(resolveConfiguredInteraction(useGameStore.getState(), entry, 1).ok).toBe(true)
+    const other = useGameStore.getState().giocatore2
+    useGameStore.setState({ giocatore2: { ...other, allenatoriSconfitti: new Set([trainer.id]) } })
+    const refused = resolveConfiguredInteraction(useGameStore.getState(), entry, 1)
+    expect(refused.ok).toBe(false)
+    expect(useGameStore.getState().iniziaBattagliaNPC(trainer.id, trainer.luogo)).toBe(false)
+    const gym = ALLENATORI.find((item) => item.tipo === 'Capopalestra')!
+    useGameStore.setState({ giocatore2: { ...other, allenatoriSconfitti: new Set([gym.id]) } })
+    expect(resolveConfiguredInteraction(useGameStore.getState(), { ...entry, action: { kind: 'trainer' as const, trainerId: gym.id } }, 1).message ?? '').not.toMatch(/già sconfitto/)
+  })
   it.each(['coins', 'level', 'gym', 'item', 'quest'] as const)('il requisito %s fallito non consuma risorse né azioni', (kind) => {
     const entry = definition()
     if (kind === 'coins') entry.cost.coins = 101

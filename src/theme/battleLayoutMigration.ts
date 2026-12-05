@@ -1,5 +1,5 @@
 import type { AdminBattleLayout, AdminLayoutRect } from './adminThemeTypes'
-import { defaultBattleLayout, defaultBattleSprites, legacyBattleSprites } from './defaultAdminTheme'
+import { defaultBattleLayout, defaultBattleSprites, defaultBattleSquads, legacyBattleSprites, legacyBattleSquads } from './defaultAdminTheme'
 
 function sameRect(rect: AdminLayoutRect, other: AdminLayoutRect): boolean {
   return rect.x === other.x && rect.y === other.y && rect.w === other.w && rect.h === other.h
@@ -11,6 +11,10 @@ export function migrateBattleLayout(saved?: Partial<AdminBattleLayout>): AdminBa
   for (const key of Object.keys(defaultBattleSprites) as (keyof typeof defaultBattleSprites)[]) {
     const rect = saved?.[key]
     if (rect && sameRect(rect, legacyBattleSprites[key])) layout[key] = { ...rect, ...defaultBattleSprites[key] }
+  }
+  for (const key of Object.keys(defaultBattleSquads) as (keyof typeof defaultBattleSquads)[]) {
+    const rect = saved?.[key]
+    if (rect && sameRect(rect, legacyBattleSquads[key])) layout[key] = { ...rect, ...defaultBattleSquads[key] }
   }
   // 5 dicembre 2026: il vecchio tema spostava nome, livello e numeri degli HP fuori dal centro delle targhe
   // (sopra le cornici e sotto il medaglione). Chi ha ancora quegli spostamenti torna alla posizione di base.
