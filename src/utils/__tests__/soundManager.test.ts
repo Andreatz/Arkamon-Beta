@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import sfxCatalog from '@/data/audio-sfx.json'
 import musicCatalog from '@/data/audio-music.json'
+import musicAnalysis from '@/data/audio-music-analysis.json'
 import { SFX_IDS } from '@/audio/sfxIds'
 import {
   isAudioMuted,
@@ -15,6 +16,7 @@ import {
   setSceneMusic,
   sfxCategory,
   sfxUrl,
+  musicTrackUrl,
   type MusicTrackId,
 } from '@/utils/soundManager'
 
@@ -28,7 +30,15 @@ describe('catalogo audio', () => {
       expect(sfxUrl(id)).toBe((sfxCatalog.sounds as Record<string, { file: string }>)[id].file)
       expect(existsSync(resolve('public', sfxUrl(id))), id).toBe(true)
     }
-    for (const track of Object.values(musicCatalog.tracks)) expect(existsSync(resolve('public', track.file)), track.file).toBe(true)
+    for (const track of Object.keys(musicCatalog.tracks) as MusicTrackId[]) expect(existsSync(resolve('public', musicTrackUrl(track))), track).toBe(true)
+  })
+
+  it('ha l\'analisi di ogni brano e un guadagno coerente con la loudness', () => {
+    expect(Object.keys(musicAnalysis.tracks).sort()).toEqual(Object.keys(musicCatalog.tracks).sort())
+    for (const [id, track] of Object.entries(musicCatalog.tracks)) {
+      const { lufs } = (musicAnalysis.tracks as Record<string, { lufs: number }>)[id]
+      expect(track.gain, id).toBeCloseTo(10 ** ((-15.6 - lufs) / 20), 2)
+    }
   })
 
   it('usa ogni brano della colonna sonora in almeno un contesto', () => {
@@ -61,6 +71,10 @@ describe('musica per scena', () => {
     expect(musicContextFor({ scena: 'percorso', luogo: 'Percorso_1' })).toBe('route')
     expect(musicContextFor({ scena: 'percorso', luogo: 'x', nascosto: true })).toBe('hidden')
     expect(musicContextFor({ scena: 'lega' })).toBe('hidden')
+    expect(musicContextFor({ scena: 'citta', luogo: 'Lega_Roma', nascosto: true })).toBe('hidden')
+    expect(musicContextFor({ scena: 'citta', luogo: 'Pordenone' })).toBe('opening')
+    expect(musicContextFor({ scena: 'citta', luogo: 'Nascondiglio_Team_Towers', nascosto: true })).toBe('hideout')
+    expect(musicContextFor({ scena: 'percorso', luogo: 'Leggendario_Percorso_11', nascosto: true })).toBe('legendary')
     expect(musicContextFor({ scena: 'evoluzione' })).toBe('evolution')
     expect(musicContextFor({ scena: 'deposito' })).toBeNull()
     expect(musicContextFor({ scena: 'squadra' })).toBeNull()
@@ -84,7 +98,8 @@ describe('musica per scena', () => {
     const first = nextTrackFor('city')
     const second = nextTrackFor('city')
     expect(first).not.toBe(second)
-    expect(nextTrackFor('city', 'pixel-pulse' as MusicTrackId)).toBe('8-bit-groove-2')
+    expect(nextTrackFor('city', 'pixel-pulse' as MusicTrackId)).toBe('pixelated-groove')
+    expect(nextTrackFor('city', 'pixelated-groove' as MusicTrackId)).toBe('8-bit-groove-2')
     expect(nextTrackFor('title', 'pixel-adventure' as MusicTrackId)).toBe('pixel-adventure')
   })
 })
