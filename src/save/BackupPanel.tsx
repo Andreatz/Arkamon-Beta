@@ -8,6 +8,7 @@ import { useBattleArchiveStore } from '@/components/battle/battleArchiveStore'
 import { readRecoveryCopies, useSaveWriteStatus } from './durableWrites'
 import { ArkaButton, ArkaPanel } from '@/ui-system/primitives'
 import { GameArt } from '@/ui-system/GameArt'
+import { SaveSlotsPanel } from './SaveSlotsPanel'
 
 /** Render inside the common game tools menu; no scene navigation or Admin privileges required. */
 export function BackupPanel() {
@@ -57,6 +58,7 @@ export function BackupPanel() {
       <h2 className="arka-ds-title">Salvataggio della partita</h2>
       <p className="arka-ds-text">Salva i progressi di entrambi i giocatori, squadre, deposito, mappe e battaglia. Il ripristino conserva HP e status; i codici QR e le impostazioni del pubblico restano separati.</p>
     </header>
+    <SaveSlotsPanel />
     {catalogRecovery && <ArkaPanel as="div" density="compact" role="alert" className="grid gap-2"><p className="arka-ds-text">Il catalogo interazioni richiede recupero. Il file di salvataggio conserva la campagna e omette quel catalogo; l’originale resta intatto nel browser. Prima di sostituirlo, scaricalo separatamente e recuperalo dall’editor Interazioni.</p>
       <ArkaButton disabled={catalogRecovery.raw === null} onClick={() => {
         try { downloadGameBackup(catalogRecovery.raw!, 'arkamon-interazioni-originale-da-recuperare.json'); setError(null) }

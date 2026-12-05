@@ -4,6 +4,7 @@ import { isTeamWithinLevelCap, teamCapMessage, teamLevelRange, TEAM_LEVEL_GAP } 
 import { finalizeConfiguredBattle, resolveAutomaticInteractions, type InteractionNotice } from '@/interactions/runtime'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { applicaFusioniAxolux, messaggioFusione } from '@/engine/fusion'
+import { levelUpTeamAfterGym } from '@/engine/gymVictory'
 import { OPENING_DUEL_ID, OPENING_DUEL_LEVEL, raiseToOpeningLevel } from '@/interactions/openingDuel'
 import { recordArkadex } from '@/arkadex/arkadexModel'
 import type { GameState } from '../gameStore'
@@ -87,13 +88,18 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
   // Every newly entered battle already has a gap at most five.
   if (teamLevelRange(team).gap > Math.max(TEAM_LEVEL_GAP, teamLevelRange(player.squadra).gap))
     return { result: commandFailure('team-level-cap', teamCapMessage(team)) }
-  const evolutions = battle.checkpoint.evolutions
-  if (new Set(evolutions.map(evolution => evolution.istanzaId)).size !== evolutions.length
-    || evolutions.some(evolution => !ids.has(evolution.istanzaId)
+  const battleEvolutions = battle.checkpoint.evolutions
+  if (new Set(battleEvolutions.map(evolution => evolution.istanzaId)).size !== battleEvolutions.length
+    || battleEvolutions.some(evolution => !ids.has(evolution.istanzaId)
       || finalById.get(evolution.istanzaId)!.specieId !== evolution.oldSpecieId || !getPokemon(evolution.newSpecieId)))
     return { result: commandFailure('invalid-battle', 'Le evoluzioni del risultato non coincidono con la squadra. Il checkpoint resta intatto.') }
 
-  const rewarded = npcBattleReward({ ...player, squadra: team }, battle, outcome)
+  // 5 dicembre 2026: la prima vittoria contro un capopalestra fa salire di un livello tutta la squadra.
+  const gym = outcome === 'vittoria' && battle.allenatoreId !== undefined && !battle.ricompenseApplicate
+    && getAllenatore(battle.allenatoreId)?.tipo === 'Capopalestra' && !player.allenatoriSconfitti.has(battle.allenatoreId)
+    ? levelUpTeamAfterGym(team, new Set(battleEvolutions.map(evolution => evolution.istanzaId))) : null
+  const evolutions = [...battleEvolutions, ...(gym?.evolutions ?? [])]
+  const rewarded = npcBattleReward({ ...player, squadra: gym?.team ?? team }, battle, outcome)
   // Prima sfida di Pordenone (5 dicembre 2026): comunque finisca, entrambi gli Arkamon salgono al livello 6.
   const openingDuel = !!battle.duello && state.interactionProgress.pendingBattle?.interactionId === OPENING_DUEL_ID
   // 1° dicembre 2026: anche gli eventi «dopo una vittoria» sul pallino della battaglia (furto del mezzo a Foggia).
@@ -128,7 +134,8 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
     giocatoreAttivo: 1 as const, turnoOverworld: { giocatoreAttivo: 1 as const, azioniRimaste: 2 },
   } : {}
   const message = [fusion.fusioni.length ? `Risultato della battaglia salvato. ${fusion.fusioni.map(messaggioFusione).join(' ')}` : 'Risultato della battaglia salvato.',
-    openingDuel ? `Gli Arkamon di entrambi salgono al livello ${OPENING_DUEL_LEVEL}.` : ''].filter(Boolean).join(' ')
+    openingDuel ? `Gli Arkamon di entrambi salgono al livello ${OPENING_DUEL_LEVEL}.` : '',
+    gym ? 'Vittoria in palestra: tutta la squadra sale di un livello.' : ''].filter(Boolean).join(' ')
   return { result: commandApplied(message), patch: {
     ...final, battaglia: null,
     ...players, [key]: fusion.giocatore, ...fusionEvents.patch, ...opening,

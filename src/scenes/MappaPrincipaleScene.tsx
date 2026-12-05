@@ -40,6 +40,9 @@ import { MainMapAvatar } from '@/components/map/MainMapAvatar'
 import { getMainMapJourney } from '@/components/map/mapJourney'
 import { nextJournalObjective } from '@/journal/journalModel'
 import { RaceBar } from '@/components/overworld/RaceBar'
+import { MinimizeButton, PanelIcon } from '@/components/map/PanelCollapse'
+import { usePanelCollapse } from '@/settings/localMapView'
+import { undoableMove } from '@/store/game/moveUndo'
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { isRouteLocation } from '@/data/routeLocation'
@@ -289,6 +292,15 @@ export function MappaPrincipaleScene() {
     battaglia: objectiveBattle, interactionProgress: blockProgress, league: blockLeague }, giocatoreAttivo, objectiveInteractions, roadBlocks)
   const objectiveRoute = objective.route && objective.route.length > 1 && objective.route[0] === activeNodeName ? objective.route : null
   const movimentoDisponibile = turnoOverworld.azioniRimaste > 0
+  // 5 dicembre 2026: barra in alto, testa a testa, legenda e obiettivo si riducono a icona.
+  const [hudCollapsed, setHudCollapsed] = usePanelCollapse('world-hud')
+  const [raceCollapsed, setRaceCollapsed] = usePanelCollapse('world-race')
+  const [legendCollapsed, setLegendCollapsed] = usePanelCollapse('world-legend')
+  const [objectiveCollapsed, setObjectiveCollapsed] = usePanelCollapse('world-objective')
+  const showHud = !hudCollapsed || layoutEditing
+  // Annulla l'ultimo movimento, nello stesso turno.
+  const canUndo = useGameStore((s) => { const entry = undoableMove(s); return !!entry && entry.playerId === s.turnoOverworld.giocatoreAttivo })
+  const annullaUltimoMovimento = useGameStore((s) => s.annullaUltimoMovimento)
   const interazioneDisponibile = turnoOverworld.azioniRimaste > 0
   const aperturaDisponibile = !!getLocalMap(activeNodeName) || interazioneDisponibile
   const updateMainMapUiLayout = (
@@ -798,6 +810,7 @@ export function MappaPrincipaleScene() {
       {turnBanner && <div key={turnBanner.seq} className="world-turn-banner" aria-hidden="true" onAnimationEnd={() => setTurnBanner(null)}>
         <small>Turno di</small><strong>{turnBanner.name}</strong>
       </div>}
+{showHud && <>
       {combinedHud && <RpgWindow className="world-map-unified-hud" aria-hidden="true" />}
 
 
@@ -858,13 +871,15 @@ export function MappaPrincipaleScene() {
         onChange={(rect) => updateMainMapUiLayout('actionsPanel', rect)}
         zIndex={35}
       >
-        <div className="world-map-status-window arka-panel flex h-full w-full min-w-0 items-center overflow-hidden px-3 py-1.5">
+        <div className="world-map-status-window world-map-status-window--last world-map-collapsible arka-panel flex h-full w-full min-w-0 items-center overflow-hidden px-3 py-1.5">
           <span className="arka-layout-content shrink-0 text-xs text-arka-text-muted">Azioni:</span>
           <span className="arka-layout-content ml-2 min-w-0 truncate font-bold text-white">
             {turnoOverworld.azioniRimaste} {turnoOverworld.azioniRimaste === 1 ? 'azione' : 'azioni'} · {movimentoDisponibile ? 'Muovi o interagisci' : 'Turno concluso'}
           </span>
+          {!layoutEditing && <MinimizeButton label="barra del turno" onClick={() => setHudCollapsed(true)} />}
         </div>
       </AdminLayoutItem>
+      </>}
 
       <AdminLayoutItem
         rootSelector="[data-main-map-root]"
@@ -882,6 +897,13 @@ export function MappaPrincipaleScene() {
           <span className="arka-layout-content block truncate">{activeNodeName === MAIN_MAP_START_NODE && !pordenoneOpen ? 'Prosegui il viaggio' : `${getLocalMap(activeNodeName) ? 'Apri mappa di' : 'Entra in'} ${placeLabel(activeNodeName)}`}</span>
         </GameButton>
       </AdminLayoutItem>
+
+      {canUndo && !layoutEditing && <GameButton data-undo-move className="world-map-undo absolute overflow-hidden px-2 py-1 text-sm"
+        style={{ left: `${Math.max(0, mainMapUiLayout.passButton.x - Math.max(12, mainMapUiLayout.passButton.w) - 0.8)}%`, top: `${mainMapUiLayout.passButton.y}%`,
+          width: `${Math.max(12, mainMapUiLayout.passButton.w)}%`, height: `${mainMapUiLayout.passButton.h}%`, zIndex: 35 }}
+        onClick={() => { if (annullaUltimoMovimento()) { setSelectedDestination(null); setPreviewDestination(null) } }}>
+        <span className="arka-layout-content block truncate">↶ Annulla movimento</span>
+      </GameButton>}
 
       <AdminLayoutItem
         rootSelector="[data-main-map-root]"
@@ -950,9 +972,17 @@ export function MappaPrincipaleScene() {
       </aside>}
 
 
-      {!layoutEditing && <RaceBar className="world-map-race" />}
+      {!layoutEditing && !raceCollapsed && <RaceBar className="world-map-race" onMinimize={() => setRaceCollapsed(true)} />}
+      {!layoutEditing && (hudCollapsed || raceCollapsed || legendCollapsed || objectiveCollapsed) && <div className="world-map-panel-dock" aria-label="Pannelli ridotti a icona">
+        {hudCollapsed && <PanelIcon label="barra del turno" onClick={() => setHudCollapsed(false)}>
+          {hasGameArt(`portrait-player-${giocatoreAttivo}`) && <GameArt id={`portrait-player-${giocatoreAttivo}`} />}<strong>{giocatore.nome}</strong><small>{turnoOverworld.azioniRimaste} {turnoOverworld.azioniRimaste === 1 ? 'azione' : 'azioni'}</small>
+        </PanelIcon>}
+        {raceCollapsed && <PanelIcon label="testa a testa" onClick={() => setRaceCollapsed(false)}><strong>Testa a testa</strong></PanelIcon>}
+        {legendCollapsed && <PanelIcon label="legenda" onClick={() => setLegendCollapsed(false)}><strong>Legenda</strong></PanelIcon>}
+        {objectiveCollapsed && <PanelIcon label="obiettivo" onClick={() => setObjectiveCollapsed(false)}><strong>Obiettivo</strong></PanelIcon>}
+      </div>}
 
-      <AdminLayoutItem
+      {(!legendCollapsed || layoutEditing) &&       <AdminLayoutItem
         rootSelector="[data-main-map-root]"
         label="Legenda"
         rect={mainMapUiLayout.legend}
@@ -960,7 +990,7 @@ export function MappaPrincipaleScene() {
         onChange={(rect) => updateMainMapUiLayout('legend', rect)}
         zIndex={35}
       >
-        <div className="world-map-legend arka-panel flex h-full w-full min-w-max flex-col justify-center overflow-hidden whitespace-nowrap px-3 py-2 text-xs">
+        <div className="world-map-legend world-map-collapsible arka-panel flex h-full w-full min-w-max flex-col justify-center overflow-hidden whitespace-nowrap px-3 py-2 text-xs">
           <div className="arka-layout-content mb-1 flex items-center gap-2">
             <img src={assetUrl('/ui/start_location.png')} alt="" className="h-4 w-4 object-contain" /> Start
           </div>
@@ -976,10 +1006,11 @@ export function MappaPrincipaleScene() {
           <div className="arka-layout-content mt-1 flex items-center gap-2">
             <span className="h-3 w-3 shrink-0 rounded-full ring-2 ring-sky-300" /> Raggiungibile
           </div>
+          {!layoutEditing && <MinimizeButton label="legenda" onClick={() => setLegendCollapsed(true)} />}
         </div>
-      </AdminLayoutItem>
+      </AdminLayoutItem>}
 
-      <AdminLayoutItem
+      {(!objectiveCollapsed || layoutEditing) &&       <AdminLayoutItem
         rootSelector="[data-main-map-root]"
         label="Footer mappa"
         rect={mainMapUiLayout.footer}
@@ -987,8 +1018,11 @@ export function MappaPrincipaleScene() {
         onChange={(rect) => updateMainMapUiLayout('footer', rect)}
         zIndex={35}
       >
-        <TurnSummary compact />
-      </AdminLayoutItem>
+        <div className="world-map-objective world-map-collapsible h-full w-full">
+          <TurnSummary compact />
+          {!layoutEditing && <MinimizeButton label="obiettivo" onClick={() => setObjectiveCollapsed(true)} />}
+        </div>
+      </AdminLayoutItem>}
     </div>
   )
 }

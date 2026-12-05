@@ -1,0 +1,69 @@
+/* Pannelli riducibili a icona (5 dicembre 2026): stesso aspetto del tondo e della pastiglia della squadra. */
+.arka-panel-collapsible { position: relative; }
+.arka-panel-minimize {
+  position: absolute;
+  top: -11px;
+  right: -11px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--arka-ui-gold, #d9b67b);
+  border-radius: 50%;
+  background: rgb(4 22 40 / 0.92);
+  box-shadow: 0 3px 8px #0008;
+  color: var(--arka-ui-gold, #d9b67b);
+  font: 700 18px/1 var(--arka-ui-font-display);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.arka-panel-minimize > span { font: inherit; color: inherit; }
+.arka-panel-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  max-width: max-content;
+  min-height: 44px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--arka-ui-gold, #d9b67b);
+  border-radius: 999px;
+  background: rgb(4 22 40 / 0.9);
+  box-shadow: inset 0 0 0 3px rgb(10 40 66 / 0.85), 0 6px 18px #0009;
+  color: var(--arka-ui-ink, #f7ecd6);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.arka-panel-icon strong { font: 600 15px var(--arka-ui-font-display); white-space: nowrap; }
+.arka-panel-icon small { font: 13px var(--arka-ui-font-display); color: rgb(168 221 235 / .85); white-space: nowrap; }
+.arka-panel-icon .arka-panel-icon-face,
+.arka-panel-icon > .game-art,
+.arka-panel-icon > img {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--arka-ui-gold, #d9b67b);
+  border-radius: 50%;
+  object-fit: cover !important;
+  object-position: 50% 12%;
+  background: #0b2a44;
+}
+.arka-panel-minimize:hover, .arka-panel-icon:hover { filter: brightness(1.18); }
+.arka-panel-minimize:focus-visible, .arka-panel-icon:focus-visible { outline: 2px solid var(--arka-ui-gold-bright, #f4dca0); outline-offset: 2px; }
+/* Mappa principale: le icone dei pannelli ridotti stanno in colonna sotto la barra in alto. */
+.world-map-panel-dock {
+  position: absolute;
+  top: 11%;
+  left: 1.5%;
+  z-index: 36;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+/* Pannelli della mappa principale: il tondo sta dentro il pannello, che taglia ciò che sporge. */
+.world-map-collapsible { position: relative; }
+:is(.world-map-collapsible, .race-bar) > .arka-panel-minimize { top: 3px; right: 3px; width: 22px; height: 22px; font-size: 16px; }
+.world-map-panel-dock > .arka-panel-icon { min-height: 40px; }
