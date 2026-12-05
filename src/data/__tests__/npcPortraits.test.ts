@@ -15,9 +15,24 @@ describe('ritratti degli NPC (4 dicembre 2026)', () => {
     expect(interactionPortrait({ id: 'regia-prova', action: { kind: 'trainer', trainerId: 203 } })).toBe('trainer-pelle')
   })
 
+  it('collega i ritratti del lotto 3: rivale, Superquattro e personaggi di Roma, Pescara e Foggia', () => {
+    expect(trainerPortrait(313)).toBe('trainer-poggio')
+    expect(trainerPortrait(340)).toBe('trainer-poggio')
+    expect(trainerPortrait(333)).toBe('trainer-fedeasc')
+    expect(trainerPortrait(335)).toBe('trainer-paradox')
+    expect(trainerPortrait(330)).toBe('npc-lempo')
+    // Il vecchio ritratto di Edo era Poggio: Edo resta senza immagine.
+    expect(trainerPortrait(256)).toBeUndefined()
+  })
+
   it('ogni ritratto citato esiste in public/ui/npc', () => {
     const portraits = new Set([...Object.values(data.interactions), ...Object.values(data.trainers)])
     expect(portraits.size).toBeGreaterThan(120)
     for (const portrait of portraits) expect(existsSync(`public/ui/npc/${portrait}.webp`), portrait).toBe(true)
+  })
+
+  it('ogni ritratto ha il suo pupazzetto in public/ui/npc-figure', () => {
+    const portraits = new Set([...Object.values(data.interactions), ...Object.values(data.trainers)])
+    for (const portrait of portraits) expect(existsSync(`public/ui/npc-figure/${portrait}.webp`), portrait).toBe(true)
   })
 })

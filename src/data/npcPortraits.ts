@@ -22,6 +22,14 @@ export function portraitUrl(portrait: string): string {
   return assetUrl(`/ui/npc/${portrait}.webp`)
 }
 
+/**
+ * Pupazzetto a figura intera dello stesso NPC (5 dicembre 2026), in `public/ui/npc-figure`, ricavato da
+ * `scripts/assets/import-npc-figures.py`. Ogni ritratto ha il suo pupazzetto.
+ */
+export function figureUrl(portrait: string): string {
+  return assetUrl(`/ui/npc-figure/${portrait}.webp`)
+}
+
 /** Ritratto di un allenatore del Database per la scheda VS, se esiste. */
 export function trainerPortraitUrl(trainerId: number) {
   const portrait = trainerPortrait(trainerId)

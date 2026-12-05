@@ -49,7 +49,7 @@ export interface LocalMapBoardProps {
   consumed?: Record<string, ConsumedMark>
   /** Uscite: destinazione (luogo) per pallino. */
   exits?: Record<string, string>
-  /** Pupazzetti degli NPC (4 dicembre 2026): ritratto e nome per pallino. */
+  /** Pupazzetti degli NPC (5 dicembre 2026): figura intera e nome per pallino; prendono il posto della pietra. */
   figures?: Record<string, { src: string; name: string }>
 }
 
@@ -513,6 +513,9 @@ export function LocalMapBoard({
           const closed = closures?.nodes[node.id]
           const mark = consumed[node.id]
           const exit = exits[node.id]
+          const figure = figures[node.id]
+          // Con una pedina sullo stesso pallino il pupazzetto si sposta di lato.
+          const figureShared = !!figure && players.some((player) => player.nodeId === node.id)
           return (
             <button
               key={node.id}
@@ -523,6 +526,7 @@ export function LocalMapBoard({
               data-closed={closed ? 'true' : undefined}
               data-consumed={mark}
               data-exit={exit}
+              data-figure={figure ? (figureShared ? 'shared' : 'true') : undefined}
               data-sfx={closed ? 'map.blocked' : 'map.select'}
               className={`local-map-node${isCurrent ? ' local-map-node--current' : ''}${isReachable ? ' local-map-node--reachable' : ''}${closed ? ' local-map-node--closed' : ''}`}
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
@@ -540,11 +544,13 @@ export function LocalMapBoard({
                 else onMove(node.id)
               }}
             >
-              {stage && <span className="local-map-node-stone" aria-hidden="true" />}
-              {!stage && node.drawMarker && <span className="local-map-node-marker" aria-hidden="true" />}
+              {stage && !figure && <span className="local-map-node-stone" aria-hidden="true" />}
+              {!stage && !figure && node.drawMarker && <span className="local-map-node-marker" aria-hidden="true" />}
               <span className="local-map-node-ring" aria-hidden="true" />
+              {figure && <span className="local-map-node-base" aria-hidden="true" />}
+              {figure && <img className="local-map-node-figure" data-local-map-figure={node.id} src={figure.src} alt="" aria-hidden="true" draggable={false} loading="lazy" />}
               {closed && <span className="local-map-node-barrier" aria-hidden="true" />}
-              {kind && (stage && hasGameArt(`node-${kind}`)
+              {kind && !figure && (stage && hasGameArt(`node-${kind}`)
                 ? <span className="local-map-node-medal" data-kind={kind} aria-hidden="true"><GameArt id={`node-${kind}`} /></span>
                 : <span className="local-map-node-kind" data-kind={kind} title={LOCAL_NODE_KIND_LABELS[kind]} aria-hidden="true"><LocalNodeGlyph kind={kind} /></span>)}
               {mark && <span className="local-map-node-done" data-consumed={mark} aria-hidden="true">
@@ -555,15 +561,6 @@ export function LocalMapBoard({
               </span>}
             </button>
           )
-        })}
-        {map.nodes.map((node) => {
-          const figure = figures[node.id]
-          if (!figure) return null
-          // Con una pedina sullo stesso pallino il personaggio si sposta di lato.
-          const shared = players.some((player) => player.nodeId === node.id)
-          return <img key={`figure-${node.id}`} className="local-map-figure" data-local-map-figure={node.id} data-shared={shared ? 'true' : undefined}
-            data-consumed={consumed[node.id]} src={figure.src} alt="" aria-hidden="true" draggable={false} loading="lazy"
-            style={{ left: `${node.x}%`, top: `${node.y}%` }} />
         })}
         {!stage && previewNode && movementEnabled && neighbours.includes(previewNode) && <span className="local-map-move-preview" role="status">Movimento · 1 azione</span>}
         {ghostNode && ghostEffort && <span className="local-map-route-bubble" style={{ left: `${ghostNode.x}%`, top: `${ghostNode.y}%` }} role="status" data-local-route-bubble={ghostNode.id}>

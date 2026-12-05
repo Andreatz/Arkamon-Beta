@@ -34,7 +34,7 @@ import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints
 import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
 import { interactionTrigger } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
-import { interactionPortrait, portraitUrl } from '@/data/npcPortraits'
+import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
 import { resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
 import { campaignActivityBlock } from '@/store/game/commandPolicy'
 import { useLocalMapView } from '@/settings/localMapView'
@@ -194,16 +194,16 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   } : {}
   const names = buildPointNames({ map, overrides: pointSettings.names, interactionTitles, exits: pointSettings.exits, special, kinds: interactionKinds })
   const consumed = consumedPoints(definitions, map.id, actor === 1 ? player1 : player2, progress, actor)
-  // Pupazzetti degli NPC (4 dicembre 2026): sul pallino compare il personaggio della prima interazione col ritratto,
-  // quando il giocatore di turno può già incontrarlo (o l'ha già incontrato).
-  const figures: Record<string, { src: string; name: string }> = {}
+  // Pupazzetti degli NPC (5 dicembre 2026): al posto della pietra compare il personaggio della prima interazione
+  // col ritratto, quando il giocatore di turno può già incontrarlo (o l'ha già incontrato).
+  const figures: Record<string, { src: string; name: string; portrait: string }> = {}
   for (const entry of definitions) {
     if (!entry.enabled || entry.mapId !== map.id || figures[entry.nodeId] || interactionTrigger(entry) !== 'interact') continue
     const portrait = interactionPortrait(entry)
     if (!portrait) continue
     const met = isInteractionComplete(progress, entry, actor)
       || !interactionRequirementMessage({ giocatore1: player1, giocatore2: player2, interactionProgress: progress }, entry, actor)
-    if (met) figures[entry.nodeId] = { src: portraitUrl(portrait), name: entry.title }
+    if (met) figures[entry.nodeId] = { src: figureUrl(portrait), portrait: portraitUrl(portrait), name: entry.title }
   }
   const currentFigure = currentNode ? figures[currentNode.id] : undefined
   const nodeLabel = (id: string) => names[id] ?? getLocalMapNode(map, id).label ?? id
@@ -273,7 +273,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const exitNote = exitCheck && !exitCheck.ok && <span className="local-map-closure-note" data-local-exit-note>{exitCheck.message}</span>
   const budget = <span className="local-map-budget" role="status">{remaining} {remaining === 1 ? 'azione' : 'azioni'}</span>
   const pointInfo = <div className="local-map-point-info" role="status">
-    {currentNode ? <>{currentFigure && <img className="local-map-point-portrait" src={currentFigure.src} alt="" aria-hidden="true" draggable={false} />}<strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
+    {currentNode ? <>{currentFigure && <img className="local-map-point-portrait" src={currentFigure.portrait} alt="" aria-hidden="true" draggable={false} />}<strong>{pointInteractions[0]?.title ?? nodeLabel(selected ?? currentNode.id)}</strong><span>{pointInteractions.length
       ? (stage ? pointInteractions[0]?.dialogue?.trim() || (currentKind ? KIND_LINES[currentKind] : `${pointInteractions.length} interazioni disponibili sul punto`) : `${pointInteractions.length} interazioni disponibili sul punto`)
       : opening && openingNote(currentNode.id, actor) ? openingNote(currentNode.id, actor)
         : exitHere ? `Da qui la strada porta a ${placeLabel(exitHere)}.` : 'Qui non c’è nulla da fare.'}</span>

@@ -470,16 +470,49 @@
 .local-map-route-bubble strong { font-weight: 400; color: var(--arka-ui-gold-bright, rgb(244 220 160)); }
 @media (prefers-reduced-motion: reduce) { .local-map-route-ghost { animation: none; } }
 
-/* Pupazzetti degli NPC (4 dicembre 2026): il personaggio sta in piedi dietro il suo pallino, sotto le pedine. */
-.local-map-figure {
+/* Pupazzetti degli NPC (5 dicembre 2026): la figura intera dell'NPC prende il posto della pietra e del segnalino.
+   I piedi posano sul pallino, su un'ombra che copre il punto rosso dipinto; tutta la figura è il pulsante. */
+.local-map-node[data-figure] { z-index: 2; }
+.local-map-node:not([data-figure]) { z-index: 3; }
+.local-map-node-figure {
   position: absolute;
-  z-index: 1;
-  height: clamp(48px, 6cqw, 130px);
+  left: 50%;
+  bottom: 34%;
+  height: max(56px, 6.4cqw);
   width: auto;
-  transform: translate(-50%, -92%);
-  pointer-events: none;
+  max-width: none;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
   user-select: none;
-  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.55));
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5));
+  transition: transform calc(var(--motion-scale, 1) * 160ms) ease, filter calc(var(--motion-scale, 1) * 160ms) ease;
 }
-.local-map-figure[data-shared='true'] { transform: translate(-8%, -92%); }
-.local-map-figure[data-consumed] { filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.55)) saturate(0.55) brightness(0.85); }
+.local-map-node[data-figure='shared'] .local-map-node-figure { transform: translateX(-8%); }
+/* Basetta da miniatura: copre il punto rosso dipinto come faceva la pietra. */
+.local-map-node-base {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.3cqw;
+  height: 1.44cqw;
+  min-width: 24px;
+  min-height: 15px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #4a4036 0 34%, #2a231c 64%, #17120d 100%);
+  box-shadow:
+    0 0 0 max(1px, 0.08cqw) #0c0906,
+    0 max(2px, 0.16cqw) 0 max(1px, 0.1cqw) #0c0906,
+    0 max(3px, 0.3cqw) max(5px, 0.45cqw) rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+.local-map-node--reachable[data-figure] .local-map-node-figure {
+  filter: drop-shadow(0 0 max(2px, 0.18cqw) var(--arka-ui-cyan, #6df1ff)) drop-shadow(0 0 max(5px, 0.45cqw) var(--arka-ui-cyan-glow, #4ee6ffcc));
+}
+.local-map-node--current[data-figure] .local-map-node-figure {
+  filter: drop-shadow(0 0 max(2px, 0.16cqw) #fff) drop-shadow(0 2px 1px rgb(0 0 0 / 0.5));
+}
+.local-map-node[data-figure]:not(:disabled):is(:hover, :focus-visible) .local-map-node-figure { transform: translateX(-50%) scale(1.06); }
+.local-map-node[data-figure='shared']:not(:disabled):is(:hover, :focus-visible) .local-map-node-figure { transform: translateX(-8%) scale(1.06); }
+.local-map-node[data-figure][data-consumed] .local-map-node-figure { filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5)) saturate(0.55) brightness(0.82); }
+.local-map-node[data-figure] .local-map-node-done { bottom: auto; top: calc(66% - max(56px, 6.4cqw) * 0.9); right: -12%; }
