@@ -9,7 +9,7 @@ Il file `Arkamon_<versione>_universal.dmg` si scarica dagli artefatti della cors
 
 ## Cosa contiene
 
-La stessa build desktop dell'[installer Windows](installer-windows.md) (`npm run build:desktop` impacchettata da Tauri), con le stesse risorse incluse e scaricate durante il gioco. Icona: `src-tauri/icons/icon.icns`, ricavata da `icon.ico`.
+La stessa build desktop dell'[installer Windows](installer-windows.md) (`npm run build:desktop` impacchettata da Tauri), con le stesse risorse incluse e scaricate durante il gioco. Icone: `src-tauri/icons/icon.icns` (bundle) e `icon.png` (finestra, richiesta da Tauri su macOS), ricavate da `icon.ico`.
 
 ## Installazione
 
