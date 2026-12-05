@@ -4,6 +4,7 @@ import { isTeamWithinLevelCap, teamCapMessage, teamLevelRange, TEAM_LEVEL_GAP } 
 import { finalizeConfiguredBattle, resolveAutomaticInteractions, type InteractionNotice } from '@/interactions/runtime'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { applicaFusioniAxolux, messaggioFusione } from '@/engine/fusion'
+import { OPENING_DUEL_ID, OPENING_DUEL_LEVEL, raiseToOpeningLevel } from '@/interactions/openingDuel'
 import { recordArkadex } from '@/arkadex/arkadexModel'
 import type { GameState } from '../gameStore'
 import type { NavigazioneScena, PokemonIstanza, StatoBattaglia, StatoGiocatore } from '@/types'
@@ -93,6 +94,8 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
     return { result: commandFailure('invalid-battle', 'Le evoluzioni del risultato non coincidono con la squadra. Il checkpoint resta intatto.') }
 
   const rewarded = npcBattleReward({ ...player, squadra: team }, battle, outcome)
+  // Prima sfida di Pordenone (5 dicembre 2026): comunque finisca, entrambi gli Arkamon salgono al livello 6.
+  const openingDuel = !!battle.duello && state.interactionProgress.pendingBattle?.interactionId === OPENING_DUEL_ID
   // 1° dicembre 2026: anche gli eventi «dopo una vittoria» sul pallino della battaglia (furto del mezzo a Foggia).
   const { notices, ...final } = finalizeConfiguredBattle({ ...state, [key]: rewarded }, useInteractionStore.getState().interactions)
   const location = battle.luogoRitorno || 'mappa-principale'
@@ -118,9 +121,17 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
     fusionEvents = { patch: { ...fusionEvents.patch, ...next.patch } as Partial<GameState>, notices: [...fusionEvents.notices, ...next.notices] }
   }
   const allNotices = [...(notices ?? []), ...fusionEvents.notices]
-  return { result: commandApplied(fusion.fusioni.length ? `Risultato della battaglia salvato. ${fusion.fusioni.map(messaggioFusione).join(' ')}` : 'Risultato della battaglia salvato.'), patch: {
+  const settledPlayers = { ...players, [key]: fusion.giocatore, ...fusionEvents.patch } as Pick<GameState, 'giocatore1' | 'giocatore2'>
+  const opening = openingDuel ? {
+    giocatore1: raiseToOpeningLevel(settledPlayers.giocatore1), giocatore2: raiseToOpeningLevel(settledPlayers.giocatore2),
+    // Dopo la sfida si resta a Pordenone: riparte il giocatore 1 con il turno intero.
+    giocatoreAttivo: 1 as const, turnoOverworld: { giocatoreAttivo: 1 as const, azioniRimaste: 2 },
+  } : {}
+  const message = [fusion.fusioni.length ? `Risultato della battaglia salvato. ${fusion.fusioni.map(messaggioFusione).join(' ')}` : 'Risultato della battaglia salvato.',
+    openingDuel ? `Gli Arkamon di entrambi salgono al livello ${OPENING_DUEL_LEVEL}.` : ''].filter(Boolean).join(' ')
+  return { result: commandApplied(message), patch: {
     ...final, battaglia: null,
-    ...players, [key]: fusion.giocatore, ...fusionEvents.patch,
+    ...players, [key]: fusion.giocatore, ...fusionEvents.patch, ...opening,
     ...(fusion.fusioni.length ? { arkadex, avvisoFusione: fusion.fusioni.map(entry => ({ playerId, ...entry, messaggio: messaggioFusione(entry) })) } : {}),
     ...(allNotices.length ? { avvisoInterazione: [...(state.avvisoInterazione ?? []), ...allNotices] } : {}),
     scenaPrecedente: state.scenaCorrente, scenaCorrente: destination,

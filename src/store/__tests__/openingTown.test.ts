@@ -2,6 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { OPENING_LABORATORY_NODE, OPENING_TOWN_ID, isOpeningPhase, openingResumeScene } from '@data/openingTown'
 import { getLocalMap } from '@data/localMaps'
 import { creaIstanza, useGameStore } from '@store/gameStore'
+import { builtInExits } from '@data/localMapExits'
+import { OPENING_DUEL_ID, isOpeningDuelDone } from '@/interactions/openingDuel'
+import type { EsitoBattaglia } from '@/engine/battleEngine'
 
 vi.hoisted(() => {
   const values = new Map<string, string>()
@@ -69,3 +72,71 @@ describe('apertura a Pordenone (28 novembre 2026)', () => {
     expect(openingResumeScene(store())).toEqual({ scena: 'laboratorio' })
   })
 })
+
+describe('prima sfida di Pordenone (5 dicembre 2026)', () => {
+  beforeEach(() => {
+    store().reset()
+    expect(store().avviaAperturaPordenone()).toBe(true)
+    walk(1, ['n3', 'n5'])
+    expect(store().passaTurnoMappaLocale()).toBe(true)
+    walk(2, ['n4', 'n5'])
+    expect(store().entraNelLaboratorioIniziale()).toBe(true)
+    expect(store().scegliStarter(1)).toBe(true)
+    expect(store().scegliStarter(5)).toBe(true)
+  })
+
+  /** Chiude la battaglia come fa la scena: checkpoint concluso con l'esito, poi il risultato. */
+  function finish(outcome: EsitoBattaglia) {
+    const battle = store().battaglia!
+    store().aggiornaBattaglia({ checkpoint: { version: 1, initialPriority: 'A', actedThisRound: [], phase: 'ended', openingComplete: true, outcome, evolutions: [], rivalMessages: [] } })
+    expect(battle.duello).toEqual({ sfidante: 1, avversario: 2 })
+    const result = store().concludiBattaglia(outcome)
+    expect(result.ok, result.message).toBe(true)
+    return result
+  }
+
+  it.each(['vittoria', 'sconfitta'] as const)('dopo il laboratorio parte la sfida; con %s entrambi salgono al livello 6', (outcome) => {
+    expect(store().avviaSfidaIniziale().ok).toBe(true)
+    const battle = store().battaglia!
+    expect(store().scenaCorrente.scena).toBe('battaglia')
+    expect(battle.tipo).toBe('PVP')
+    expect(battle.pokemonA.specieId).toBe(1)
+    expect(battle.pokemonB.specieId).toBe(5)
+    expect(battle.luogoRitorno).toBe(OPENING_TOWN_ID)
+    expect(store().avviaSfidaIniziale().ok).toBe(false)
+
+    expect(finish(outcome).message).toMatch(/livello 6/)
+    const state = store()
+    for (const player of [state.giocatore1, state.giocatore2]) {
+      expect(player.squadra).toHaveLength(1)
+      expect(player.squadra[0].livello).toBe(6)
+      expect(player.squadra[0].hp).toBeGreaterThan(0)
+    }
+    expect(state.giocatore1.monete).toBe(0)
+    expect(isOpeningDuelDone(state.interactionProgress)).toBe(true)
+    expect(state.interactionProgress.completedShared).toContain(OPENING_DUEL_ID)
+    // Si resta a Pordenone, davanti al laboratorio, con il turno intero del giocatore 1.
+    expect(state.scenaCorrente).toEqual({ scena: 'citta', payload: { luogo: OPENING_TOWN_ID } })
+    expect(state.posizioniLocali1[OPENING_TOWN_ID]).toBe(OPENING_LABORATORY_NODE)
+    expect(state.posizioniLocali2[OPENING_TOWN_ID]).toBe(OPENING_LABORATORY_NODE)
+    expect(state.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 2 })
+    expect(state.giocatoreAttivo).toBe(1)
+    // La sfida non si ripete e Pordenone si riapre anche per l'altro giocatore.
+    expect(store().avviaSfidaIniziale().ok).toBe(false)
+    expect(store().passaTurnoMappaLocale()).toBe(true)
+    expect(store().apriMappaLocale(2, OPENING_TOWN_ID)).toBe(true)
+  })
+
+  it('il pallino più in basso di Pordenone porta a Venezia', () => {
+    const map = getLocalMap(OPENING_TOWN_ID)!
+    const lowest = [...map.nodes].sort((a, b) => b.y - a.y)[0]
+    expect(lowest.id).toBe('n9')
+    expect(builtInExits(map)).toEqual({ n9: 'Venezia' })
+  })
+
+  it('senza la sfida Pordenone resta chiusa, come nei salvataggi precedenti', () => {
+    expect(isOpeningDuelDone(store().interactionProgress)).toBe(false)
+    expect(store().apriMappaLocale(1, OPENING_TOWN_ID)).toBe(false)
+  })
+})
+

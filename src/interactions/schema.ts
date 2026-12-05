@@ -2,6 +2,7 @@ import { getLocalMap } from '@/data/localMaps'
 import { getAllenatore, getIncontri, getPokemon, ALLENATORI } from '@/data'
 import type { InteractionAction, InteractionCatalog, InteractionDefinition, InteractionLoss, InteractionProgress, InteractionResources, RoadBlockDefinition } from './types'
 import { ARRIVAL_ACTION_KINDS, emptyInteractionProgress, FREE_DUEL_ID, MAIN_MAP_BLOCK_ID } from './types'
+import { OPENING_DUEL_ID } from './openingDuel'
 import { getHiddenLocation } from '@/data/secretLocation'
 import { OPENING_TOWN_ID } from '@/data/openingTown'
 import { MAIN_MAP_COORDS } from '@/data/mainMapCoords'
@@ -144,6 +145,7 @@ export function validateCatalog(value: unknown, options: { allowLegacyRepeatable
     const interaction = entry as InteractionDefinition
     if (ids.has(interaction.id)) return { error: 'Due interazioni hanno lo stesso identificatore.' }
     if (interaction.id === FREE_DUEL_ID) return { error: `L’identificatore «${FREE_DUEL_ID}» è riservato alla sfida libera fra i giocatori.` }
+    if (interaction.id === OPENING_DUEL_ID) return { error: `L’identificatore «${OPENING_DUEL_ID}» è riservato alla prima sfida di Pordenone.` }
     ids.add(interaction.id)
   }
   const entries = value.interactions as InteractionDefinition[]
