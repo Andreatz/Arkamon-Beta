@@ -1,0 +1,93 @@
+name: Patch Windows
+
+# Patch del gioco installato su Windows (5 dicembre 2026): il programma nuovo (interfaccia e regole sono dentro
+# l'eseguibile) più le sole risorse cambiate in public/ dalla versione di partenza, con lo script che li copia
+# nella cartella d'installazione. Parte a ogni push sul ramo della patch e, dopo il merge su main, a richiesta
+# («Run workflow», indicando il commit dell'installer già distribuito). La patch si scarica dagli artefatti.
+on:
+  push:
+    branches: [claude/patch-windows]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Commit dell'installer o della patch già installati
+        required: true
+        default: fa83635d17520b47eb457fbedef08dc4fe623ecd
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-patch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  patch:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      BASE: ${{ inputs.base || 'fa83635d17520b47eb457fbedef08dc4fe623ecd' }}
+    steps:
+      - name: Git per Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Build desktop (senza installer)
+        run: npx tauri build --no-bundle
+
+      - name: Contenuto della patch
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $patch = Join-Path $env:RUNNER_TEMP 'Arkamon-patch'
+          New-Item -ItemType Directory -Force -Path $patch | Out-Null
+          Copy-Item src-tauri/target/release/arkamon.exe (Join-Path $patch 'Arkamon.exe')
+          Copy-Item scripts/desktop/patch/* $patch
+          # Risorse cambiate dalla versione di partenza: stesse cartelle di dist-desktop-resources.
+          $compare = "repos/${{ github.repository }}/compare/$env:BASE...${{ github.sha }}"
+          $rows = gh api $compare --jq '.files[] | [.status, .filename] | @tsv'
+          $copied = 0
+          foreach ($row in $rows) {
+            $status, $file = $row -split "`t", 2
+            if ($status -eq 'removed' -or -not $file.StartsWith('public/')) { continue }
+            $source = Join-Path 'dist-desktop-resources' $file.Substring(7)
+            if (-not (Test-Path $source)) { continue }
+            $target = Join-Path (Join-Path $patch 'assets') $file.Substring(7)
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
+            Copy-Item $source $target
+            $copied++
+          }
+          $log = gh api $compare --jq '.commits[].commit.message | split("\n")[0] | "- " + .'
+          @("Versione: ${{ github.sha }}", "Parte da: $env:BASE", "Risorse aggiornate: $copied", '', 'Ultime modifiche:') + $log | Set-Content (Join-Path $patch 'versione.txt') -Encoding utf8
+          Write-Host "Risorse nella patch: $copied"
+          Get-ChildItem $patch -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
+
+      - name: Artefatto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arkamon-patch-windows
+          path: ${{ runner.temp }}/Arkamon-patch
+          retention-days: 30
