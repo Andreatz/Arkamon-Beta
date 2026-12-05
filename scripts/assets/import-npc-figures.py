@@ -31,20 +31,6 @@ HOLE_KEY = 34      # zone chiuse: sfondo solo se quasi identiche alla chiave
 EDGE_PX = 3        # larghezza della fascia di transizione
 SOLID = 150        # oltre questa distanza dalla chiave il pixel è pieno
 
-args = sys.argv[1:]
-inbox = ROOT / (args[args.index('--inbox') + 1] if '--inbox' in args else 'asset-inbox/lotto-2')
-only = set(args[args.index('--only') + 1].split(',')) if '--only' in args else None
-figures = inbox / 'pupazzetti'
-out = ROOT / 'public/ui/npc-figure'
-out.mkdir(parents=True, exist_ok=True)
-
-by_source = {}
-status = inbox / 'Stato-Lotto-2.csv'
-if status.exists():
-    for row in csv.DictReader(status.open(encoding='utf-8-sig')):
-        by_source[pathlib.Path(row['Ritratto sorgente']).name] = row['Pupazzetto PNG']
-
-
 def cut_out(image: Image.Image) -> Image.Image:
     rgb = np.asarray(image.convert('RGB')).astype(np.float32)
     h, w, _ = rgb.shape
@@ -81,18 +67,37 @@ def cut_out(image: Image.Image) -> Image.Image:
     return result.crop(box) if box else result
 
 
-missing = []
-for portrait, source in sorted(FILES.items()):
-    if only and portrait not in only: continue
-    name = by_source.get(source, pathlib.Path(source).with_suffix('.png').name)
-    path = figures / name
-    if not path.exists():
-        missing.append(f'{portrait} ({name})')
-        continue
-    image = cut_out(Image.open(path))
-    if image.height > HEIGHT: image = image.resize((round(image.width * HEIGHT / image.height), HEIGHT), Image.LANCZOS)
-    target = out / f'{portrait}.webp'
-    image.save(target, 'WEBP', quality=QUALITY, method=6)
-    print(f'{name} -> public/ui/npc-figure/{target.name} ({image.width}×{image.height}, {target.stat().st_size // 1024} KB)')
+def main() -> None:
+    args = sys.argv[1:]
+    inbox = ROOT / (args[args.index('--inbox') + 1] if '--inbox' in args else 'asset-inbox/lotto-2')
+    only = set(args[args.index('--only') + 1].split(',')) if '--only' in args else None
+    figures = inbox / 'pupazzetti'
+    out = ROOT / 'public/ui/npc-figure'
+    out.mkdir(parents=True, exist_ok=True)
 
-if missing: print('Pupazzetti mancanti:', ', '.join(missing))
+    by_source = {}
+    status = inbox / 'Stato-Lotto-2.csv'
+    if status.exists():
+        for row in csv.DictReader(status.open(encoding='utf-8-sig')):
+            by_source[pathlib.Path(row['Ritratto sorgente']).name] = row['Pupazzetto PNG']
+
+
+    missing = []
+    for portrait, source in sorted(FILES.items()):
+        if only and portrait not in only: continue
+        name = by_source.get(source, pathlib.Path(source).with_suffix('.png').name)
+        path = figures / name
+        if not path.exists():
+            missing.append(f'{portrait} ({name})')
+            continue
+        image = cut_out(Image.open(path))
+        if image.height > HEIGHT: image = image.resize((round(image.width * HEIGHT / image.height), HEIGHT), Image.LANCZOS)
+        target = out / f'{portrait}.webp'
+        image.save(target, 'WEBP', quality=QUALITY, method=6)
+        print(f'{name} -> public/ui/npc-figure/{target.name} ({image.width}×{image.height}, {target.stat().st_size // 1024} KB)')
+
+    if missing: print('Pupazzetti mancanti:', ', '.join(missing))
+
+
+if __name__ == '__main__':
+    main()
