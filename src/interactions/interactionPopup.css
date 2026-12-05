@@ -11,7 +11,8 @@
   display: grid;
   align-items: end;
   pointer-events: auto;
-  font-family: var(--arka-ui-font-display);
+  /* Testo in Georgia, titoli e comandi in Cinzel (le due famiglie di prima del 21 novembre). */
+  font-family: var(--arka-ui-font-body);
   color: var(--arka-ui-ink);
 }
 .interaction-popup[hidden] { display: none; }
@@ -100,7 +101,7 @@
 }
 .interaction-popup-heading { display: grid; gap: 2px; min-width: 0; flex: 1; }
 .interaction-popup-place { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--arka-ui-cyan); }
-.interaction-popup-heading h2 { margin: 0; font-size: clamp(22px, 2.1vw, 34px); line-height: 1.1; color: var(--arka-ui-gold-bright); text-shadow: 0 2px 0 #0008; }
+.interaction-popup-heading h2 { margin: 0; font-family: var(--arka-ui-font-display); font-size: clamp(22px, 2.1vw, 34px); line-height: 1.1; color: var(--arka-ui-gold-bright); text-shadow: 0 2px 0 #0008; }
 .interaction-popup-count { flex: none; padding: 4px 12px; border: 1px solid var(--arka-ui-line); border-radius: var(--arka-ui-radius-pill); font-size: 13px; color: var(--arka-ui-ink-muted); }
 
 .interaction-popup-choices { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -132,7 +133,7 @@
 .interaction-popup .configured-interaction-meta > span { font-size: 12px; }
 
 .interaction-popup-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; }
-.interaction-popup-actions > button { min-width: 150px; min-height: 44px; padding: 8px 22px; font-size: 16px; }
+.interaction-popup-actions > button { font-family: var(--arka-ui-font-display); min-width: 150px; min-height: 44px; padding: 8px 22px; font-size: 16px; }
 .interaction-popup-actions > button[data-game-button="primary"] { min-width: 220px; }
 
 @keyframes interaction-popup-fade { from { opacity: 0; } to { opacity: 1; } }

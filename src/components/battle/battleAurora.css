@@ -4,7 +4,7 @@
 
 [data-battle-layout-root][data-reference-ui="aurora"] {
   --battle-display: var(--arka-ui-font-display, Georgia, serif);
-  --battle-body: var(--arka-ui-font-display);
+  --battle-body: var(--arka-ui-font-body, Georgia, serif);
   --battle-gold: var(--arka-ui-gold, #d9b67b);
   --battle-gold-bright: var(--arka-ui-gold-bright, #f4dca0);
 }
@@ -101,7 +101,11 @@
 }
 [data-battle-layout-root][data-reference-ui="aurora"] [data-battle-framed] [data-ui-hp-track] { border-radius: 999px; background: rgb(3 12 24 / 0.88); }
 [data-battle-layout-root][data-reference-ui="aurora"] [data-battle-framed] .battle-hp-track-frame { inset: -36% -3.5%; }
-[data-battle-layout-root][data-reference-ui="aurora"] [data-battle-hp-side][data-battle-framed] [data-ui-hp-labels] { left: 15%; }
+/* 5 dicembre 2026: nome e livello al centro della fascia scura della targa (alta il 60% del riquadro), fra il
+   medaglione e lo svolazzo destro; i numeri degli HP al centro della scanalatura, sopra la cornice. */
+[data-battle-layout-root][data-reference-ui="aurora"] [data-battle-hp-side][data-battle-framed] [data-ui-hp-labels] { left: 15%; right: 14%; top: 0; height: 60%; }
+[data-battle-layout-root][data-reference-ui="aurora"] [data-battle-framed] .battle-hp-track-frame { z-index: 1; }
+[data-battle-layout-root][data-reference-ui="aurora"] [data-battle-hp-side][data-battle-framed] [data-ui-hp-value] { z-index: 2; }
 
 /* Pulsante della mossa: il nome scende sotto il cristallo centrale. */
 [data-battle-layout-root][data-reference-ui="aurora"] .battle-move-button[data-battle-framed] { padding-top: 15%; filter: none; }

@@ -723,10 +723,10 @@ export function MoveButton({
       >
         {mossa.nome}
       </div>
-      <div className="absolute bottom-[14%] left-[12%] flex w-[48%] items-center justify-start">
+      <div className="absolute bottom-[9%] left-[12%] flex h-[18%] w-[48%] items-center justify-start">
         <span
           data-admin-layout-text-key={`${textKeyPrefix}-dice`}
-          className="arka-layout-content flex items-center gap-[0.14em] whitespace-nowrap text-[clamp(15px,1.65vw,26px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
+          className="arka-layout-content flex items-center gap-[0.14em] whitespace-nowrap text-[clamp(14px,1.45vw,24px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
         >
           {facts.kind !== 'attack' ? <span className="text-[0.65em]">{facts.label}</span> : <>
             <span>{dadi}</span>
@@ -735,7 +735,7 @@ export function MoveButton({
           </>}
         </span>
       </div>
-      <div className="absolute bottom-[14%] right-[9%] flex h-[22%] w-[15%] items-center justify-center">
+      <div className="absolute bottom-[9%] right-[9%] flex h-[18%] w-[15%] items-center justify-center">
         <img
           data-admin-layout-text-key={`${textKeyPrefix}-type`}
           src={typeSrc}

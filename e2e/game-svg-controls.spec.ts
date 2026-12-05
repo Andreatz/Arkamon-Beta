@@ -55,9 +55,9 @@ async function openFixture(page: Page, scene: 'titolo' | 'mappa-principale' | 'b
     body: getComputedStyle(document.body).fontFamily,
     loaded: Array.from(document.fonts).filter(face => face.status === 'loaded').map(face => face.family.replace(/["']/g, '')),
   }))
-  // 21 novembre 2026: un solo carattere in tutto il gioco, Cinzel.
-  expect(fonts.body).toContain('Arkamon Cinzel')
-  expect(fonts.body).not.toContain('Norwester')
+  // 5 dicembre 2026: torna Norwester (carattere di prima del 20 novembre) per titoli, comandi e testi di gioco.
+  expect(fonts.body).toContain('Arkamon Norwester')
+  expect(fonts.body).not.toContain('Cinzel')
   expect(fonts.loaded).not.toEqual(expect.arrayContaining(['Oxanium']))
   expect(fonts.loaded).not.toEqual(expect.arrayContaining(['Sora']))
   return svgResponses
@@ -76,7 +76,7 @@ async function assertCommandButton(button: Locator, responses: SvgResponses, ton
     const frameBound = frame?.getBoundingClientRect() ?? bound
     return { tag: element.tagName, label: element.textContent?.trim(), hasFrame: !!frame, background: style.backgroundColor, backgroundImage: style.backgroundImage, borderWidth: style.borderTopWidth, source: frameStyle?.borderImageSource,
       slice: frameStyle?.borderImageSlice, repeat: frameStyle?.borderImageRepeat, font: style.fontFamily, localMap: !!element.closest('.local-map-scene'),
-      // Fase U5: titolo, mappa principale e battaglia usano Cinzel come il resto dell'interfaccia di riferimento.
+      // Fase U5: titolo, mappa principale e battaglia usano il carattere display come il resto dell'interfaccia.
       aurora: !!element.closest('[data-world-rpg-map], .rpg-title-scene[data-title-key-art], [data-battle-layout-root][data-reference-ui], .player-tools-launcher'),
       decorative: frame?.getAttribute('aria-hidden'), disabled: (element as HTMLButtonElement).disabled,
       bound: { left: bound.left, top: bound.top, right: bound.right, bottom: bound.bottom, width: bound.width, height: bound.height },
@@ -91,8 +91,8 @@ async function assertCommandButton(button: Locator, responses: SvgResponses, ton
   await expect(button).toHaveAttribute('data-menu-artwork', 'css')
   expect(proof.background !== 'rgba(0, 0, 0, 0)' || proof.backgroundImage !== 'none', 'A solid or gradient surface visibly paints the control').toBe(true)
   expect(parseFloat(proof.borderWidth)).toBeGreaterThan(0)
-  // 21 novembre 2026: anche la mappa locale usa Cinzel, unico carattere del gioco.
-  expect(proof.font).toContain('Arkamon Cinzel')
+  // I comandi usano la famiglia display (Norwester dal 5 dicembre 2026); la mappa locale resta in Georgia.
+  expect(proof.font).toContain(proof.localMap ? 'Georgia' : 'Arkamon Norwester')
   expect(proof.disabled).toBe(disabled)
   expect(proof.bound.width).toBeGreaterThan(0)
   expect(proof.bound.height).toBeGreaterThan(0)
@@ -188,7 +188,7 @@ test('battaglia: asset originali delle mosse, stato del lancio SVG e fondo dei d
   const frame = move.locator('[data-battle-frame="move"]')
   await expect(frame).toHaveCount(1)
   expect(await frame.evaluate(element => getComputedStyle(element, '::before').borderImageSource)).toMatch(/battle-move-frame(-selected)?-left/)
-  expect(await move.evaluate(element => getComputedStyle(element).fontFamily)).toContain('Arkamon Cinzel')
+  expect(await move.evaluate(element => getComputedStyle(element).fontFamily)).toContain('Arkamon Norwester')
   // Record the real transient result before slower artwork inspection and PNG
   // encoding; those operations can finish after the battle removes the overlay.
   await page.evaluate(() => {
