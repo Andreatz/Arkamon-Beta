@@ -725,9 +725,46 @@ export function applicaXP(
     }
   }
 
+  // 5 dicembre 2026 (richiesta dell'utente): con gli HP massimi crescono anche quelli attuali.
+  // Un Arkamon KO resta KO.
+  if (livelliGuadagnati > 0) nuova.hp = conCrescitaHP(istanza, nuova)
+
   // Ignore balances from old saves and discard rewards that cannot be spent now,
   // including those blocked by the team cap or a pending evolution.
   return { istanza: nuova, livelliGuadagnati, evoluzionePendente, xpScartata: remainingReward }
+}
+
+/** HP attuali di `dopo`: quelli di `prima` più l'aumento degli HP massimi, entro il nuovo massimo. */
+function conCrescitaHP(prima: PokemonIstanza, dopo: PokemonIstanza): number {
+  if (prima.hp <= 0) return prima.hp
+  const massimo = calcolaHPMax(dopo)
+  return Math.max(1, Math.min(massimo, prima.hp + Math.max(0, massimo - calcolaHPMax(prima))))
+}
+
+/** Messaggio dell'evoluzione: alcune linee hanno lo stesso nome a ogni stadio. */
+export function messaggioEvoluzione(nomePrima: string, nomeDopo: string): string {
+  return nomePrima === nomeDopo ? `${nomePrima} si è evoluto!` : `${nomePrima} si è evoluto in ${nomeDopo}!`
+}
+
+/** Vero se `discendente` è `antenato` o una delle sue evoluzioni (anche di più stadi). */
+export function stessaLineaEvolutiva(antenato: number, discendente: number): boolean {
+  let corrente: number | undefined = antenato
+  for (let passi = 0; corrente && passi < 8; passi += 1) {
+    if (corrente === discendente) return true
+    corrente = getPokemon(corrente)?.evoluzioneId || undefined
+  }
+  return false
+}
+
+/**
+ * Evoluzione immediata (5 dicembre 2026, richiesta dell'utente): appena raggiunge il livello
+ * d'evoluzione, l'Arkamon cambia specie anche in battaglia. Gli HP attuali crescono con i massimi.
+ */
+export function evolviIstanza(istanza: PokemonIstanza, nuovaSpecieId: number): PokemonIstanza {
+  const specie = getPokemon(nuovaSpecieId)
+  if (!specie) return istanza
+  const evoluto = { ...istanza, specieId: specie.id, nome: specie.nome }
+  return { ...evoluto, hp: conCrescitaHP(istanza, evoluto) }
 }
 
 /**
@@ -745,16 +782,18 @@ export function applicaXPDopoKO(
     && sconfittoPrima.istanzaId === sconfittoDopo.istanzaId
     ? xpGuadagnato(sconfittoPrima) : 0
   const progressione = applicaXP(vincitore, xpAssegnata, levelLimit)
-  return { ...progressione, xpAssegnata }
+  // In battaglia l'evoluzione avviene subito: `evoluzionePendente` resta solo per i messaggi.
+  const istanza = progressione.evoluzionePendente ? evolviIstanza(progressione.istanza, progressione.evoluzionePendente.nuovaSpecieId) : progressione.istanza
+  return { ...progressione, istanza, xpAssegnata }
 }
 
 /**
  * Risolve la progressione dell'attaccante dopo il danno al bersaglio, prima
  * del contraccolpo. Il KO diretto assegna XP anche se la Suprema esaurirà poi
- * l'attaccante; il livello aumenta senza curarlo. Il costo della Suprema usa
- * gli HP massimi al nuovo livello, prima di un'eventuale evoluzione pendente.
- * I messaggi sostituiscono il costo preventivo di calcolaDanno e rispettano
- * l'ordine danno/KO → livello → contraccolpo. La UI gestisce l'evoluzione.
+ * l'attaccante; il livello aumenta gli HP attuali quanto i massimi e l'eventuale
+ * evoluzione avviene subito. Il costo della Suprema usa gli HP massimi della forma
+ * raggiunta. I messaggi sostituiscono il costo preventivo di calcolaDanno e rispettano
+ * l'ordine danno/KO → livello → evoluzione → contraccolpo.
  */
 export function risolviAttaccanteDopoMossa(risultato: RisultatoMossa, levelLimit = LIVELLO_MAX, guadagnaEsperienza = true): {
   istanza: PokemonIstanza
@@ -780,6 +819,9 @@ export function risolviAttaccanteDopoMossa(risultato: RisultatoMossa, levelLimit
   const messaggi = risultato.messaggi.filter((messaggio) => messaggio !== messaggioAutodannoPreventivo)
   if (progressione.livelliGuadagnati > 0) {
     messaggi.push(`${attaccante.nome} è salito al livello ${istanzaPrimaDelContraccolpo.livello}!`)
+  }
+  if (progressione.evoluzionePendente && istanzaPrimaDelContraccolpo.specieId !== attaccante.specieId) {
+    messaggi.push(`Cosa? ${attaccante.nome} si sta evolvendo!`, messaggioEvoluzione(attaccante.nome, istanzaPrimaDelContraccolpo.nome))
   }
   if (progressione.xpScartata > 0 && progressione.istanza.livello < LIVELLO_MAX) {
     messaggi.push(`${attaccante.nome} ha raggiunto il cap di squadra: l’EXP di questo KO non si accumula. Allena gli Arkamon di livello più basso.`)

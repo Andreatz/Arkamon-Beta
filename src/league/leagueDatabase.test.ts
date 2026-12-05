@@ -44,4 +44,13 @@ describe('Lega dal Database e Superquattro separati (29 novembre 2026)', () => {
       champion: null, championEnabled: false, defeat: 'retry-stage', betweenBattleItems: true }
     expect(leagueConfigurationProblems(config)).toEqual(['Superquattro 4 del giocatore 2: indica nome e squadra.'])
   })
+
+  // 5 dicembre 2026 (decisione dell'utente): Para si chiama Paradox anche in una Lega già salvata.
+  it('rinomina Para in Paradox nelle configurazioni salvate', () => {
+    const database = leagueFromDatabase(ALLENATORI, 5, resolve)!
+    const saved = { version: 1, opponents: database.players[1], opponents2: database.players[2].map((o) => o.name === 'Paradox' ? { ...o, name: 'Para' } : o),
+      champion: null, championEnabled: false, defeat: 'restart', betweenBattleItems: true }
+    expect(normalizeLeagueConfiguration(saved)?.opponents2?.map((o) => o.name)).toContain('Paradox')
+    expect(normalizeLeagueConfiguration({ ...saved, opponents2: saved.opponents2.map((o) => ({ ...o, team: [] })) })?.opponents2?.map((o) => o.name)).not.toContain('Para')
+  })
 })

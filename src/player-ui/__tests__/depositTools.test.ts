@@ -14,17 +14,17 @@ describe('deposit filters and swap preview', () => {
     expect(matchesDepositFilters({ ...creature, hp: 0 }, { ...EMPTY_DEPOSIT_FILTERS, condition: 'ko' })).toBe(true)
     expect(matchesDepositFilters(creature, { ...EMPTY_DEPOSIT_FILTERS, condition: 'healthy' })).toBe(false)
   })
-  it('previews the real occupied-slot swap, including KO members in the five-level cap', () => {
+  it('previews the real occupied-slot swap, including KO members in the ten-level cap', () => {
     const team = [pokemon('first', 20), pokemon('fainted', 20, 0)]
-    const deposit = { '1:35': pokemon('reserve', 26) }
+    const deposit = { '1:35': pokemon('reserve', 31) }
     const before = structuredClone({ team, deposit })
-    expect(previewDepositSwap(team, deposit, { tipo: 'deposito', chiave: '1:35' }, { tipo: 'squadra', indice: 0 })).toEqual({ range: { min: 20, max: 26, gap: 6 }, balanced: false, allowed: false, count: 2 })
+    expect(previewDepositSwap(team, deposit, { tipo: 'deposito', chiave: '1:35' }, { tipo: 'squadra', indice: 0 })).toEqual({ range: { min: 20, max: 31, gap: 11 }, balanced: false, allowed: false, count: 2 })
     expect({ team, deposit }).toEqual(before)
   })
   it('previews compact append, while allowing legacy out-of-cap teams to remove a member', () => {
     const team = [pokemon('one', 20), pokemon('two', 25)]
     expect(previewDepositSwap(team, { '2:1': pokemon('reserve', 24) }, { tipo: 'deposito', chiave: '2:1' }, { tipo: 'squadra', indice: 5 })).toEqual({ range: { min: 20, max: 25, gap: 5 }, balanced: true, allowed: true, count: 3 })
-    const legacy = [pokemon('one', 5), pokemon('two', 20), pokemon('three', 30)]
-    expect(previewDepositSwap(legacy, {}, { tipo: 'squadra', indice: 0 }, { tipo: 'deposito', chiave: '3:7' })).toEqual({ range: { min: 20, max: 30, gap: 10 }, balanced: false, allowed: true, count: 2 })
+    const legacy = [pokemon('one', 5), pokemon('two', 20), pokemon('three', 31)]
+    expect(previewDepositSwap(legacy, {}, { tipo: 'squadra', indice: 0 }, { tipo: 'deposito', chiave: '3:7' })).toEqual({ range: { min: 20, max: 31, gap: 11 }, balanced: false, allowed: true, count: 2 })
   })
 })

@@ -314,7 +314,7 @@ describe('damage and KO after the visible dice result', () => {
 
   it.each(['A', 'B'] as const)('preserves target KO, XP and Suprema recoil ordering for attacker %s after its dice', (side) => {
     const attacker: PokemonIstanza = {
-      istanzaId: `attacker-${side}`, specieId: 1, nome: 'Vyrath', livello: 14, hp: 13, xp: 0,
+      istanzaId: `attacker-${side}`, specieId: 1, nome: 'Vyrath', livello: 14, hp: 11, xp: 0,
     }
     const defender: PokemonIstanza = {
       istanzaId: `defender-${side}`, specieId: 13, nome: 'Bersaglio', livello: 5, hp: 1, xp: 0,
@@ -333,7 +333,7 @@ describe('damage and KO after the visible dice result', () => {
       },
       onComplete: () => {
         const resolved = risolviAttaccanteDopoMossa(attack)
-        expect(resolved.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13 })
+        expect(resolved.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13, specieId: 2 })
         expect(calcolaHPMax(resolved.istanzaPrimaDelContraccolpo)).toBe(27)
         expect(resolved.autodanno).toBe(13)
         visibleAttacker = resolved.istanza
@@ -347,15 +347,15 @@ describe('damage and KO after the visible dice result', () => {
     })
 
     expect(visibleDefender.hp).toBe(1)
-    expect(visibleAttacker).toMatchObject({ livello: 14, hp: 13 })
+    expect(visibleAttacker).toMatchObject({ livello: 14, hp: 11 })
     expect(outcome).toBeNull()
     expect(events).toEqual([])
     damage.diceVisible()
     expect(visibleDefender.hp).toBe(0)
-    expect(visibleAttacker).toMatchObject({ livello: 14, hp: 13 })
+    expect(visibleAttacker).toMatchObject({ livello: 14, hp: 11 })
     expect(outcome).toBeNull()
     damage.diceComplete()
-    expect(visibleAttacker.hp).toBe(13)
+    expect(visibleAttacker.hp).toBe(11)
     expect(outcome).toBeNull()
     damage.targetKOComplete()
     expect(visibleAttacker).toMatchObject({ livello: 15, hp: 0 })

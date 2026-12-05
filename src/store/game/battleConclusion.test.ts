@@ -105,6 +105,16 @@ describe('durable complete campaign battle conclusion', () => {
     unsubscribe()
   })
 
+  // 5 dicembre 2026: l'evoluzione avviene in battaglia, il risultato può avere la forma evoluta.
+  it('accepts a team member that evolved during the battle and keeps the new species', () => {
+    const state = useGameStore.getState(), battle = state.battaglia!, result = [...battle.squadraA!]
+    result[0] = { ...result[0], specieId: 2, nome: 'Vyrath' }
+    useGameStore.setState({ battaglia: { ...battle, pokemonA: result[0], squadraA: result } })
+    expect(useGameStore.getState().concludiBattaglia('vittoria').ok).toBe(true)
+    expect(useGameStore.getState().giocatore1.squadra[0]).toMatchObject({ istanzaId: 'higher-first', specieId: 2 })
+    expect(useGameStore.getState().scenaCorrente.scena).not.toBe('evoluzione')
+  })
+
   it.each(['foreign', 'duplicate', 'species', 'level', 'hp', 'cap'] as const)('rejects a malformed %s result without rewards, navigation, save or cleanup', kind => {
     const state = useGameStore.getState(), battle = state.battaglia!, result = [...battle.squadraA!]
     if (kind === 'foreign') result[1] = { ...result[1], istanzaId: 'not-owned' }
@@ -112,7 +122,7 @@ describe('durable complete campaign battle conclusion', () => {
     if (kind === 'species') result[1] = { ...result[1], specieId: 13 }
     if (kind === 'level') result[1] = { ...result[1], livello: 101 }
     if (kind === 'hp') result[1] = { ...result[1], hp: 1000 }
-    if (kind === 'cap') result[1] = { ...result[1], livello: 5 }
+    if (kind === 'cap') result[0] = { ...result[0], livello: 17 }
     useGameStore.setState({ battaglia: { ...battle, squadraA: result } })
     disk.writes.length = 0
     const before = useGameStore.getState()

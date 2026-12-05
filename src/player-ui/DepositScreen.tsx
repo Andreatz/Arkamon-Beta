@@ -3,7 +3,7 @@ import { usePlayerUiMemory, usePublishPlayerUiSelection } from './playerUiSessio
 import { useState, type DragEvent } from 'react'
 import { getPokemon, TABELLA_TIPI } from '@data/index'
 import { BOX_COUNT, SLOT_PER_BOX, SQUADRA_MAX, chiaveDeposito, getInSlot, type SlotRef } from '@engine/deposito'
-import { isTeamWithinLevelCap, teamLevelRange } from '@/engine/teamLevelCap'
+import { isTeamWithinLevelCap, TEAM_LEVEL_GAP, teamLevelRange } from '@/engine/teamLevelCap'
 import { useGameStore } from '@store/gameStore'
 import { CreaturePortrait, HealthBar, KitButton, KitIcon, KitPanel, TypeBadge, TypeSeal } from './kit'
 import { canManagePlayerTeam } from '@/store/game/commandPolicy'
@@ -222,7 +222,7 @@ function PlayerDepositScreen({ playerId, onAnalyse }: DepositScreenProps) {
           {swapPreview && <div className={`pu-swap-preview${swapPreview.allowed ? '' : ' is-blocked'}`} role="status" aria-live="polite">
             <span className="pu-kicker">Squadra dopo lo spostamento</span>
             <strong>{swapPreview.count} / 6 · Lv. {swapPreview.range.min}–{swapPreview.range.max} · Δ {swapPreview.range.gap} / 5</strong>
-            <span>{swapPreview.balanced ? 'Fascia valida' : swapPreview.allowed ? 'Rimozione consentita: continua a riordinare la squadra fuori fascia.' : 'Scambio bloccato: supera la differenza massima di 5 livelli.'}</span>
+            <span>{swapPreview.balanced ? 'Fascia valida' : swapPreview.allowed ? 'Rimozione consentita: continua a riordinare la squadra fuori fascia.' : `Scambio bloccato: supera la differenza massima di ${TEAM_LEVEL_GAP} livelli.`}</span>
           </div>}
           {/* Fase U6: il riquadro occupa già il suo spazio durante lo spostamento. Sul telefono la squadra sta
               sotto la scheda: se il riquadro comparisse al passaggio del dito, la fila scenderebbe sotto il tocco. */}

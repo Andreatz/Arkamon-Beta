@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AdminLayoutItem } from '@/admin/AdminLayoutItem'
 import { calcolaHPMax } from '@engine/battleEngine'
 import { BOX_COUNT, SLOT_PER_BOX, SQUADRA_MAX, chiaveDeposito, getInSlot, type SlotRef } from '@engine/deposito'
+import { TEAM_LEVEL_GAP } from '@/engine/teamLevelCap'
 import { DEPOSIT_BG } from '@data/backgrounds'
 import { defaultDepositLayout } from '@/theme/defaultAdminTheme'
 import type { AdminDepositLayout, AdminDepositLayoutKey, AdminLayoutRect } from '@/theme/adminThemeTypes'
@@ -134,7 +135,7 @@ export function DepositView({
           <p className="deposit-hint arka-layout-content" role="status" data-admin-layout-text-key="deposit-hint">
             {selectedPokemon
               ? `${selectedPokemon.nome} selezionato: scegli dove spostarlo o scambiarlo.`
-              : 'Scegli un Arkamon, poi il posto in cui spostarlo o scambiarlo. La squadra consente al massimo 5 livelli di differenza.'}
+              : `Scegli un Arkamon, poi il posto in cui spostarlo o scambiarlo. La squadra consente al massimo ${TEAM_LEVEL_GAP} livelli di differenza.`}
           </p>
           <button type="button" className="deposit-back" aria-label="Torna indietro" title="Torna indietro" onClick={onBack}>
             <img src={assetUrl('/ui/freccia.png')} alt="" />

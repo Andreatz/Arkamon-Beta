@@ -59,7 +59,14 @@ export function validateLeagueOpponent(value: unknown): LeagueOpponent | null {
     if (!record(entry) || typeof entry.pokemonId !== 'number' || !getPokemon(entry.pokemonId) || !bounded(entry.livello, 5, 100)) return null
     team.push({ pokemonId: entry.pokemonId, livello: entry.livello })
   }
-  return { name: value.name.trim(), team }
+  return { name: leagueName(value.name), team }
+}
+
+/** Nomi cambiati dall'utente il 5 dicembre 2026: anche una Lega già salvata mostra quelli nuovi. */
+const LEAGUE_RENAMES: Readonly<Record<string, string>> = { Para: 'Paradox', Dimi: 'Dimitri' }
+function leagueName(name: string): string {
+  const trimmed = name.trim()
+  return LEAGUE_RENAMES[trimmed] ?? trimmed
 }
 
 /** Partial configuration is kept as a draft and can never start a campaign run. */
@@ -68,7 +75,7 @@ export function normalizeLeagueConfiguration(value: unknown): LeagueConfiguratio
   const draft = (v: unknown): LeagueOpponent => {
     const valid = validateLeagueOpponent(v)
     if (valid) return valid
-    return { name: record(v) && typeof v.name === 'string' ? v.name.trim().slice(0, 80) : '', team: [] }
+    return { name: record(v) && typeof v.name === 'string' ? leagueName(v.name).slice(0, 80) : '', team: [] }
   }
   const opponents2 = Array.isArray(value.opponents2) && value.opponents2.length === 4 ? { opponents2: value.opponents2.map(draft) as LeagueConfiguration['opponents'] } : {}
   return { version: 1, opponents: value.opponents.map(draft) as LeagueConfiguration['opponents'], ...opponents2,

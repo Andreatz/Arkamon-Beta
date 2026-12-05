@@ -143,7 +143,7 @@ function levelSummary(members: readonly Member[]) {
   }
 }
 
-/** Un livello al membro più basso: mantiene la fascia di cinque livelli. */
+/** Un livello al membro più basso: mantiene la fascia di livelli della squadra. */
 function award(members: Member[], knockouts: number) {
   for (let index = 0; index < knockouts; index++) {
     const lowest = members.reduce((best, member) => (member.level < best.level ? member : best), members[0])
@@ -397,7 +397,7 @@ export function renderBalanceMarkdown(report: BalanceReport, date: string): stri
   lines.push('## Metodo', '')
   lines.push(`- ${options.runs} lotte per stima, seme ${options.seed}; bersaglio del livello consigliato: ${percent(options.target)} di vittorie.`)
   lines.push('- Ordine di viaggio: ogni cespuglio e ogni allenatore è una tappa, in ordine di livello (il giocatore torna indietro quando serve, per cui una palestra si affronta quando il suo livello è in linea con il resto). A pari livello prima i cespugli, poi NPC, PvP e Capopalestra; la Lega chiude il viaggio. La tabella dei luoghi segue l\'ordine della prima visita.')
-  lines.push('- Giocatore modello (giocatore 1, starter Vyrath; il rivale ha Darklaw): in ogni cespuglio cattura se la squadra ha posto e resta nella fascia di cinque livelli, sostituisce il membro più basso con una cattura più forte, altrimenti sconfigge il selvatico. Ogni KO dà un livello al membro più basso (allenamento bilanciato).')
+  lines.push(`- Giocatore modello (giocatore 1, starter Vyrath; il rivale ha Darklaw): in ogni cespuglio cattura se la squadra ha posto e resta nella fascia di ${TEAM_LEVEL_GAP} livelli, sostituisce il membro più basso con una cattura più forte, altrimenti sconfigge il selvatico. Ogni KO dà un livello al membro più basso (allenamento bilanciato).`)
   lines.push('- Due scenari. **Completo**: affronta ogni allenatore del luogo, prima gli NPC e i PvP, poi il Capopalestra. **Essenziale**: solo cespugli, Capipalestra e Lega. Nella Lega affronta i Superquattro con id più basso (giocatore 1) e il Campione.')
   lines.push('- «Vittoria»: la squadra stimata in quel momento contro la squadra reale dell\'allenatore. «Livello consigliato»: livello uniforme minimo di una squadra della stessa taglia (starter più specie catturabili fino a lì) che vince almeno il bersaglio. «Margine» = consigliato − livello massimo dell\'allenatore: sopra +2 la squadra è forte per il suo livello.')
   lines.push('- Semplificazioni: il giocatore sceglie le mosse con la stessa IA dell\'avversario e non usa Suprema, oggetti o Boost; i PvP sono giocati dall\'IA; nessuna evoluzione a metà lotta; ogni cattura riesce. Ogni lotta parte a HP pieni, come da regola di fine battaglia. Le vittorie sono quindi prudenti: un giocatore attento fa meglio.')

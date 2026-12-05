@@ -5,7 +5,7 @@ import { getPokemon } from '@/data'
 import { MAIN_MAP_START_NODE, getAdjacentMainMapNodes } from '@/data/mainMapRoads'
 import { getLocalMap } from '@/data/localMaps'
 import { getLocalMapNode } from '@/engine/localMapMovement'
-import { calcolaHPMax, clearStoredExperience } from '@/engine/battleEngine'
+import { calcolaHPMax, clearStoredExperience, stessaLineaEvolutiva } from '@/engine/battleEngine'
 import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, isHiddenLocation, isSecretLocationPosition } from '@/data/secretLocation'
 import { restoreBattleCheckpoint } from '@/components/battle/battleCheckpoint'
 import { emptyInteractionProgress, type InteractionProgress } from '@/interactions/types'
@@ -303,8 +303,9 @@ function restoreInstanceIdentity(state: GameSaveState, warn: Warn): void {
     if (ambiguousReference || new Set(idsA).size !== idsA.length || new Set(idsB).size !== idsB.length
       || idsA.some((id) => idsB.includes(id)) || !idsA.includes(battle.pokemonA.istanzaId) || !idsB.includes(battle.pokemonB.istanzaId)
       || inconsistentSpecies(battle.pokemonA, sideA) || inconsistentSpecies(battle.pokemonB, sideB)
-      || sideA.some((pokemon) => canonical.get(pokemon.istanzaId)?.specieId !== pokemon.specieId)
-      || sideB.some((pokemon) => canonical.has(pokemon.istanzaId) && canonical.get(pokemon.istanzaId)!.specieId !== pokemon.specieId)) {
+      // Dal 5 dicembre 2026 l'evoluzione avviene in battaglia: il checkpoint può avere la forma evoluta.
+      || sideA.some((pokemon) => !canonical.has(pokemon.istanzaId) || !stessaLineaEvolutiva(canonical.get(pokemon.istanzaId)!.specieId, pokemon.specieId))
+      || sideB.some((pokemon) => canonical.has(pokemon.istanzaId) && !stessaLineaEvolutiva(canonical.get(pokemon.istanzaId)!.specieId, pokemon.specieId))) {
       state.battaglia = null
       warn('La battaglia aveva riferimenti a creature ambigui o incoerenti ed è stata chiusa senza applicare ricompense. Le creature recuperate restano disponibili.')
     }

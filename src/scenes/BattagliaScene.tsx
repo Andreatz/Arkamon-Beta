@@ -46,6 +46,7 @@ import {
   tentaCatturaSacchettino,
   applicaXP,
   applicaXPDopoKO,
+  messaggioEvoluzione,
   risolviStatoInizioTurno,
   èMossaCura,
   èMossaSoloStato,
@@ -345,7 +346,8 @@ export function BattagliaScene() {
     | null
   >(null)
   const [terminata, setTerminata] = useState(Boolean(initialCheckpoint?.outcome))
-  const [evoluzioniInAttesa, setEvoluzioniInAttesa] = useState<
+  // Solo per i checkpoint dei vecchi salvataggi: dal 5 dicembre 2026 l'evoluzione avviene subito in battaglia.
+  const [evoluzioniInAttesa] = useState<
     { istanzaId: string; oldSpecieId: number; newSpecieId: number }[]
   >(initialCheckpoint?.evolutions ?? [])
   const luogoRitornoRef = useRef(battaglia?.luogoRitorno ?? 'mappa-principale')
@@ -1075,21 +1077,10 @@ export function BattagliaScene() {
     if (annunciaLivello && xpRes.xpScartata > 0 && xpRes.istanza.livello < 100) {
       messaggi.push(`${attivo.nome} ha raggiunto il cap di squadra: l’EXP di questo KO non si accumula. Allena gli Arkamon di livello più basso.`)
     }
-    if (xpRes.evoluzionePendente) {
+    // 5 dicembre 2026: l'evoluzione avviene subito in battaglia (applicaXPDopoKO ha già cambiato specie).
+    if (xpRes.evoluzionePendente && xpRes.istanza.specieId !== attivo.specieId) {
       playSfx('ui.notify', { delayMs: 900 })
-      messaggi.push(`Cosa? ${attivo.nome} si sta evolvendo!`)
-      setEvoluzioniInAttesa((prev) =>
-        prev.some((evoluzione) => evoluzione.istanzaId === attivo.istanzaId)
-          ? prev
-          : [
-              ...prev,
-              {
-                istanzaId: attivo.istanzaId,
-                oldSpecieId: attivo.specieId,
-                newSpecieId: xpRes.evoluzionePendente!.nuovaSpecieId,
-              },
-            ]
-      )
+      if (annunciaLivello) messaggi.push(`Cosa? ${attivo.nome} si sta evolvendo!`, messaggioEvoluzione(attivo.nome, xpRes.istanza.nome))
     }
     mostraMessaggi(messaggi)
   }
@@ -1118,7 +1109,8 @@ export function BattagliaScene() {
     appendChronicle(xpEvent(rivale, xpRes, 'B', `${beginAction()}:xp`))
     if (xpRes.livelliGuadagnati > 0) {
       playSfx('jingle.levelup', { delayMs: 350 })
-      mostraMessaggi([`${rivale.nome} è salito al livello ${xpRes.istanza.livello}!`])
+      mostraMessaggi([`${rivale.nome} è salito al livello ${xpRes.istanza.livello}!`,
+        ...(xpRes.istanza.specieId !== rivale.specieId ? [messaggioEvoluzione(rivale.nome, xpRes.istanza.nome)] : [])])
     }
     // B è una squadra temporanea: le sue evoluzioni non appartengono al giocatore A.
     return xpRes.istanza
@@ -1239,7 +1231,8 @@ export function BattagliaScene() {
 
       if (settlement.defenderProgression?.livelliGuadagnati) {
         playSfx('jingle.levelup', { delayMs: 350 })
-        mostraMessaggi([`${nuovoB.nome} è salito al livello ${settlement.defender.livello}!`])
+        mostraMessaggi([`${nuovoB.nome} è salito al livello ${settlement.defender.livello}!`,
+          ...(settlement.defender.specieId !== nuovoB.specieId ? [messaggioEvoluzione(nuovoB.nome, settlement.defender.nome)] : [])])
       }
       nuovoB = settlement.defender
       nuovaSquadraB = settlement.squadB
