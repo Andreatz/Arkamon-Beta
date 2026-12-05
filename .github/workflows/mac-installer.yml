@@ -1,0 +1,72 @@
+name: Installer Mac
+
+# Installer macOS del gioco (5 dicembre 2026): build desktop Tauri universale (Apple Silicon e Intel),
+# app firmata ad hoc e immagine disco .dmg con il collegamento ad Applicazioni.
+# Parte a ogni push sul ramo dell'installer e, dopo il merge su main, anche a richiesta
+# («Run workflow»). Il .dmg si scarica dagli artefatti della corsa.
+on:
+  push:
+    branches: [claude/installer-mac]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installer:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      # Solo l'app: il .dmg di Tauri passa da Finder e AppleScript, poco affidabili senza schermo.
+      - name: Build desktop (app universale)
+        run: npx tauri build --target universal-apple-darwin --bundles app
+
+      - name: Immagine disco
+        id: dmg
+        run: |
+          app="src-tauri/target/universal-apple-darwin/release/bundle/macos/Arkamon.app"
+          codesign --verify --deep --strict "$app"
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          stage="$RUNNER_TEMP/dmg"
+          mkdir -p "$stage"
+          cp -R "$app" "$stage/"
+          ln -s /Applications "$stage/Applicazioni"
+          dmg="$RUNNER_TEMP/Arkamon_${version}_universal.dmg"
+          hdiutil create -volname "Arkamon" -srcfolder "$stage" -fs HFS+ -format UDZO -ov "$dmg"
+          echo "path=$dmg" >> "$GITHUB_OUTPUT"
+          echo "Installer: $(basename "$dmg") ($(( $(stat -f%z "$dmg") / 1048576 )) MiB)"
+
+      - name: Artefatto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arkamon-installer-mac
+          path: ${{ steps.dmg.outputs.path }}
+          compression-level: 0
+          retention-days: 30
