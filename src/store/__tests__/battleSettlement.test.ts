@@ -3,6 +3,7 @@ import { ALLENATORI } from '@/data'
 import { useGameStore } from '../gameStore'
 import { settledBattleCheckpoint, restoreBattleCheckpoint } from '@/components/battle/battleCheckpoint'
 import { GAME_SAVE_STORAGE_KEY, serializeGameState } from '@/save/gamePersistence'
+import { calcolaHPMax } from '@/engine/battleEngine'
 import type { PokemonIstanza, StatoBattaglia } from '@/types'
 
 const storageValues = vi.hoisted(() => {
@@ -94,9 +95,10 @@ describe('atomic capture and reward settlement', () => {
     expect(original.concludiCattura(1, captured, { checkpoint }, masterball)).toBe(true)
     const current = useGameStore.getState()
     const owned = [...current.giocatore1.squadra, ...Object.values(current.giocatore1.deposito)]
-    expect(owned.filter((pokemon) => pokemon.istanzaId === captured.istanzaId)).toEqual([captured])
+    // 5 dicembre 2026: il catturato entra a HP pieni e senza status, anche nel deposito.
+    expect(owned.filter((pokemon) => pokemon.istanzaId === captured.istanzaId)).toEqual([healedCapture(captured)])
     expect(current.giocatore1.inventario.masterball).toBe(masterball ? 0 : 1)
-    expect(fullTeam ? current.giocatore1.deposito['1:1'] : current.giocatore1.squadra[1]).toEqual(captured)
+    expect(fullTeam ? current.giocatore1.deposito['1:1'] : current.giocatore1.squadra[1]).toEqual(healedCapture(captured))
     expect(current.battaglia?.checkpoint).toEqual(checkpoint)
     expect(current.battaglia?.seeded).toEqual(original.battaglia?.seeded)
     expect(JSON.parse(localStorage.getItem(GAME_SAVE_STORAGE_KEY)!).state).toEqual(serializeGameState(current))
@@ -125,7 +127,7 @@ describe('atomic capture and reward settlement', () => {
     expect(state.giocatore1.inventario.masterball).toBe(0)
     expect(state.giocatore1.squadra[0]).toEqual(player)
     const ricevuto = squadraPiena ? state.giocatore1.deposito['1:1'] : state.giocatore1.squadra[1]
-    expect(ricevuto).toEqual(captured)
+    expect(ricevuto).toEqual(healedCapture(captured))
   })
   it('settles NPC coins once, including after serializing and restoring the finished battle', () => {
     const npc = ALLENATORI.find((trainer) => trainer.tipo === 'NPC')!
@@ -138,3 +140,8 @@ describe('atomic capture and reward settlement', () => {
     expect(useGameStore.getState().giocatore1.monete).toBe(before + 200)
   })
 })
+
+function healedCapture(pokemon: PokemonIstanza): PokemonIstanza {
+  const { stato: _status, immunitaStati: _immunity, ...clean } = pokemon
+  return { ...clean, hp: calcolaHPMax(clean) }
+}

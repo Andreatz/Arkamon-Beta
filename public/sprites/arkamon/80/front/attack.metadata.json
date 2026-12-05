@@ -232,8 +232,8 @@
     "durationMs": 4000,
     "width": 5760,
     "height": 5760,
-    "sizeBytes": 5119126,
-    "sha256": "8bdc7506d99ef40a220a04eb3af0e2f1695944955107728cd5364a2b94374685",
+    "sizeBytes": 5154002,
+    "sha256": "2bb8496d1290ed82d6bc8d0188a4b49e10a9d12112233b0635cf764499cef9b2",
     "viewport": {
       "width": 192,
       "height": 192,
@@ -244,8 +244,8 @@
   "poster": {
     "file": "attack-poster.webp",
     "frameIndex": 0,
-    "sizeBytes": 36396,
-    "sha256": "9e73cc13cbff0dd1bf33bd30af24721d0541683ac5602aad5eeec2a6b3359b3f"
+    "sizeBytes": 37060,
+    "sha256": "dab5b8faf12b7024a86326f1df658384af7de961b9f18b339ebdc81199bbfb07"
   },
   "viewport": {
     "width": 192,
@@ -1626,12 +1626,19 @@
       "file": "attack\\preview-battle.mp4",
       "sizeBytes": 487850,
       "sha256": "48eb8510aa71a64cf4bdce730dc93513a5f82fac6fbc7c472d0d955e48f9807c"
+    },
+    "rimCleanup": {
+      "date": "2026-12-05",
+      "band": 3,
+      "lightLuminance": 95,
+      "maxSaturation": 60,
+      "pixels": 309679
     }
   },
   "timing": {
     "releaseFrame": 32,
     "releaseMs": 1333.3333333333333,
-    "evidence": "Frames30–33: small purple sparks precede32; frame32 releases the broad curved slash around the forward claw.",
+    "evidence": "Frames30\u201333: small purple sparks precede32; frame32 releases the broad curved slash around the forward claw.",
     "inspection": "Observed consecutive original source frames in native-cues/timing-review.jpg. Zero-based indices; original24FPS retained."
   }
 }

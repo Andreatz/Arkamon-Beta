@@ -327,6 +327,8 @@ export interface StatoTurnoOverworld {
   giocatoreAttivo: 1 | 2
   /** 2 a inizio turno: due movimenti oppure un movimento e un'interazione. */
   azioniRimaste: number
+  /** Interazione già usata in questo turno: l'azione che resta è un movimento (5 dicembre 2026). */
+  interazioneUsata?: true
 }
 
 /** Un nodo locale per ogni città/percorso visitato, indipendente dal nodo della mappa principale. */

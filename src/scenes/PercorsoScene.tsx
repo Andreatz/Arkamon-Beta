@@ -1,3 +1,4 @@
+import { puoInteragire } from '@/engine/turnoOverworld'
 import { GameButton } from '@/components/ui/GameButton'
 import { ExhaustedTeamNotice } from '@/components/overworld/ExhaustedTeamNotice'
 import { ArkaCardButton } from '@/ui-system/primitives'
@@ -48,7 +49,7 @@ export function PercorsoScene() {
   const luogo = (scenaCorrente.payload?.luogo as string) || 'Percorso_1'
   const localMap = getLocalMap(luogo)
   const interazioneDisponibile = localMap
-    ? turno.giocatoreAttivo === giocatoreAttivo && turno.azioniRimaste > 0
+    ? puoInteragire(turno, giocatoreAttivo)
     : fallbackActivity?.playerId === giocatoreAttivo && fallbackActivity.location === luogo
   const allenatori = getAllenatoriInLuogo(luogo)
   const secret = isHiddenLocation(luogo)

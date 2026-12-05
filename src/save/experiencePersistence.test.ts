@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { applicaXP } from '@/engine/battleEngine'
+import { applicaXP, calcolaHPMax } from '@/engine/battleEngine'
 import { creaIstanza, useGameStore } from '@/store/gameStore'
 import { normalizeChallengeContext } from '@/challenges/challengePersistence'
 import { createChallengeSession } from '@/challenges/challengeRules'
@@ -120,7 +120,8 @@ describe('EXP senza accumulo nei salvataggi e nei trasferimenti di creature', ()
     expect(useGameStore.getState().battaglia!.pokemonA).toEqual({ ...battle.pokemonA, xp: 0 })
     expect(useGameStore.getState().concludiCattura(1, target, { pokemonB: { ...target, xp: 5 },
       checkpoint: { ...battle.checkpoint!, phase: 'ended', outcome: 'vittoria' } })).toBe(true)
-    expect(useGameStore.getState().giocatore1.squadra[1]).toEqual({ ...target, xp: 0 })
+    // 5 dicembre 2026: il catturato entra a HP pieni.
+    expect(useGameStore.getState().giocatore1.squadra[1]).toEqual({ ...target, xp: 0, hp: calcolaHPMax(target) })
     expect(useGameStore.getState().battaglia!.pokemonB.xp).toBe(0)
     expect(useGameStore.getState().battaglia!.squadraB![0].xp).toBe(0)
   })

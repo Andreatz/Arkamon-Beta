@@ -232,8 +232,8 @@
     "durationMs": 4000,
     "width": 5760,
     "height": 5760,
-    "sizeBytes": 3356308,
-    "sha256": "2b0bd3df087fb2b1e9efd24f46f75116752bd13d4c0cd5d8b0306bac2948f7c3",
+    "sizeBytes": 3451176,
+    "sha256": "9243758172bc8d086c8ada8de58fe549d1a3728662631599f2f5f60859b6a9fb",
     "viewport": {
       "width": 192,
       "height": 192,
@@ -244,8 +244,8 @@
   "poster": {
     "file": "hit-poster.webp",
     "frameIndex": 0,
-    "sizeBytes": 36780,
-    "sha256": "83a55716c4ab7ef527ca263c2f182a470b0bdce95e79d31d28c13d85bdc13c65"
+    "sizeBytes": 37342,
+    "sha256": "1f66542a2c85910278ce51292891e4fc55b0aaf8640edcc9ec06ca1691d43cbd"
   },
   "viewport": {
     "width": 192,
@@ -1624,12 +1624,19 @@
       "file": "hit\\preview-battle.mp4",
       "sizeBytes": 317141,
       "sha256": "6adee6d3d99f797c1751d00e29655b10e00ff714fa725885f9766db672820ee0"
+    },
+    "rimCleanup": {
+      "date": "2026-12-05",
+      "band": 3,
+      "lightLuminance": 95,
+      "maxSaturation": 60,
+      "pixels": 181946
     }
   },
   "timing": {
     "reactionFrame": 13,
     "reactionMs": 541.6666666666666,
-    "evidence": "Frames11–14: small chest core at12 becomes a bright impact burst at13 with the shoulders tightening.",
+    "evidence": "Frames11\u201314: small chest core at12 becomes a bright impact burst at13 with the shoulders tightening.",
     "inspection": "Observed consecutive original source frames in native-cues/timing-review.jpg. Zero-based indices; original24FPS retained."
   }
 }

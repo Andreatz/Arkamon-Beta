@@ -1,3 +1,4 @@
+import { puoInteragire } from '@/engine/turnoOverworld'
 import { GameButton } from '@/components/ui/GameButton'
 import { isRouteLocation } from '@/data/routeLocation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -307,7 +308,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   </nav>
   const rival = players.find((p) => p.id !== actor)
   const rivalPlayer = actor === 1 ? player2 : player1
-  const canDuel = !!current && !!rival && rival.nodeId === current.nodeId && remaining > 0 && !blocked && !battle
+  const canDuel = !!current && !!rival && rival.nodeId === current.nodeId && puoInteragire(turn, actor) && !blocked && !battle
   const startDuel = () => {
     const result = useGameStore.getState().sfidaGiocatore(actor)
     if (result.ok) closeDuel()

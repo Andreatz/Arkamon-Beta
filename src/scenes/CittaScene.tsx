@@ -1,3 +1,4 @@
+import { puoInteragire } from '@/engine/turnoOverworld'
 import { GameButton } from '@/components/ui/GameButton'
 import { ExhaustedTeamNotice } from '@/components/overworld/ExhaustedTeamNotice'
 import { ArkaCardButton } from '@/ui-system/primitives'
@@ -45,7 +46,7 @@ export function CittaScene() {
   const luogo = (scenaCorrente.payload?.luogo as string) || 'Venezia'
   const localMap = getLocalMap(luogo)
   const interazioneDisponibile = localMap
-    ? turno.giocatoreAttivo === giocatoreAttivo && turno.azioniRimaste > 0
+    ? puoInteragire(turno, giocatoreAttivo)
     : fallbackActivity?.playerId === giocatoreAttivo && fallbackActivity.location === luogo
   const haPokemonVivi = giocatore.squadra.some((pokemon) => pokemon.hp > 0)
   const tutti = getAllenatoriInLuogo(luogo).filter((a) => a.tipo !== 'PVP')

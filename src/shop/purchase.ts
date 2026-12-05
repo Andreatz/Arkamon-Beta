@@ -1,4 +1,4 @@
-import { nuovoTurno } from '@/engine/turnoOverworld'
+import { puoInteragire, turnoDopoInterazione } from '@/engine/turnoOverworld'
 import type { NavigazioneScena, PosizioneAvatar, StatoBattaglia, StatoGiocatore, StatoTurnoOverworld } from '@/types'
 import { getShopItem, hasArkaStore, isKeyItem, isShopItemId, isSoldAt, MAX_ITEM_QUANTITY, MAX_SHOP_QUANTITY, type ShopCart, type ShopInventory, type ShopItemId } from './catalog'
 import { getLocalMap } from '@/data/localMaps'
@@ -39,6 +39,7 @@ export function shopAvailabilityMessage(state: ShopRuntimeState, playerId: 1 | 2
   if (state.battaglia || state.interactionProgress?.pendingBattle) return 'Concludi prima la battaglia in corso.'
   if (state.giocatoreAttivo !== playerId || state.turnoOverworld.giocatoreAttivo !== playerId
     || !Number.isInteger(state.turnoOverworld.azioniRimaste) || state.turnoOverworld.azioniRimaste < 1 || state.turnoOverworld.azioniRimaste > 2) return 'Il turno di questo giocatore è concluso.'
+  if (!puoInteragire(state.turnoOverworld, playerId)) return 'Hai già interagito in questo turno: resta un movimento.'
   const position = state[playerId === 1 ? 'posizione1' : 'posizione2']
   if (state.scenaCorrente.scena !== 'citta' || (state.scenaCorrente.payload?.luogo ?? 'Venezia') !== location
     || position.mappaId !== 'mappa-principale' || position.luogo !== location) return 'Raggiungi questa città per acquistare nel suo Arkastore.'
@@ -85,9 +86,11 @@ export function resolveShopPurchase(state: ShopRuntimeState, playerId: 1 | 2, ca
   const inventory: ShopInventory = { ...player.inventario }
   for (const item of items) inventory[item.id] = (inventory[item.id] ?? 0) + item.quantity
   const receipt: ShopReceipt = { location, playerId, items, total, balance: player.monete - total }
+  // 5 dicembre 2026: l'acquisto è l'interazione del turno; con due azioni resta un movimento.
+  const afterTurn = turnoDopoInterazione(state.turnoOverworld, playerId)
   return {
-    ok: true, message: `Acquisto completato: ${conta(items.reduce((sum, item) => sum + item.quantity, 0), 'oggetto', 'oggetti')} per ${conta(total, 'moneta', 'monete')}. Il turno è concluso.`,
-    receipt, patch: { [playerKey]: { ...player, monete: receipt.balance, inventario: inventory }, turnoOverworld: nuovoTurno(playerId) },
+    ok: true, message: `Acquisto completato: ${conta(items.reduce((sum, item) => sum + item.quantity, 0), 'oggetto', 'oggetti')} per ${conta(total, 'moneta', 'monete')}. ${afterTurn.azioniRimaste > 0 && afterTurn.giocatoreAttivo === playerId ? 'Resta un movimento.' : 'Il turno è concluso.'}`,
+    receipt, patch: { [playerKey]: { ...player, monete: receipt.balance, inventario: inventory }, turnoOverworld: afterTurn },
   }
 }
 

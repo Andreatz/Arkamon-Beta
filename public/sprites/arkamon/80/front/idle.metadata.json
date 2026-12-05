@@ -232,8 +232,8 @@
     "durationMs": 4000,
     "width": 5760,
     "height": 5760,
-    "sizeBytes": 3421546,
-    "sha256": "d37e747f4345c7beecc78f902292e826d94b461c8d5f3e62a8be7b48e7f1f090",
+    "sizeBytes": 3511974,
+    "sha256": "22a093b047cbbf0f7609a6e82db659fb7d57913cf14258ad83a0818100df4996",
     "viewport": {
       "width": 192,
       "height": 192,
@@ -244,8 +244,8 @@
   "poster": {
     "file": "idle-poster.webp",
     "frameIndex": 0,
-    "sizeBytes": 36548,
-    "sha256": "ac6a66b1a43d57fb9968be8590c0031766225ae0d949b240d678dcd0d3572a70"
+    "sizeBytes": 36920,
+    "sha256": "224baedc51f4f921d37b386b2f997bf8e31a47de734b5f2159ece2e9e329fe5f"
   },
   "viewport": {
     "width": 192,
@@ -1619,6 +1619,13 @@
       "file": "idle\\preview-battle.mp4",
       "sizeBytes": 254889,
       "sha256": "4c166ed6b741498852e4b24c8c1fbd1a036e54232859d829ed5edfcf59174ec2"
+    },
+    "rimCleanup": {
+      "date": "2026-12-05",
+      "band": 3,
+      "lightLuminance": 95,
+      "maxSaturation": 60,
+      "pixels": 202614
     }
   }
 }

@@ -384,8 +384,8 @@
         "durationMs": 4000,
         "width": 5120,
         "height": 5120,
-        "sizeBytes": 4392896,
-        "sha256": "1309fd87ff9ff7565db994701e76d36eea2fabf6931e1610fb995017a93953ac",
+        "sizeBytes": 4486860,
+        "sha256": "e88f96a57c00516032639d9d258a7a7d96f2ef33f3441f90fbb947905c4cdc4a",
         "viewport": {
           "width": 192,
           "height": 192,
@@ -396,8 +396,8 @@
       "poster": {
         "file": "idle-poster.webp",
         "frameIndex": 0,
-        "sizeBytes": 48362,
-        "sha256": "1a75cc7343ac59ed3f240640f831a67e11b6599a1142ba56cb15c24247182b4a"
+        "sizeBytes": 48600,
+        "sha256": "982289432ff833c4e2e64c7592b6f7a1443133d76bec1caab6d87e888bcd614e"
       },
       "viewport": {
         "width": 192,
@@ -1771,6 +1771,13 @@
           "file": "idle\\preview-battle.mp4",
           "sizeBytes": 294087,
           "sha256": "d96bd0f3f9fa76a027f5a97ada554f5f46589eb3599c2f75165a8f963b9dd7ab"
+        },
+        "rimCleanup": {
+          "date": "2026-12-05",
+          "band": 3,
+          "lightLuminance": 95,
+          "maxSaturation": 60,
+          "pixels": 284725
         }
       }
     },
@@ -2008,8 +2015,8 @@
         "durationMs": 4000,
         "width": 5120,
         "height": 5120,
-        "sizeBytes": 6921678,
-        "sha256": "b6911e2512d61960af2bcf93b8d30532056980f0874f3b3a92f8494cf170850a",
+        "sizeBytes": 6996504,
+        "sha256": "82c363f088c3674fb19dd116ee7fc25ea7c36bd05ac7486cd09723d140fc3eba",
         "viewport": {
           "width": 192,
           "height": 192,
@@ -2020,8 +2027,8 @@
       "poster": {
         "file": "attack-poster.webp",
         "frameIndex": 0,
-        "sizeBytes": 48610,
-        "sha256": "2abdf420657e5d4c3e35d56d264c7480d1719a721f48ba0316636d4571254c5e"
+        "sizeBytes": 49338,
+        "sha256": "37390e13a6418fbecbaec3b4a57e17c9d2d79e0dd0882c55a157ffd01a15c417"
       },
       "viewport": {
         "width": 192,
@@ -3400,12 +3407,19 @@
           "file": "attack\\preview-battle.mp4",
           "sizeBytes": 550248,
           "sha256": "c57ddd68d99c5330c3037073efe68b2604dbb860ce1772d9268022b0b1de3318"
+        },
+        "rimCleanup": {
+          "date": "2026-12-05",
+          "band": 3,
+          "lightLuminance": 95,
+          "maxSaturation": 60,
+          "pixels": 325891
         }
       },
       "timing": {
         "releaseFrame": 27,
         "releaseMs": 1125.0,
-        "evidence": "Frames25–28: native violet aura surrounds the body; frame27 begins the white-violet cutting arc above the claws.",
+        "evidence": "Frames25\u201328: native violet aura surrounds the body; frame27 begins the white-violet cutting arc above the claws.",
         "inspection": "Observed consecutive original source frames in native-cues/timing-review.jpg. Zero-based indices; original24FPS retained."
       }
     },
@@ -3643,8 +3657,8 @@
         "durationMs": 4000,
         "width": 5120,
         "height": 5120,
-        "sizeBytes": 4044972,
-        "sha256": "537352136fb1a80ede9c233526c233f0d6a61be820bd6556f0f845f83a73834e",
+        "sizeBytes": 4103296,
+        "sha256": "1366422844d69b888e5b54c6169b6fd57ba950437d57d2eb829a2e5e47022649",
         "viewport": {
           "width": 192,
           "height": 192,
@@ -3655,8 +3669,8 @@
       "poster": {
         "file": "hit-poster.webp",
         "frameIndex": 0,
-        "sizeBytes": 48272,
-        "sha256": "2e0e90092cb134492dcbae782b548802a2e42d12dfd14cac07a72bcc5ac10013"
+        "sizeBytes": 48858,
+        "sha256": "deb72c4174cd38182b15874220982108e386bca52e26ac47e8d05e6715fcf74c"
       },
       "viewport": {
         "width": 192,
@@ -5035,12 +5049,19 @@
           "file": "hit\\preview-battle.mp4",
           "sizeBytes": 299416,
           "sha256": "344fe53ccbbbbf0365e183913af14ad29dc0e9c51b55e7a4d0bbf4ecb95f475c"
+        },
+        "rimCleanup": {
+          "date": "2026-12-05",
+          "band": 3,
+          "lightLuminance": 95,
+          "maxSaturation": 60,
+          "pixels": 276598
         }
       },
       "timing": {
         "reactionFrame": 35,
         "reactionMs": 1458.3333333333333,
-        "evidence": "Frames33–36: eyes remain closed; frame35 opens the mouth and pulls the head/back away in the visible recoil without adding a flash.",
+        "evidence": "Frames33\u201336: eyes remain closed; frame35 opens the mouth and pulls the head/back away in the visible recoil without adding a flash.",
         "inspection": "Observed consecutive original source frames in native-cues/timing-review.jpg. Zero-based indices; original24FPS retained."
       }
     },
@@ -5278,8 +5299,8 @@
         "durationMs": 4000,
         "width": 5120,
         "height": 5120,
-        "sizeBytes": 6091084,
-        "sha256": "788f2db7007b6d6ab7e7c5014205bb174e9c9f9040b05c660ff40bfb0f3c55b2",
+        "sizeBytes": 6150388,
+        "sha256": "d46ba41a90a99ad21b7dba6be44090463b69c749f59423669a8ea3e6c5ed71e8",
         "viewport": {
           "width": 192,
           "height": 192,
@@ -5290,8 +5311,8 @@
       "poster": {
         "file": "victory-poster.webp",
         "frameIndex": 0,
-        "sizeBytes": 48326,
-        "sha256": "8b80bd616bbe76574c01aef34a002fa9cf734899b4cd3dd08d47ca76d5c2eddb"
+        "sizeBytes": 49028,
+        "sha256": "384f72d82c352782d0fefa7623248783e7c198c54a27fa7901735f62ffcc3fe2"
       },
       "viewport": {
         "width": 192,
@@ -6684,6 +6705,13 @@
           "file": "victory\\preview-battle.mp4",
           "sizeBytes": 591828,
           "sha256": "5b69aae93e9e194d4e86d0697d7d44e6b2119c29794e6c9c0f5762dce331177a"
+        },
+        "rimCleanup": {
+          "date": "2026-12-05",
+          "band": 3,
+          "lightLuminance": 95,
+          "maxSaturation": 60,
+          "pixels": 400092
         }
       }
     },
@@ -6921,8 +6949,8 @@
         "durationMs": 4000,
         "width": 5120,
         "height": 5120,
-        "sizeBytes": 5346724,
-        "sha256": "767c95a68ed4e840ff21aca1419514c306fab1963f0a60a8e085dbecdb4796e5",
+        "sizeBytes": 5473536,
+        "sha256": "6aa1b6ae8d2cff2314e8bd72f41f388ace3220ab12e5f98ff28cd5070a6f46e6",
         "viewport": {
           "width": 192,
           "height": 192,
@@ -6933,8 +6961,8 @@
       "poster": {
         "file": "ko-poster.webp",
         "frameIndex": 0,
-        "sizeBytes": 48978,
-        "sha256": "5287919fe9cb03913bab0575fb01059e737a1714e13ada93709a5b46e53196f6"
+        "sizeBytes": 49786,
+        "sha256": "ef695d45a9fcbf0a8810b987bd738dc3283283a6e53fc3c986aa57f8a1e1b71b"
       },
       "viewport": {
         "width": 192,
@@ -8339,6 +8367,13 @@
           "file": "ko\\preview-battle.mp4",
           "sizeBytes": 459348,
           "sha256": "276fb6dc8d58b182b8752b14eada1f1c096b6f789bab210237ddad0ca4ff4838"
+        },
+        "rimCleanup": {
+          "date": "2026-12-05",
+          "band": 3,
+          "lightLuminance": 95,
+          "maxSaturation": 60,
+          "pixels": 211873
         }
       }
     }
