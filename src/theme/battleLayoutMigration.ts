@@ -12,14 +12,34 @@ export function migrateBattleLayout(saved?: Partial<AdminBattleLayout>): AdminBa
     const rect = saved?.[key]
     if (rect && sameRect(rect, legacyBattleSprites[key])) layout[key] = { ...rect, ...defaultBattleSprites[key] }
   }
-  // 5 dicembre 2026: il vecchio tema spostava i numeri degli HP del giocatore sul bordo sinistro della barra, sotto
-  // il medaglione. Chi ha ancora quello spostamento torna al centro, come la barra dell'avversario.
-  const hp = layout.playerHp?.contentOffsets?.['pokemon-hp']
-  if (hp && Math.abs(hp.x - LEGACY_PLAYER_HP_OFFSET.x) < 0.01 && Math.abs(hp.y - LEGACY_PLAYER_HP_OFFSET.y) < 0.01) {
-    const { 'pokemon-hp': _legacy, ...offsets } = layout.playerHp.contentOffsets!
-    layout.playerHp = { ...layout.playerHp, contentOffsets: offsets }
+  // 5 dicembre 2026: il vecchio tema spostava nome, livello e numeri degli HP fuori dal centro delle targhe
+  // (sopra le cornici e sotto il medaglione). Chi ha ancora quegli spostamenti torna alla posizione di base.
+  for (const key of ['enemyHp', 'playerHp'] as const) {
+    const legacy = LEGACY_HP_LAYOUT[key]
+    const rect = layout[key]
+    if (!rect) continue
+    const offsets = Object.fromEntries(Object.entries(rect.contentOffsets ?? {})
+      .filter(([text, offset]) => !(legacy.offsets[text] && near(offset, legacy.offsets[text]))))
+    const groupLegacy = near({ x: rect.contentX ?? 0, y: rect.contentY ?? 0 }, legacy.group)
+    const { contentX, contentY, contentOffsets: _offsets, ...base } = rect
+    layout[key] = {
+      ...base,
+      ...(groupLegacy ? {} : { ...(contentX !== undefined ? { contentX } : {}), ...(contentY !== undefined ? { contentY } : {}) }),
+      ...(Object.keys(offsets).length ? { contentOffsets: offsets } : {}),
+    }
   }
   return layout
 }
 
-const LEGACY_PLAYER_HP_OFFSET = { x: -42.98821786590854, y: -3.9024796959965116 }
+type Offset = { x: number; y: number }
+const near = (a: Offset, b: Offset) => Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01
+const LEGACY_HP_LAYOUT: Record<'enemyHp' | 'playerHp', { group: Offset; offsets: Record<string, Offset> }> = {
+  enemyHp: {
+    group: { x: 1.747, y: 22.103 },
+    offsets: { 'pokemon-name': { x: 13.437, y: 13.333 }, 'pokemon-level': { x: -44.226, y: 0 }, 'pokemon-hp': { x: -75.857, y: -22.564 } },
+  },
+  playerHp: {
+    group: { x: 0, y: 0 },
+    offsets: { 'pokemon-name': { x: 24.002, y: 35.556 }, 'pokemon-level': { x: -31.595, y: 32.107 }, 'pokemon-hp': { x: -42.988, y: -3.902 } },
+  },
+}

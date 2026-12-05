@@ -23,12 +23,15 @@ describe('migrateBattleLayout', () => {
     expect(playerSprite.y + playerSprite.h).toBe(100)
   })
 
-  it('riporta al centro della barra gli HP del giocatore spostati dal vecchio tema', () => {
-    const legacy = { 'pokemon-name': { x: 24, y: 35 }, 'pokemon-hp': { x: -42.98821786590854, y: -3.9024796959965116 } }
-    const layout = migrateBattleLayout({ ...defaultBattleLayout, playerHp: { ...defaultBattleLayout.playerHp, contentOffsets: legacy } })
-    expect(layout.playerHp.contentOffsets).toEqual({ 'pokemon-name': { x: 24, y: 35 } })
-    expect('pokemon-hp' in (defaultBattleLayout.playerHp.contentOffsets ?? {})).toBe(false)
-    const custom = { 'pokemon-hp': { x: 5, y: 0 } }
-    expect(migrateBattleLayout({ playerHp: { ...defaultBattleLayout.playerHp, contentOffsets: custom } }).playerHp.contentOffsets).toEqual(custom)
+  it('riporta nome, livello e HP nelle posizioni di base se restano gli spostamenti del vecchio tema', () => {
+    const rect = { x: 56, y: 60, w: 42, h: 10 }
+    const legacyPlayer = { 'pokemon-name': { x: 24.00163889533608, y: 35.555691189236114 }, 'pokemon-hp': { x: -42.98821786590854, y: -3.9024796959965116 }, custom: { x: 5, y: 0 } }
+    const legacyEnemy = { ...rect, contentX: 1.7472860102111143, contentY: 22.103262287263615, contentOffsets: { 'pokemon-level': { x: -44.22568964278334, y: 0 } } }
+    const layout = migrateBattleLayout({ ...defaultBattleLayout, playerHp: { ...rect, contentOffsets: legacyPlayer }, enemyHp: legacyEnemy })
+    expect(layout.playerHp).toEqual({ ...rect, contentOffsets: { custom: { x: 5, y: 0 } } })
+    expect(layout.enemyHp).toEqual(rect)
+    const moved = { ...rect, contentX: 3, contentOffsets: { 'pokemon-name': { x: 2, y: 2 } } }
+    expect(migrateBattleLayout({ enemyHp: moved }).enemyHp).toEqual(moved)
   })
+
 })
