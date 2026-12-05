@@ -82,7 +82,14 @@ Le note complete, mappa per mappa, sono in `NOTES` di `spec.py`. Le principali:
 ## Ritratti degli NPC (4 dicembre 2026)
 
 Le immagini dell'utente (`asset-inbox/lotto-2`) diventano `public/ui/npc/<id>.webp` con `python3 scripts/assets/import-npc-portraits.py` (ritaglio sul personaggio, 640 px d'altezza). `portraits.py` dice quale file va a quale NPC; `build.py` scrive `src/data/npcPortraits.json` (per interazione e per allenatore) e stampa gli NPC ancora senza immagine. Nel gioco il ritratto compare:
-- come pupazzetto sul pallino della mappa locale, quando il giocatore di turno può già incontrare quel personaggio;
 - nella scheda del pallino e nella scheda dell'interazione;
 - nella scheda VS, davanti all'Arkamon dell'allenatore avversario.
 Un'interazione d'allenatore creata dalla regia usa il ritratto dell'allenatore del Database.
+
+Lotto 3 (consegnato il 4 dicembre, collegato il 5): Poggio (rivale del Database 313 e 340 e Venezia 34), Superquattro (Paradox ha il file `trainer-para.png`), Lempo, Carmen, Cloirid, Tommaso, Poky, Manlio, Anime e Topi all'Etna, I Fan, The Man, il Bagarino, Asciugamano, l'ispettore della Questura, il commesso di Moda & Meme e il tifoso della Lazio. Il vecchio `trainer-edo.png` era Poggio: Edo (Palermo 48, allenatore 256) resta senza immagine, come Vincent, W4kk0 e Cicciogamer.
+
+## Pupazzetti (5 dicembre 2026)
+
+Per ogni ritratto l'utente ha consegnato un pupazzetto a figura intera su sfondo magenta (`asset-inbox/lotto-2/pupazzetti`, elenco in `Stato-Lotto-2.csv`). `python3 scripts/assets/import-npc-figures.py` toglie lo sfondo (chiave dal bordo, sfondo collegato al bordo più le zone chiuse quasi identiche alla chiave, bordo smescolato dal magenta), ritaglia e salva `public/ui/npc-figure/<id>.webp` a 360 px d'altezza; un test verifica che ogni ritratto abbia il suo pupazzetto.
+
+Sulla mappa locale il pupazzetto prende il posto della pietra e del segnalino del pallino, quando il giocatore di turno può già incontrare quel personaggio: sta in piedi su una basetta scura che copre il punto rosso dipinto, tutta la figura è il pulsante e cresce con lo zoom. Raggiungibile: alone azzurro; posizione attuale: contorno bianco; già usato: più spento, con il sigillo sopra la testa. Gli altri pallini restano pietre con il segnalino.

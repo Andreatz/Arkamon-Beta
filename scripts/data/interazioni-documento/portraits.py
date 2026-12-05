@@ -38,7 +38,7 @@ FILES = {
     'npc-studiosa-minca': 'npc-studiosa-minca.png', 'npc-montanaro-pasquale': 'npc-montanaro-pasquale.png',
     'npc-volontaria-maddalena': 'npc-volontaria-maddalena.png', 'npc-programmatore-gavino': 'npc-programmatore-gavino.png',
     'trainer-ettore': 'trainer-ettore.png', 'trainer-marco-cugia': 'trainer-marco-cugia.png',
-    'npc-carmine': 'npc-carmine.png', 'npc-mhanz': 'npc-mhanz.png', 'trainer-edo': 'trainer-edo.png', 'npc-luchino': 'npc-luchino.png',
+    'npc-carmine': 'npc-carmine.png', 'npc-mhanz': 'npc-mhanz.png', 'npc-luchino': 'npc-luchino.png',
     'npc-escursionista-dario': 'npc-escursionista-dario.png', 'npc-geologa-giulia': 'npc-geologa-giulia.png',
     'npc-camionista-rocco': 'npc-camionista-rocco.png', 'npc-fotografa-chiara': 'npc-fotografa-chiara.png',
     'npc-allenatore-saverio': 'npc-allenatore-saverio.png', 'npc-anziano-peppino': 'npc-anziano-peppino.png',
@@ -75,6 +75,15 @@ FILES = {
     'npc-ranger-flavio': 'npc-ranger-flavio.png', 'npc-guardiano-silvano': 'npc-guardiano-silvano.png',
     'npc-istruttore-corrado': 'npc-istruttore-corrado.png', 'npc-araldo-ottavio': 'npc-araldo-ottavio.png',
     'npc-evion': 'npc-evion2.png',
+    # Lotto 3 (consegnato il 4 dicembre 2026). Il vecchio `trainer-edo.png` era Poggio: Edo resta senza immagine.
+    'trainer-poggio': 'trainer-poggio.png', 'npc-poky': 'npc-poky.png', 'npc-manlio': 'npc-manlio.png',
+    'npc-lempo': 'npc-lempo.png', 'npc-carmen': 'npc-carmen.png', 'npc-cloirid': 'npc-cloirid.png', 'npc-tommaso': 'npc-tommaso.png',
+    'trainer-damiano': 'trainer-damiano.png', 'trainer-fedeasc': 'trainer-fedeasc.png', 'trainer-ceccio': 'trainer-ceccio.png',
+    'trainer-paradox': 'trainer-para.png', 'trainer-anime-e-topi': 'trainer-anime-e-topi.png', 'trainer-daniele': 'trainer-daniele.png',
+    'trainer-massmediologo': 'trainer-massmediologo.png', 'trainer-giorgia-falci': 'trainer-giorgia-falci.png',
+    'npc-fan-blink': 'npc-fan-blink.png', 'npc-the-man': 'npc-the-man.png', 'npc-bagarino': 'npc-bagarino.png',
+    'npc-asciugamano': 'npc-asciugamano.png', 'npc-ispettore-questura': 'npc-ispettore-questura.png',
+    'npc-commesso-moda-meme': 'npc-commesso-moda-meme.png', 'npc-tifoso-lazio': 'npc-tifoso-lazio.png',
     # Capipalestra: l'ordine dei file è quello delle palestre (lotto 1).
     'trainer-pelle': 'trainer-capopalestra-1.png', 'trainer-dimitri': 'trainer-capopalestra-2.png',
     'trainer-asso': 'trainer-capopalestra-3.png', 'trainer-sara-capopalestra': 'trainer-capopalestra-4.png',
@@ -112,7 +121,7 @@ NPC = {
     'Studiosa Minca (Minga nel documento)': 'npc-studiosa-minca', 'Montanaro Pasquale': 'npc-montanaro-pasquale',
     'Volontaria Maddalena': 'npc-volontaria-maddalena', 'Programmatore Gavino': 'npc-programmatore-gavino',
     'Andrea (Capopalestra)': 'trainer-andrea', 'Ettore': 'trainer-ettore', 'Marco Cugia': 'trainer-marco-cugia',
-    'Carmine': 'npc-carmine', 'Mhanz': 'npc-mhanz', 'Edo': 'trainer-edo', 'Luchino': 'npc-luchino', 'Vik (Capopalestra)': 'trainer-vik',
+    'Carmine': 'npc-carmine', 'Mhanz': 'npc-mhanz', 'Luchino': 'npc-luchino', 'Vik (Capopalestra)': 'trainer-vik',
     'Escursionista Dario': 'npc-escursionista-dario', 'Geologa Giulia': 'npc-geologa-giulia', 'Camionista Rocco': 'npc-camionista-rocco',
     'Fotografa Chiara': 'npc-fotografa-chiara', 'Allenatore Saverio': 'npc-allenatore-saverio', 'Anziano Peppino': 'npc-anziano-peppino',
     'Uomo in divisa da forestale (Team Towers)': 'npc-uomo-in-divisa-da-forestale',
@@ -147,10 +156,21 @@ NPC = {
     'Ranger Flavio': 'npc-ranger-flavio', 'Guardiano Silvano': 'npc-guardiano-silvano',
     'Istruttore Corrado': 'npc-istruttore-corrado', 'Araldo Ottavio': 'npc-araldo-ottavio',
     'Evion': 'npc-evion',
+    'Poggio (rivale)': 'trainer-poggio', 'Poky (guardiano di Redkorg)': 'npc-poky', 'Manlio (venditore truffatore)': 'npc-manlio',
+    'Lempo (centurione)': 'npc-lempo', 'Carmen (centurione)': 'npc-carmen', 'Cloirid': 'npc-cloirid', 'Tommaso': 'npc-tommaso',
+    'AnimeeTopi (Superquattro)': 'trainer-anime-e-topi', 'I Fan (Blink)': 'npc-fan-blink', 'The Man': 'npc-the-man',
+    'Bagarino sospetto': 'npc-bagarino', 'Asciugamano (ricettatore)': 'npc-asciugamano',
+    'Ispettore della Questura': 'npc-ispettore-questura', 'Commesso di Moda & Meme': 'npc-commesso-moda-meme',
+    'Tifoso della Lazio': 'npc-tifoso-lazio',
 }
 
-# Allenatori del Database senza un'interazione del documento: la Lega e il PvP di Civitavecchia.
-TRAINERS = {'Veronica': 'npc-veronica', 'Trono': 'npc-trono'}
+# Allenatori del Database senza un'interazione del documento: Lega, Superquattro, Rivale e il PvP di Civitavecchia.
+TRAINERS = {
+    'Veronica': 'npc-veronica', 'Trono': 'npc-trono', 'Rivale': 'trainer-poggio', 'Lempo': 'npc-lempo', 'Carmen': 'npc-carmen',
+    'Damiano': 'trainer-damiano', 'FedeAsc': 'trainer-fedeasc', 'Ceccio': 'trainer-ceccio', 'Paradox': 'trainer-paradox',
+    'Anime e Topi': 'trainer-anime-e-topi', 'Daniele': 'trainer-daniele', 'Massmediologo': 'trainer-massmediologo',
+    'Giorgia Falci': 'trainer-giorgia-falci',
+}
 
 # NPC del gioco ancora senza immagine (nomi come in spec.py), per l'elenco consegnato all'utente.
 WITHOUT_IMAGE_OK = {
