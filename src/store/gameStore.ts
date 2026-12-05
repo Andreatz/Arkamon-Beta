@@ -8,7 +8,7 @@
  */
 import { create } from 'zustand'
 import { isRouteLocation } from '@data/routeLocation'
-import { OPENING_TOWN_ID, isOpeningLaboratoryReady, isOpeningPhase, openingLocalPositions } from '@data/openingTown'
+import { OPENING_LABORATORY_NODE, OPENING_TOWN_ID, isOpeningLaboratoryReady, isOpeningPhase, openingLocalPositions } from '@data/openingTown'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { configureSessionHydration, isCampaignWritable, isCampaignCheckpointCurrent } from '@/session/sessionOwnership'
 import { SessionWriteDenied } from '@/session/sessionCoordinator'
@@ -17,6 +17,7 @@ import { isUiStudioPreview, uiPreviewCampaignStorage } from '@/ui-studio/preview
 import { normalizeChallengeContext, scopedGameStorage, ACTIVE_CHALLENGE_STORAGE_KEY, type ChallengeContext } from '@/challenges/challengePersistence'
 import { emptyPlayer as giocatoreVuoto, mainMapPosition, normalizeGameSave, serializeGameState, GAME_SAVE_STORAGE_KEY, type GameSaveState } from '@/save/gamePersistence'
 import { emptyInteractionProgress, freeDuelDefinition } from '@/interactions/types'
+import { isOpeningDuelDone, isOpeningDuelPending, openingDuelDefinition } from '@/interactions/openingDuel'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
@@ -238,6 +239,8 @@ export interface GameState extends GameSaveState {
   avviaAperturaPordenone: () => boolean
   /** Apre il laboratorio quando entrambi i giocatori sono arrivati al Punto 5 di Pordenone. */
   entraNelLaboratorioIniziale: () => boolean
+  /** Prima sfida fra i giocatori davanti al laboratorio, appena hanno entrambi il primo Arkamon. */
+  avviaSfidaIniziale: () => GameCommandResult
 
   /** Attiva il prossimo turno, anche se già accodato da un'interazione nel luogo. */
   passaTurnoMappaLocale: () => boolean
@@ -938,8 +941,9 @@ export const useGameStore = create<GameState>()(
         const state = get()
         if (campaignActivityBlock(state) || state.turnoOverworld.giocatoreAttivo !== giocatoreId) return false
         if (isHiddenLocation(luogo) && state.giocatoreAttivo !== giocatoreId) return false
-        // Pordenone si esplora solo all'apertura: dopo il laboratorio è il punto di partenza della mappa principale.
-        if (luogo === OPENING_TOWN_ID && !isOpeningPhase(state)) return false
+        // Pordenone si esplora all'apertura e, dal 5 dicembre 2026, dopo la prima sfida; fra il laboratorio e la
+        // sfida (e nei salvataggi che non l'hanno giocata) resta il punto di partenza della mappa principale.
+        if (luogo === OPENING_TOWN_ID && !isOpeningPhase(state) && !isOpeningDuelDone(state.interactionProgress)) return false
         let valid = false
         const positionKey = giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'
         const entered = state[positionKey][luogo] === undefined || (!!ingresso && state[giocatoreId === 1 ? 'posizione1' : 'posizione2'].provenienza !== undefined)
@@ -1034,6 +1038,31 @@ export const useGameStore = create<GameState>()(
           if (ok) get().vaiAScena('laboratorio')
         })
         return ok && written
+      },
+
+      avviaSfidaIniziale: () => {
+        const denied = commandWriteBlock() ?? campaignActivityBlock(get())
+        if (denied) return denied
+        const state = get()
+        if (!isOpeningDuelPending(state)) return commandFailure('invalid-battle', 'La prima sfida non è disponibile.')
+        // Entrambi davanti al laboratorio, con il turno del giocatore 1: è lui a lanciare la sfida.
+        const staged = {
+          ...state,
+          posizioniLocali1: { ...state.posizioniLocali1, [OPENING_TOWN_ID]: OPENING_LABORATORY_NODE },
+          posizioniLocali2: { ...state.posizioniLocali2, [OPENING_TOWN_ID]: OPENING_LABORATORY_NODE },
+          giocatoreAttivo: 1 as const,
+          turnoOverworld: { giocatoreAttivo: 1 as const, azioniRimaste: 2 },
+          scenaCorrente: { scena: 'citta' as const, payload: { luogo: OPENING_TOWN_ID } },
+        }
+        const result = resolveConfiguredInteraction(staged, openingDuelDefinition(), 1)
+        if (!result.ok || !result.patch?.battaglia) return commandFailure('invalid-battle', result.message)
+        const written = set({
+          posizioniLocali1: staged.posizioniLocali1, posizioniLocali2: staged.posizioniLocali2, giocatoreAttivo: 1,
+          ...result.patch,
+          battaglia: { ...result.patch.battaglia, log: [`${state.giocatore1.nome} sfida ${state.giocatore2.nome}: è la vostra prima sfida!`] },
+          turnoOverworld: staged.turnoOverworld,
+        } as Partial<GameState>)
+        return written ? commandApplied('La prima sfida ha inizio.') : commandFailure('invalid-battle', 'Sfida non salvata.')
       },
 
       passaTurnoMappaLocale: () => {

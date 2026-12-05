@@ -19,6 +19,7 @@ import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { entryNodeFor } from '@/interactions/localExit'
 import { MAIN_MAP_BLOCK_ID } from '@/interactions/types'
+import { isOpeningDuelDone } from '@/interactions/openingDuel'
 import {
   MAIN_MAP_START_NODE,
   MAIN_MAP_ROAD_CONNECTIONS,
@@ -261,6 +262,8 @@ export function MappaPrincipaleScene() {
   const updateSceneLayout = useAdminStore((s) => s.updateSceneLayout)
 
   const giocatoreAttivo = turnoOverworld.giocatoreAttivo
+  // Pordenone si riapre dopo la prima sfida (5 dicembre 2026).
+  const pordenoneOpen = useGameStore((s) => isOpeningDuelDone(s.interactionProgress))
   const activeNodeName = getMainMapNodeName(giocatoreAttivo === 1 ? posizione1 : posizione2)
   // Anche il luogo in cui ci si trova è una meta probabile («Apri mappa di …»).
   useEffect(() => {
@@ -311,8 +314,9 @@ export function MappaPrincipaleScene() {
   }, [activeNodeName, giocatoreAttivo, giocatore.nome])
   const interactWithCurrentNode = () => {
     if (layoutEditing) return
-    // Pordenone ha una mappa solo per l'apertura (28 novembre 2026): dalla mappa principale si prosegue il viaggio.
-    if (activeNodeName === MAIN_MAP_START_NODE) {
+    // Pordenone ha una mappa per l'apertura (28 novembre 2026) e, dopo la prima sfida (5 dicembre 2026), come
+    // ogni luogo; prima della sfida e nei salvataggi che non l'hanno giocata dalla mappa principale si prosegue il viaggio.
+    if (activeNodeName === MAIN_MAP_START_NODE && !pordenoneOpen) {
       setSelectedDestination(reachableNodeNames[0] ?? null)
       return
     }
@@ -875,7 +879,7 @@ export function MappaPrincipaleScene() {
           disabled={!aperturaDisponibile}
           tone="primary" className="h-full w-full overflow-hidden px-2 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-45"
         >
-          <span className="arka-layout-content block truncate">{activeNodeName === MAIN_MAP_START_NODE ? 'Prosegui il viaggio' : `${getLocalMap(activeNodeName) ? 'Apri mappa di' : 'Entra in'} ${placeLabel(activeNodeName)}`}</span>
+          <span className="arka-layout-content block truncate">{activeNodeName === MAIN_MAP_START_NODE && !pordenoneOpen ? 'Prosegui il viaggio' : `${getLocalMap(activeNodeName) ? 'Apri mappa di' : 'Entra in'} ${placeLabel(activeNodeName)}`}</span>
         </GameButton>
       </AdminLayoutItem>
 

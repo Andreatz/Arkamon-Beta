@@ -56,6 +56,9 @@ export function createGameConfig({ command, mode }: ConfigEnv): UserConfig {
           react: ['react', 'react-dom'],
           motion: ['framer-motion'],
           zustand: ['zustand'],
+          // Reti dei pallini delle mappe locali (5 dicembre 2026): dati senza dipendenze, in un pezzo a parte
+          // caricato insieme all'ingresso, così il file d'ingresso resta nel budget di avvio.
+          'local-maps': ['./src/data/localMaps.ts'],
         },
       },
     },

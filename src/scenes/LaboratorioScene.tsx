@@ -89,7 +89,9 @@ export function LaboratorioScene() {
   useEffect(() => {
     if (!tuttiHannoStarter) return
     const timer = window.setTimeout(() => {
-      if (useGameStore.getState().scenaCorrente.scena === 'laboratorio') vaiAScena('mappa-principale')
+      if (useGameStore.getState().scenaCorrente.scena !== 'laboratorio') return
+      // 5 dicembre 2026: nelle partite nate a Pordenone segue la prima sfida fra i giocatori.
+      if (!useGameStore.getState().avviaSfidaIniziale().ok) vaiAScena('mappa-principale')
     }, 1600)
     return () => window.clearTimeout(timer)
   }, [tuttiHannoStarter, vaiAScena])

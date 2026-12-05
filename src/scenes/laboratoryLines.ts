@@ -31,6 +31,6 @@ export function professorLine(moment: ProfessorMoment): string {
     case 'chosen':
       return `Ottima scelta, ${moment.player}! ${moment.name} ti seguirà in tutta Italia.`
     case 'done':
-      return 'Perfetto! L’ultima capsula resta al Rivale. Il viaggio comincia!'
+      return 'Perfetto! L’ultima capsula resta al Rivale. Ora mettete alla prova i vostri compagni: sfidatevi!'
   }
 }

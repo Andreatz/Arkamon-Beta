@@ -10,7 +10,8 @@ import type { LocalMapDefinition } from './localMaps/types'
  * - `alsoFrom`: altri luoghi di provenienza che arrivano su quell'accesso.
  *
  * Ogni accesso è anche un'uscita verso il suo luogo («Verso X · 1 movimento»), compreso l'ingresso, che
- * riporta da dove si è venuti; Pordenone fa eccezione perché dopo il laboratorio non si riapre.
+ * riporta da dove si è venuti; l'ingresso di Venezia da Pordenone fa eccezione: a Pordenone si torna dalla mappa
+ * principale, e solo dopo la prima sfida.
  * Restano senza accessi le mappe di cui il documento non li indica (Milano, Percorsi 3, 8 e 11): lì si
  * arriva al pallino d'ingresso della rete e le uscite si aggiungono dall'editor Admin.
  */
@@ -24,6 +25,8 @@ export interface LocalMapAccess {
 const a = (place: string, points: number[], entry?: true, alsoFrom?: string[]): LocalMapAccess => ({ place, points, entry, alsoFrom })
 
 export const LOCAL_MAP_ACCESS: Readonly<Record<string, readonly LocalMapAccess[]>> = {
+  // 5 dicembre 2026: dopo la prima sfida si resta a Pordenone e il pallino più in basso porta a Venezia.
+  Pordenone: [a('Venezia', [9])],
   Venezia: [a('Pordenone', [1, 47], true), a('Percorso_1', [20, 29])],
   // Il pallino 15 è la linea rossa verso il Percorso 15, chiusa fino alla Lega.
   Percorso_1: [a('Venezia', [1, 50], true), a('Piacenza', [37, 46]), a('Percorso_15', [15], undefined, ['Via_Vittoria_3'])],
@@ -56,7 +59,7 @@ export const LOCAL_MAP_ACCESS: Readonly<Record<string, readonly LocalMapAccess[]
   Nascondiglio_Team_Towers: [a('Percorso_9', [1], true)],
 }
 
-/** Pordenone non si riapre dopo il laboratorio: l'ingresso di Venezia non è un'uscita. */
+/** L'ingresso di Venezia da Pordenone non è un'uscita (vedi sopra). */
 const NO_EXIT = new Set(['Pordenone'])
 
 function nodeByNumber(map: LocalMapDefinition): Map<number, string> {
