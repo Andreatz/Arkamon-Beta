@@ -150,8 +150,8 @@ describe('costoSuprema per la UI', () => {
 })
 
 describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
-  it('assegna il livello prima del costo nuovo, senza curare, anche se il contraccolpo manda KO', () => {
-    const att = mkIstanza(1, 6, 6)
+  it('assegna il livello (gli HP attuali crescono con i massimi) prima del costo nuovo, anche se il contraccolpo manda KO', () => {
+    const att = mkIstanza(1, 6, 5)
     const dif = mkIstanza(13, 5, 1)
     const ris = calcolaAzioneSuprema(att, dif, 0, () => 0)!
     expect(ris.difensoreSvenuto).toBe(true)
@@ -160,7 +160,8 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
     const risolto = risolviAttaccanteDopoMossa(ris)
     expect(risolto.xpAssegnata).toBe(1)
     expect(risolto.livelliGuadagnati).toBe(1)
-    expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 7, xp: 0, hp: 6 })
+    // 5 dicembre 2026: HP massimi 13 → 15, gli attuali 5 → 7.
+    expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 7, xp: 0, hp: 7 })
     expect(calcolaHPMax(risolto.istanzaPrimaDelContraccolpo)).toBe(15)
     expect(risolto.autodanno).toBe(7)
     expect(risolto.istanza).toMatchObject({ livello: 7, xp: 0, hp: 0 })
@@ -173,19 +174,19 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
     expect(risolto.messaggi.filter((messaggio) => messaggio.includes('si scarica'))).toEqual([messaggioCosto])
   })
 
-  it('conserva l’evoluzione pendente dopo XP e KO, usando il massimo della specie ancora attuale', () => {
-    const att = mkIstanza(1, 14, 13)
+  it('evolve subito dopo XP e KO; il costo usa il massimo della nuova forma', () => {
+    const att = mkIstanza(1, 14, 11)
     const ris = calcolaAzioneSuprema(att, mkIstanza(13, 5, 1), 0, () => 0)!
     expect(calcolaHPMax(att)).toBe(25)
     expect(ris.autodanno).toBe(12)
 
     const risolto = risolviAttaccanteDopoMossa(ris)
-    expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ specieId: 1, livello: 15, hp: 13 })
+    expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ specieId: 2, livello: 15, hp: 13 })
     expect(calcolaHPMax(risolto.istanzaPrimaDelContraccolpo)).toBe(27)
     expect(risolto.autodanno).toBe(13)
-    expect(risolto.istanza).toMatchObject({ specieId: 1, livello: 15, hp: 0 })
+    expect(risolto.istanza).toMatchObject({ specieId: 2, livello: 15, hp: 0 })
     expect(risolto.evoluzionePendente).toEqual({ nuovaSpecieId: 2 })
-    expect(risolto.messaggi.some((messaggio) => messaggio.includes('evolvendo'))).toBe(false)
+    expect(risolto.messaggi.some((messaggio) => messaggio.includes('evolvendo'))).toBe(true)
   })
 
   it('senza KO del bersaglio mantiene il livello, azzera XP legacy e applica soltanto il costo corrente', () => {
@@ -210,7 +211,7 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
     const ris = calcolaDanno(att, mkIstanza(1, 5, 1), 0, () => 0, false)!
     expect(ris.mossa.effetto).toBe('SUPREMA')
     const risolto = risolviAttaccanteDopoMossa(ris)
-    expect(risolto.istanza).toMatchObject({ livello: 6, hp: 6, xp: 0 })
+    expect(risolto.istanza).toMatchObject({ livello: 6, hp: 6 + calcolaHPMax(risolto.istanza) - calcolaHPMax(att), xp: 0 })
     expect(risolto.xpAssegnata).toBe(1)
     expect(risolto.autodanno).toBe(0)
     expect(risolto.messaggi.some((messaggio) => messaggio.includes('si scarica'))).toBe(false)
@@ -249,7 +250,7 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
   })
 
   it.each(['A', 'B'] as const)('nel doppio ultimo KO vince l’attaccante %s', (lato) => {
-    const att = mkIstanza(1, 14, 13)
+    const att = mkIstanza(1, 14, 11)
     const dif = mkIstanza(13, 5, 1)
     const ris = calcolaAzioneSuprema(att, dif, 0, () => 0)!
     const dopoAttacco = risolviAttaccanteDopoMossa(ris).istanza
@@ -260,7 +261,7 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
   })
 
   it.each(['A', 'B'] as const)('l’attaccante %s esausto perde se il difensore conserva riserve', (lato) => {
-    const att = mkIstanza(1, 14, 13)
+    const att = mkIstanza(1, 14, 11)
     const dif = mkIstanza(13, 5, 1)
     const ris = calcolaAzioneSuprema(att, dif, 0, () => 0)!
     const dopoAttacco = risolviAttaccanteDopoMossa(ris).istanza

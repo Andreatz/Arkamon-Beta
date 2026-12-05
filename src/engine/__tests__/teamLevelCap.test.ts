@@ -6,14 +6,14 @@ import { canJoinTeam, isTeamWithinLevelCap, TEAM_LEVEL_GAP, teamLevelRange, team
 
 const pokemon = (id: string, level: number, hp = 3, xp = 0): PokemonIstanza => ({ istanzaId: id, specieId: 1, nome: id, livello: level, hp, xp })
 
-describe('cap di cinque livelli fra tutti gli Arkamon in squadra', () => {
+describe('cap di dieci livelli fra tutti gli Arkamon in squadra (5 dicembre 2026; prima cinque)', () => {
   it('uses the highest and lowest level, including KO members, without changing creatures', () => {
-    const team = [pokemon('middle', 8), pokemon('low-ko', 5, 0), pokemon('high', 10)]
+    const team = [pokemon('middle', 8), pokemon('low-ko', 5, 0), pokemon('high', 15)]
     const before = structuredClone(team)
-    expect(TEAM_LEVEL_GAP).toBe(5)
-    expect(teamLevelRange(team)).toEqual({ min: 5, max: 10, gap: 5 })
+    expect(TEAM_LEVEL_GAP).toBe(10)
+    expect(teamLevelRange(team)).toEqual({ min: 5, max: 15, gap: 10 })
     expect(isTeamWithinLevelCap(team)).toBe(true)
-    expect(isTeamWithinLevelCap([team[0], team[1], pokemon('higher', 11)])).toBe(false)
+    expect(isTeamWithinLevelCap([team[0], team[1], pokemon('higher', 16)])).toBe(false)
     expect(team).toEqual(before)
   })
 
@@ -25,17 +25,17 @@ describe('cap di cinque livelli fra tutti gli Arkamon in squadra', () => {
   })
 
   it('checks both directions of insertion and the independent six-slot limit', () => {
-    expect(canJoinTeam([pokemon('one', 10)], pokemon('lower-boundary', 5))).toBe(true)
-    expect(canJoinTeam([pokemon('one', 11)], pokemon('too-low', 5))).toBe(false)
-    expect(canJoinTeam([pokemon('one', 5)], pokemon('upper-boundary', 10))).toBe(true)
-    expect(canJoinTeam([pokemon('one', 5)], pokemon('too-high', 11))).toBe(false)
+    expect(canJoinTeam([pokemon('one', 15)], pokemon('lower-boundary', 5))).toBe(true)
+    expect(canJoinTeam([pokemon('one', 16)], pokemon('too-low', 5))).toBe(false)
+    expect(canJoinTeam([pokemon('one', 5)], pokemon('upper-boundary', 15))).toBe(true)
+    expect(canJoinTeam([pokemon('one', 5)], pokemon('too-high', 16))).toBe(false)
     expect(canJoinTeam(Array.from({ length: 6 }, (_, index) => pokemon(String(index), 5)), pokemon('seventh', 5))).toBe(false)
   })
 
   it('caps progression against the lowest teammate, even if that teammate is KO', () => {
-    const attacker = pokemon('attacker', 10)
-    expect(teamProgressionLimit([attacker, pokemon('ko', 5, 0), pokemon('other', 9)], attacker.istanzaId)).toBe(10)
-    expect(teamProgressionLimit([attacker, pokemon('other', 9)], attacker.istanzaId)).toBe(14)
+    const attacker = pokemon('attacker', 15)
+    expect(teamProgressionLimit([attacker, pokemon('ko', 5, 0), pokemon('other', 9)], attacker.istanzaId)).toBe(15)
+    expect(teamProgressionLimit([attacker, pokemon('other', 9)], attacker.istanzaId)).toBe(19)
     expect(teamProgressionLimit([pokemon('attacker', 98), pokemon('other', 99)], 'attacker')).toBe(100)
   })
 
@@ -45,7 +45,8 @@ describe('cap di cinque livelli fra tutti gli Arkamon in squadra', () => {
     expect(capped).toMatchObject({ livelliGuadagnati: 0, xpScartata: 1, evoluzionePendente: null, istanza: { livello: 10, hp: 3, xp: 0 } })
     const unlocked = applicaXP(capped.istanza, 0, 13)
     expect(unlocked).toMatchObject({ livelliGuadagnati: 0, xpScartata: 0, evoluzionePendente: null, istanza: { livello: 10, hp: 3, xp: 0 } })
-    expect(applicaXP(unlocked.istanza, 1, 13)).toMatchObject({ livelliGuadagnati: 1, istanza: { livello: 11, hp: 3, xp: 0 } })
+    // Gli HP attuali crescono con i massimi (19 → 21).
+    expect(applicaXP(unlocked.istanza, 1, 13)).toMatchObject({ livelliGuadagnati: 1, istanza: { livello: 11, hp: 5, xp: 0 } })
     expect(attacker).toMatchObject({ livello: 10, hp: 3, xp: 3 })
   })
 
@@ -67,13 +68,13 @@ describe('cap di cinque livelli fra tutti gli Arkamon in squadra', () => {
     expect(unlocked.istanza).toMatchObject({ livello: 14, xp: 0, hp: 3 })
     expect(unlocked.evoluzionePendente).toBeNull()
     const earned = applicaXP(unlocked.istanza, 1, 15)
-    expect(earned.istanza).toMatchObject({ livello: 15, xp: 0, hp: 3 })
+    expect(earned.istanza).toMatchObject({ livello: 15, xp: 0, hp: 5 })
     expect(earned.evoluzionePendente).toEqual({ nuovaSpecieId: 2 })
   })
 
   it.each(['A', 'B'] as const)('computes Suprema recoil after the capped progression on side %s', (side: Lato) => {
-    const attacker = pokemon('attacker', 14, 12)
-    const teammate = pokemon('lowest-ko', 9, 0)
+    const attacker = pokemon('attacker', 15, 13)
+    const teammate = pokemon('lowest-ko', 5, 0)
     const target = pokemon('target', 5, 1)
     const attack = calcolaAzioneSuprema(attacker, target, 0, () => 0)!
     const attackers = [attacker, teammate]
@@ -81,22 +82,23 @@ describe('cap di cinque livelli fra tutti gli Arkamon in squadra', () => {
       ? resolveBattleAttack(attack, side, attackers, [target], teamProgressionLimit(attackers, attacker.istanzaId), 100)
       : resolveBattleAttack(attack, side, [target], attackers, 100, teamProgressionLimit(attackers, attacker.istanzaId))
     expect(resolved.defender.hp).toBe(0)
-    expect(resolved.attackerProgression).toMatchObject({ xpAssegnata: 1, xpScartata: 1, livelliGuadagnati: 0, istanzaPrimaDelContraccolpo: { livello: 14, hp: 12, xp: 0 } })
+    expect(resolved.attackerProgression).toMatchObject({ xpAssegnata: 1, xpScartata: 1, livelliGuadagnati: 0, istanzaPrimaDelContraccolpo: { livello: 15, hp: 13, xp: 0 } })
     expect(resolved.attackerProgression.autodanno).toBe(costoSuprema(calcolaHPMax(attacker)))
-    expect(resolved.attackerProgression.autodanno).toBe(12)
-    expect(resolved.attacker).toMatchObject({ livello: 14, hp: 0, xp: 0 })
+    expect(resolved.attackerProgression.autodanno).toBe(13)
+    expect(resolved.attacker).toMatchObject({ livello: 15, hp: 0, xp: 0 })
     expect(resolved.attackerProgression.messaggi.join(' ')).toContain('EXP di questo KO non si accumula')
     expect(resolved.winnerSide).toBe(side)
     expect(resolved.outcome).toBe(side === 'A' ? 'vittoria' : 'sconfitta')
   })
 
-  it('allows the level-up before recoil when the weakest teammate has caught up', () => {
-    const attacker = pokemon('attacker', 14, 13)
-    const teammate = pokemon('lowest-ko', 10, 0)
+  it('allows the level-up and the evolution before recoil when the weakest teammate has caught up', () => {
+    const attacker = pokemon('attacker', 14, 11)
+    const teammate = pokemon('lowest-ko', 5, 0)
     const target = pokemon('target', 5, 1)
     const attack = calcolaAzioneSuprema(attacker, target, 0, () => 0)!
     const resolved = resolveBattleAttack(attack, 'A', [attacker, teammate], [target], teamProgressionLimit([attacker, teammate], attacker.istanzaId))
-    expect(resolved.attackerProgression.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13, xp: 0 })
+    // Livello 15: sale di 2 HP (25 → 27) ed evolve subito nella specie 2.
+    expect(resolved.attackerProgression.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13, xp: 0, specieId: 2 })
     expect(resolved.attackerProgression.autodanno).toBe(13)
     expect(resolved.attacker.hp).toBe(0)
     expect(resolved.winnerSide).toBe('A')
@@ -105,15 +107,15 @@ describe('cap di cinque livelli fra tutti gli Arkamon in squadra', () => {
   it.each([0, 1, 30, 0.5, -3, Number.NaN, Number.POSITIVE_INFINITY])('ignores a legacy balance of %s and spends only the fresh one-point reward', (xp) => {
     const previous = { ...pokemon('legacy', 10, 2, xp), stato: { tipo: 'Paralizzato' as const, turniRimanenti: -1 } }
     const result = applicaXP(previous, 1, 15)
-    expect(result).toMatchObject({ livelliGuadagnati: 1, xpScartata: 0, istanza: { livello: 11, hp: 2, xp: 0, stato: previous.stato } })
+    expect(result).toMatchObject({ livelliGuadagnati: 1, xpScartata: 0, istanza: { livello: 11, hp: 4, xp: 0, stato: previous.stato } })
     expect(previous.livello).toBe(10)
     expect(Object.is(previous.xp, xp)).toBe(true)
   })
 
   it('spends multiple whole points immediately and discards every point beyond the cap', () => {
     const first = applicaXP(pokemon('batch', 10, 2, 100), 3, 11)
-    expect(first).toMatchObject({ livelliGuadagnati: 1, xpScartata: 2, istanza: { livello: 11, xp: 0, hp: 2 } })
-    expect(applicaXP(first.istanza, 0, 14)).toMatchObject({ livelliGuadagnati: 0, istanza: { livello: 11, xp: 0, hp: 2 } })
+    expect(first).toMatchObject({ livelliGuadagnati: 1, xpScartata: 2, istanza: { livello: 11, xp: 0, hp: 4 } })
+    expect(applicaXP(first.istanza, 0, 14)).toMatchObject({ livelliGuadagnati: 0, istanza: { livello: 11, xp: 0, hp: 4 } })
     expect(applicaXP(pokemon('batch', 10), 3, 13)).toMatchObject({ livelliGuadagnati: 3, xpScartata: 0, istanza: { livello: 13, xp: 0 } })
   })
 

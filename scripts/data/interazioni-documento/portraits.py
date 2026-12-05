@@ -105,7 +105,7 @@ NPC = {
     'Alberto lavoratore': 'npc-alberto-lavoratore', 'Angelo studente': 'npc-angelo-studente',
     'Francesca manager': 'npc-francesca-manager', 'Rosa fioraia': 'npc-rosa-fioraia', 'Aut': 'npc-aut',
     'Valeria guida turistica': 'npc-valeria-guida', 'Salvatore turista maleducato': 'npc-salvatore-turista',
-    'Luca (Team Towers)': 'trainer-luca', 'Matteo (Team Towers)': 'trainer-matteo', 'Dimi / Dimitri (Capopalestra)': 'trainer-dimitri',
+    'Luca (Team Towers)': 'trainer-luca', 'Matteo (Team Towers)': 'trainer-matteo', 'Dimitri (Capopalestra)': 'trainer-dimitri',
     'Enrico studioso': 'npc-enrico-studioso', 'Erwin Rudolf': 'npc-erwin-rudolf', 'Josef Alexander': 'npc-josef-alexander',
     'Amalia trekkinista': 'npc-amalia-trekking', 'Zeccarossa': 'npc-zeccarossa',
     'Amedeo vinellista': 'npc-amedeo-vinellista', 'Pablo spazzino': 'npc-pablo-spazzino',

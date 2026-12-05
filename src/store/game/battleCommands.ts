@@ -1,5 +1,5 @@
 import { getAllenatore, getPokemon } from '@/data'
-import { calcolaHPMax, calcolaVariazioneMonete, clearStoredExperience, type EsitoBattaglia, type TipoAvversario } from '@/engine/battleEngine'
+import { calcolaHPMax, calcolaVariazioneMonete, clearStoredExperience, stessaLineaEvolutiva, type EsitoBattaglia, type TipoAvversario } from '@/engine/battleEngine'
 import { isTeamWithinLevelCap, teamCapMessage, teamLevelRange, TEAM_LEVEL_GAP } from '@/engine/teamLevelCap'
 import { finalizeConfiguredBattle, resolveAutomaticInteractions, type InteractionNotice } from '@/interactions/runtime'
 import { useInteractionStore } from '@/interactions/interactionStore'
@@ -77,7 +77,8 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
   if (!settled.length || settled.length > 6 || ids.size !== settled.length || owned.size !== player.squadra.length
     || settled.some(pokemon => !owned.has(pokemon.istanzaId)) || !ids.has(battle.pokemonA.istanzaId))
     return { result: commandFailure('invalid-battle', 'La squadra del risultato non coincide con quella della campagna. Il checkpoint resta intatto.') }
-  if (settled.some(pokemon => !getPokemon(pokemon.specieId) || pokemon.specieId !== owned.get(pokemon.istanzaId)!.specieId
+  // Dal 5 dicembre 2026 l'evoluzione avviene in battaglia: la specie può essere un'evoluzione di quella di partenza.
+  if (settled.some(pokemon => !getPokemon(pokemon.specieId) || !stessaLineaEvolutiva(owned.get(pokemon.istanzaId)!.specieId, pokemon.specieId)
     || !Number.isSafeInteger(pokemon.livello) || pokemon.livello < 5 || pokemon.livello > 100
     || !Number.isFinite(pokemon.hp) || pokemon.hp < 0 || pokemon.hp > calcolaHPMax(pokemon)))
     return { result: commandFailure('invalid-battle', 'La squadra non contiene un risultato valido. Il checkpoint resta intatto.') }

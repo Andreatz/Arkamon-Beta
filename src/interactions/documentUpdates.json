@@ -197,6 +197,66 @@
   },
   {
    "before": {
+    "id": "doc-milano-palestra",
+    "mapId": "Milano",
+    "nodeId": "n34",
+    "title": "Palestra di Milano · Dimi",
+    "dialogue": "Dimi sistema vecchi papiri davanti a una lavagna piena di statistiche: è appena rientrato dall’aver aiutato la polizia a calmare la rissa nella metro.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 220
+    }
+   },
+   "after": {
+    "id": "doc-milano-palestra",
+    "mapId": "Milano",
+    "nodeId": "n34",
+    "title": "Palestra di Milano · Dimitri",
+    "dialogue": "Dimitri sistema vecchi papiri davanti a una lavagna piena di statistiche: è appena rientrato dall’aver aiutato la polizia a calmare la rissa nella metro.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 220
+    }
+   }
+  },
+  {
+   "before": {
     "id": "doc-milano-passante-maggi",
     "mapId": "Milano",
     "nodeId": "n28",

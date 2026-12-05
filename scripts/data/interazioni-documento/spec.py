@@ -240,8 +240,8 @@ R['Milano'] = [
       text=('«Siete solo vittime della fretta moderna! Le vostre lotte lampo sono un insulto agli Arkamon. Spazzeremo via tutte le palestre '
             'e restituiremo al mondo la vera arte della battaglia, fatta di pazienza, studio e strategia!»'),
       outcome='Sconfitto, Matteo se ne va di corsa insieme a Luca.'),
-    E(p=19, k='gym', tid=220, slug='palestra', title='Palestra di Milano · Dimi', npc='Dimi / Dimitri (Capopalestra)',
-      text='Dimi sistema vecchi papiri davanti a una lavagna piena di statistiche: è appena rientrato dall’aver aiutato la polizia a calmare la rissa nella metro.'),
+    E(p=19, k='gym', tid=220, slug='palestra', title='Palestra di Milano · Dimitri', npc='Dimitri (Capopalestra)',
+      text='Dimitri sistema vecchi papiri davanti a una lavagna piena di statistiche: è appena rientrato dall’aver aiutato la polizia a calmare la rissa nella metro.'),
     *safari(42, 'Milano', 220, 'AB'),
     market(48),
     E(p=30, k='place', slug='negozio-vestiti', title='Negozio di vestiti · Moda & Meme', repeatable=True,

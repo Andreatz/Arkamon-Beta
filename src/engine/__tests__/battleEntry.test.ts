@@ -34,7 +34,7 @@ describe('complete player roster at direct battle entry', () => {
     const battle = useGameStore.getState().battaglia!
     expect(battle.squadraA).toEqual([lead, reserve, fainted])
     expect(useGameStore.getState()[key]).toBe(before)
-    expect(teamProgressionLimit(battle.squadraA!, lead.istanzaId)).toBe(10)
+    expect(teamProgressionLimit(battle.squadraA!, lead.istanzaId)).toBe(15)
     const poisoned = risolviStatoInizioTurno(battle.pokemonA, battle.hpMaxA).istanza
     const afterKO = battle.squadraA!.map(entry => entry.istanzaId === lead.istanzaId ? poisoned : entry)
     expect(esitoSquadre(afterKO, [battle.pokemonB])).toBeNull()

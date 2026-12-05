@@ -102,7 +102,7 @@ describe('domain boundaries of campaign commands', () => {
     const current = useGameStore.getState()
     expect(current.scambiaSlot(1, source, target)).toMatchObject({ ok: false, code: 'team-level-cap' })
     expect(useGameStore.getState().giocatore1).toBe(current.giocatore1)
-    expect(useGameStore.getState().teamRuleMessage).toContain('5 livelli')
+    expect(useGameStore.getState().teamRuleMessage).toContain('10 livelli')
     expect(storage.setItem).not.toHaveBeenCalled()
   })
 

@@ -1,3 +1,4 @@
+import { TEAM_LEVEL_GAP } from '@/engine/teamLevelCap'
 import { describe, expect, it } from 'vitest'
 import { ALLENATORI, INCONTRI } from '@/data'
 import { seededRng, simulateBattle } from './battleSimulator'
@@ -32,11 +33,11 @@ describe('simulatore di lotta', () => {
     expect(rate).toBeLessThan(0.7)
   })
 
-  it('i KO del giocatore non superano la fascia di cinque livelli', () => {
+  it('i KO del giocatore non superano la fascia di livelli della squadra', () => {
     const rng = seededRng(3)
     const result = simulateBattle(teamFromMembers([{ species: 1, level: 30 }, { species: 5, level: 25 }]), team(10), rng)
     const levels = result.teamA.map((member) => member.livello)
-    expect(Math.max(...levels) - Math.min(...levels)).toBeLessThanOrEqual(5)
+    expect(Math.max(...levels) - Math.min(...levels)).toBeLessThanOrEqual(TEAM_LEVEL_GAP)
   })
 })
 
@@ -84,7 +85,8 @@ describe('scenari di progressione', () => {
     const gym = ALLENATORI.find((trainer) => trainer.tipo === 'Capopalestra' && trainer.luogo === 'Milano')!
     expect(facedIn('essenziale', gym)).toBe(true)
     expect(facedIn('essenziale', ALLENATORI.find((trainer) => trainer.tipo === 'NPC')!)).toBe(false)
-    const level = (trace: typeof full) => Math.max(...trace.snapshots.get(gym.id)!.map((member) => member.level))
+    // Livello medio: con la fascia di dieci livelli una cattura può pareggiare il massimo.
+    const level = (trace: typeof full) => { const team = trace.snapshots.get(gym.id)!; return team.reduce((sum, member) => sum + member.level, 0) / team.length }
     expect(level(essential)).toBeLessThan(level(full))
     expect(essential.locations.get('Lega')!.cumulative).toBeLessThan(full.locations.get('Lega')!.cumulative)
   })

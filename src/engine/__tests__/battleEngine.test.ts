@@ -7,6 +7,9 @@ import {
   roundHalfUp,
   tentaCattura,
   applicaXP,
+  applicaXPDopoKO,
+  evolviIstanza,
+  stessaLineaEvolutiva,
   xpGuadagnato,
   xpRichiestoPerLivello,
   esitoSquadre,
@@ -121,10 +124,11 @@ describe('applicaXP (regola: 1 xp = 1 livello, cap a 100)', () => {
     expect(r.istanza.xp).toBe(0)
     expect(r.evoluzionePendente).toBe(null)
   })
-  it('il level-up conserva gli HP correnti', () => {
+  it('il level-up aumenta gli HP correnti quanto i massimi (5 dicembre 2026)', () => {
     const r = applicaXP(mkIstanza(1, 5, 4), 1)
     expect(r.istanza.livello).toBe(6)
-    expect(r.istanza.hp).toBe(4)
+    expect(r.istanza.hp).toBe(4 + calcolaHPMax(r.istanza) - calcolaHPMax(mkIstanza(1, 5)))
+    expect(applicaXP(mkIstanza(1, 5, 0), 1).istanza.hp).toBe(0)
   })
   it('Vyrath lvl 14 + 1 xp → lvl 15 con evoluzionePendente (id 2)', () => {
     const r = applicaXP(mkIstanza(1, 14), 1)
@@ -188,5 +192,27 @@ describe('team outcome after damage and supreme recoil', () => {
   })
   it('continues when both players have healthy replacements', () => {
     expect(esitoSquadre([mkIstanza(1, 5, 0), mkIstanza(5, 5, 1)], [mkIstanza(13, 5, 0), mkIstanza(20, 5, 1)])).toBeNull()
+  })
+})
+
+// 5 dicembre 2026 (richiesta dell'utente): evoluzione immediata in battaglia.
+describe('evoluzione in battaglia', () => {
+  it('evolve subito al livello d’evoluzione e gli HP attuali crescono con i massimi', () => {
+    const vincitore = mkIstanza(1, 14, 10)
+    const sconfitto = mkIstanza(13, 5, 1)
+    const premio = applicaXPDopoKO(vincitore, sconfitto, { ...sconfitto, hp: 0 })
+    expect(premio.evoluzionePendente).toEqual({ nuovaSpecieId: 2 })
+    expect(premio.istanza).toMatchObject({ specieId: 2, livello: 15, hp: 12, istanzaId: vincitore.istanzaId })
+  })
+  it('evolviIstanza lascia KO chi è KO e conserva lo status', () => {
+    const ko = { ...mkIstanza(1, 15, 0), stato: { tipo: 'Avvelenato' as const, turniRimanenti: -1 } }
+    expect(evolviIstanza(ko, 2)).toMatchObject({ specieId: 2, hp: 0, stato: ko.stato })
+  })
+  it('riconosce la linea evolutiva, anche su più stadi, e solo in avanti', () => {
+    expect(stessaLineaEvolutiva(1, 1)).toBe(true)
+    expect(stessaLineaEvolutiva(1, 2)).toBe(true)
+    expect(stessaLineaEvolutiva(1, 4)).toBe(true)
+    expect(stessaLineaEvolutiva(2, 1)).toBe(false)
+    expect(stessaLineaEvolutiva(1, 13)).toBe(false)
   })
 })

@@ -10,12 +10,12 @@ const grimbolt = (): PokemonIstanza => ({
 })
 
 describe('linea evolutiva di Grimbolt', () => {
-  it('raggiunge Grimbolt 25 al livello 26 conservando HP, status e istanza iniziale', () => {
+  it('raggiunge Grimbolt 25 al livello 26 conservando status e istanza iniziale; gli HP crescono con i massimi', () => {
     const original = grimbolt()
     const before = structuredClone(original)
     const result = applicaXP(original, 1)
     expect(result.evoluzionePendente).toEqual({ nuovaSpecieId: 25 })
-    expect(result.istanza).toEqual({ ...before, livello: 26 })
+    expect(result.istanza).toEqual({ ...before, livello: 26, hp: 8 })
     expect(result).toMatchObject({ livelliGuadagnati: 1, xpScartata: 0 })
     expect(original).toEqual(before)
     const evolved = getPokemon(result.evoluzionePendente!.nuovaSpecieId)!
@@ -25,23 +25,23 @@ describe('linea evolutiva di Grimbolt', () => {
 
   it('rispetta il cap anche con il compagno KO e richiede nuova EXP dopo lo sblocco', () => {
     const original = grimbolt()
-    const teammate: PokemonIstanza = { istanzaId: 'teammate-ko', specieId: 1, nome: 'Compagno', livello: 20, hp: 0, xp: 0 }
+    const teammate: PokemonIstanza = { istanzaId: 'teammate-ko', specieId: 1, nome: 'Compagno', livello: 15, hp: 0, xp: 0 }
     const limit = teamProgressionLimit([original, teammate], original.istanzaId)
     expect(limit).toBe(25)
     const capped = applicaXP(original, 1, limit)
     expect(capped).toMatchObject({ istanza: original, livelliGuadagnati: 0, xpScartata: 1, evoluzionePendente: null })
-    const unlockedLimit = teamProgressionLimit([original, { ...teammate, livello: 21 }], original.istanzaId)
+    const unlockedLimit = teamProgressionLimit([original, { ...teammate, livello: 16 }], original.istanzaId)
     const withoutReward = applicaXP(capped.istanza, 0, unlockedLimit)
     expect(withoutReward).toMatchObject({ istanza: original, livelliGuadagnati: 0, evoluzionePendente: null })
     expect(applicaXP(withoutReward.istanza, 1, unlockedLimit)).toMatchObject({
-      istanza: { ...original, livello: 26 }, livelliGuadagnati: 1, xpScartata: 0, evoluzionePendente: { nuovaSpecieId: 25 },
+      istanza: { ...original, livello: 26, hp: 8 }, livelliGuadagnati: 1, xpScartata: 0, evoluzionePendente: { nuovaSpecieId: 25 },
     })
   })
 
   it('non ripete evoluzioni dopo la forma finale e non conserva vecchi residui EXP', () => {
     const evolved = { ...grimbolt(), specieId: 25, livello: 26, xp: 9 }
     const result = applicaXP(evolved, 1)
-    expect(result).toMatchObject({ istanza: { ...evolved, livello: 27, xp: 0 },
+    expect(result).toMatchObject({ istanza: { ...evolved, livello: 27, xp: 0, hp: 8 },
       livelliGuadagnati: 1, xpScartata: 0, evoluzionePendente: null })
     expect(evolved).toMatchObject({ livello: 26, xp: 9, hp: 7, stato: grimbolt().stato })
   })

@@ -25,7 +25,7 @@ import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteraction
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
 import { appendMatchEvent, emptyMatchLog } from '@/match/matchLog'
 import { trackGameChange } from '@/match/trackGameChange'
-import { canJoinTeam, isTeamWithinLevelCap, teamCapMessage, teamLevelRange } from '@/engine/teamLevelCap'
+import { canJoinTeam, isTeamWithinLevelCap, TEAM_LEVEL_GAP, teamCapMessage, teamLevelRange } from '@/engine/teamLevelCap'
 import { getOwnedPokemon, hasOwnedPokemon } from '@/engine/pokemonOwnership'
 import { cancelPendingRecoveryCopy, scheduleRecoveryCopy, reportSaveFailure, useSaveWriteStatus } from '@/save/durableWrites'
 import { recoverInterruptedBackupRestore, useBackupRestoreRecoveryStatus } from '@/save/restoreJournal'
@@ -565,7 +565,7 @@ export const useGameStore = create<GameState>()(
           if (idxSquadra >= 0) {
             const nuovaSquadra = [...g.squadra]
             nuovaSquadra[idxSquadra] = istanza
-            if (teamLevelRange(nuovaSquadra).gap > Math.max(5, teamLevelRange(g.squadra).gap)) return { teamRuleMessage: teamCapMessage(nuovaSquadra) }
+            if (teamLevelRange(nuovaSquadra).gap > Math.max(TEAM_LEVEL_GAP, teamLevelRange(g.squadra).gap)) return { teamRuleMessage: teamCapMessage(nuovaSquadra) }
             return { [chiaveG]: { ...g, squadra: nuovaSquadra },
               ...(s.league.winner?.playerId === giocatoreId && s.scenaCorrente.scena === 'evoluzione'
                 ? { league: { ...s.league, winner: { ...s.league.winner, team: s.league.winner.team.map((p) => p.istanzaId === istanza.istanzaId ? istanza : p) } } } : {}),

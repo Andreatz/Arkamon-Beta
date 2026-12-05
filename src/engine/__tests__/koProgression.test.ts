@@ -17,7 +17,8 @@ describe('progressione simmetrica dopo KO da status o contraccolpo', () => {
     const progressione = applicaXPDopoKO(vincitore, prima, dopo)
     expect(progressione).toMatchObject({
       xpAssegnata: 1, livelliGuadagnati: 1,
-      istanza: { livello: 15, hp: 5, xp: 0 },
+      // 5 dicembre 2026: gli HP attuali crescono con i massimi (25 → 27) e l'evoluzione è immediata.
+      istanza: { livello: 15, hp: 7, xp: 0, specieId: 2 },
       evoluzionePendente: { nuovaSpecieId: 2 },
     })
     expect(vincitore.livello).toBe(14)
@@ -28,7 +29,7 @@ describe('progressione simmetrica dopo KO da status o contraccolpo', () => {
     const prima = applicaStato(pokemon(lato, 10, 1), 'Confuso')
     const dopo = risolviStatoInizioTurno(prima, calcolaHPMax(prima), () => 0).istanza
     expect(applicaXPDopoKO(pokemon(lato === 'A' ? 'B' : 'A'), prima, dopo))
-      .toMatchObject({ xpAssegnata: 1, istanza: { livello: 11, hp: 5 } })
+      .toMatchObject({ xpAssegnata: 1, istanza: { livello: 11, hp: 7 } })
   })
 
   it.each(['A', 'B'] as const)('premia il bersaglio sopravvissuto al contraccolpo di %s', (lato) => {
@@ -43,11 +44,11 @@ describe('progressione simmetrica dopo KO da status o contraccolpo', () => {
     const premio = applicaXPDopoKO(dopoDifesa, attaccante, dopoAttacco.istanza)
     expect(premio.xpAssegnata).toBe(1)
     expect(premio.istanza.livello).toBe(21)
-    expect(premio.istanza.hp).toBe(dopoDifesa.hp)
+    expect(premio.istanza.hp).toBe(dopoDifesa.hp + calcolaHPMax(premio.istanza) - calcolaHPMax(dopoDifesa))
   })
 
   it('nel doppio KO premia solo chi abbatte il bersaglio prima del contraccolpo', () => {
-    const attaccante = pokemon('A', 14, 13)
+    const attaccante = pokemon('A', 14, 11)
     const bersaglio = pokemon('B', 5, 1)
     const mossa = calcolaAzioneSuprema(attaccante, bersaglio, 0, () => 0)!
     const dopoAttacco = risolviAttaccanteDopoMossa(mossa)

@@ -11,7 +11,8 @@ const pokemon = (id: string, livello = 14, hp = 13): PokemonIstanza => ({ istanz
 
 describe('cronaca rivelata e replay senza nuovi dadi', () => {
   it('mantiene KO, XP e contraccolpo privati finché il gate dei dadi non rivela i risultati', () => {
-    const attacker = pokemon('A')
+    // HP 11: al livello 15 diventano 13 e il contraccolpo della Suprema (13) manda KO.
+    const attacker = pokemon('A', 14, 11)
     const target = pokemon('B', 5, 1)
     const result = calcolaAzioneSuprema(attacker, target, 0, () => 0)!
     const resolved = resolveBattleAttack(result, 'A', [attacker], [target])
@@ -35,7 +36,7 @@ describe('cronaca rivelata e replay senza nuovi dadi', () => {
   })
 
   it('riprende lo stesso risultato e la stessa coda XP dopo un salvataggio, senza duplicati', () => {
-    const attacker = pokemon('A')
+    const attacker = pokemon('A', 14, 11)
     const target = pokemon('B', 5, 1)
     const result = calcolaAzioneSuprema(attacker, target, 0, () => 0)!
     const settled = resolveBattleAttack(result, 'A', [attacker], [target])

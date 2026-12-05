@@ -66,7 +66,7 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
   it.each([1, 2] as const)('sends an out-of-range addition to player %s deposit without changing HP or levels', (playerId) => {
     const state = preparedCity()
     const originalOther = state[playerId === 1 ? 'giocatore2' : 'giocatore1']
-    const captured = pokemon('too-high', 11, 1, 13)
+    const captured = pokemon('too-high', 16, 1, 13)
     state.aggiungiPokemon(playerId, captured)
     const next = useGameStore.getState()
     const player = next[playerId === 1 ? 'giocatore1' : 'giocatore2']
@@ -78,9 +78,9 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     expect(Object.values(useGameStore.getState()[playerId === 1 ? 'giocatore1' : 'giocatore2'].deposito)).toHaveLength(1)
   })
 
-  it('keeps a new capture exactly five levels above the weakest team member', () => {
+  it('keeps a new capture exactly ten levels above the weakest team member', () => {
     const state = preparedCity()
-    const captured = pokemon('boundary', 10, 1, 13)
+    const captured = pokemon('boundary', 15, 1, 13)
     state.aggiungiPokemon(1, captured)
     expect(useGameStore.getState().giocatore1.squadra).toEqual([...state.giocatore1.squadra, captured])
     expect(useGameStore.getState().giocatore1.deposito).toEqual({})
@@ -88,12 +88,12 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
 
   it('rejects a deposit swap that would break the cap and accepts a valid replacement', () => {
     preparedCity()
-    const low = pokemon('low', 5, 1), high = pokemon('high', 10, 2), invalid = pokemon('invalid', 20, 3), valid = pokemon('valid', 6, 4)
+    const low = pokemon('low', 5, 1), high = pokemon('high', 10, 2), invalid = pokemon('invalid', 21, 3), valid = pokemon('valid', 6, 4)
     useGameStore.setState((state) => ({ giocatore1: { ...state.giocatore1, squadra: [low, high], deposito: { '1:1': invalid, '1:2': valid } } }))
     const before = useGameStore.getState().giocatore1
     useGameStore.getState().scambiaSlot(1, { tipo: 'deposito', chiave: '1:1' }, { tipo: 'squadra', indice: 0 })
     expect(useGameStore.getState().giocatore1).toEqual(before)
-    expect(useGameStore.getState().teamRuleMessage).toContain('5 livelli')
+    expect(useGameStore.getState().teamRuleMessage).toContain('10 livelli')
     useGameStore.getState().scambiaSlot(1, { tipo: 'deposito', chiave: '1:2' }, { tipo: 'squadra', indice: 1 })
     expect(useGameStore.getState().giocatore1.squadra).toEqual([low, valid])
     expect(useGameStore.getState().giocatore1.deposito['1:2']).toEqual(high)
@@ -106,7 +106,7 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     old.scenaCorrente = { scena: 'mappa-principale' }
     const recovered = normalizeGameSave(serializeGameState(old))
     expect(recovered.state.giocatore1.squadra).toEqual(old.giocatore1.squadra)
-    expect(recovered.warnings.join(' ')).toContain('5 livelli')
+    expect(recovered.warnings.join(' ')).toContain('10 livelli')
     useGameStore.setState(recovered.state)
     const trainer = ALLENATORI.find((entry) => entry.tipo === 'NPC')!
     expect(useGameStore.getState().iniziaBattagliaNPC(trainer.id, trainer.luogo)).toBe(false)
@@ -132,7 +132,7 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     useInteractionStore.setState({ interactions: [definition] })
     const result = useGameStore.getState().eseguiInterazioneConfigurata(1, definition.id)
     expect(result.ok).toBe(false)
-    expect(result.message).toContain('5 livelli')
+    expect(result.message).toContain('10 livelli')
     expect(useGameStore.getState().giocatore1).toBe(before.giocatore1)
     expect(useGameStore.getState().giocatore1.monete).toBe(300)
     expect(useGameStore.getState().turnoOverworld).toBe(before.turnoOverworld)
@@ -140,7 +140,7 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     expect(useGameStore.getState().battaglia).toBeNull()
   })
 
-  it.each([10, 11])('settles a level %s capture atomically into the eligible team or deposit', (level) => {
+  it.each([15, 16])('settles a level %s capture atomically into the eligible team or deposit', (level) => {
     preparedCity()
     // Il kit iniziale non contiene più il Sacchettino Supremo: lo diamo qui per la cattura garantita.
     useGameStore.setState((state) => ({ giocatore1: { ...state.giocatore1, inventario: { ...state.giocatore1.inventario, masterball: 1 } } }))
@@ -149,7 +149,7 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     useGameStore.getState().iniziaBattaglia(battle)
     expect(useGameStore.getState().concludiCattura(1, target, finishCapture(battle), true)).toBe(true)
     const state = useGameStore.getState()
-    if (level === 10) expect(state.giocatore1.squadra).toHaveLength(2)
+    if (level === 15) expect(state.giocatore1.squadra).toHaveLength(2)
     else {
       expect(state.giocatore1.squadra).toHaveLength(1)
       expect(state.giocatore1.deposito['1:1']).toEqual({ ...target, hp: calcolaHPMax(target) })
@@ -169,12 +169,12 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     useGameStore.setState((state) => ({ giocatore1: { ...state.giocatore1, inventario: { ...state.giocatore1.inventario, masterball: 1 } } }))
     const deposit = Object.fromEntries(Array.from({ length: 1050 }, (_, index) => [`${Math.floor(index / 35) + 1}:${index % 35 + 1}`, pokemon(`deposit-${index}`)]))
     useGameStore.setState((state) => ({ giocatore1: { ...state.giocatore1, deposito: deposit } }))
-    const target = pokemon('too-high', 11, 1, 13), battle = wildBattle(target)
+    const target = pokemon('too-high', 16, 1, 13), battle = wildBattle(target)
     useGameStore.getState().iniziaBattaglia(battle)
     const before = useGameStore.getState()
     expect(haSpazioPokemon(before.giocatore1)).toBe(true)
     expect(haSpazioPokemon(before.giocatore1, target)).toBe(false)
-    expect(haSpazioPokemon(before.giocatore1, { ...target, livello: 10 })).toBe(true)
+    expect(haSpazioPokemon(before.giocatore1, { ...target, livello: 15 })).toBe(true)
     expect(before.concludiCattura(1, target, finishCapture(battle), true)).toBe(false)
     expect(useGameStore.getState().giocatore1).toBe(before.giocatore1)
     expect(useGameStore.getState().battaglia).toBe(before.battaglia)
@@ -185,13 +185,13 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     preparedCity()
     const deposit = Object.fromEntries(Array.from({ length: 1050 }, (_, index) => [`${Math.floor(index / 35) + 1}:${index % 35 + 1}`, pokemon(`deposit-${index}`)]))
     useGameStore.setState((state) => ({ giocatore1: { ...state.giocatore1,
-      squadra: [pokemon('low-ko', 5, 0), pokemon('high', 10)], deposito: deposit } }))
+      squadra: [pokemon('low-ko', 5, 0), pokemon('high', 15)], deposito: deposit } }))
     const player = useGameStore.getState().giocatore1
-    expect(haSpazioPokemon(player, pokemon('compatible', 10))).toBe(true)
-    expect(haSpazioPokemon(player, pokemon('too-high', 11))).toBe(false)
+    expect(haSpazioPokemon(player, pokemon('compatible', 15))).toBe(true)
+    expect(haSpazioPokemon(player, pokemon('too-high', 16))).toBe(false)
     const availableDeposit = { ...deposit }
     delete availableDeposit['30:35']
-    expect(haSpazioPokemon({ ...player, deposito: availableDeposit }, pokemon('too-high', 11))).toBe(true)
+    expect(haSpazioPokemon({ ...player, deposito: availableDeposit }, pokemon('too-high', 16))).toBe(true)
   })
 })
 

@@ -1,6 +1,7 @@
 import type { PokemonIstanza } from '@/types'
 
-export const TEAM_LEVEL_GAP = 5
+/** Differenza massima di livello nella squadra (10 dal 5 dicembre 2026, richiesta dell'utente; prima 5). */
+export const TEAM_LEVEL_GAP = 10
 export function teamLevelRange(team: readonly PokemonIstanza[]): { min: number; max: number; gap: number } {
   if (!team.length) return { min: 0, max: 0, gap: 0 }
   const levels = team.map((pokemon) => pokemon.livello)

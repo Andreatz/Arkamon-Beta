@@ -8,19 +8,20 @@ function squads(attacker: PokemonIstanza, defender: PokemonIstanza, side: Lato) 
 
 describe('risoluzione comune ai due lati', () => {
   it.each(['A', 'B'] as const)('risolve doppio KO da Suprema %s con XP prima del costo e vittoria dell’attaccante', (side) => {
-    const attacker = creature('attacker', 14, 13)
+    const attacker = creature('attacker', 14, 11)
     const defender = creature('defender', 5, 1)
     const result = calcolaAzioneSuprema(attacker, defender, 0, () => 0)!
     const [a, b] = squads(attacker, defender, side)
     const resolved = resolveBattleAttack(result, side, a, b)
-    expect(resolved.attackerProgression.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13 })
+    // Livello 15: gli HP attuali crescono con i massimi (11 → 13) e l'evoluzione è immediata.
+    expect(resolved.attackerProgression.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13, specieId: 2 })
     expect(resolved.attackerProgression.autodanno).toBe(13)
     expect(resolved.attacker).toMatchObject({ livello: 15, hp: 0 })
     expect(resolved.defender.hp).toBe(0)
     expect(resolved.defenderProgression).toBeUndefined()
     expect(resolved.winnerSide).toBe(side)
     expect(resolved.outcome).toBe(side === 'A' ? 'vittoria' : 'sconfitta')
-    expect(attacker).toMatchObject({ livello: 14, hp: 13 })
+    expect(attacker).toMatchObject({ livello: 14, hp: 11 })
     expect(defender.hp).toBe(1)
   })
 
@@ -32,7 +33,7 @@ describe('risoluzione comune ai due lati', () => {
     const resolved = resolveBattleAttack(result, side, a, b)
     expect(resolved.attackerProgression.xpAssegnata).toBe(0)
     expect(resolved.defenderProgression?.xpAssegnata).toBe(1)
-    expect(resolved.defender).toMatchObject({ livello: 21, hp: 20 - result.dannoFinale })
+    expect(resolved.defender).toMatchObject({ livello: 21, hp: 20 - result.dannoFinale + 2 })
     expect(resolved.defenderAfterImpact.livello).toBe(20)
     expect(resolved.winnerSide).toBe(side === 'A' ? 'B' : 'A')
   })

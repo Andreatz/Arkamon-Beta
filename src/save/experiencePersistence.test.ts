@@ -83,7 +83,8 @@ describe('EXP senza accumulo nei salvataggi e nei trasferimenti di creature', ()
     expect(restored.giocatore1.squadra[0]).toMatchObject({ livello: 10, hp: 3, xp: 0 })
     expect(restored.giocatore1.deposito['30:35']).toMatchObject({ livello: 40, hp: 2, xp: 0 })
     expect(applicaXP(restored.giocatore1.squadra[0], 0, 100).istanza.livello).toBe(10)
-    expect(applicaXP(restored.giocatore1.squadra[0], 1, 100).istanza).toMatchObject({ livello: 11, hp: 3, xp: 0 })
+    // Dal 5 dicembre 2026 gli HP attuali crescono con i massimi (19 → 21).
+    expect(applicaXP(restored.giocatore1.squadra[0], 1, 100).istanza).toMatchObject({ livello: 11, hp: 5, xp: 0 })
   })
 
   it('azzera i residui anche nella campagna custodita da una sfida a seed', () => {
