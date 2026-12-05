@@ -170,6 +170,13 @@ export function emptyInteractionProgress(): InteractionProgress {
 export function interactionTrigger(definition: Pick<InteractionDefinition, 'trigger'>): InteractionTrigger {
   return definition.trigger === 'arrival' || definition.trigger === 'victory' || definition.trigger === 'capture' ? definition.trigger : 'interact'
 }
+/**
+ * Nome dell'interazione mostrato prima di averla aperta (5 dicembre 2026, niente spoiler): senza quello che c'è dopo
+ * i due punti, così «Oggetto a terra: Pozione Max» resta «Oggetto a terra» finché il giocatore non lo raccoglie.
+ */
+export function interactionPublicTitle(title: string): string {
+  return title.split(':')[0].trim() || title
+}
 /** Gli eventi che partono da soli (all'arrivo, dopo una vittoria, a una cattura). */
 export function isAutomaticTrigger(trigger: InteractionTrigger): boolean {
   return trigger !== 'interact'

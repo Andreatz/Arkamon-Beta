@@ -14,6 +14,14 @@ describe('diario: obiettivi derivati dai progressi reali', () => {
     expect(nextJournalObjective(state(), 2, []).title).toMatch(/starter/)
     expect(nextJournalObjective(state(), 1, []).title).toMatch(/Palestra/)
   })
+  it('non svela premi né eventi automatici nell’obiettivo (niente spoiler)', () => {
+    const saved = state()
+    saved.posizione1.luogo = 'Venezia'
+    const item = { ...newInteractionDefinition('Venezia', 'n3', 'oggetto'), title: 'Oggetto a terra: Pozione Max' }
+    const event = { ...newInteractionDefinition('Venezia', 'n4', 'evento'), title: 'Il risveglio dei Draghi', trigger: 'arrival' as const }
+    expect(nextJournalObjective(saved, 1, [event]).title).toMatch(/Palestra/)
+    expect(nextJournalObjective(saved, 1, [event, item]).title).toBe('Oggetto a terra')
+  })
   it('rimanda al deposito quando lo starter è in riserva e non invita a sceglierlo di nuovo', () => {
     const saved = state()
     saved.giocatore1.deposito = { '1:1': saved.giocatore1.squadra[0] }
