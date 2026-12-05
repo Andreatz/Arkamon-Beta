@@ -14,6 +14,8 @@
   position: relative;
   flex: none;
   container-type: inline-size;
+  /* Pallini e pedine hanno livelli per quota (100–1105): restano dentro il piano. */
+  isolation: isolate;
 }
 
 /* Tasselli HD (4 dicembre 2026): sopra la pittura base, sotto pallini e animazioni; compaiono man mano che arrivano. */
@@ -140,7 +142,7 @@
   position: absolute;
   bottom: 8px;
   left: 50%;
-  z-index: 4;
+  z-index: 2000;
   transform: translateX(-50%);
   padding: 6px 16px;
   border: 2px solid var(--arka-primary);
@@ -452,7 +454,7 @@
 @keyframes local-route-march { to { stroke-dashoffset: -30; } }
 .local-map-route-bubble {
   position: absolute;
-  z-index: 5;
+  z-index: 2000;
   display: grid;
   gap: 2px;
   min-width: 9em;
@@ -472,8 +474,6 @@
 
 /* Pupazzetti degli NPC (5 dicembre 2026): la figura intera dell'NPC prende il posto della pietra e del segnalino.
    I piedi posano sul pallino, su un'ombra che copre il punto rosso dipinto; tutta la figura è il pulsante. */
-.local-map-node[data-figure] { z-index: 2; }
-.local-map-node:not([data-figure]) { z-index: 3; }
 .local-map-node-figure {
   position: absolute;
   left: 50%;
@@ -487,7 +487,8 @@
   filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5));
   transition: transform calc(var(--motion-scale, 1) * 160ms) ease, filter calc(var(--motion-scale, 1) * 160ms) ease;
 }
-.local-map-node[data-figure='shared'] .local-map-node-figure { transform: translateX(-8%); }
+.local-map-node[data-figure='shared'] .local-map-node-figure { transform: translateX(22%); }
+.local-map-node[data-figure='shared-2'] .local-map-node-figure { transform: translateX(62%); }
 /* Basetta da miniatura: copre il punto rosso dipinto come faceva la pietra. */
 .local-map-node-base {
   position: absolute;
@@ -513,6 +514,7 @@
   filter: drop-shadow(0 0 max(2px, 0.16cqw) #fff) drop-shadow(0 2px 1px rgb(0 0 0 / 0.5));
 }
 .local-map-node[data-figure]:not(:disabled):is(:hover, :focus-visible) .local-map-node-figure { transform: translateX(-50%) scale(1.06); }
-.local-map-node[data-figure='shared']:not(:disabled):is(:hover, :focus-visible) .local-map-node-figure { transform: translateX(-8%) scale(1.06); }
+.local-map-node[data-figure='shared']:not(:disabled):is(:hover, :focus-visible) .local-map-node-figure { transform: translateX(22%) scale(1.06); }
+.local-map-node[data-figure='shared-2']:not(:disabled):is(:hover, :focus-visible) .local-map-node-figure { transform: translateX(62%) scale(1.06); }
 .local-map-node[data-figure][data-consumed] .local-map-node-figure { filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5)) saturate(0.55) brightness(0.82); }
 .local-map-node[data-figure] .local-map-node-done { bottom: auto; top: calc(66% - max(56px, 6.4cqw) * 0.9); right: -12%; }

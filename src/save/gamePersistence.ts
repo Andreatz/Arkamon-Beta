@@ -88,7 +88,9 @@ function restorePosition(value: unknown, warn: Warn, label: string): PosizioneAv
     return mainMapPosition()
   }
   const luogo = typeof value.luogo === 'string' ? value.luogo : MAIN_MAP_START_NODE
-  if (isHiddenLocation(luogo) || getAdjacentMainMapNodes(luogo).length > 0) return mainMapPosition(luogo)
+  if (isHiddenLocation(luogo) || getAdjacentMainMapNodes(luogo).length > 0) {
+    return typeof value.provenienza === 'string' ? { ...mainMapPosition(luogo), provenienza: value.provenienza } : mainMapPosition(luogo)
+  }
   warn(`${label}: luogo non disponibile, ripristinato l’ingresso.`)
   return mainMapPosition()
 }

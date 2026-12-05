@@ -353,7 +353,7 @@ export function collectedGymCount(player: Pick<StatoGiocatore, 'allenatoriSconfi
 
 /** Dove e quando un evento automatico può partire. */
 export type AutomaticTriggerFilter =
-  | { trigger: 'arrival' | 'victory'; mapId: string; nodeId: string }
+  | { trigger: 'arrival' | 'victory'; mapId: string; nodeId: string | readonly string[] }
   | { trigger: 'capture'; speciesId: number }
 
 /**
@@ -362,8 +362,9 @@ export type AutomaticTriggerFilter =
  * Requisiti non soddisfatti, eventi già completati o l'altro giocatore assente (se richiesto)
  * lasciano l'evento in attesa senza messaggi.
  */
+/** `nodeId` può elencare anche gli altri pallini dello stesso accesso: entrando, contano come il pallino d'arrivo. */
 export function resolveArrivalInteractions(
-  state: InteractionRuntimeState, interactions: readonly InteractionDefinition[], playerId: 1 | 2, mapId: string, nodeId: string, rng: () => number = Math.random,
+  state: InteractionRuntimeState, interactions: readonly InteractionDefinition[], playerId: 1 | 2, mapId: string, nodeId: string | readonly string[], rng: () => number = Math.random,
 ): { patch: InteractionPatch; notices: InteractionNotice[] } {
   return resolveAutomaticInteractions(state, interactions, playerId, { trigger: 'arrival', mapId, nodeId }, rng)
 }
@@ -382,7 +383,7 @@ export function resolveAutomaticInteractions(
     const trigger: InteractionTrigger = interactionTrigger(definition)
     if (trigger !== filter.trigger) return false
     if (filter.trigger === 'capture') return !!definition.captureSpecies?.includes(filter.speciesId)
-    return definition.mapId === filter.mapId && definition.nodeId === filter.nodeId
+    return definition.mapId === filter.mapId && [filter.nodeId].flat().includes(definition.nodeId)
   }
   for (const definition of interactions) {
     if (endsTurn) break

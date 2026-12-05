@@ -23,19 +23,22 @@ I pulsanti dei vicini mostrano la direzione («↘ Sentiero · 1 azione»), e an
 
 I valori stanno in `src/interactions/pointNameStore.ts` (`arkamon-point-names-v1`). Restano nel browser della regia e non entrano nel pacchetto della campagna.
 
-**Uscite.** `src/data/localMapExits.ts` raccoglie solo le uscite con la destinazione scritta nel documento «Interazioni» o nei blocchi delle strade:
+**Entrate e uscite** (ricontrollate il 5 dicembre 2026 sul documento INTERAZIONI e sulle foto). `src/data/localMapExits.ts` (`LOCAL_MAP_ACCESS`) elenca per ogni mappa gli accessi verso i luoghi vicini, con i numeri delle foto:
 
-- Percorsi 1, 2, 5, 7 e 12;
-- terza mappa di Via Vittoria;
-- Grosseto, Civitavecchia, Foggia e Roma.
+- una coppia («ENT 1/50», «USC 37/46») sono le due strade che escono dallo stesso lato: il giocatore 1 usa il primo pallino, il giocatore 2 il secondo;
+- l'ingresso del documento è il pallino d'ingresso della rete (`startNode`); prima, in 15 mappe, era un'uscita o un oggetto (per esempio Venezia partiva dall'uscita 29, il Percorso 1 dall'uscita 46 verso Piacenza);
+- ogni accesso è anche un'uscita verso il suo luogo, ingressi compresi (tornano da dove si è venuti); fa eccezione l'ingresso di Venezia da Pordenone, che dopo il laboratorio non si riapre;
+- Milano e i Percorsi 3, 8 e 11 non hanno accessi nel documento: si entra dal pallino d'ingresso della rete e le uscite si aggiungono dall'editor.
 
-Sulla pittura l'uscita ha l'anello ciano e un cartiglio con la freccia verso il bordo e il nome del luogo. Le altre uscite si aggiungono dall'editor.
+Sulla pittura l'uscita ha l'anello ciano e un cartiglio con la freccia verso il bordo e il nome del luogo.
+
+**Dove si entra.** Chi arriva in un luogo dalla mappa principale porta con sé la provenienza (`provenienza` della posizione): aprendo la mappa locale compare sull'accesso verso il luogo da cui viene, nella sua corsia, altrimenti all'ingresso del documento; un pallino chiuso lascia il posto all'altro della coppia. Riaprendo la mappa senza viaggiare si resta dove si era. Con il Teletrasporto si arriva all'ingresso. Gli eventi all'arrivo messi su uno dei due pallini d'ingresso (la telefonata del Prof al Percorso 10) partono per chi entra dall'uno o dall'altro.
 
 Dal 4 dicembre 2026 le uscite si percorrono (`src/interactions/localExit.ts`). Sul pallino d'uscita la scheda offre «Verso *luogo* · 1 movimento»:
 
 - il comando costa un movimento e porta direttamente nel luogo indicato;
 - valgono le strade bloccate della mappa principale fra i due luoghi; da un luogo nascosto si controlla la strada dal suo luogo d'origine;
-- nella mappa d'arrivo il giocatore compare sul pallino la cui uscita riporta da dove viene, altrimenti all'ingresso della mappa;
+- nella mappa d'arrivo il giocatore compare sull'accesso verso il luogo da cui viene, come sopra;
 - gli eventi all'arrivo di quel pallino partono subito.
 
 La mappa principale resta raggiungibile con «← Mappa principale».

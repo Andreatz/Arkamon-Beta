@@ -224,10 +224,10 @@ export interface GameState extends GameSaveState {
   ) => { tipo: 'no-op' } | { tipo: 'luogo'; luogo: string }
 
   /** Prepara il punto d'ingresso locale solo per un giocatore che si trova già nel luogo. */
-  inizializzaPosizioneLocale: (giocatoreId: 1 | 2, luogo: string) => string | null
+  inizializzaPosizioneLocale: (giocatoreId: 1 | 2, luogo: string, ingresso?: string) => string | null
 
   /** Aprire il disegno locale non consuma azioni e non sposta il nodo sulla mappa principale. */
-  apriMappaLocale: (giocatoreId: 1 | 2, luogo: string) => boolean
+  apriMappaLocale: (giocatoreId: 1 | 2, luogo: string, ingresso?: readonly string[]) => boolean
 
   /** Percorre una sola strada locale e consuma una delle due azioni condivise. */
   muoviAvatarMappaLocale: (giocatoreId: 1 | 2, luogo: string, nodoDestinazione: string) => boolean
@@ -847,8 +847,9 @@ export const useGameStore = create<GameState>()(
         // Strade bloccate della mappa principale (anche le porte dei luoghi leggendari).
         if (mainRoadBlock(useInteractionStore.getState().roadBlocks, roadBlockContextFor(state, giocatoreId), luogoCorrente, luogoDestinazione, MAIN_MAP_BLOCK_ID)) return false
 
+        // Arrivando in un luogo si entra dall'accesso verso il luogo da cui si viene (vedi inizializzaPosizioneLocale).
         return set({
-          [chiavePos]: posizioneMappaPrincipale(luogoDestinazione),
+          [chiavePos]: { ...posizioneMappaPrincipale(luogoDestinazione), provenienza: luogoCorrente },
           giocatoreAttivo: giocatoreId,
           turnoOverworld: {
             ...state.turnoOverworld,
@@ -864,7 +865,7 @@ export const useGameStore = create<GameState>()(
         const chiavePos = giocatoreId === 1 ? 'posizione1' : 'posizione2'
         if (!canTeleport(state[giocatoreId === 1 ? 'giocatore1' : 'giocatore2'], state[chiavePos], state[giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'], luogo)) return false
         return set({
-          [chiavePos]: posizioneMappaPrincipale(luogo),
+          [chiavePos]: { ...posizioneMappaPrincipale(luogo), provenienza: '' },
           turnoOverworld: { ...state.turnoOverworld, azioniRimaste: state.turnoOverworld.azioniRimaste - 1 },
         } as Partial<GameState>)
       },
@@ -913,7 +914,7 @@ export const useGameStore = create<GameState>()(
         return { tipo: 'luogo', luogo }
       },
 
-      inizializzaPosizioneLocale: (giocatoreId, luogo) => {
+      inizializzaPosizioneLocale: (giocatoreId, luogo, ingresso) => {
         const state = get()
         const worldPosition = state[giocatoreId === 1 ? 'posizione1' : 'posizione2']
         const map = getLocalMap(luogo)
@@ -922,14 +923,18 @@ export const useGameStore = create<GameState>()(
           return null
         }
         const positionKey = giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'
-        const nodeId = getLocalMapNode(map, state[positionKey][luogo]).id
-        if (state[positionKey][luogo] !== nodeId) {
-          if (!set({ [positionKey]: { ...state[positionKey], [luogo]: nodeId } } as Partial<GameState>)) return null
+        // Appena arrivato dalla mappa principale (provenienza segnata) il giocatore parte dall'ingresso
+        // calcolato dalla scena; poi la provenienza si cancella e vale la posizione salvata.
+        const arrived = worldPosition.provenienza !== undefined && ingresso
+        const nodeId = getLocalMapNode(map, arrived ? ingresso : state[positionKey][luogo] ?? ingresso).id
+        if (arrived || state[positionKey][luogo] !== nodeId) {
+          const { provenienza: _from, ...world } = worldPosition
+          if (!set({ [positionKey]: { ...state[positionKey], [luogo]: nodeId }, ...(arrived ? { [giocatoreId === 1 ? 'posizione1' : 'posizione2']: world } : {}) } as Partial<GameState>)) return null
         }
         return nodeId
       },
 
-      apriMappaLocale: (giocatoreId, luogo) => {
+      apriMappaLocale: (giocatoreId, luogo, ingresso) => {
         const state = get()
         if (campaignActivityBlock(state) || state.turnoOverworld.giocatoreAttivo !== giocatoreId) return false
         if (isHiddenLocation(luogo) && state.giocatoreAttivo !== giocatoreId) return false
@@ -937,15 +942,16 @@ export const useGameStore = create<GameState>()(
         if (luogo === OPENING_TOWN_ID && !isOpeningPhase(state)) return false
         let valid = false
         const positionKey = giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'
-        const entered = state[positionKey][luogo] === undefined
+        const entered = state[positionKey][luogo] === undefined || (!!ingresso && state[giocatoreId === 1 ? 'posizione1' : 'posizione2'].provenienza !== undefined)
+        // `ingresso`: pallino d'arrivo e altri pallini dello stesso accesso (vedi localMapArrival).
         const written = state.eseguiTransazione((read) => {
-          const nodeId = state.inizializzaPosizioneLocale(giocatoreId, luogo)
+          const nodeId = state.inizializzaPosizioneLocale(giocatoreId, luogo, ingresso?.[0])
           valid = nodeId !== null
           if (valid) set({ giocatoreAttivo: giocatoreId })
           // Primo ingresso nel luogo: gli eventi all'arrivo del pallino d'ingresso partono subito.
           if (valid && entered) {
             const current = read()
-            const arrival = resolveArrivalInteractions(current, useInteractionStore.getState().interactions, giocatoreId, luogo, nodeId!)
+            const arrival = resolveArrivalInteractions(current, useInteractionStore.getState().interactions, giocatoreId, luogo, nodeId === ingresso?.[0] ? ingresso! : nodeId!)
             if (arrival.notices.length) set({ ...arrival.patch, avvisoInterazione: [...(current.avvisoInterazione ?? []), ...arrival.notices] } as Partial<GameState>)
           }
         })

@@ -4,7 +4,7 @@ import { decodeLocalMap } from './codec'
 export const Pescara = decodeLocalMap({
   id: 'Pescara',
   image: '/maps/Pescara.webp',
-  startNode: 'n39',
+  startNode: 'n38',
   nodes:
     '1,8704,23275|2,16543,29351|3,9907,40474|4,5864,52214|5,10556,64882|6,14290,80330|7,28148,77652|8,25401,68692|'
     + '9,22315,56025|10,15494,49949|11,23889,42225|12,22099,36251|13,28056,32647|14,23889,24820|15,18549,19156|'

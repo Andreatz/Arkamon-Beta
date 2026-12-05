@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { getLocalMap } from '@/data/localMaps'
-import { builtInExits, LOCAL_MAP_EXITS } from '@/data/localMapExits'
+import { builtInExits, LOCAL_MAP_ACCESS } from '@/data/localMapExits'
 import { getLocalShortestRoute, getLocalRoutePath, routeEffort, getAdjacentLocalMapNodes } from '@/engine/localMapMovement'
 import { compassDirection, exitDirection, pointName, pointNames } from '../pointNames'
 import { consumedPoints } from '../consumedPoints'
@@ -16,7 +16,7 @@ describe('nomi visibili dei pallini', () => {
     const names = pointNames({ map: percorso1 })
     expect(Object.values(names).some((name) => /Punto \d/.test(name))).toBe(false)
     expect(names[percorso1.startNode]).toBe('Ingresso')
-    expect(pointName({ map: getLocalMap('Venezia')! }, 'n2')).toBe('Strada')
+    expect(pointName({ map: getLocalMap('Venezia')! }, 'n3')).toBe('Strada')
   })
 
   it('precedenza: nome della regia, interazione, uscita, luoghi speciali, tipo', () => {
@@ -30,10 +30,13 @@ describe('nomi visibili dei pallini', () => {
     expect(pointName({ map: percorso2, special: { n1: 'Casa di Melia' }, kinds: { n1: 'grass' } }, 'n1')).toBe('Casa di Melia')
   })
 
-  it('le uscite del documento esistono tutte nelle reti', () => {
-    for (const [mapId, table] of Object.entries(LOCAL_MAP_EXITS)) {
+  it('entrate e uscite del documento esistono tutte nelle reti, sul bordo o all’ingresso', () => {
+    for (const [mapId, accesses] of Object.entries(LOCAL_MAP_ACCESS)) {
       const map = getLocalMap(mapId)!
-      expect(Object.keys(builtInExits(map)).length, mapId).toBe(Object.keys(table).length)
+      const numbers = new Set(map.nodes.map((node) => node.label))
+      for (const access of accesses) for (const point of access.points) expect(numbers.has(`Punto ${point}`), `${mapId} ${point}`).toBe(true)
+      const entry = accesses.find((access) => access.entry)
+      if (entry) expect(map.nodes.find((node) => node.id === map.startNode)?.label, mapId).toBe(`Punto ${entry.points[0]}`)
     }
   })
 

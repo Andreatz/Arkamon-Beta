@@ -35,7 +35,7 @@ import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameSt
 import { interactionTrigger } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
 import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
-import { resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
+import { entryNodeFor, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
 import { campaignActivityBlock } from '@/store/game/commandPolicy'
 import { useLocalMapView } from '@/settings/localMapView'
 
@@ -150,8 +150,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     && (!getHiddenLocation(map.id) || canAccessSecretLocation(player, world, map.id))
 
   useEffect(() => {
-    if (allowedPlayer(world1, player1)) initialize(1, map.id)
-    if (allowedPlayer(world2, player2)) initialize(2, map.id)
+    const entry = (id: 1 | 2) => entryNodeFor(useGameStore.getState(), id, map.id, useInteractionStore.getState().roadBlocks)
+    if (allowedPlayer(world1, player1)) initialize(1, map.id, entry(1)?.[0])
+    if (allowedPlayer(world2, player2)) initialize(2, map.id, entry(2)?.[0])
     setSelected(null)
     setActivitiesOpen(false)
     setInteractionOpen(false)
@@ -236,7 +237,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       const state = read()
       const world = state.giocatoreAttivo === 1 ? state.posizione1 : state.posizione2
       const target = world.mappaId === 'mappa-principale' ? getLocalMap(world.luogo ?? '') : undefined
-      if (target && state.apriMappaLocale(state.giocatoreAttivo, target.id)) {
+      if (target && state.apriMappaLocale(state.giocatoreAttivo, target.id, entryNodeFor(state, state.giocatoreAttivo, target.id, roadBlocks))) {
         navigate(isRouteLocation(target.id) ? 'percorso' : 'citta', { luogo: target.id })
       } else navigate('mappa-principale')
     })

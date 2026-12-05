@@ -13,8 +13,8 @@ describe('Venezia - riferimento indipendente della foto dell’utente', () => {
     const actual = map.nodes.map((node) => [numberOf(node.id), node.id, node.x, node.y])
       .sort((a, b) => Number(a[0]) - Number(b[0]))
     expect(actual).toEqual(VENEZIA_REFERENCE_NODES)
-    expect(map.startNode).toBe('n56')
-    expect(getLocalMapNode(map, map.startNode).label).toBe('Punto 29')
+    expect(map.startNode).toBe('n2')
+    expect(getLocalMapNode(map, map.startNode).label).toBe('Punto 1')
   })
 
   it('include esattamente i 62 collegamenti rosa, senza aggiungerne o perderne altri', () => {

@@ -1,7 +1,7 @@
 [
   {
     "city": "Percorso_1",
-    "startNode": "n11",
+    "startNode": "n12",
     "nodes": [
       {
         "id": "n1",
@@ -636,7 +636,7 @@
   },
   {
     "city": "Percorso_2",
-    "startNode": "n7",
+    "startNode": "n38",
     "nodes": [
       {
         "id": "n1",
@@ -1231,7 +1231,7 @@
   },
   {
     "city": "Percorso_4",
-    "startNode": "n14",
+    "startNode": "n36",
     "nodes": [
       {
         "id": "n1",
@@ -1801,7 +1801,7 @@
   },
   {
     "city": "Percorso_13",
-    "startNode": "n12",
+    "startNode": "n7",
     "nodes": [
       {
         "id": "n1",
@@ -2278,7 +2278,7 @@
   },
   {
     "city": "Percorso_14",
-    "startNode": "n4",
+    "startNode": "n2",
     "nodes": [
       {
         "id": "n1",
@@ -3445,7 +3445,7 @@
   },
   {
     "city": "Torino",
-    "startNode": "n46",
+    "startNode": "n47",
     "nodes": [
       {
         "id": "n1",

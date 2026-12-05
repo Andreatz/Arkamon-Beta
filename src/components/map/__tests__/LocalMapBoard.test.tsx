@@ -36,7 +36,7 @@ describe('LocalMapBoard - numerazione interna senza testo sui pallini', () => {
     for (const button of nodeButtons(markup)) {
       expect(button.body.replace(/<[^>]*>/g, '').trim(), button.id).toBe('')
     }
-    expect(markup).toContain('aria-label="Punto 29, posizione attuale; mostra interazione"')
+    expect(markup).toContain('aria-label="Punto 1, posizione attuale; mostra interazione"')
   })
 
   it('ricava le etichette dalle label anche riordinando i nodi, senza usare ID o indice', () => {
@@ -49,15 +49,15 @@ describe('LocalMapBoard - numerazione interna senza testo sui pallini', () => {
   })
 
   it.each([
-    { city: 'Cagliari', nodes: CAGLIARI_REFERENCE_NODES },
-    { city: 'Foggia', nodes: FOGGIA_REFERENCE_NODES },
-  ])('$city: usa i numeri della foto nelle etichette mantenendo i pallini senza numeri visibili', ({ city, nodes }) => {
+    { city: 'Cagliari', nodes: CAGLIARI_REFERENCE_NODES, entry: 18 },
+    { city: 'Foggia', nodes: FOGGIA_REFERENCE_NODES, entry: 1 },
+  ])('$city: usa i numeri della foto nelle etichette mantenendo i pallini senza numeri visibili', ({ city, nodes, entry }) => {
     const markup = renderMap(getLocalMap(city)!)
     expect(accessibleNumbers(markup)).toEqual(nodes.map(([number, id]) => ({ id, number })))
     for (const button of nodeButtons(markup)) {
       expect(button.body.replace(/<[^>]*>/g, '').trim(), button.id).toBe('')
     }
-    expect(markup).toContain('aria-label="Punto 1, posizione attuale; mostra interazione"')
+    expect(markup).toContain(`aria-label="Punto ${entry}, posizione attuale; mostra interazione"`)
   })
 
   it.each([

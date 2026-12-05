@@ -96,6 +96,15 @@ function pathTiming(points: LocalMapPoint[], size: BoardSize): { times: number[]
   }
 }
 
+/**
+ * Profondità (5 dicembre 2026): chi sta più in basso sulla mappa sta davanti. Pallini, pupazzetti e pedine si
+ * ordinano per quota, così una pietra lontana non copre il pupazzetto che le sta davanti; la pedina sta davanti
+ * al pupazzetto del suo stesso pallino. Il piano isola questi livelli (`isolation: isolate`).
+ */
+function depthZ(y: number): number {
+  return 100 + Math.round(Math.max(0, Math.min(100, y)) * 10)
+}
+
 function LocalMapAvatar({
   map,
   player,
@@ -214,7 +223,7 @@ function LocalMapAvatar({
       className={`local-map-avatar ${active ? 'local-map-avatar--active' : ''}${pawn ? ' local-map-avatar--pawn' : ''}`}
       initial={{ left: `${node.x}%`, top: `${node.y}%`, marginTop: topInset(node, size) }}
       animate={controls}
-      style={pawn ? { width: pawnWidth, height: pawnHeight, marginLeft: fittedOffset } : { width: avatarSize, height: avatarSize, marginLeft: fittedOffset }}
+      style={{ ...(pawn ? { width: pawnWidth, height: pawnHeight } : { width: avatarSize, height: avatarSize }), marginLeft: fittedOffset, zIndex: depthZ(node.y) + 5 }}
       aria-label={`${player.name}, giocatore ${player.id}, ${nodeName ?? node.label ?? node.id}${active ? ', turno attivo' : ''}`}
       role="img"
       data-jumping={pawn && jumping ? 'true' : undefined}
@@ -514,8 +523,8 @@ export function LocalMapBoard({
           const mark = consumed[node.id]
           const exit = exits[node.id]
           const figure = figures[node.id]
-          // Con una pedina sullo stesso pallino il pupazzetto si sposta di lato.
-          const figureShared = !!figure && players.some((player) => player.nodeId === node.id)
+          // Con una o due pedine sullo stesso pallino il pupazzetto si sposta di lato, fuori dalle pedine.
+          const pawnsHere = figure ? players.filter((player) => player.nodeId === node.id).length : 0
           return (
             <button
               key={node.id}
@@ -526,10 +535,10 @@ export function LocalMapBoard({
               data-closed={closed ? 'true' : undefined}
               data-consumed={mark}
               data-exit={exit}
-              data-figure={figure ? (figureShared ? 'shared' : 'true') : undefined}
+              data-figure={figure ? (pawnsHere > 1 ? 'shared-2' : pawnsHere ? 'shared' : 'true') : undefined}
               data-sfx={closed ? 'map.blocked' : 'map.select'}
               className={`local-map-node${isCurrent ? ' local-map-node--current' : ''}${isReachable ? ' local-map-node--reachable' : ''}${closed ? ' local-map-node--closed' : ''}`}
-              style={{ left: `${node.x}%`, top: `${node.y}%` }}
+              style={{ left: `${node.x}%`, top: `${node.y}%`, zIndex: depthZ(node.y) }}
               disabled={!enabled}
               aria-current={isCurrent ? 'location' : undefined}
               aria-label={`${label}${mark ? ` (${CONSUMED_LABELS[mark].toLocaleLowerCase('it-IT')})` : ''}${isCurrent ? ', posizione attuale; mostra interazione' : isReachable ? ', muoviti qui' : closed ? `, chiuso: ${closed}` : ', non adiacente'}`}

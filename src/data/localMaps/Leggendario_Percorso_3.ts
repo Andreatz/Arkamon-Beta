@@ -4,7 +4,7 @@ import { decodeLocalMap } from './codec'
 export const LeggendarioPercorso3 = decodeLocalMap({
   id: 'Leggendario_Percorso_3',
   image: '/maps/Leggendario_Percorso_3.webp',
-  startNode: 'n1',
+  startNode: 'n34',
   nodes:
     '1,11365,69310|2,18098,76725|3,31223,75489|4,25571,64470|5,31563,58290|6,40611,61071|7,48116,55510|'
     + '8,47591,46756|9,56547,61071|10,48672,69825|11,54602,77652|12,67264,83213|13,74707,81462|14,75973,71576|'

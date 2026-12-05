@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 export const Percorso4 = decodeLocalMap({
   id: 'Percorso_4',
   image: '/maps/Percorso_4.webp',
-  startNode: 'n14',
+  startNode: 'n36',
   nodes:
     '1,49209,6323,14|2,33755,8939,46|3,20191,9022,43|4,80797,9938,10|5,39901,11102,47|6,57523,14676,13|'
     + '7,47233,16478,15|8,77449,17312,9|9,25312,17477,44|10,15818,21730,42|11,59716,24377,12|12,78876,25819,6|'

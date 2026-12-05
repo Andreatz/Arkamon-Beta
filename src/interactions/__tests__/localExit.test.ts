@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getLocalMap } from '@/data/localMaps'
-import { builtInExits } from '@/data/localMapExits'
+import { builtInExits, localMapArrival } from '@/data/localMapExits'
 import { useGameStore } from '@/store/gameStore'
 import { BUILT_IN_INTERACTIONS, BUILT_IN_ROAD_BLOCKS } from '../builtInCatalog'
-import { exitArrivalNode, resolveLocalExit, type ExitsOf } from '../localExit'
+import { entryNodeFor, resolveLocalExit, type ExitsOf } from '../localExit'
 import type { InteractionDefinition } from '../types'
 import { newInteractionDefinition } from '../types'
 
@@ -37,10 +37,45 @@ describe('uscite delle mappe locali (4 dicembre 2026)', () => {
     expect(result.patch?.turnoOverworld?.azioniRimaste).toBe(1)
   })
 
-  it('senza un’uscita di ritorno si entra dall’ingresso della mappa', () => {
+  it('da Venezia si entra nel Percorso 1 dall’ingresso del documento (1/50), non dall’uscita verso Piacenza', () => {
     standOn('Venezia', 20)
     const result = resolveLocalExit(store(), 1, exitsOf, BUILT_IN_ROAD_BLOCKS, BUILT_IN_INTERACTIONS)
-    expect(result.patch?.posizioniLocali1?.Percorso_1).toBe(getLocalMap('Percorso_1')!.startNode)
+    expect(result.patch?.posizioniLocali1?.Percorso_1).toBe(nodeOf('Percorso_1', 1))
+    expect(getLocalMap('Percorso_1')!.startNode).toBe(nodeOf('Percorso_1', 1))
+  })
+
+  it('il giocatore 2 usa il secondo pallino delle coppie d’accesso', () => {
+    const map = getLocalMap('Percorso_1')!
+    expect(localMapArrival(map, ['Venezia'], 2)).toBe(nodeOf('Percorso_1', 50))
+    expect(localMapArrival(map, ['Piacenza'], 1)).toBe(nodeOf('Percorso_1', 37))
+    expect(localMapArrival(map, ['Piacenza'], 2)).toBe(nodeOf('Percorso_1', 46))
+    // Senza un accesso verso la provenienza si entra dall’ingresso.
+    expect(localMapArrival(map, ['Roma'], 2)).toBe(nodeOf('Percorso_1', 50))
+    // Dalla Parte 2 del Percorso 15 si arriva sulla linea rossa (15).
+    expect(localMapArrival(map, ['Via_Vittoria_3'], 1)).toBe(nodeOf('Percorso_1', 15))
+  })
+
+  it('le entrate sono anche uscite verso il luogo di provenienza, tranne Pordenone', () => {
+    expect(builtInExits(getLocalMap('Percorso_1')!)[nodeOf('Percorso_1', 1)]).toBe('Venezia')
+    expect(builtInExits(getLocalMap('Venezia')!)[nodeOf('Venezia', 1)]).toBeUndefined()
+    expect(builtInExits(getLocalMap('Foggia')!)[nodeOf('Foggia', 53)]).toBe('Percorso_10')
+  })
+
+  it('dalla mappa principale si apre la mappa locale sull’accesso del luogo di provenienza', () => {
+    useGameStore.setState({
+      posizione1: { mappaId: 'mappa-principale', luogo: 'Percorso_1', x: 0, y: 0, direzione: 'S' },
+      posizioniLocali1: { Piacenza: nodeOf('Piacenza', 30) },
+      giocatoreAttivo: 1, turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 },
+    })
+    expect(store().muoviAvatarMappaPrincipale(1, 'Piacenza')).toBe(true)
+    expect(store().posizione1.provenienza).toBe('Percorso_1')
+    expect(store().apriMappaLocale(1, 'Piacenza', entryNodeFor(store(), 1, 'Piacenza', BUILT_IN_ROAD_BLOCKS))).toBe(true)
+    expect(store().posizioniLocali1.Piacenza).toBe(nodeOf('Piacenza', 1))
+    expect(store().posizione1.provenienza).toBeUndefined()
+    // Riaprendo la mappa senza viaggiare resta la posizione raggiunta.
+    useGameStore.setState({ posizioniLocali1: { Piacenza: nodeOf('Piacenza', 30) } })
+    expect(store().apriMappaLocale(1, 'Piacenza', entryNodeFor(store(), 1, 'Piacenza', BUILT_IN_ROAD_BLOCKS))).toBe(true)
+    expect(store().posizioniLocali1.Piacenza).toBe(nodeOf('Piacenza', 30))
   })
 
   it('rispetta le strade bloccate e i movimenti rimasti', () => {
@@ -66,10 +101,28 @@ describe('uscite delle mappe locali (4 dicembre 2026)', () => {
     expect(result.notices?.map((notice) => notice.title)).toEqual(['Benvenuto'])
   })
 
+  it('la telefonata del Percorso 10 parte anche per chi entra dal secondo ingresso (12)', async () => {
+    useGameStore.setState({
+      posizione1: { mappaId: 'mappa-principale', luogo: 'Percorso_10', x: 0, y: 0, direzione: 'S' },
+      posizione2: { mappaId: 'mappa-principale', luogo: 'ReggioCalabria', x: 0, y: 0, direzione: 'S' },
+      posizioniLocali1: { Percorso_10: nodeOf('Percorso_10', 1) }, posizioniLocali2: {},
+      giocatoreAttivo: 2, turnoOverworld: { giocatoreAttivo: 2, azioniRimaste: 2 },
+    })
+    expect(store().muoviAvatarMappaPrincipale(2, 'Percorso_10')).toBe(true)
+    const entry = entryNodeFor(store(), 2, 'Percorso_10', BUILT_IN_ROAD_BLOCKS)
+    expect(entry?.[0]).toBe(nodeOf('Percorso_10', 12))
+    const call = { ...newInteractionDefinition('Percorso_10', nodeOf('Percorso_10', 1), 'telefonata'),
+      title: 'Telefonata', dialogue: 'Squillano i telefoni.', trigger: 'arrival' as const, arrivalNeedsBothPlayers: true, scope: 'shared' as const }
+    const { useInteractionStore } = await import('../interactionStore')
+    useInteractionStore.setState({ interactions: [call] })
+    expect(store().apriMappaLocale(2, 'Percorso_10', entry)).toBe(true)
+    expect(store().avvisoInterazione?.map((notice) => notice.title)).toContain('Telefonata')
+  })
+
   it('evita un pallino d’arrivo chiuso', () => {
     const map = getLocalMap('Percorso_12')!
     const back = nodeOf('Percorso_12', 12)
-    expect(exitArrivalNode(map, builtInExits(map), ['Napoli'])).toBe(back)
-    expect(exitArrivalNode(map, builtInExits(map), ['Napoli'], new Set([back]))).toBe(map.startNode)
+    expect(localMapArrival(map, ['Napoli'], 1)).toBe(back)
+    expect(localMapArrival(map, ['Napoli'], 1, new Set([back]))).toBe(nodeOf('Percorso_12', 39))
   })
 })
