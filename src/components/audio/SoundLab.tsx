@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import sfxCatalog from '@/data/audio-sfx.json'
 import musicCatalog from '@/data/audio-music.json'
+import musicAnalysis from '@/data/audio-music-analysis.json'
 import { MOVE_VFX_ASSIGNMENTS } from '../vfx/moveVfxAssignments'
 import { moveSoundFor } from '@/audio/moveSounds'
 import { auditionMusicTrack, playSfx, unlockAudio, type MusicTrackId, type SfxId } from '@/utils/soundManager'
@@ -15,8 +16,8 @@ const CATEGORY_LABEL: Record<string, string> = {
   ui: 'Interfaccia', map: 'Mappa e transizioni', battle: 'Battaglia', jingle: 'Jingle', move: 'Mosse (elemento × potenza)',
 }
 const CONTEXT_LABEL: Record<string, string> = {
-  title: 'Titolo', laboratory: 'Laboratorio', 'world-map': 'Mappa principale', city: 'Città', route: 'Percorsi',
-  hidden: 'Luoghi nascosti e Lega', evolution: 'Evoluzione', 'battle-wild': 'Battaglia: selvatici',
+  title: 'Titolo', laboratory: 'Laboratorio', opening: 'Pordenone', 'world-map': 'Mappa principale', city: 'Città', route: 'Percorsi',
+  hidden: 'Luoghi nascosti e Lega', hideout: 'Nascondiglio del Team Towers', legendary: 'Luoghi leggendari', evolution: 'Evoluzione', 'battle-wild': 'Battaglia: selvatici',
   'battle-trainer': 'Battaglia: allenatori', 'battle-pvp': 'Battaglia: PvP e Sfide', 'battle-gym': 'Battaglia: Capipalestra',
   'battle-elite': 'Battaglia: Superquattro', 'battle-champion': 'Battaglia: Campione', victory: 'Vittoria', defeat: 'Sconfitta',
 }
@@ -57,7 +58,7 @@ export function SoundLab() {
           <ul className="space-y-1">{(tracks as MusicTrackId[]).map((track) => <li key={track}>
             <button type="button" className={`${BUTTON} w-full`} aria-pressed={playing === track} onClick={() => audition(playing === track ? null : track)}>
               {playing === track ? '■' : '▶'} {musicCatalog.tracks[track].title}
-              <span className="ml-2 text-xs text-slate-400">{musicCatalog.tracks[track].bpm} bpm · {musicCatalog.tracks[track].key}</span>
+              <span className="ml-2 text-xs text-slate-400">{musicAnalysis.tracks[track].bpm} bpm · {musicAnalysis.tracks[track].key}</span>
             </button>
           </li>)}</ul>
         </div>)}

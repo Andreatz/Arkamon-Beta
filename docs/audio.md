@@ -6,8 +6,9 @@ Comparto audio rifatto da zero il 26 novembre 2026. Sostituisce la libreria `pub
 
 | Parte | Dove | Note |
 |---|---|---|
-| Colonna sonora | `public/audio/music/*.mp3` (18 brani, 73 MB) | Fornita dall'utente. Copertina e metadati tolti senza ricodifica. |
-| Scalette per contesto | `src/data/audio-music.json` | Brani, guadagno per portarli tutti a −15,6 LUFS, contesti → brani. |
+| Colonna sonora | `public/audio/music/<id>.mp3` (25 brani, 75 MB) | Fornita dall'utente il 26 novembre e il 5 dicembre 2026. Copertina e metadati tolti; dal 5 dicembre tutti i brani sono ricodificati in MP3 VBR (LAME `-V5`, circa 130 kbps) per restare sotto il limite di 900 MiB del pacchetto di GitHub Pages. |
+| Scalette per contesto | `src/data/audio-music.json` | Titolo e guadagno di ogni brano (tutti a −15,6 LUFS), contesti → brani. Entra nel bundle d'avvio: niente campi in più. |
+| Analisi dei brani | `src/data/audio-music-analysis.json` | Durata, tempo, tonalità e loudness integrata; la usa solo il laboratorio. Un test verifica che il guadagno corrisponda alla loudness. |
 | Effetti sonori | `public/audio/sfx/*.ogg` (88 file, 1,3 MB) | Sintetizzati da zero, stile 8 bit, Vorbis mono 44,1 kHz. |
 | Generatore | `scripts/audio/generate-sfx.py` | Deterministico. Richiede numpy, scipy e ffmpeg con libvorbis. |
 | Catalogo effetti | `src/data/audio-sfx.json` + `src/audio/sfxIds.ts` | Generato; un test verifica che coincidano. |
@@ -23,12 +24,15 @@ Rigenerare gli effetti: `python3 scripts/audio/generate-sfx.py` (tutti) oppure `
 |---|---|---|
 | `title` | Titolo | Pixel Adventure |
 | `laboratory` | Laboratorio | 8-Bit Groove |
-| `world-map` | Mappa principale | Brisk Driving Groove |
-| `city` | Città | 8-Bit Groove (II), Pixel Pulse |
-| `route` | Percorsi | Pixel Chase, Pixel Chase (II) |
-| `hidden` | Luoghi nascosti, Lega di Roma, scena Lega | Square Wave Shadow |
+| `opening` | Pordenone, le case dei giocatori | 8-Bit Bittersweet |
+| `world-map` | Mappa principale | Brisk Driving Groove, 8-Bit Adventure |
+| `city` | Città | 8-Bit Groove (II), Pixel Pulse, Pixelated Groove |
+| `route` | Percorsi | Pixel Chase, Pixel Chase (II), 8-Bit Adventure (II) |
+| `hidden` | Lega di Roma, terza mappa di Via Vittoria, scena Lega | Square Wave Shadow |
+| `hideout` | Nascondiglio del Team Towers | 8-Bit Dark Pulse |
+| `legendary` | Luoghi leggendari dei Percorsi 3, 11 e 12 | Glitch Cadence |
 | `evolution` | Evoluzione | Pixel Suspense |
-| `battle-wild` | Selvatici | Bit-Beast Dash |
+| `battle-wild` | Selvatici | Bit-Beast Dash, Pixelated Pulse |
 | `battle-trainer` | Allenatori | Bit-Crushed Tension, Bit-Crushed Tension (II) |
 | `battle-pvp` | PvP e Sfide | Bit-Crushed Pulse |
 | `battle-gym` | Capipalestra | 8-Bit Metal Quest |
@@ -42,7 +46,9 @@ Rigenerare gli effetti: `python3 scripts/audio/generate-sfx.py` (tutti) oppure `
 - I brani finiscono con un colpo e una coda breve: il successivo entra 0,35 s prima della fine, con dissolvenza.
 - Un jingle abbassa la musica (circa −13 dB) per la sua durata.
 - Vittoria e sconfitta: KO, poi fanfara (0,8 s dopo), poi il brano del risultato con dissolvenza.
-- Per cambiare un'assegnazione basta modificare `contexts` in `audio-music.json`.
+- Per cambiare un'assegnazione basta modificare `contexts` in `audio-music.json`. I luoghi con un brano proprio (Pordenone, Nascondiglio, leggendari) sono scritti in `musicContextFor`.
+- Un brano nuovo: `public/audio/music/<id>.mp3` ricodificato con `ffmpeg -i in.mp3 -map 0:a:0 -map_metadata -1 -c:a libmp3lame -q:a 5 <id>.mp3`, poi titolo e guadagno in `audio-music.json` e l'analisi in `audio-music-analysis.json` (guadagno = 10^((−15,6 − LUFS)/20), LUFS da `ffmpeg -af ebur128`). Controllare il peso del pacchetto web: la CI lo stampa («Web assets verified … MiB»).
+- Bit-Crushed Pulse, ricevuto di nuovo il 5 dicembre, è lo stesso brano già presente (`bit-crushed-pulse`).
 
 ## Effetti
 

@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "note": "Analisi dei brani di audio-music.json (5 dicembre 2026): durata, tempo, tonalità e loudness integrata dei file ricodificati in MP3 VBR LAME -V5. Il gain del catalogo porta ogni brano a -15,6 LUFS. Usata dal laboratorio audio, fuori dal bundle d'avvio.",
+  "tracks": {
+    "pixel-adventure": {
+      "durationS": 196.0,
+      "bpm": 129.2,
+      "key": "C min",
+      "lufs": -15.3
+    },
+    "8-bit-groove": {
+      "durationS": 121.2,
+      "bpm": 107.7,
+      "key": "A# maj",
+      "lufs": -15.1
+    },
+    "brisk-driving-groove": {
+      "durationS": 197.2,
+      "bpm": 152.0,
+      "key": "F min",
+      "lufs": -15.1
+    },
+    "8-bit-groove-2": {
+      "durationS": 194.8,
+      "bpm": 107.7,
+      "key": "E min",
+      "lufs": -15.3
+    },
+    "pixel-pulse": {
+      "durationS": 192.8,
+      "bpm": 152.0,
+      "key": "F min",
+      "lufs": -15.4
+    },
+    "pixel-chase": {
+      "durationS": 167.2,
+      "bpm": 117.5,
+      "key": "E min",
+      "lufs": -15.2
+    },
+    "pixel-chase-2": {
+      "durationS": 178.0,
+      "bpm": 152.0,
+      "key": "E min",
+      "lufs": -14.9
+    },
+    "square-wave-shadow": {
+      "durationS": 204.0,
+      "bpm": 92.3,
+      "key": "E min",
+      "lufs": -15.9
+    },
+    "pixel-suspense": {
+      "durationS": 184.8,
+      "bpm": 92.3,
+      "key": "D# maj",
+      "lufs": -15.1
+    },
+    "bit-beast-dash": {
+      "durationS": 209.6,
+      "bpm": 136.0,
+      "key": "E min",
+      "lufs": -14.8
+    },
+    "bit-crushed-tension": {
+      "durationS": 192.0,
+      "bpm": 161.5,
+      "key": "G min",
+      "lufs": -14.9
+    },
+    "bit-crushed-tension-2": {
+      "durationS": 190.9,
+      "bpm": 123.0,
+      "key": "E min",
+      "lufs": -14.6
+    },
+    "bit-crushed-pulse": {
+      "durationS": 186.0,
+      "bpm": 143.6,
+      "key": "D# min",
+      "lufs": -15.5
+    },
+    "8-bit-metal-quest": {
+      "durationS": 192.4,
+      "bpm": 123.0,
+      "key": "E min",
+      "lufs": -15.5
+    },
+    "arcade-nightmare": {
+      "durationS": 199.2,
+      "bpm": 129.2,
+      "key": "E maj",
+      "lufs": -15.2
+    },
+    "8-bit-nightmare": {
+      "durationS": 194.0,
+      "bpm": 112.3,
+      "key": "D min",
+      "lufs": -15.1
+    },
+    "arcade-pulse": {
+      "durationS": 139.2,
+      "bpm": 129.2,
+      "key": "G min",
+      "lufs": -15.5
+    },
+    "game-over-groove": {
+      "durationS": 188.4,
+      "bpm": 129.2,
+      "key": "E min",
+      "lufs": -15.4
+    },
+    "8-bit-adventure": {
+      "durationS": 206.4,
+      "bpm": 123.0,
+      "key": "G# min",
+      "lufs": -15.5
+    },
+    "8-bit-adventure-2": {
+      "durationS": 206.8,
+      "bpm": 99.4,
+      "key": "B min",
+      "lufs": -15.7
+    },
+    "pixelated-groove": {
+      "durationS": 193.2,
+      "bpm": 117.5,
+      "key": "B maj",
+      "lufs": -15.0
+    },
+    "pixelated-pulse": {
+      "durationS": 185.9,
+      "bpm": 184.6,
+      "key": "G min",
+      "lufs": -15.6
+    },
+    "8-bit-dark-pulse": {
+      "durationS": 223.8,
+      "bpm": 152.0,
+      "key": "D maj",
+      "lufs": -15.4
+    },
+    "glitch-cadence": {
+      "durationS": 196.8,
+      "bpm": 95.7,
+      "key": "C min",
+      "lufs": -15.2
+    },
+    "8-bit-bittersweet": {
+      "durationS": 224.8,
+      "bpm": 161.5,
+      "key": "E maj",
+      "lufs": -15.1
+    }
+  }
+}

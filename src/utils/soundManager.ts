@@ -23,7 +23,7 @@ export type { SfxId } from '@/audio/sfxIds'
 export type MusicContextId = keyof typeof musicCatalog.contexts
 export type MusicTrackId = keyof typeof musicCatalog.tracks
 
-interface MusicTrack { title: string; file: string; gain: number; durationS: number }
+interface MusicTrack { title: string; gain: number }
 const TRACKS = musicCatalog.tracks as Record<MusicTrackId, MusicTrack>
 const CONTEXTS = musicCatalog.contexts as Record<MusicContextId, MusicTrackId[]>
 
@@ -41,8 +41,9 @@ export function sfxUrl(id: SfxId): string {
   return `audio/sfx/${id.replace(/\./g, '-')}.ogg`
 }
 
+/** Ogni brano sta in `public/audio/music/<id>.mp3`. */
 export function musicTrackUrl(track: MusicTrackId): string {
-  return TRACKS[track].file
+  return `audio/music/${track}.mp3`
 }
 
 /** Regole fini per i suoni più frequenti: niente raffiche, niente accumuli. */
@@ -389,7 +390,7 @@ const music_ = (() => {
 
   function start(track: MusicTrackId, fadeMs: number): void {
     if (!hasMedia() || muted) return
-    const el = new Audio(assetUrl(TRACKS[track].file))
+    const el = new Audio(assetUrl(musicTrackUrl(track)))
     el.preload = 'auto'
     trace('music', track)
     const deck: Deck = { el, track, level: 0, from: 0, to: 1, fadeStart: clock(), fadeMs, handedOff: false }
@@ -526,7 +527,7 @@ export function auditionMusicTrack(track: MusicTrackId | null): void {
   auditionEl = null
   if (!track || typeof Audio === 'undefined') return
   music_.set(null, { fadeOutMs: 200 })
-  const el = new Audio(assetUrl(TRACKS[track].file))
+  const el = new Audio(assetUrl(musicTrackUrl(track)))
   el.loop = true
   el.volume = Math.min(1, musicVolume * TRACKS[track].gain)
   auditionEl = el
@@ -550,6 +551,20 @@ export interface MusicSituation {
   } | null
 }
 
+/**
+ * Luoghi con un brano proprio (5 dicembre 2026): Pordenone, l'apertura con le case dei giocatori;
+ * il Nascondiglio del Team Towers; i luoghi leggendari. Gli altri luoghi nascosti (Lega di Roma,
+ * terza mappa di Via Vittoria) tengono la scaletta `hidden`. Id scritti qui per non caricare i
+ * moduli dei luoghi nell'avvio.
+ */
+function placeMusic(situation: MusicSituation, fallback: 'city' | 'route'): MusicContextId {
+  const place = situation.luogo
+  if (place === 'Pordenone') return 'opening'
+  if (place === 'Nascondiglio_Team_Towers') return 'hideout'
+  if (place?.startsWith('Leggendario_')) return 'legendary'
+  return situation.nascosto ? 'hidden' : fallback
+}
+
 /** `null`: la scena non cambia musica (menù e deposito tengono quella del luogo). */
 export function musicContextFor(situation: MusicSituation): MusicContextId | null {
   switch (situation.scena) {
@@ -561,8 +576,8 @@ export function musicContextFor(situation: MusicSituation): MusicContextId | nul
     case 'citta':
     case 'palestra':
     case 'centro-pokemon':
-      return situation.nascosto ? 'hidden' : 'city'
-    case 'percorso': return situation.nascosto ? 'hidden' : 'route'
+      return placeMusic(situation, 'city')
+    case 'percorso': return placeMusic(situation, 'route')
     case 'battaglia': {
       const battle = situation.battaglia
       if (!battle) return 'battle-wild'
