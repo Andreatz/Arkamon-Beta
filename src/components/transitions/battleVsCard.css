@@ -127,3 +127,5 @@
   filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.65));
   pointer-events: none;
 }
+/* 5 dicembre 2026: il giocatore sta sul lato sinistro, vicino al taglio centrale come l'allenatore a destra. */
+.is-left .battle-vs__trainer { left: auto; right: 14%; }

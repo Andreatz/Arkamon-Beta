@@ -79,6 +79,8 @@ for m, entries in R.items():
         d['dialogue'] = text
         if outcome: d['outcome'] = outcome
         if e.get('with_other'): d['requirements']['withOtherPlayer'] = True
+        if e.get('player'): d['requirements']['playerId'] = e['player']
+        if e.get('both_reward'): d['rewardBothPlayers'] = True
         if e.get('req_items'): d['requirements']['items'] = dict(e['req_items'])
         if k in ('trainer', 'gym'):
             d['action'] = {'kind': 'trainer', 'trainerId': e['tid']}

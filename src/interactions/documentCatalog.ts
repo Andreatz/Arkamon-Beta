@@ -14,13 +14,15 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 7
+export const DOCUMENT_REVISION = 8
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
 // Revisione 6 (4 dicembre 2026, decisione dell'utente): tutte le interazioni salvate si tolgono e si ricreano dai contenuti
 // del gioco, ognuna sul suo pallino (`reset`). Le modifiche della regia precedenti si perdono.
 // Revisione 7 (4 dicembre 2026, decisione dell'utente): il Superquattro Brenda si chiama FedeAsc (Database e indizi della Via Vittoria).
+// Revisione 8 (5 dicembre 2026, decisioni dell'utente): Poggio esce una volta sola dalla prima palestra e dà 5 Sacchettini a entrambi;
+// il passante snob di Milano ha una battuta per il giocatore 1 (Maggi) e una per il giocatore 2 (Melia) su entrambi i pallini.
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 

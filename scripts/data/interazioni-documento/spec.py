@@ -122,8 +122,10 @@ R['Venezia'] = [
       text='Frugando nel cestino trovi gratis il giornale di ieri.', outcome=GIORNALE_IERI),
     E(p=34, k='event', slug='poggio', title='Poggio esce dalla palestra', npc='Poggio (rivale)',
       text=('Dalla palestra esce Poggio e scoppia a ridere: «Vi presentate davvero davanti a una palestra con un solo Arkamon a testa? '
-            'Siete proprio dei poracci. Tenete, fatevi l’elemosina: 5 Sacchettini a testa. Uscite dalla città e andate al Percorso 1 '
-            'a catturare qualche altro Arkamon prima di rendervi ridicoli.»'), reward={'sacchettino': 5}),
+            'Siete proprio dei poracci. Tenete, fatevi l’elemosina: 10 Sacchettini a testa. Uscite dalla città e andate al Percorso 1 '
+            'a catturare qualche altro Arkamon prima di rendervi ridicoli.»'), reward={'sacchettino': 10},
+      # 5 dicembre 2026 (decisione dell'utente): esce una volta sola e dà 10 Sacchettini a entrambi i giocatori.
+      scope='shared', both_reward=True),
     E(p=34, k='gym', tid=203, slug='palestra', title='Palestra di Venezia · Pelle', npc='Pelle (Capopalestra)',
       text='Pelle ti aspetta con due Arkamon di tipo Normale.'),
     *safari(24, 'Venezia', 203, 'AB'),
@@ -248,9 +250,15 @@ R['Milano'] = [
       text='La Maglia della Lazio cucita su misura per Maggi. Costa 500 monete.', bought='Compri la Maglia della Lazio: i passanti milanesi smettono di prenderti in giro.'),
     E(p=30, k='vendor', slug='libro-chrollo', title='Moda & Meme · Libro di Chrollo', npc='Commesso di Moda & Meme', price=500, items={'libro-chrollo': 1},
       text='Il Libro di Chrollo rilegato a mano per Melia. Costa 500 monete.', bought='Compri il Libro di Chrollo: i passanti milanesi smettono di prenderti in giro.'),
-    E(p=6, k='npc', slug='passante-maggi', title='Passante snob', npc='Passante milanese snob', repeatable=True,
+    # 5 dicembre 2026 (decisione dell'utente): il passante ha una battuta per ciascun giocatore, su entrambi i pallini;
+    # Maggi è il giocatore 1, Melia il giocatore 2.
+    E(p=6, k='npc', slug='passante-maggi', title='Passante snob', npc='Passante milanese snob', repeatable=True, player=1,
       text='«Ma che fai, vai a giro nudo? Vatti a comprare qualcosa da mettere addosso!»'),
-    E(p=14, k='npc', slug='passante-melia', title='Passante snob', npc='Passante milanese snob', repeatable=True,
+    E(p=14, k='npc', slug='passante-melia', title='Passante snob', npc='Passante milanese snob', repeatable=True, player=2,
+      text='«Vai a giro con quegli stracci? Il mio cane è di gran lunga vestito meglio!»'),
+    E(p=14, k='npc', slug='passante-maggi-14', title='Passante snob', npc='Passante milanese snob', repeatable=True, player=1,
+      text='«Ma che fai, vai a giro nudo? Vatti a comprare qualcosa da mettere addosso!»'),
+    E(p=6, k='npc', slug='passante-melia-6', title='Passante snob', npc='Passante milanese snob', repeatable=True, player=2,
       text='«Vai a giro con quegli stracci? Il mio cane è di gran lunga vestito meglio!»'),
     E(p=24, k='npc', slug='avviso-1', title='Passante preoccupato', npc='Passante', repeatable=True,
       text='«Occhio a proseguire da quella parte: ci sono un paio di tipi poco di buono che fermano chiunque abbia l’aria da allenatore!»'),

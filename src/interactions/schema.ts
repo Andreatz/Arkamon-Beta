@@ -54,7 +54,7 @@ export function validateInteraction(value: unknown): string | null {
     || !r.gymIds.every((id) => integer(id) && ALLENATORI.some((trainer) => trainer.id === id && trainer.tipo === 'Capopalestra'))
     || !Array.isArray(r.completedInteractions) || !r.completedInteractions.every(validId)
     || r.completedInteractions.includes(value.id) || !validResources({ coins: 0, items: r.items })
-    || (r.withOtherPlayer !== undefined && typeof r.withOtherPlayer !== 'boolean')) return 'Requisiti non validi: controlla livelli, medaglie, oggetti e tappe precedenti.'
+    || (r.withOtherPlayer !== undefined && typeof r.withOtherPlayer !== 'boolean') || (r.playerId !== undefined && r.playerId !== 1 && r.playerId !== 2)) return 'Requisiti non validi: controlla livelli, medaglie, oggetti e tappe precedenti.'
   if (!validResources(value.cost) || !validResources(value.reward)) return 'Costi o ricompense non validi.'
   const a = value.action
   if (!object(a) || !ACTION_KINDS.includes(String(a.kind))) return 'Scegli un’attività valida.'
@@ -81,6 +81,7 @@ export function validateInteraction(value: unknown): string | null {
     || !value.captureSpecies.every((id) => integer(id) && !!getPokemon(id)))) return 'Specie della cattura non valide.'
   if (value.trigger === 'capture' && !(value.captureSpecies as unknown[] | undefined)?.length) return 'Indica le specie la cui cattura fa partire l’evento.'
   if (value.arrivalNeedsBothPlayers !== undefined && typeof value.arrivalNeedsBothPlayers !== 'boolean') return 'Condizione dei due giocatori non valida.'
+  if (value.rewardBothPlayers !== undefined && typeof value.rewardBothPlayers !== 'boolean') return 'Ricompensa per entrambi i giocatori non valida.'
   if (value.trigger === 'arrival' || value.trigger === 'victory' || value.trigger === 'capture') {
     if (!ARRIVAL_ACTION_KINDS.includes(a.kind as InteractionAction['kind'])) return 'In automatico partono solo dialoghi, cure, fermi, furti e prove.'
     if (!resourcesAreEmpty(value.cost)) return 'Un evento automatico non ha un costo: usa un furto.'

@@ -1,7 +1,7 @@
 import { puoInteragire } from '@/engine/turnoOverworld'
 import { GameButton } from '@/components/ui/GameButton'
 import { isRouteLocation } from '@/data/routeLocation'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { LocalMapBoard, type LocalMapPlayer } from '@/components/map/LocalMapBoard'
 import { getLocalMap, type LocalMapDefinition } from '@/data/localMaps'
 import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, hiddenLocationFrom } from '@/data/secretLocation'
@@ -33,7 +33,7 @@ import { builtInExits } from '@/data/localMapExits'
 import { compassDirection, pointNames as buildPointNames } from '@/components/map/pointNames'
 import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints'
 import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
-import { interactionPublicTitle, interactionTrigger } from '@/interactions/types'
+import { interactionPublicTitle, interactionTrigger, interactionVisibleTo } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
 import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
 import { entryNodeFor, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
@@ -114,7 +114,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const player1 = useGameStore((s) => s.giocatore1)
   const player2 = useGameStore((s) => s.giocatore2)
   const battle = useGameStore((s) => s.battaglia)
-  const definitions = useInteractionStore((s) => s.interactions)
+  const allDefinitions = useInteractionStore((s) => s.interactions)
+  // 5 dicembre 2026: le interazioni riservate all'altro giocatore (passante snob di Milano) non compaiono.
+  const definitions = useMemo(() => allDefinitions.filter((entry) => interactionVisibleTo(entry, actor)), [allDefinitions, actor])
   const roadBlocks = useInteractionStore((s) => s.roadBlocks)
   const progress = useGameStore((s) => s.interactionProgress)
   const league = useGameStore((s) => s.league)
@@ -204,7 +206,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     [OPENING_LABORATORY_NODE]: 'Laboratorio del Professore',
   } : {}
   const names = buildPointNames({ map, overrides: pointSettings.names, interactionTitles, exits: pointSettings.exits, special, kinds: interactionKinds })
-  const consumed = consumedPoints(definitions, map.id, actor === 1 ? player1 : player2, progress, actor)
+  const consumed = consumedPoints(definitions, map.id, actor === 1 ? player1 : player2, progress, actor, actor === 1 ? player2 : player1)
   // Pupazzetti degli NPC (5 dicembre 2026): al posto della pietra compare il personaggio della prima interazione
   // col ritratto, quando il giocatore di turno può già incontrarlo (o l'ha già incontrato).
   const figures: Record<string, { src: string; name: string; portrait: string }> = {}

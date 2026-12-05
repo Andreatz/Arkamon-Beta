@@ -6,7 +6,8 @@ import { nuovoTurno, puoInteragire, turnoDopoInterazione } from '@/engine/turnoO
 import type { NavigazioneScena, PokemonIstanza, PosizioneAvatar, PosizioniMappeLocali, StatoBattaglia, StatoGiocatore, StatoTurnoOverworld } from '@/types'
 import { validateInteraction } from './schema'
 import type { InteractionDefinition, InteractionLogEntry, InteractionLoss, InteractionProgress, InteractionResources, InteractionTrigger, PendingInteractionBattle } from './types'
-import { ARRIVAL_ACTION_KINDS, interactionTrigger, isAutomaticTrigger } from './types'
+import { ARRIVAL_ACTION_KINDS, interactionTrigger, interactionVisibleTo, isAutomaticTrigger } from './types'
+import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
 import { isRouteLocation } from '@/data/routeLocation'
 import { getShopItem } from '@/shop/catalog'
 import { contentPlaceOf } from '@/data/contentPlace'
@@ -64,6 +65,12 @@ export function interactionRequirementMessage(
   for (const [id, quantity] of Object.entries(r.items)) if ((player.inventario[id as OggettoId] ?? 0) < Number(quantity)) return `Servono ${quantity} × ${getShopItem(id)?.name ?? id}.`
   for (const [id, quantity] of Object.entries(definition.cost.items)) if ((player.inventario[id as OggettoId] ?? 0) < Number(quantity)) return `Il costo è ${quantity} × ${getShopItem(id)?.name ?? id}.`
   if (r.completedInteractions.some((id) => !isInteractionComplete(state.interactionProgress, { id, scope: 'player' }, playerId))) return 'Completa prima le tappe precedenti indicate nel diario.'
+  if (!interactionVisibleTo(definition, playerId)) return 'Questa interazione è per l’altro giocatore.'
+  // 5 dicembre 2026: un allenatore normale battuto da un giocatore non si può più sfidare dall'altro; se nessuno l'ha battuto, entrambi possono riprovare.
+  if (definition.action.kind === 'trainer' && !player.allenatoriSconfitti.has(definition.action.trainerId)) {
+    const other = state[playerId === 1 ? 'giocatore2' : 'giocatore1']
+    if (takenByOtherPlayer(definition.action.trainerId, other)) return `${other.nome || 'L’altro giocatore'} ha già sconfitto questo allenatore.`
+  }
   if ((r.withOtherPlayer || definition.action.kind === 'duel') && !otherPlayerOnPoint(state, playerId, definition.mapId, definition.nodeId)) return 'Serve anche l’altro giocatore su questo pallino.'
   return null
 }
@@ -261,6 +268,7 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
     ...(a.kind === 'duel' ? { duel: { rewards: structuredClone(a.rewards), opponentId: playerId === 1 ? 2 as const : 1 as const } } : {}),
     ...(definition.repeatable ? { repeatable: true } : {}) }
   const recap = a.kind === 'recap' ? recapMessage(state) : ''
+  let bothPatch: InteractionPatch = {}
   if (battle) {
     progress = { ...progress, pendingBattle: pending }
     if (a.kind === 'bush') updatedPlayer = { ...updatedPlayer, cespugliVisitati: new Set([...updatedPlayer.cespugliVisitati, `${map.id}:${a.bush}`]) }
@@ -270,13 +278,14 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
       return { ...clean, hp: calcolaHPMax(clean) }
     }) }
     updatedPlayer = changeResources(updatedPlayer, definition.reward, 1)
+    if (definition.rewardBothPlayers) bothPatch = { [playerId === 1 ? 'giocatore2' : 'giocatore1']: changeResources(state[playerId === 1 ? 'giocatore2' : 'giocatore1'], definition.reward, 1) }
     if (!definition.repeatable) progress = complete(progress, pending)
     progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId: map.id, nodeId: definition.nodeId, message: [interactionMessage(definition, a.kind === 'heal' ? 'La squadra è stata curata.' : recap ? '' : 'Interazione completata.'), recap].filter(Boolean).join('\n\n').slice(0, 4000) })
   }
   return {
     ok: true, message: useScent ? 'Usi un Profumo speciale: il cespuglio si anima di nuovo.' : [interactionMessage(definition, battle ? 'La sfida ha inizio.' : a.kind === 'heal' ? 'La squadra è stata curata.' : recap ? '' : 'Interazione completata.'), recap].filter(Boolean).join('\n\n'),
     patch: {
-      [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: turnoDopoInterazione(state.turnoOverworld, playerId),
+      ...bothPatch, [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: turnoDopoInterazione(state.turnoOverworld, playerId),
       ...(battle ? { battaglia: battle, scenaPrecedente: state.scenaCorrente, scenaCorrente: { scena: 'battaglia' as const } } : {}),
     },
   }
@@ -378,6 +387,8 @@ export function resolveAutomaticInteractions(
   const playerKey = playerId === 1 ? 'giocatore1' : 'giocatore2'
   const other = state[playerId === 1 ? 'posizione2' : 'posizione1']
   let player = state[playerKey]
+  const otherKey = playerId === 1 ? 'giocatore2' : 'giocatore1'
+  let otherPlayer = state[otherKey]
   let progress = state.interactionProgress
   let endsTurn = false
   const notices: InteractionNotice[] = []
@@ -407,6 +418,7 @@ export function resolveAutomaticInteractions(
         return { ...clean, hp: calcolaHPMax(clean) }
       }) }
       player = changeResources(player, definition.reward, 1)
+      if (definition.rewardBothPlayers) otherPlayer = changeResources(otherPlayer, definition.reward, 1)
       message = interactionMessage(definition, definition.action.kind === 'heal' ? 'La squadra è stata curata.' : definition.title)
     }
     if (!definition.repeatable) progress = complete(progress, { interactionId: definition.id, playerId, scope: definition.scope })
@@ -414,7 +426,7 @@ export function resolveAutomaticInteractions(
     notices.push({ playerId, title: definition.title, message })
   }
   if (!notices.length) return { patch: {}, notices }
-  return { patch: { [playerKey]: player, interactionProgress: progress, ...(endsTurn ? { turnoOverworld: nuovoTurno(playerId) } : {}) }, notices }
+  return { patch: { [playerKey]: player, ...(otherPlayer !== state[otherKey] ? { [otherKey]: otherPlayer } : {}), interactionProgress: progress, ...(endsTurn ? { turnoOverworld: nuovoTurno(playerId) } : {}) }, notices }
 }
 
 /**

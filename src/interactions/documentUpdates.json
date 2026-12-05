@@ -2,6 +2,71 @@
  "updates": [
   {
    "before": {
+    "id": "doc-venezia-poggio",
+    "mapId": "Venezia",
+    "nodeId": "n37",
+    "title": "Poggio esce dalla palestra",
+    "dialogue": "Dalla palestra esce Poggio e scoppia a ridere: «Vi presentate davvero davanti a una palestra con un solo Arkamon a testa? Siete proprio dei poracci. Tenete, fatevi l’elemosina: 5 Sacchettini a testa. Uscite dalla città e andate al Percorso 1 a catturare qualche altro Arkamon prima di rendervi ridicoli.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "sacchettino": 5
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "trigger": "arrival"
+   },
+   "after": {
+    "id": "doc-venezia-poggio",
+    "mapId": "Venezia",
+    "nodeId": "n37",
+    "title": "Poggio esce dalla palestra",
+    "dialogue": "Dalla palestra esce Poggio e scoppia a ridere: «Vi presentate davvero davanti a una palestra con un solo Arkamon a testa? Siete proprio dei poracci. Tenete, fatevi l’elemosina: 10 Sacchettini a testa. Uscite dalla città e andate al Percorso 1 a catturare qualche altro Arkamon prima di rendervi ridicoli.»",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "sacchettino": 10
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "rewardBothPlayers": true,
+    "trigger": "arrival"
+   }
+  },
+  {
+   "before": {
     "id": "doc-percorso-1-venditore",
     "mapId": "Percorso_1",
     "nodeId": "n28",
@@ -128,6 +193,124 @@
      }
     },
     "outcome": "«L’Erba soffre il Fuoco, e lo sanno tutti!»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-milano-passante-maggi",
+    "mapId": "Milano",
+    "nodeId": "n28",
+    "title": "Passante snob",
+    "dialogue": "«Ma che fai, vai a giro nudo? Vatti a comprare qualcosa da mettere addosso!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   },
+   "after": {
+    "id": "doc-milano-passante-maggi",
+    "mapId": "Milano",
+    "nodeId": "n28",
+    "title": "Passante snob",
+    "dialogue": "«Ma che fai, vai a giro nudo? Vatti a comprare qualcosa da mettere addosso!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [],
+     "playerId": 1
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-milano-passante-melia",
+    "mapId": "Milano",
+    "nodeId": "n45",
+    "title": "Passante snob",
+    "dialogue": "«Vai a giro con quegli stracci? Il mio cane è di gran lunga vestito meglio!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   },
+   "after": {
+    "id": "doc-milano-passante-melia",
+    "mapId": "Milano",
+    "nodeId": "n45",
+    "title": "Passante snob",
+    "dialogue": "«Vai a giro con quegli stracci? Il mio cane è di gran lunga vestito meglio!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [],
+     "playerId": 2
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
    }
   },
   {
