@@ -2,7 +2,7 @@ import { ALLENATORI, getAllenatore, getIncontri, getPokemon, squadraAllenatore }
 import { getLocalMap } from '@/data/localMaps'
 import { SECRET_LOCATION_ID, canAccessSecretLocation } from '@/data/secretLocation'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
-import { nuovoTurno } from '@/engine/turnoOverworld'
+import { nuovoTurno, puoInteragire, turnoDopoInterazione } from '@/engine/turnoOverworld'
 import type { NavigazioneScena, PokemonIstanza, PosizioneAvatar, PosizioniMappeLocali, StatoBattaglia, StatoGiocatore, StatoTurnoOverworld } from '@/types'
 import { validateInteraction } from './schema'
 import type { InteractionDefinition, InteractionLogEntry, InteractionLoss, InteractionProgress, InteractionResources, InteractionTrigger, PendingInteractionBattle } from './types'
@@ -217,6 +217,7 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   const map = getLocalMap(definition.mapId)!
   if (state.battaglia || state.interactionProgress.pendingBattle) return failure('Concludi prima la battaglia in corso.')
   if (state.giocatoreAttivo !== playerId || state.turnoOverworld.giocatoreAttivo !== playerId || state.turnoOverworld.azioniRimaste <= 0) return failure('Il turno di questo giocatore è concluso.')
+  if (!puoInteragire(state.turnoOverworld, playerId)) return failure('Hai già interagito in questo turno: resta un movimento.')
   if (world.mappaId !== 'mappa-principale' || world.luogo !== definition.mapId || (positions[map.id] ?? map.startNode) !== definition.nodeId) return failure('Raggiungi il pallino di questa interazione.')
   if (definition.mapId === SECRET_LOCATION_ID && !canAccessSecretLocation(player, world)) return failure('Il passaggio segreto non è ancora disponibile.')
   const bushKey = definition.action.kind === 'bush' ? `${map.id}:${definition.action.bush}` : null
@@ -249,7 +250,8 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
     return {
       ok: true, message: special.message,
       patch: {
-        [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: nuovoTurno(playerId),
+        // Fermo e viaggio chiudono il turno; le altre attività lasciano l'eventuale movimento.
+        [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: special.endsTurn ? nuovoTurno(playerId) : turnoDopoInterazione(state.turnoOverworld, playerId),
         ...(special.travel ? travelPatch(state, playerId, special.travel) : {}),
       },
     }
@@ -274,7 +276,7 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   return {
     ok: true, message: useScent ? 'Usi un Profumo speciale: il cespuglio si anima di nuovo.' : [interactionMessage(definition, battle ? 'La sfida ha inizio.' : a.kind === 'heal' ? 'La squadra è stata curata.' : recap ? '' : 'Interazione completata.'), recap].filter(Boolean).join('\n\n'),
     patch: {
-      [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: nuovoTurno(playerId),
+      [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: turnoDopoInterazione(state.turnoOverworld, playerId),
       ...(battle ? { battaglia: battle, scenaPrecedente: state.scenaCorrente, scenaCorrente: { scena: 'battaglia' as const } } : {}),
     },
   }

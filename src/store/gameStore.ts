@@ -74,7 +74,7 @@ import { canMoveOnLocalMap, getLocalMapNode } from '@engine/localMapMovement'
 import { applyLocalRoadBlocks, localRoadBlocks, mainRoadBlock } from '@engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
 import { MAIN_MAP_BLOCK_ID } from '@/interactions/types'
-import { consumaAzione, nuovoTurno } from '@engine/turnoOverworld'
+import { consumaAzione, nuovoTurno, puoInteragire, turnoDopoInterazione } from '@engine/turnoOverworld'
 
 /** Una fusione di Axolux da annunciare: chi si è fuso e in cosa. */
 export interface AvvisoFusione { playerId: 1 | 2; axolux: PokemonIstanza; prima: PokemonIstanza; dopo: PokemonIstanza; messaggio: string }
@@ -536,10 +536,14 @@ export const useGameStore = create<GameState>()(
         const eligible = canJoinTeam(player.squadra, istanza)
         const slot = !eligible ? trovaSlotDepositoLibero(player.deposito) : null
         if (!eligible && !slot) return false
+        // 5 dicembre 2026: l'Arkamon catturato entra a HP pieni e senza status anche quando va nel deposito,
+        // che a fine battaglia non viene curato (in squadra lo cura comunque la fine della battaglia).
+        const { stato: _status, immunitaStati: _immunity, ...clean } = istanza
+        const caught: PokemonIstanza = { ...clean, hp: calcolaHPMax(clean) }
         const nextPlayer = {
           ...player,
-          squadra: slot ? player.squadra : [...player.squadra, istanza],
-          deposito: slot ? { ...player.deposito, [slot]: istanza } : player.deposito,
+          squadra: slot ? player.squadra : [...player.squadra, caught],
+          deposito: slot ? { ...player.deposito, [slot]: caught } : player.deposito,
           inventario: itemId
             ? { ...player.inventario, [itemId]: (player.inventario[itemId] ?? 0) - 1 }
             : player.inventario,
@@ -662,17 +666,18 @@ export const useGameStore = create<GameState>()(
         if (state.battaglia || state.interactionProgress.pendingBattle) return { ok: false, message: 'Usa la Borsa della battaglia durante uno scontro.' }
         if (['titolo', 'laboratorio', 'evoluzione'].includes(state.scenaCorrente.scena)) return { ok: false, message: 'Concludi questa schermata prima di usare un oggetto.' }
         if (state.giocatoreAttivo !== playerId || state.turnoOverworld.giocatoreAttivo !== playerId || state.turnoOverworld.azioniRimaste < 1) return { ok: false, message: 'Il turno di questo giocatore è concluso.' }
+        if (!puoInteragire(state.turnoOverworld, playerId)) return { ok: false, message: 'Hai già interagito in questo turno: resta un movimento.' }
         if (!isShopItemId(itemId) || (player.inventario[itemId] ?? 0) < 1) return { ok: false, message: 'Questo oggetto non è nella borsa.' }
         const pokemon = player.squadra.find((entry) => entry.istanzaId === instanceId)
         if (!pokemon) return { ok: false, message: 'Scegli un Arkamon della tua squadra.' }
         const result = resolveItemEffect(pokemon, itemId, Math.random)
         if (!result.ok || !result.pokemon) return result
         const written = commitDurable({ [key]: { ...player, squadra: player.squadra.map((entry) => entry.istanzaId === instanceId ? result.pokemon! : entry),
-          inventario: { ...player.inventario, [itemId]: player.inventario[itemId]! - 1 } }, turnoOverworld: nuovoTurno(playerId),
+          inventario: { ...player.inventario, [itemId]: player.inventario[itemId]! - 1 } }, turnoOverworld: turnoDopoInterazione(state.turnoOverworld, playerId),
           matchLog: appendMatchEvent(state.matchLog, { kind: 'interaction', playerId, title: `Usa ${getShopItem(itemId)!.name}`, message: result.message }),
         })
         if (!written) return { ok: false, message: 'Oggetto non usato: il browser non può salvare la partita. Borsa e HP restano intatti.' }
-        return { ok: true, message: `${result.message} Il turno è concluso.` }
+        return { ok: true, message: `${result.message} ${state.turnoOverworld.azioniRimaste > 1 ? 'Resta un movimento.' : 'Il turno è concluso.'}` }
       },
       iniziaBattagliaNPC: (allenatoreId, luogoRitorno) => {
         if (commandWriteBlock() || campaignActivityBlock(get())) return false
@@ -925,8 +930,7 @@ export const useGameStore = create<GameState>()(
         if (campaignActivityBlock(state)) return { tipo: 'no-op' }
         const chiavePos = giocatoreId === 1 ? 'posizione1' : 'posizione2'
         const posizione = state[chiavePos]
-        if (state.turnoOverworld.giocatoreAttivo !== giocatoreId) return { tipo: 'no-op' }
-        if (state.turnoOverworld.azioniRimaste <= 0) return { tipo: 'no-op' }
+        if (!puoInteragire(state.turnoOverworld, giocatoreId)) return { tipo: 'no-op' }
         if (posizione.mappaId !== 'mappa-principale') return { tipo: 'no-op' }
 
         const luogo = luogoMappaPrincipale(posizione)
@@ -935,7 +939,7 @@ export const useGameStore = create<GameState>()(
         if (!set({
           [chiavePos]: posizioneMappaPrincipale(luogo),
           giocatoreAttivo: giocatoreId,
-          turnoOverworld: nuovoTurno(giocatoreId),
+          turnoOverworld: turnoDopoInterazione(state.turnoOverworld, giocatoreId),
           fallbackLocationActivity: localMap ? null : { playerId: giocatoreId, location: luogo },
         } as Partial<GameState>)) return { tipo: 'no-op' }
 
@@ -1032,11 +1036,11 @@ export const useGameStore = create<GameState>()(
           return set({ fallbackLocationActivity: null })
         }
         if (campaignActivityBlock(state) || !getLocalMap(luogo) || state.giocatoreAttivo !== giocatoreId
-          || state.turnoOverworld.giocatoreAttivo !== giocatoreId || state.turnoOverworld.azioniRimaste <= 0
+          || !puoInteragire(state.turnoOverworld, giocatoreId)
           || worldPosition.mappaId !== 'mappa-principale' || luogoMappaPrincipale(worldPosition) !== luogo) {
           return false
         }
-        return set({ turnoOverworld: nuovoTurno(giocatoreId) })
+        return set({ turnoOverworld: turnoDopoInterazione(state.turnoOverworld, giocatoreId) })
       },
 
       avviaAperturaPordenone: () => {

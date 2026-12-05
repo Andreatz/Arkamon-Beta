@@ -152,7 +152,7 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
     if (level === 10) expect(state.giocatore1.squadra).toHaveLength(2)
     else {
       expect(state.giocatore1.squadra).toHaveLength(1)
-      expect(state.giocatore1.deposito['1:1']).toEqual(target)
+      expect(state.giocatore1.deposito['1:1']).toEqual({ ...target, hp: calcolaHPMax(target) })
     }
     expect(state.giocatore1.inventario.masterball).toBe(0)
     expect(state.battaglia?.checkpoint?.phase).toBe('ended')
@@ -250,7 +250,7 @@ describe('Arkastore, cura esplicita e registro persistente', () => {
     // Pozione del Database: 20–25 HP, quindi il Vyrath di livello 5 torna pieno.
     expect(saved.giocatore1.squadra[0].hp).toBe(12)
     expect(saved.giocatore1.inventario.potion).toBe(0)
-    expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+    expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     expect(saved.matchLog.events.filter((event: { title: string }) => event.title === 'Usa Pozione')).toHaveLength(1)
   })
 

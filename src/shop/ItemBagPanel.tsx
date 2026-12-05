@@ -1,3 +1,4 @@
+import { puoInteragire } from '@/engine/turnoOverworld'
 import { useEffect, useState } from 'react'
 import { useGameStore } from '@/store/gameStore'
 import type { ShopItemId } from './catalog'
@@ -21,6 +22,7 @@ export function ItemBagPanel({ onUse }: ItemBagPanelProps) {
   const player = playerId === 1 ? player1 : player2
   const unavailable = battle || pendingBattle ? 'Durante la battaglia usa la borsa della pulsantiera di combattimento.'
     : playerId !== activePlayer || turn.giocatoreAttivo !== playerId || turn.azioniRimaste <= 0 ? 'Puoi usare gli oggetti soltanto durante il turno di questo giocatore.'
+    : !puoInteragire(turn, playerId) ? 'Hai già interagito in questo turno: resta un movimento.'
     : ['titolo', 'laboratorio', 'evoluzione'].includes(scene.scena) ? 'Concludi questa schermata prima di usare un oggetto.' : null
   return <section className="arka-item-bag" aria-label="Borsa degli oggetti">
     <label className="arka-item-target">Giocatore della borsa<select value={playerId} onChange={(event) => setPlayerId(Number(event.target.value) as 1 | 2)}>

@@ -128,7 +128,7 @@ describe('durable compound gameplay transactions', () => {
     expect(retry()).toBe(true)
     const after = useGameStore.getState()
     expect(after.giocatore1).toMatchObject({ monete: 230, inventario: { masterball: 4 }, squadra: before.giocatore1.squadra })
-    expect(after.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+    expect(after.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     expect(after.interactionProgress.completed1).toEqual([entry.id])
     expect(after.interactionProgress.log1).toHaveLength(1)
     expect(after.matchLog.events.filter(event => event.kind === 'interaction')).toHaveLength(1)

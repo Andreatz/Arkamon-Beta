@@ -1,3 +1,4 @@
+import { puoInteragire } from '@/engine/turnoOverworld'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { getShopItem } from '@/shop/catalog'
 import { useGameStore } from '@/store/gameStore'
@@ -88,7 +89,7 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const scent = !!explored && (owner.inventario['special-scent'] ?? 0) > 0
   const done = !!entry && !scent && !entry.repeatable && (explored || isInteractionComplete(progress, entry, playerId))
   const requirement = entry ? interactionRequirementMessage(state, entry, playerId) : null
-  const disabled = !entry || inputBlocked || !!battle || !!progress.pendingBattle || done || !!requirement || turn.giocatoreAttivo !== playerId || turn.azioniRimaste <= 0
+  const disabled = !entry || inputBlocked || !!battle || !!progress.pendingBattle || done || !!requirement || !puoInteragire(turn, playerId)
   const resources = (value: InteractionDefinition['reward']) => [value.coins ? `${value.coins} monete` : '',
     ...Object.entries(value.items).filter(([, quantity]) => (quantity ?? 0) > 0).map(([id, quantity]) => `${quantity} ${getShopItem(id)?.name ?? id}`)].filter(Boolean).join(' e ')
   const reward = entry ? resources(entry.reward) : ''
