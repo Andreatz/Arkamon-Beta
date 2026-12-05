@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { consumaAzione, nuovoTurno } from '@engine/turnoOverworld'
+import { consumaAzione, nuovoTurno, puoInteragire, turnoDopoInterazione } from '@engine/turnoOverworld'
 import type { StatoTurnoOverworld } from '@/types'
 
 describe('consumaAzione', () => {
@@ -15,8 +15,17 @@ describe('consumaAzione', () => {
     const dopo2 = consumaAzione(dopo1, 'movimento')
     expect(dopo2.azioniRimaste).toBe(0)
   })
-  it('interazione azzera il turno (chiude anche se aveva 2 azioni)', () => {
-    expect(consumaAzione(base, 'interazione').azioniRimaste).toBe(0)
+  it('interazione consuma una sola azione e lascia solo un movimento (5 dicembre 2026)', () => {
+    const dopo = consumaAzione(base, 'interazione')
+    expect(dopo).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+    expect(puoInteragire(dopo, 1)).toBe(false)
+    expect(consumaAzione(dopo, 'movimento')).toEqual({ giocatoreAttivo: 1, azioniRimaste: 0, interazioneUsata: true })
+  })
+  it('dopo l’interazione il turno passa solo quando non restano azioni', () => {
+    expect(turnoDopoInterazione(base, 1)).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+    expect(turnoDopoInterazione({ giocatoreAttivo: 1, azioniRimaste: 1 }, 1)).toEqual(nuovoTurno(1))
+    expect(puoInteragire(base, 1)).toBe(true)
+    expect(puoInteragire(base, 2)).toBe(false)
   })
   it('interazione con 1 azione rimasta → 0 (non va negativo)', () => {
     const stato: StatoTurnoOverworld = { giocatoreAttivo: 2, azioniRimaste: 1 }

@@ -1,3 +1,4 @@
+import { puoInteragire } from '@/engine/turnoOverworld'
 import { MAIN_MAP_COORDS, type MainMapNodeKind } from '@/data/mainMapCoords'
 import { prefetchScene } from '@/components/transitions/scenePrefetch'
 import { AnimatedNumber } from '@/motion/ui/AnimatedNumber'
@@ -301,7 +302,7 @@ export function MappaPrincipaleScene() {
   // Annulla l'ultimo movimento, nello stesso turno.
   const canUndo = useGameStore((s) => { const entry = undoableMove(s); return !!entry && entry.playerId === s.turnoOverworld.giocatoreAttivo })
   const annullaUltimoMovimento = useGameStore((s) => s.annullaUltimoMovimento)
-  const interazioneDisponibile = turnoOverworld.azioniRimaste > 0
+  const interazioneDisponibile = puoInteragire(turnoOverworld, turnoOverworld.giocatoreAttivo)
   const aperturaDisponibile = !!getLocalMap(activeNodeName) || interazioneDisponibile
   const updateMainMapUiLayout = (
     key: AdminMainMapUiLayoutKey,
@@ -874,7 +875,7 @@ export function MappaPrincipaleScene() {
         <div className="world-map-status-window world-map-status-window--last world-map-collapsible arka-panel flex h-full w-full min-w-0 items-center overflow-hidden px-3 py-1.5">
           <span className="arka-layout-content shrink-0 text-xs text-arka-text-muted">Azioni:</span>
           <span className="arka-layout-content ml-2 min-w-0 truncate font-bold text-white">
-            {turnoOverworld.azioniRimaste} {turnoOverworld.azioniRimaste === 1 ? 'azione' : 'azioni'} · {movimentoDisponibile ? 'Muovi o interagisci' : 'Turno concluso'}
+            {turnoOverworld.azioniRimaste} {turnoOverworld.azioniRimaste === 1 ? 'azione' : 'azioni'} · {!movimentoDisponibile ? 'Turno concluso' : interazioneDisponibile ? 'Muovi o interagisci' : 'Resta un movimento'}
           </span>
           {!layoutEditing && <MinimizeButton label="barra del turno" onClick={() => setHudCollapsed(true)} />}
         </div>

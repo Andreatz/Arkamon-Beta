@@ -232,8 +232,8 @@
     "durationMs": 4000,
     "width": 5120,
     "height": 5120,
-    "sizeBytes": 4044972,
-    "sha256": "537352136fb1a80ede9c233526c233f0d6a61be820bd6556f0f845f83a73834e",
+    "sizeBytes": 4103296,
+    "sha256": "1366422844d69b888e5b54c6169b6fd57ba950437d57d2eb829a2e5e47022649",
     "viewport": {
       "width": 192,
       "height": 192,
@@ -244,8 +244,8 @@
   "poster": {
     "file": "hit-poster.webp",
     "frameIndex": 0,
-    "sizeBytes": 48272,
-    "sha256": "2e0e90092cb134492dcbae782b548802a2e42d12dfd14cac07a72bcc5ac10013"
+    "sizeBytes": 48858,
+    "sha256": "deb72c4174cd38182b15874220982108e386bca52e26ac47e8d05e6715fcf74c"
   },
   "viewport": {
     "width": 192,
@@ -1624,12 +1624,19 @@
       "file": "hit\\preview-battle.mp4",
       "sizeBytes": 299416,
       "sha256": "344fe53ccbbbbf0365e183913af14ad29dc0e9c51b55e7a4d0bbf4ecb95f475c"
+    },
+    "rimCleanup": {
+      "date": "2026-12-05",
+      "band": 3,
+      "lightLuminance": 95,
+      "maxSaturation": 60,
+      "pixels": 276598
     }
   },
   "timing": {
     "reactionFrame": 35,
     "reactionMs": 1458.3333333333333,
-    "evidence": "Frames33–36: eyes remain closed; frame35 opens the mouth and pulls the head/back away in the visible recoil without adding a flash.",
+    "evidence": "Frames33\u201336: eyes remain closed; frame35 opens the mouth and pulls the head/back away in the visible recoil without adding a flash.",
     "inspection": "Observed consecutive original source frames in native-cues/timing-review.jpg. Zero-based indices; original24FPS retained."
   }
 }

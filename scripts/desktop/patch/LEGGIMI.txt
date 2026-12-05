@@ -1,0 +1,16 @@
+PATCH DI ARKAMON PER WINDOWS
+
+Aggiorna il gioco gia' installato con l'installer completo, senza reinstallarlo.
+
+1. Chiudi Arkamon.
+2. Estrai tutto lo zip in una cartella (non aprire i file dall'interno dello zip).
+3. Fai doppio clic su Installa-patch.cmd.
+   Se Windows mostra "Windows ha protetto il PC", scegli "Ulteriori informazioni"
+   e poi "Esegui comunque".
+4. Avvia Arkamon come al solito.
+
+La partita, gli slot di salvataggio e le impostazioni restano quelli di prima.
+Il programma precedente resta accanto al nuovo con il nome
+"...exe.prima-della-patch": per tornare indietro basta rinominarlo.
+
+Novita' incluse: vedi versione.txt.

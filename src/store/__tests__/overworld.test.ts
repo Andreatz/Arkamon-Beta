@@ -152,10 +152,8 @@ describe('store overworld — mappa principale', () => {
 
     expect(result).toEqual({ tipo: 'luogo', luogo: 'Venezia' })
     expect(useGameStore.getState().giocatoreAttivo).toBe(1)
-    expect(useGameStore.getState().turnoOverworld).toEqual({
-      giocatoreAttivo: 2,
-      azioniRimaste: 2,
-    })
+    // 5 dicembre 2026: l'interazione consuma un'azione; resta un movimento.
+    expect(useGameStore.getState().turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   })
 
   it('prenota una sola attività nei luoghi fallback senza mappa locale', () => {

@@ -56,7 +56,8 @@ describe('interazioni configurate: regole, risorse e persistenza atomica', () =>
     expect(writes[0].giocatore1.monete).toBe(125)
     expect(writes[0].giocatore1.inventario.masterball).toBe(1)
     expect(writes[0].interactionProgress.completed1).toEqual([entry.id])
-    expect(writes[0].turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+    // 5 dicembre 2026: con due azioni l'interazione ne consuma una e resta un movimento.
+    expect(writes[0].turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     useGameStore.setState({ turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 } })
     expect(useGameStore.getState().eseguiInterazioneConfigurata(1, entry.id).ok).toBe(false)
     expect(useGameStore.getState().giocatore1.monete).toBe(125)

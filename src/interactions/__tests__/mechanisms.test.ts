@@ -58,7 +58,7 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(battle.tipo).toBe('PVP')
     expect(battle.duello).toEqual({ sfidante: 1, avversario: 2 })
     expect(battle.squadraB?.[0].specieId).toBe(5)
-    expect(store().turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+    expect(store().turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     expect(finish('vittoria').ok).toBe(true)
     expect(store().giocatore1.monete).toBe(300)
     expect(store().giocatore2.monete).toBe(100)

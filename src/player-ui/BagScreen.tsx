@@ -1,3 +1,4 @@
+import { puoInteragire } from '@/engine/turnoOverworld'
 import { SpatialNavigation } from '@/components/rpg/SpatialNavigation'
 import { usePlayerUiMemory, usePublishPlayerUiSelection, usePlayerUiSession } from './playerUiSession'
 import { useEffect, useState, type CSSProperties } from 'react'
@@ -43,6 +44,7 @@ export function BagScreen({ playerId, onPlayerChange, showPlayerPicker = true }:
     : leagueRunning && !state.league?.config?.betweenBattleItems ? 'Gli oggetti fra gli incontri della Lega non sono consentiti dalla configurazione della partita.'
     : viewPlayerId !== state.giocatoreAttivo || state.turnoOverworld.giocatoreAttivo !== viewPlayerId || (!leagueRunning && state.turnoOverworld.azioniRimaste <= 0)
       ? 'Puoi usare gli oggetti soltanto durante il turno di questo giocatore.'
+    : !leagueRunning && !puoInteragire(state.turnoOverworld, viewPlayerId) ? 'Hai già interagito in questo turno: resta un movimento.'
       : ['titolo', 'laboratorio', 'evoluzione'].includes(state.scenaCorrente.scena)
         ? 'Concludi questa schermata prima di usare un oggetto.' : null
   const total = owned.reduce((sum, item) => sum + (player.inventario[item.id] ?? 0), 0)

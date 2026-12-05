@@ -73892,7 +73892,7 @@
       "side": "front",
       "animation": "idle",
       "originalSrc": "/sprites/arkamon/81/front/idle.webp",
-      "sourceSha256": "1309fd87ff9ff7565db994701e76d36eea2fabf6931e1610fb995017a93953ac",
+      "sourceSha256": "e88f96a57c00516032639d9d258a7a7d96f2ef33f3441f90fbb947905c4cdc4a",
       "frameWidth": 512,
       "frameHeight": 512,
       "frameCount": 96,
@@ -73905,7 +73905,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/81/front/idle/page-00-6d0f27fdf824325a.webp",
+          "src": "/sprites/arkamon-paged/81/front/idle/page-00-dcd35c2b5fcae1ce.webp",
           "firstFrame": 0,
           "frameCount": 16,
           "columns": 4,
@@ -73913,13 +73913,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 699208,
-          "sha256": "6d0f27fdf824325af91f7c1157a04b61047fccf0b4acef8299c266c6bececcca",
-          "sourceRgbaSha256": "81f51a5fa725ab8da6ccfe8b21ad79b3a03b215db1678bd5bf318e909a983615",
-          "decodedRgbaSha256": "5607db1784ec16b1d3180d5d2c0568452cc3ccbef0645a9d53a063862f76e9e0"
+          "encodedBytes": 692580,
+          "sha256": "dcd35c2b5fcae1ce9c08b37fed3aeb03f1c6bebf253af4a72991e13c55292299",
+          "sourceRgbaSha256": "64b1bdc56b7d4650c94f0b7d755e5bc4b7b3ae63dfeb6fc1d5f5c6fc5bc66cc5",
+          "decodedRgbaSha256": "39a6be112f014f3c241cc156071a750b424281e5ff3f6538050b780ae6a83f34"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/idle/page-01-c7946505fc28ceb9.webp",
+          "src": "/sprites/arkamon-paged/81/front/idle/page-01-ea23b435110eb3ab.webp",
           "firstFrame": 16,
           "frameCount": 16,
           "columns": 4,
@@ -73927,13 +73927,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 740228,
-          "sha256": "c7946505fc28ceb9312233a9f7f4b40f2439a957c8037de1909523719d1ee3de",
-          "sourceRgbaSha256": "27bc3451a90a8bd2d9823c81caed1ac986f6b15b994853c0954bd845a389c17c",
-          "decodedRgbaSha256": "e379005d71ca9755d0fa7b9e116bf8b5227d8be35c9d5e5367af8c1b4fbeb262"
+          "encodedBytes": 731880,
+          "sha256": "ea23b435110eb3abe756ce37602c2658ed38ac7a19dd8cc53f786d16b0f762f8",
+          "sourceRgbaSha256": "8f0d4671402e97849428cc3ef66aeedbc8aeca520df78d143eba825fd2e9c7d5",
+          "decodedRgbaSha256": "48a1edd40104c045746a5ba8dfb605be5fe22dfd50250256711584be65488772"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/idle/page-02-57a4c8c23d003630.webp",
+          "src": "/sprites/arkamon-paged/81/front/idle/page-02-955f12c03d3e5b6d.webp",
           "firstFrame": 32,
           "frameCount": 16,
           "columns": 4,
@@ -73941,13 +73941,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 761004,
-          "sha256": "57a4c8c23d003630a6453a2d0c84e5fb0be972e28b882da32118fcbe7fbfebf8",
-          "sourceRgbaSha256": "62e2602b491666d8d8725e3ef360e446ac8a595b790db4783c1267010228964e",
-          "decodedRgbaSha256": "c8e709a42d85541c853a866dea257729994654b92945d06e1f0cb8d8f305e682"
+          "encodedBytes": 753698,
+          "sha256": "955f12c03d3e5b6d12760381555d83c29b45a7eb4bdaa726356ad14a191d2e8b",
+          "sourceRgbaSha256": "35e6752b150923c639b1e1b7a239c5d6e57aa759d8fd38f9fecdfbe37836165e",
+          "decodedRgbaSha256": "74ded52d1770fdf3a6da71b9fde2d5de07015b14ec25fccf0c9162ad9db0574a"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/idle/page-03-165f877866736f0b.webp",
+          "src": "/sprites/arkamon-paged/81/front/idle/page-03-edf9c6ed456313f2.webp",
           "firstFrame": 48,
           "frameCount": 16,
           "columns": 4,
@@ -73955,13 +73955,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 736308,
-          "sha256": "165f877866736f0b3beea90c7cb92e58d0aa619c69f67023c0f245a2d35eac8b",
-          "sourceRgbaSha256": "0427977742016e1eab391c6974256f55eaabefb35d311a62e47330a957a6bcb3",
-          "decodedRgbaSha256": "aef54b70fa1f58c7959d15fb11f8d74f51768ddb1c9f7c2b402559ad534958b4"
+          "encodedBytes": 724126,
+          "sha256": "edf9c6ed456313f23cc8d57ed7c7695c0df7a6eef04406b324a558b874517aac",
+          "sourceRgbaSha256": "53cfb79b669dca09c31251fb32fc1a11b66ba5866eb6869eb42d6eeabfc70276",
+          "decodedRgbaSha256": "8189854f68309cf82a32392c12d08a2b3cfe5112e211572d33bb60df852c3775"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/idle/page-04-c6acafa3c1d1f944.webp",
+          "src": "/sprites/arkamon-paged/81/front/idle/page-04-3a3d302bf520a88d.webp",
           "firstFrame": 64,
           "frameCount": 16,
           "columns": 4,
@@ -73969,13 +73969,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 723478,
-          "sha256": "c6acafa3c1d1f944f5726c235afde58d6c7619a4eaee958a05f2275c39013068",
-          "sourceRgbaSha256": "7bb0c29c6816acea2c9125f7e68accf4caf10541d4d9a18d58b7f1f29e0f0143",
-          "decodedRgbaSha256": "91d43f4dffbdcc4e32862039f32f696df730ec81e05c4232a4ced740da69c555"
+          "encodedBytes": 709694,
+          "sha256": "3a3d302bf520a88dce64d3ed4d06f7d27c00ce297dd4fe21a19bc63800a2c590",
+          "sourceRgbaSha256": "944c8cca398c382aee59db35e8109d495b261e2d11f0afb9e281eea7aade918a",
+          "decodedRgbaSha256": "34ad574c81e4e61d9160086238d991d0c150b7795f56095f77913ba0bf0ca409"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/idle/page-05-42fb83e972809c14.webp",
+          "src": "/sprites/arkamon-paged/81/front/idle/page-05-9fa35960b7d9d43b.webp",
           "firstFrame": 80,
           "frameCount": 16,
           "columns": 4,
@@ -73983,10 +73983,10 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 720334,
-          "sha256": "42fb83e972809c14302d737e528bb3c46b8c884e9e9460b5a1c37b01bf65cba8",
-          "sourceRgbaSha256": "52a59f5b1207bfb2167f24649a40b76ec9108c36fd22f6fbaef37cbcb4c69166",
-          "decodedRgbaSha256": "708100f1632e1d80278d616fe60529c225e2a63adad288b77c08fedc669da66f"
+          "encodedBytes": 707592,
+          "sha256": "9fa35960b7d9d43bcec1994195ef3aea861d6d4fcc6b3820c39674d08bd1ce94",
+          "sourceRgbaSha256": "f0bd7bc9f210e171a4b3cad30e010eedc77f9c39d997b1c35493ddd569aa50d6",
+          "decodedRgbaSha256": "78fcaedcbdfa0c4f82a10bed5efdd9aae4c6e70af93ff9057e0768b6e8df0020"
         }
       ]
     },
@@ -73995,7 +73995,7 @@
       "side": "front",
       "animation": "attack",
       "originalSrc": "/sprites/arkamon/81/front/attack.webp",
-      "sourceSha256": "b6911e2512d61960af2bcf93b8d30532056980f0874f3b3a92f8494cf170850a",
+      "sourceSha256": "82c363f088c3674fb19dd116ee7fc25ea7c36bd05ac7486cd09723d140fc3eba",
       "frameWidth": 512,
       "frameHeight": 512,
       "frameCount": 96,
@@ -74008,7 +74008,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/81/front/attack/page-00-576d047a9551b2c3.webp",
+          "src": "/sprites/arkamon-paged/81/front/attack/page-00-5ea38756a09f9011.webp",
           "firstFrame": 0,
           "frameCount": 16,
           "columns": 4,
@@ -74016,13 +74016,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 774938,
-          "sha256": "576d047a9551b2c341eefb6d2c34a5433161e3868eaa504f61119f580fa8a571",
-          "sourceRgbaSha256": "561abe50b72960d74c01d4483d959cfe8a3cdbd2bfef7130a15d30da55f890a0",
-          "decodedRgbaSha256": "9236dccd58a4f87f48fd261e7de243437fa8246ddd7e04f9b872b54b0b15a745"
+          "encodedBytes": 770298,
+          "sha256": "5ea38756a09f90114e5cab0b51dd972552839f4711b97394603d154b11abdb4d",
+          "sourceRgbaSha256": "ad6e45883d405831045bd2e7b0aae98fe8e28ae0371b5b5ac753c7d9079269a5",
+          "decodedRgbaSha256": "9debf484d8a4987af3185030b1916bb1778c20c1803443302bf108b1d87709eb"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/attack/page-01-67c09e4cded5dcba.webp",
+          "src": "/sprites/arkamon-paged/81/front/attack/page-01-14428b8f8d8b7112.webp",
           "firstFrame": 16,
           "frameCount": 16,
           "columns": 4,
@@ -74030,13 +74030,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1051604,
-          "sha256": "67c09e4cded5dcba7b6f6775505bb61cb9703fffe79acf7b225d1104dd61ef3b",
-          "sourceRgbaSha256": "431d2b0132c8453314a26a63339efa8c7793126004d425fa3ae7475e096c18df",
-          "decodedRgbaSha256": "e2c5f3f8ea0c7b2671c4b254e4132f5bcf5257755b6264984405d297ad07983e"
+          "encodedBytes": 1038234,
+          "sha256": "14428b8f8d8b7112efec139e27addae02859f4018730e0851b725b0f8dbc2803",
+          "sourceRgbaSha256": "71d1029eaa29243879c6d629823b97c0ec32e9b049e0538a5afdf55bc3133bc8",
+          "decodedRgbaSha256": "d14d7d19c6efaa2f5ad60581481e184b678df397a8108537bd7ceddb59c86a08"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/attack/page-02-2f635183246d0717.webp",
+          "src": "/sprites/arkamon-paged/81/front/attack/page-02-7fc55726aae953d4.webp",
           "firstFrame": 32,
           "frameCount": 16,
           "columns": 4,
@@ -74044,13 +74044,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1229338,
-          "sha256": "2f635183246d071711c9f56c13dee0397ed891c1ae90c1f62565492485c49b76",
-          "sourceRgbaSha256": "3becf28e09b9ac3a0fe93d68a09e474dbd1c9b136ac23faf35defe61adb19382",
-          "decodedRgbaSha256": "235d098e755fa1ed9c1ad29050158b9867f615440b51832acf42833344f32b04"
+          "encodedBytes": 1218246,
+          "sha256": "7fc55726aae953d4e038a8028e65fc4375fe7edc0b6e8eecc35e39e547a347b5",
+          "sourceRgbaSha256": "b989ec907a33f59468633aba664ea214d548cfd80acac38580ff12d092fdc077",
+          "decodedRgbaSha256": "ffb9f10c4864a676a0d086e62e6b002e604b4fb1444313a3a19406ac7bbc22a2"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/attack/page-03-aed981452b7ce381.webp",
+          "src": "/sprites/arkamon-paged/81/front/attack/page-03-723140f19f203204.webp",
           "firstFrame": 48,
           "frameCount": 16,
           "columns": 4,
@@ -74058,13 +74058,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1327620,
-          "sha256": "aed981452b7ce38102c6c6f627b36c43fbbe5742a108d7704507acc10eff5480",
-          "sourceRgbaSha256": "a6705e34cf93dbe001304c55271fc7625846fd8b6362ec4a56c98ae392cc3f47",
-          "decodedRgbaSha256": "de4768830e7a72d9c7be8bfe1ce291225f69384afa544412769a4591d8935f87"
+          "encodedBytes": 1310704,
+          "sha256": "723140f19f2032047d46052ef0771967bcb8a1ce53cbf9fe81dfd38a2632ec89",
+          "sourceRgbaSha256": "1ad4e0f28337788e29237bf6e771432507173adf58d685c76eec1181b4ec7315",
+          "decodedRgbaSha256": "1c7bf823eca258ebe1fedcb62d8c14fb0d59675e11f7275f28fcedb1efed8ab1"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/attack/page-04-5d32a7a66948e747.webp",
+          "src": "/sprites/arkamon-paged/81/front/attack/page-04-6a7ea54d51d44c3f.webp",
           "firstFrame": 64,
           "frameCount": 16,
           "columns": 4,
@@ -74072,13 +74072,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1780890,
-          "sha256": "5d32a7a66948e7474ceeeeb86cf79654d5f4da0f34eaea7b57f1d39148c7521a",
-          "sourceRgbaSha256": "a6f6fb0b2392d8acd829098bb2bbbe838962d34bd7c27a8ce4420cc17f71bbd4",
-          "decodedRgbaSha256": "fcd08fcedcc6dc3c19f4b22cb5ebadab296cd681bda081f94ea703098cd508a1"
+          "encodedBytes": 1759414,
+          "sha256": "6a7ea54d51d44c3f3c9aef77a680a47e87abbf39a395a7b5bfd6c1a8b737455f",
+          "sourceRgbaSha256": "2de0c38250c93ac1ef211511652a62e0a7910ec84ced2fab6e2758d0b0cdc73e",
+          "decodedRgbaSha256": "21ac2029c12ff259a42e43b774374b95d931ee26c93f0d390576e6d089fdec96"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/attack/page-05-b5bf83624f2845dc.webp",
+          "src": "/sprites/arkamon-paged/81/front/attack/page-05-9e31d427ba3712c2.webp",
           "firstFrame": 80,
           "frameCount": 16,
           "columns": 4,
@@ -74086,10 +74086,10 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 724796,
-          "sha256": "b5bf83624f2845dc4c4b17de44cc3026b99595887f696643e71102c5b1e1fdc4",
-          "sourceRgbaSha256": "57eed1b8e9630c4a2e8fb23c71ebf1f04966dd26f5396dba051b2f79bef36255",
-          "decodedRgbaSha256": "0e48e9e2134201441da4cd13e2288f5375c846708166296948a83210cf1f709f"
+          "encodedBytes": 712766,
+          "sha256": "9e31d427ba3712c2784fc3ceb6bdd3ed9f778f74e5e8d158daea35666a237140",
+          "sourceRgbaSha256": "cd934f13e6587cf49cd8e578564f6a25ba68197e8711af51cd8e1ea60e68faa8",
+          "decodedRgbaSha256": "f64d75b35ccecf599408a8796dfc2fa5e36d18102066d315a19c92d3c2a46985"
         }
       ]
     },
@@ -74098,7 +74098,7 @@
       "side": "front",
       "animation": "hit",
       "originalSrc": "/sprites/arkamon/81/front/hit.webp",
-      "sourceSha256": "537352136fb1a80ede9c233526c233f0d6a61be820bd6556f0f845f83a73834e",
+      "sourceSha256": "1366422844d69b888e5b54c6169b6fd57ba950437d57d2eb829a2e5e47022649",
       "frameWidth": 512,
       "frameHeight": 512,
       "frameCount": 96,
@@ -74111,7 +74111,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/81/front/hit/page-00-4f3644734a9f5897.webp",
+          "src": "/sprites/arkamon-paged/81/front/hit/page-00-5cc5620006a211c3.webp",
           "firstFrame": 0,
           "frameCount": 16,
           "columns": 4,
@@ -74119,13 +74119,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 712458,
-          "sha256": "4f3644734a9f5897a18db61d929f208acf0ae0997a3b784b46134b2a2bf56793",
-          "sourceRgbaSha256": "2c171ccebf57a6edf9bca816a943d0c56156be0525baa194226055bbea789ea1",
-          "decodedRgbaSha256": "25ae8ded3d7aac735fcef02974da8b1f0292c6774650d66311920d8aea2d80f1"
+          "encodedBytes": 704078,
+          "sha256": "5cc5620006a211c36594ec5b5035b8f4d10d8bf1678a7cba5b27ee0890efe36b",
+          "sourceRgbaSha256": "bb193b2519af9969781fe36fc3538f23cd33a1332aedbbea9ef528adff353421",
+          "decodedRgbaSha256": "476e69e16450e233d99e7bb66ded578f70c8728ae9b4df33b5dccb18657f8c9a"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/hit/page-01-1498a7a090a88297.webp",
+          "src": "/sprites/arkamon-paged/81/front/hit/page-01-3c6caa06d16d7a11.webp",
           "firstFrame": 16,
           "frameCount": 16,
           "columns": 4,
@@ -74133,13 +74133,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 709774,
-          "sha256": "1498a7a090a882975d745c34b82d9f065c9de46160ead01e956cb0da8633051d",
-          "sourceRgbaSha256": "0a3c6716932bde6445f8fdb6561fe1d642e6683a9f9db7b510dc8fe32d1b3fd6",
-          "decodedRgbaSha256": "f358928b135e9643ca11abe469f89b7744598f68bfb23839944d1249b8de2008"
+          "encodedBytes": 698820,
+          "sha256": "3c6caa06d16d7a1141fab1ff51519cbfde9e93ff5bedc8ace9dc235bf26b8114",
+          "sourceRgbaSha256": "2f02542010b1c70b5d1906eb4faee080811cebbf2896d88977907ae9c00d1d51",
+          "decodedRgbaSha256": "8b2eb419970b33281f84882acb227307782e760b501fe55498c384648a35278f"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/hit/page-02-2ee3fc185c7f6c49.webp",
+          "src": "/sprites/arkamon-paged/81/front/hit/page-02-c7f22b2477997ba2.webp",
           "firstFrame": 32,
           "frameCount": 16,
           "columns": 4,
@@ -74147,13 +74147,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 679762,
-          "sha256": "2ee3fc185c7f6c497eff5d0fbfe2659e4e3f84bc114851443ed3b747fff7f03f",
-          "sourceRgbaSha256": "9d95e71b1ecd777c0e15fba3d3f452904657f3573c0666abc181159751501be3",
-          "decodedRgbaSha256": "ec2d6e09cbcfd4d434f665b41aacf49f67ba9b7b108e1e3aece4acb7e9358844"
+          "encodedBytes": 669336,
+          "sha256": "c7f22b2477997ba2678eaa26905bc4cfd05b7fe9fb10915d915b7f784ef387e9",
+          "sourceRgbaSha256": "fc1d254f1ec1dace8a8272fd3e8f40c622bb4ea0cdc25a45d89bb209f8ad0f9b",
+          "decodedRgbaSha256": "cebc18a00865acaa0bc77bf4eb51d1f6d2b7ece75e703b48a2690610ba657359"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/hit/page-03-02e7364c089083ee.webp",
+          "src": "/sprites/arkamon-paged/81/front/hit/page-03-156a23d87ae9b7ca.webp",
           "firstFrame": 48,
           "frameCount": 16,
           "columns": 4,
@@ -74161,13 +74161,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 682278,
-          "sha256": "02e7364c089083ee804162cc83d19ea2411a8e4149ded7c6b35b3eae0d4ca02f",
-          "sourceRgbaSha256": "516b272292fd4ed44ef3df1c5fa69fb1585762564480a449cb618cb5203b40ad",
-          "decodedRgbaSha256": "0c71ee402cdaa04e313216dd67e0dc511a999d9e117bebc1c9262c92ef6548fc"
+          "encodedBytes": 666784,
+          "sha256": "156a23d87ae9b7cac863659fcb8e1c52bcd5701d6c99e154c3f07c9e9f823aea",
+          "sourceRgbaSha256": "2198fe538d0c09a7981ceb402759e6e64302d71d01054072958fff0ceb31090b",
+          "decodedRgbaSha256": "6d0167bd2a781c8bb2925966e5024836c30072e75b72e33b323bc873846ca522"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/hit/page-04-16041bc16ab25915.webp",
+          "src": "/sprites/arkamon-paged/81/front/hit/page-04-bb2c1c76b8815553.webp",
           "firstFrame": 64,
           "frameCount": 16,
           "columns": 4,
@@ -74175,13 +74175,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 694298,
-          "sha256": "16041bc16ab2591552c67f4618a9716e115391511ad06acd62ff52846ca035ab",
-          "sourceRgbaSha256": "1cfca0cec184e1278fb613c2ae4a38370277d7503497cad766f754854b00623c",
-          "decodedRgbaSha256": "543c32a7d01d735fca5115e1dd4124b1697b1de24a8ed7a7224a8208aa4fff5b"
+          "encodedBytes": 682230,
+          "sha256": "bb2c1c76b881555350d634ed6741dbfb2867ddcad5851d0777d31e2f499180c5",
+          "sourceRgbaSha256": "f431ce1f72e9888777e7252aaa086b2bb17cca4715daa9d697d3ce414ff0febf",
+          "decodedRgbaSha256": "b456c2a65e507d6363d2e50b2c04928b954f8369a6886260e824f4cf0c582c63"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/hit/page-05-480ccb47012e7e6b.webp",
+          "src": "/sprites/arkamon-paged/81/front/hit/page-05-391c45b1258d318d.webp",
           "firstFrame": 80,
           "frameCount": 16,
           "columns": 4,
@@ -74189,10 +74189,10 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 520128,
-          "sha256": "480ccb47012e7e6b441d945f99851676174d1b280ed925959fc2625d09c83c9b",
-          "sourceRgbaSha256": "98cd2739a5aa7c4e44542d78b48e6c66876b9e52a0dd66748178dfb55a77bbd9",
-          "decodedRgbaSha256": "27756723865d72e87b8ccb6de559eea40d1020a8b61e1174d447f984e9732a0d"
+          "encodedBytes": 524800,
+          "sha256": "391c45b1258d318d4ea158d9af350e56544fc81cb95972c1b7e92df9e2ef5436",
+          "sourceRgbaSha256": "5da98f6be6aa022a9447767aa26b3470bc4bed0fcafec20c9b47e1dd942b5e23",
+          "decodedRgbaSha256": "cc3910e0ab153813644ccc6d2f2e25764534e2a6fb6f997d6061eb79623f7ab2"
         }
       ]
     },
@@ -74201,7 +74201,7 @@
       "side": "front",
       "animation": "victory",
       "originalSrc": "/sprites/arkamon/81/front/victory.webp",
-      "sourceSha256": "788f2db7007b6d6ab7e7c5014205bb174e9c9f9040b05c660ff40bfb0f3c55b2",
+      "sourceSha256": "d46ba41a90a99ad21b7dba6be44090463b69c749f59423669a8ea3e6c5ed71e8",
       "frameWidth": 512,
       "frameHeight": 512,
       "frameCount": 96,
@@ -74214,7 +74214,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/81/front/victory/page-00-d43c54ba2de4bb91.webp",
+          "src": "/sprites/arkamon-paged/81/front/victory/page-00-06f5f5e2f18ea0bf.webp",
           "firstFrame": 0,
           "frameCount": 16,
           "columns": 4,
@@ -74222,13 +74222,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 713982,
-          "sha256": "d43c54ba2de4bb91c2d7a536a7e7c7acbdd7f8b66ff92198ab6f02b6f3c787c2",
-          "sourceRgbaSha256": "ddb0bd251fd1b8fff0437e53929337680bfa78499b6ed02fac7057c34bb6e922",
-          "decodedRgbaSha256": "8cfbb92abb02592e0d568fb6c78ba738dfd9eb667d46ef0fe6f3b596d4346597"
+          "encodedBytes": 711892,
+          "sha256": "06f5f5e2f18ea0bf7f27c42e3f85b04821587ee4287fd8d62b7faff57d3f4b0f",
+          "sourceRgbaSha256": "d822afc889c5fd0d081ac86c171894bbfff8676fe6f02f4d7ec6c66447b91298",
+          "decodedRgbaSha256": "404d4a91f3510a133c567ca95fa0cde5a1cae02759e7a8e1d8b415b025898251"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/victory/page-01-c0e38da406f9dbaf.webp",
+          "src": "/sprites/arkamon-paged/81/front/victory/page-01-8124238812e033d6.webp",
           "firstFrame": 16,
           "frameCount": 16,
           "columns": 4,
@@ -74236,13 +74236,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 662490,
-          "sha256": "c0e38da406f9dbaf3ad974663f217a4dec493fdad38a682dae44d43c4d2e5cfc",
-          "sourceRgbaSha256": "ebb09ed7553716304efa2ffd2db0ff0d16b659f4d73b3eee7b88e88b72cceb6b",
-          "decodedRgbaSha256": "1fe644b56ed38b9965b16b5a5f767cb5b048fc44f0b849f5b77daa01394dc3fa"
+          "encodedBytes": 654262,
+          "sha256": "8124238812e033d6808068ecbbd3173c386629ab96c47a3a9156c9fee7e19426",
+          "sourceRgbaSha256": "bb44915b093f72fe4d0b18ca642ca0758a4d4ef2461e4f835cf847f533378612",
+          "decodedRgbaSha256": "31f4ae8595bcd11ebd96690caf9770370da7c8d0031e97cdad6bac85a1e2dea9"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/victory/page-02-e375aa8cb9d2599c.webp",
+          "src": "/sprites/arkamon-paged/81/front/victory/page-02-f60bb8ea39f7007b.webp",
           "firstFrame": 32,
           "frameCount": 16,
           "columns": 4,
@@ -74250,13 +74250,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 974626,
-          "sha256": "e375aa8cb9d2599c44499200a956b680b1dfe7c3e5510512a59ddf048239927c",
-          "sourceRgbaSha256": "ba8dc647e9b3902bb2e432ef660174a88eec17e94933d8745bd27fd78799f9bc",
-          "decodedRgbaSha256": "77a0321283752a85f92fdd166036b6825784a98b7a35dbc950d28c16e0a0c6b3"
+          "encodedBytes": 953036,
+          "sha256": "f60bb8ea39f7007be6dfbcb05c93d876f2da4e1a983c9b563c7c68f08f22017d",
+          "sourceRgbaSha256": "b41b5e75d5a4c5e423e5bab3123243006edd12948a22ab071b28748e6140f999",
+          "decodedRgbaSha256": "3359951e3e87186c1009427ffe5ee656eafd00e86b74746a6499d23331273c56"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/victory/page-03-af20365fe5f900c8.webp",
+          "src": "/sprites/arkamon-paged/81/front/victory/page-03-f2a367c3b5b4f6aa.webp",
           "firstFrame": 48,
           "frameCount": 16,
           "columns": 4,
@@ -74264,13 +74264,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1056348,
-          "sha256": "af20365fe5f900c863c2c84f129b2de7412c457a858b328c5b8cf793df064fe9",
-          "sourceRgbaSha256": "b839a86b619169861ff2be3d371c8d061378ffcd3b59569733d918130feb30fe",
-          "decodedRgbaSha256": "0baa7d26f6d846a43fcf8a1094045ec79de968078395a3e78ee98ac5c7ca7b05"
+          "encodedBytes": 1020486,
+          "sha256": "f2a367c3b5b4f6aab463cf2d8be32fe9b7e7566ab31cb23fc2ed9e29ac990487",
+          "sourceRgbaSha256": "10263646578f917e07156215e6c2d4a8a09155099af58c583520f75e75eaa030",
+          "decodedRgbaSha256": "6d8080baf580d18f65188dd25ba6906c736580c18efa4413af3e2b79b62c2106"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/victory/page-04-62ef6d68456981dd.webp",
+          "src": "/sprites/arkamon-paged/81/front/victory/page-04-ced5132b546c5b78.webp",
           "firstFrame": 64,
           "frameCount": 16,
           "columns": 4,
@@ -74278,13 +74278,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1189304,
-          "sha256": "62ef6d68456981dda63bca64e63e98599b8fad9677a49cbc11a8787fa5c6d966",
-          "sourceRgbaSha256": "a3852aea8e8f746a2e72f41b4b9e9202a8c0a47e1663796384ebf1366bddeae1",
-          "decodedRgbaSha256": "ea4e70d2fa49b81aaac8a48ffc664146f1d5b854091310c6166a0ac0c2b4ca0e"
+          "encodedBytes": 1162402,
+          "sha256": "ced5132b546c5b78b097bc8a241c0d54711281a21b49bef621dded38d1bf61d9",
+          "sourceRgbaSha256": "184c3172e8d4c71427a148a442a57dba1db80e7453aea0448f6ea97ac59a85c4",
+          "decodedRgbaSha256": "31873c2c3025177514d7cfae304ac16b438e056a4b46d380c0e55dff7757b7aa"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/victory/page-05-ceaa66bf6c1c1d42.webp",
+          "src": "/sprites/arkamon-paged/81/front/victory/page-05-9e2c7ef9c7c08f30.webp",
           "firstFrame": 80,
           "frameCount": 16,
           "columns": 4,
@@ -74292,10 +74292,10 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1457212,
-          "sha256": "ceaa66bf6c1c1d42816f4a585a73957f10e1fe1cc9ed06c6450d20a22aa2d710",
-          "sourceRgbaSha256": "e59eef7f24fe76054c9170abed39abb65e8a54e79d1091db569629928da5d01f",
-          "decodedRgbaSha256": "4a35a2fee336353011e0001c9a697a84838c993e3826dc1d0ca8d9700e944cef"
+          "encodedBytes": 1396108,
+          "sha256": "9e2c7ef9c7c08f3007b56a127f664b5167c3bf38b71bb6adac340df646603275",
+          "sourceRgbaSha256": "161e7557bcceac597628d0428d0ea2319acaac87b5e7a68a56329f79f1d5c9ed",
+          "decodedRgbaSha256": "c3ef87fe91272bfeead69608e0039ad0321f6d369ed1a36f978dcbbff6a97d6d"
         }
       ]
     },
@@ -74304,7 +74304,7 @@
       "side": "front",
       "animation": "ko",
       "originalSrc": "/sprites/arkamon/81/front/ko.webp",
-      "sourceSha256": "767c95a68ed4e840ff21aca1419514c306fab1963f0a60a8e085dbecdb4796e5",
+      "sourceSha256": "6aa1b6ae8d2cff2314e8bd72f41f388ace3220ab12e5f98ff28cd5070a6f46e6",
       "frameWidth": 512,
       "frameHeight": 512,
       "frameCount": 96,
@@ -74317,7 +74317,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/81/front/ko/page-00-9aeb7374f5495d6a.webp",
+          "src": "/sprites/arkamon-paged/81/front/ko/page-00-4a30bdbeece753c9.webp",
           "firstFrame": 0,
           "frameCount": 16,
           "columns": 4,
@@ -74325,13 +74325,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 604248,
-          "sha256": "9aeb7374f5495d6a36477c71110fb66229832042363f10f61f980f22cb25b8e7",
-          "sourceRgbaSha256": "d74785de1549d0fa2c3164c80910f48e06d6e0b23cfcdf41cd0f533e82cf62b5",
-          "decodedRgbaSha256": "ca1f36c0511f41e16b1a58718f7f5eb34f19609cad58604d0d40d379e317c842"
+          "encodedBytes": 617932,
+          "sha256": "4a30bdbeece753c952c05efc54787fba767eac46d4e7bfa25d7a2ff6c7befc70",
+          "sourceRgbaSha256": "e64bde99eb7fa8ef8aa2052ccbfad3b6cc4cfcfe1946e9870d9c8bec566dbae8",
+          "decodedRgbaSha256": "791140b82e23e5d9fcd9aca24360edc51909b6f6b1bf206e4f33846552bf54fd"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/ko/page-01-a453cd1a092f5d56.webp",
+          "src": "/sprites/arkamon-paged/81/front/ko/page-01-c29c2430a5c46051.webp",
           "firstFrame": 16,
           "frameCount": 16,
           "columns": 4,
@@ -74339,13 +74339,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 859446,
-          "sha256": "a453cd1a092f5d56aa178fc51de71e44e011d67d2c46c56c36524b2c09ef310b",
-          "sourceRgbaSha256": "5d7f539148b41eb6b8f66de4982c6fe2da52a736310358ce4d68d59b0006588f",
-          "decodedRgbaSha256": "1020141fdf1594c4221edc4c74ffdf30a3b279d756da67bd3d7d0bb31d4aa9c8"
+          "encodedBytes": 849406,
+          "sha256": "c29c2430a5c4605187035c3891578bfd3ed006a3be145352d4fbede824aee070",
+          "sourceRgbaSha256": "9eaabe54c41a598b6cef1739d1c77cb58b25dea78ddb0d77630a00d4608c9622",
+          "decodedRgbaSha256": "d4d6f800dbc4b177e4cd8d7b0fce284f1af1e9cbc18869e69fadff9579b28e5e"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/ko/page-02-5011a2b18a5b2d95.webp",
+          "src": "/sprites/arkamon-paged/81/front/ko/page-02-846e4656bcc4bf24.webp",
           "firstFrame": 32,
           "frameCount": 16,
           "columns": 4,
@@ -74353,13 +74353,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 787574,
-          "sha256": "5011a2b18a5b2d950ba913b5620cf6e258ce3ed98469694d73413d0361b67fe4",
-          "sourceRgbaSha256": "cc866f111d29cf0c23901c5fa34012f3c8493de51889a988fb9e0a5fbc923f56",
-          "decodedRgbaSha256": "43690921f1122e13033ab5dc104132ee8e3177a07c9adb06a96a93e20b6814c1"
+          "encodedBytes": 777754,
+          "sha256": "846e4656bcc4bf24a3270ed5d7a91066fec1b73f3d929c4bc0cc589cd7bccd12",
+          "sourceRgbaSha256": "2f2b4454dfabca42ce3b7b5853112e7bb15fedc8c84bc75c1a6b85abe9aa798c",
+          "decodedRgbaSha256": "ce97c5cb9e730ff0a93a6b4e5efbd901856770c0dfd9d0de7cfa73a6a38a4d89"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/ko/page-03-087f9bf4026aa9e9.webp",
+          "src": "/sprites/arkamon-paged/81/front/ko/page-03-1db61b48887a6421.webp",
           "firstFrame": 48,
           "frameCount": 16,
           "columns": 4,
@@ -74367,13 +74367,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 735270,
-          "sha256": "087f9bf4026aa9e900c6e6d7eddf3bd56cb46b22ee5a7349e5c91855b589726c",
-          "sourceRgbaSha256": "84bb08947e97819b9563d547e9d21dae2267cfb5bad73e526dc3b0bca83405ab",
-          "decodedRgbaSha256": "740ec91e68ce753cd4fc9f6550ea6ba19abf9198e7ad50be05797c044fc07140"
+          "encodedBytes": 723212,
+          "sha256": "1db61b48887a642106a545c3598eb9839e7aa2b44e59f94217a6911102929c84",
+          "sourceRgbaSha256": "182c1ac791758e95233e108ba16cd4177872bbba996bd7afb232aecb969d5fe1",
+          "decodedRgbaSha256": "564ec50c9af331b26f6f30cf6bd45542b5ddbf481cea9e253d2757f668356ed4"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/ko/page-04-4c92cbc666374d33.webp",
+          "src": "/sprites/arkamon-paged/81/front/ko/page-04-aef813d5784b5e99.webp",
           "firstFrame": 64,
           "frameCount": 16,
           "columns": 4,
@@ -74381,13 +74381,13 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1049402,
-          "sha256": "4c92cbc666374d3326dd4c5f57a015cebbec0871fbfd2dfeef13d6c75de36a6c",
-          "sourceRgbaSha256": "cd34e4b5e46d27a7f6575b5dad707756c1625c33dc4f7d8caddd6c53d2f3585a",
-          "decodedRgbaSha256": "86a7079fa35e00e59a453b31800e33d548a24320149b38cb2ef66c2d5e87ff09"
+          "encodedBytes": 1049766,
+          "sha256": "aef813d5784b5e99a2984d740fcf6b17c9fa40ef049e7469ceca8d7a86474502",
+          "sourceRgbaSha256": "cfecdb826b2ad9662676a0689db389a83ac7faa5aa3fde44cff5fd9d0cfb49a2",
+          "decodedRgbaSha256": "27496d46de1475af56e3e4e3adeae77c02dd6d608264c3f91b63fc9c59312194"
         },
         {
-          "src": "/sprites/arkamon-paged/81/front/ko/page-05-596678c0f8b1ba09.webp",
+          "src": "/sprites/arkamon-paged/81/front/ko/page-05-a3f984b2261558ed.webp",
           "firstFrame": 80,
           "frameCount": 16,
           "columns": 4,
@@ -74395,10 +74395,10 @@
           "width": 2048,
           "height": 2048,
           "decodedBytes": 16777216,
-          "encodedBytes": 1285860,
-          "sha256": "596678c0f8b1ba09be9b57afdb71df9009c96faccd2bf5cfcf5e49d5c838c9bf",
-          "sourceRgbaSha256": "6f6c27b200fd8a2908c90c8828c4dbe6bbae2d5906ca428b98255830a0d4281b",
-          "decodedRgbaSha256": "03e493b3875fab3a5d0c2fedced5f3fb720716362cc2860b50cfede16f7d6e6d"
+          "encodedBytes": 1294876,
+          "sha256": "a3f984b2261558ed29492ec84989a8202e093ddb86d66752054ef559b3432d36",
+          "sourceRgbaSha256": "64edf569f0e19076735253d0efbdd6fd5759f857b0b0dd2fa98e05c8d33b7b6d",
+          "decodedRgbaSha256": "4af9f692a22b9ff137ce593f5d2b1f127079be2aceba6ac170169bf407f3624f"
         }
       ]
     },
@@ -75342,7 +75342,7 @@
       "side": "front",
       "animation": "idle",
       "originalSrc": "/sprites/arkamon/79/front/idle.webp",
-      "sourceSha256": "bc381b847a244c5fd3db74f407bfb5b2e9a747c859fd20f3b698880bbdc8c70d",
+      "sourceSha256": "1b1f24d748e5b6eb3bbd2760807d0dc03bd5587c30cf7849c2a52c919d73e35c",
       "frameWidth": 704,
       "frameHeight": 704,
       "frameCount": 96,
@@ -75355,7 +75355,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-00-2f3792bfb086c018.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-00-39518f146961de0d.webp",
           "firstFrame": 0,
           "frameCount": 8,
           "columns": 2,
@@ -75363,13 +75363,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 174184,
-          "sha256": "2f3792bfb086c0184e41c7ea33b482705080a7bf5aecaa689505220b26308c65",
-          "sourceRgbaSha256": "2c13924d8fd6dba036617d145456ba75f1817915bacf79c0e1f99d112f63e8f2",
-          "decodedRgbaSha256": "19ec18e96821b8b8a813c8da22ef2fabcd4fa22d49d35ac97f5b1c7a0a9be521"
+          "encodedBytes": 175738,
+          "sha256": "39518f146961de0d2e9d76b15f45f6da63cdb9d3638ed92afa48b18d586e8a52",
+          "sourceRgbaSha256": "5191f06515e6275a306e90d420857bcc40ace5e63df9e1357f9f2c777e22b85a",
+          "decodedRgbaSha256": "1a7cb28bcdec5ded7a215f6c7b48b36f9d5a974262e07b3e9f7dd90346990edf"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-01-3bfce3818f28e3dc.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-01-cdc2f0bb524f08d5.webp",
           "firstFrame": 8,
           "frameCount": 8,
           "columns": 2,
@@ -75377,13 +75377,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 198146,
-          "sha256": "3bfce3818f28e3dc8f552cff0e84dc3ef8b26ec86511a2805344136cf693836b",
-          "sourceRgbaSha256": "c30ee0ddea0461fac5e9b1671d38ad3444c04227e65e85ce6a544fb59247689e",
-          "decodedRgbaSha256": "232e1a9c9ec5dec890a02b59efc46d97e1e70f147ab8fb591225c196cc84a7be"
+          "encodedBytes": 197560,
+          "sha256": "cdc2f0bb524f08d52a9bc76ce8e816db447819433a4295dfdc97bd340a16bff0",
+          "sourceRgbaSha256": "c456538b789450af1eb5c8166f15ede1ae00a87b78aab9f99bbb9cd7500477f4",
+          "decodedRgbaSha256": "3c5d44b3d720e3c10f13ea701d89bb0f3db29baace4fc1097bf98da2543a919a"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-02-cacd3de4be5bde25.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-02-56656727c045e2ec.webp",
           "firstFrame": 16,
           "frameCount": 8,
           "columns": 2,
@@ -75391,13 +75391,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 226444,
-          "sha256": "cacd3de4be5bde25b0c3863ec41580357c4dc6c7ff4d627fc1a78d05a12e9ab1",
-          "sourceRgbaSha256": "d72083881161f6ab46209f1e71f6824cc2c813665fbb61ca4364fd7facf8bfa1",
-          "decodedRgbaSha256": "45100351ffb2bb2097634411f9f577b8b1c34549b6149d23602b0b0f45c44df5"
+          "encodedBytes": 223078,
+          "sha256": "56656727c045e2eca010cad0b8b387f48a9587b104da8b22af6303b6661731e1",
+          "sourceRgbaSha256": "07b036722abaee9712c12de287d07884e0ddc7d87ca09bd54afee472bfcdbae2",
+          "decodedRgbaSha256": "e49353ed4c472d9e80cdbacbc89c07a87b9e0cc18827e9349a7fe3242a3cc237"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-03-3980cde2e559bc81.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-03-523e86091372a219.webp",
           "firstFrame": 24,
           "frameCount": 8,
           "columns": 2,
@@ -75405,13 +75405,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 244060,
-          "sha256": "3980cde2e559bc81d83805bcb51f53a59ce1c1c1da0a775f3011f413d88292cf",
-          "sourceRgbaSha256": "6a3f1011fc01d0baebcfb3d0882d6c54b10ef511a1963d7f5ca12b4ce3809ca3",
-          "decodedRgbaSha256": "c2962cd6ed8a984953015ea07be0e0a48dde6c2be640ab591535e426000ee883"
+          "encodedBytes": 239726,
+          "sha256": "523e86091372a21941f5c32ce45ed5edaa761958cd384f9ca4810ecde6120988",
+          "sourceRgbaSha256": "f0de835d5eb38b46da85e0db840daf5dc23654fe005809e8b1d725dbb85bfeb8",
+          "decodedRgbaSha256": "c0e749eeca8ce6eef8a512ae4a075b73aff405048f7db9031a01e2bd95fa6490"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-04-24af2e17db2f3646.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-04-6ade097b47a7ba78.webp",
           "firstFrame": 32,
           "frameCount": 8,
           "columns": 2,
@@ -75419,13 +75419,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 245242,
-          "sha256": "24af2e17db2f36460a41daf8b37b1d627f69b381251b396fcb6fd574cadb7f4b",
-          "sourceRgbaSha256": "254970002c23a55d0cc9afe84e5507b0b3808908d2adc7ad652c5d01d4b49479",
-          "decodedRgbaSha256": "07584dbab6d25eccfca1da6ebc818c2ac550b64edc45aee2345c90172fc89957"
+          "encodedBytes": 241262,
+          "sha256": "6ade097b47a7ba78f785dffbcb7c42c92566bafdc1d3c058a2ec207a678255f4",
+          "sourceRgbaSha256": "e0e3dbc7a75e8a313a6a16de3b9d95e9961e2fbedbf08a2bcd2c992d6d1b7f59",
+          "decodedRgbaSha256": "46ad1512653bd412371a3bc368bdbf4c941cda06ba08f8270c120beb443aa39f"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-05-b012e936ebde376a.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-05-00fe982cc21529df.webp",
           "firstFrame": 40,
           "frameCount": 8,
           "columns": 2,
@@ -75433,13 +75433,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 235270,
-          "sha256": "b012e936ebde376a8f90dd01594dcc376b5decca894e4dfeaad366f79a3d8a36",
-          "sourceRgbaSha256": "2801bb1b01b189734e18a9ed69e9ae87d78852dea623764095ac33b3d919b51a",
-          "decodedRgbaSha256": "6143259eb4a6d82290e86dd2b427e65d28f735375db9c9c86cbb6f696da7643f"
+          "encodedBytes": 231440,
+          "sha256": "00fe982cc21529df4552104df3ab68fac3bd959a6617097419082b67b2503bd8",
+          "sourceRgbaSha256": "8e12d98b8acd5a682ad52a3cd8f3116192923901870d715c90ce21251849912f",
+          "decodedRgbaSha256": "7314cacead7b4b55242d2eb4f5e3f1c850af955569bfaf1eaddeef84465f05f4"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-06-b2f615cd68ca8127.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-06-065d2f76ec1ca19c.webp",
           "firstFrame": 48,
           "frameCount": 8,
           "columns": 2,
@@ -75447,13 +75447,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 226510,
-          "sha256": "b2f615cd68ca81278336b245c43b1cc66b518cc200184e7f2e783c1bae711e2a",
-          "sourceRgbaSha256": "6ce38c03540c98412b8d07b56ba4fcd4f27a25d48b175908629bb94f42e5a9d9",
-          "decodedRgbaSha256": "0a4424d0a259a815273c618e985ceb6494209e4b9b14de22616f643b1766c570"
+          "encodedBytes": 223356,
+          "sha256": "065d2f76ec1ca19cc6178ad581c1f98c59e51d025abaf4f7c0ce664bcc59b156",
+          "sourceRgbaSha256": "9f8768253ab9899f49f94b0c741bffd43236388a2cb70f3ef8429adf3a7407c3",
+          "decodedRgbaSha256": "ebab79886edc2228aebbe83b708423692c91afc1776da818f92b24b15032933e"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-07-53a6760a987ef1fb.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-07-9c3ee78b5f01ab38.webp",
           "firstFrame": 56,
           "frameCount": 8,
           "columns": 2,
@@ -75461,13 +75461,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 228018,
-          "sha256": "53a6760a987ef1fb59a08ea0b177fa9e879f432f0a3a47717f5220164af2aaab",
-          "sourceRgbaSha256": "34cb7ebfa95fc47f3cbcddb315f9bbc052a85995bf8d842c1270acc7f22c433f",
-          "decodedRgbaSha256": "1fc04744d0886adcdbb6c11baf650a90260d8834faf81f23923b4005922eca50"
+          "encodedBytes": 225814,
+          "sha256": "9c3ee78b5f01ab384d54ebad9b8b77943f875f90f599213c87811811c2fd2354",
+          "sourceRgbaSha256": "20023ac9cb4cea061886481d5e44cc6a77fb14d0acdffd201bcae2e445bb647d",
+          "decodedRgbaSha256": "55d4150353261044335d101897ad7a595e4ae79dbea7e4978020ae14ccac574b"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-08-1092b609c652158c.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-08-3b99e0a052c4642a.webp",
           "firstFrame": 64,
           "frameCount": 8,
           "columns": 2,
@@ -75475,13 +75475,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 222176,
-          "sha256": "1092b609c652158c37dfb9058755ebc3eb2217ab406a854119af0c38ccab6d10",
-          "sourceRgbaSha256": "232f04b2e37c3b7e4202d7490e25e4a749a9a5267d05895aa8ac20bfc213bc09",
-          "decodedRgbaSha256": "c9d539197de4399c1ed146655b74fc1baa2d6f8e8adadc7a1004692577211730"
+          "encodedBytes": 222368,
+          "sha256": "3b99e0a052c4642acbaa649edcef15088f8fca5bf574de57ad6da1e5e8a03174",
+          "sourceRgbaSha256": "2187908ff0e071fc3d42d85a07f2091ce748fa6c0ea85c9a993989a787f2dc4d",
+          "decodedRgbaSha256": "bb24fd20fbcf22a82ffb74003c995d37964ba10d47c6d6be400db6e95a4acf56"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-09-0ab21908d37b6f83.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-09-8e0e6a5521c402d8.webp",
           "firstFrame": 72,
           "frameCount": 8,
           "columns": 2,
@@ -75489,13 +75489,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 229104,
-          "sha256": "0ab21908d37b6f8367529f0bda6bab26ed56ab9a7df3fd08954892c84eb37faf",
-          "sourceRgbaSha256": "eca70939912b954789f4eba88dd2e89d18cb18165333b344e0e12a44cf01ccc6",
-          "decodedRgbaSha256": "fcddac21b4c0ed36d481991632d3b8c0b86bba3627a47f1e03f7fb95ddd58be7"
+          "encodedBytes": 230826,
+          "sha256": "8e0e6a5521c402d8f6e9ae417a006075d811e70e259a683f326e9c957d6c3355",
+          "sourceRgbaSha256": "26d9c9b4ee84cac0e7dc0514fa3b8a43891d90e08aeb948c37627293ebc4423c",
+          "decodedRgbaSha256": "773dcb6f0fbe81e0ddf6be039eac0d139d3788d15d0976f48f05bbb24ddba734"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-10-122a9fba57afac8e.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-10-82caaa9172e03437.webp",
           "firstFrame": 80,
           "frameCount": 8,
           "columns": 2,
@@ -75503,13 +75503,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 228600,
-          "sha256": "122a9fba57afac8e98d5a6d7a67cf6af3a5580962aac97fc9ff42c4f0f927f3d",
-          "sourceRgbaSha256": "21c7ad1c675d6de8a1fcce160fafd02f262b255e4fdfb6050a6fbf277507ae80",
-          "decodedRgbaSha256": "841db05664df50883c8719508cdcad7e5fecca7a771d02a1da9b4f622fe8bded"
+          "encodedBytes": 228486,
+          "sha256": "82caaa9172e034378298874a15c127df33095eb1e11ff12a1ea16054426f356e",
+          "sourceRgbaSha256": "469c5fb5329f6169838e22dd1e7d75207f7fb4114ad3e07e5826ee96d1313481",
+          "decodedRgbaSha256": "f5f97c5071ea9c2b8ae967d99d63ea397a99441007dee934e8ead6ed353f8235"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/idle/page-11-c319c565ea3d21f6.webp",
+          "src": "/sprites/arkamon-paged/79/front/idle/page-11-f904c34e0e329b04.webp",
           "firstFrame": 88,
           "frameCount": 8,
           "columns": 2,
@@ -75517,10 +75517,10 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 210454,
-          "sha256": "c319c565ea3d21f684d4a2e9de5607f59b931516f3805ebcb82450534f8d569a",
-          "sourceRgbaSha256": "92a9f5ed2389a0e6d6141b968c2c577884ebe8885b04f6fc45ebac542a277e8f",
-          "decodedRgbaSha256": "17e0d99b6a785d724b999521cd363472b06d030c391be5f1e48fedc6668798aa"
+          "encodedBytes": 211806,
+          "sha256": "f904c34e0e329b04081bfb9649956d70df3d8a1fcfa38cb50ac5ddc73627a4b5",
+          "sourceRgbaSha256": "c23d414375cb7e6caccc1435609d97b0c32330ba9e5ff08b7743c96344ed78cc",
+          "decodedRgbaSha256": "ecb5990cb3be6b48cd373cf0433fdd600d644a7eec9e879974e76fcbf08170d2"
         }
       ]
     },
@@ -75529,7 +75529,7 @@
       "side": "front",
       "animation": "attack",
       "originalSrc": "/sprites/arkamon/79/front/attack.webp",
-      "sourceSha256": "11da40805fa453dae257f1a133c8d714df442d9eedf679cfb97cf011d6519ca0",
+      "sourceSha256": "6ff73525f91421a3eff3fea19ded94141d25d749f56c719b4001b978650cf07d",
       "frameWidth": 704,
       "frameHeight": 704,
       "frameCount": 96,
@@ -75542,7 +75542,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-00-2d1800d996691238.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-00-0252fbb9ec163461.webp",
           "firstFrame": 0,
           "frameCount": 8,
           "columns": 2,
@@ -75550,13 +75550,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 177676,
-          "sha256": "2d1800d996691238efe30054f86e11bad318cb8db2ce2031f3edc23636439aa6",
-          "sourceRgbaSha256": "0981a0a657e263ad09e364ccedd9db613de95d416824d1750d45bf4e7362f4dc",
-          "decodedRgbaSha256": "cacaf291cfee27aca7623f60409c9e4ca85b98c7d7886472c789a97ce2923ba9"
+          "encodedBytes": 180298,
+          "sha256": "0252fbb9ec163461ba61d8bd19b735ff516a6ce7ccaffc15d5ae4963e38fe0c0",
+          "sourceRgbaSha256": "834ec2d8ee70d069e15c3554c70f09de7161bf7a59c5c3aab55bd156abfe979f",
+          "decodedRgbaSha256": "a714b9b1c1c70aaaa390531c477c9a086a2bea033d81d187dfeeefe709af17e9"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-01-75536a5488c47145.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-01-2336ef987561ab05.webp",
           "firstFrame": 8,
           "frameCount": 8,
           "columns": 2,
@@ -75564,13 +75564,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 269798,
-          "sha256": "75536a5488c47145e9d2ad210e86c4c4d73a2510db933600580b36015c6c6034",
-          "sourceRgbaSha256": "3c0f68f55dfc7edab08e0649e042e1add5ad8b7904bbb6522ff7be90825ebd97",
-          "decodedRgbaSha256": "91a5ead2f0ce3ee7d9bb001ef7d0b814b04d94fd6fe3d5fc4b4d66dd1523b9e0"
+          "encodedBytes": 267852,
+          "sha256": "2336ef987561ab05f89e78f0243c7e2af72f21c3d3ad82f7c58c6c5966e32750",
+          "sourceRgbaSha256": "1913d6ff90243c3aa7113180ce8381fdc0488f2b744ad26320412f9cb4119cea",
+          "decodedRgbaSha256": "7e634cf63d5d4a9b4ac1f3d3e67d4f37b26beced1eff0840bac84d91df969359"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-02-390c0bf5c54a6ac2.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-02-9d24a77f51ef0cc7.webp",
           "firstFrame": 16,
           "frameCount": 8,
           "columns": 2,
@@ -75578,13 +75578,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 463940,
-          "sha256": "390c0bf5c54a6ac203a747f8fa48d64a9bef08302822a8ea1cfb69c3c74bc8fd",
-          "sourceRgbaSha256": "438b79b1abffd45421f220c1501a294fc5469bae8ce7d40813b15c562dfae6a0",
-          "decodedRgbaSha256": "be7d2890dc82a707094ec854e8e55852f333e6982d9ae9d7a8bc2f21eec199f8"
+          "encodedBytes": 461126,
+          "sha256": "9d24a77f51ef0cc741cbfa67fc8370c227d68b93cd6e96eb75db6f8910822f61",
+          "sourceRgbaSha256": "e709cafa8933fa35a0d6fc69932a3b7b24a60ed336507cecb9559bc07172eb4b",
+          "decodedRgbaSha256": "64d5a2eceec17c328ac57c256e5ff1df00e48dba7b4fd291bc2d5e41d8cc93df"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-03-bb9500d511e0cf0d.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-03-400694dc0de1f651.webp",
           "firstFrame": 24,
           "frameCount": 8,
           "columns": 2,
@@ -75592,13 +75592,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 408694,
-          "sha256": "bb9500d511e0cf0d51e23c4c679047f5701a2ace6f2c321890bdfb541b980d4f",
-          "sourceRgbaSha256": "172817ead95ca93c73f5e45d762bc83b209fb9b7834c0463fb9783c1fe1baea4",
-          "decodedRgbaSha256": "eec53b7a32ae3d8a4f06ddc46ed7dc0376bd6013e30eaac2fdab6532889c7767"
+          "encodedBytes": 406954,
+          "sha256": "400694dc0de1f651eccb547bad98a8d4c9915694edc13503e57eb0be28f3015d",
+          "sourceRgbaSha256": "8cafe06a1d448a27267ccb6463a382f3a81b20c91817a504b91a3fa822a18f0b",
+          "decodedRgbaSha256": "a62f761a9d266540a79ec1bb431fc439ea8fc18df00aec6760ca539fd3fa5013"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-04-88a9c22ec777705f.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-04-75cc8064bec64667.webp",
           "firstFrame": 32,
           "frameCount": 8,
           "columns": 2,
@@ -75606,13 +75606,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 225628,
-          "sha256": "88a9c22ec777705f1a65c145511fbb93f465e9b9dddfc4bf039f574546b46a72",
-          "sourceRgbaSha256": "55f5416f312c72da7d8bff2608ee6f660575d03b4895a3c3059d03ff1cee13ff",
-          "decodedRgbaSha256": "01eed78ad7da066faaec57dc70518215534b3fac0254431e430ed4a4d2e37baa"
+          "encodedBytes": 221514,
+          "sha256": "75cc8064bec6466735262d135263b3311c217572301ea7bbd8f6f5eb92fa1fdc",
+          "sourceRgbaSha256": "ab3324ae2ecac95c793c6d719a5ec7558a25781909a8c63ec9b9c388d3cc7aff",
+          "decodedRgbaSha256": "36180c9caf5ada1573b8ee540f53eac468024f757573d7c2bb73ca66040abe9c"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-05-7b69b78d59cbd055.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-05-3b08d8f5883e8b37.webp",
           "firstFrame": 40,
           "frameCount": 8,
           "columns": 2,
@@ -75620,13 +75620,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 275882,
-          "sha256": "7b69b78d59cbd05536db16546e972879cd50eb23eb3726810f87ada1defe6909",
-          "sourceRgbaSha256": "582135c45e8a7e7a88d67ac8562f3f6b6387f74895d39c9948371ec152c692b9",
-          "decodedRgbaSha256": "57777fcb7e06ccd9082720e958e75897768debf9639b2dcc6489d22a8a7b9825"
+          "encodedBytes": 272410,
+          "sha256": "3b08d8f5883e8b37a0f459e28599a1832d9ff8611421690f1dd07927026bd930",
+          "sourceRgbaSha256": "8cdac5a6ff2bb52aae0fd1d7c5d6c08e2020e8e9384fb6809280977ae2625928",
+          "decodedRgbaSha256": "694000fecc4dc2dba5ef49e3311cfb7533c091b0eb4a31f5627aac4a7143a995"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-06-f28e7e5c4928aa6b.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-06-24a698a6331bc550.webp",
           "firstFrame": 48,
           "frameCount": 8,
           "columns": 2,
@@ -75634,13 +75634,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 413838,
-          "sha256": "f28e7e5c4928aa6ba1303df7dc5193e64416e6985791cb193bd889c2f8110ad5",
-          "sourceRgbaSha256": "9b03649a024bcf9fbb19c8a090456b6b9e575edd139e2f7904deba07c385e2d4",
-          "decodedRgbaSha256": "490fc3460c72ed0771989c6cd42b4059bb352986a38cd9b93f6bfb6af0bc5ed0"
+          "encodedBytes": 409540,
+          "sha256": "24a698a6331bc550ac57ea057342677e891282a26cf026569ee8bb642da8ac8b",
+          "sourceRgbaSha256": "921f4e6091908d30c839274fad6de96df7ee52f08833ee83f95757fe7a93a065",
+          "decodedRgbaSha256": "493f75f8be4976f87f9631a74b438ac71f826b049ef2084ffd048d00ad643405"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-07-430ab8c99b329fe2.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-07-43b00cf3bfbde653.webp",
           "firstFrame": 56,
           "frameCount": 8,
           "columns": 2,
@@ -75648,13 +75648,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 240162,
-          "sha256": "430ab8c99b329fe20e8495438fd942d56049a396c9a51a5dd80afb5cd0f2f5a0",
-          "sourceRgbaSha256": "b288302a9f5689dd6bd76c24b796013d49caf7d2a07bc18fad02ccd92e2009cd",
-          "decodedRgbaSha256": "57aef20ae3d7121afc340a3002b8a2792d82c8bc7a3c7925a3ea0b355d012a9d"
+          "encodedBytes": 237438,
+          "sha256": "43b00cf3bfbde653fcc0b57d1be4d4952fc105889239a826294832754be1e512",
+          "sourceRgbaSha256": "94675b1fdad1c91f5908cb974debecb2e3d04ec5dba18a014a36faa6c21c40a0",
+          "decodedRgbaSha256": "ab2b3d7d91999293dccc0ff153cbc192c5be448ee6269b84d19fefb0d74a9ca9"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-08-f74fd1094f6736ef.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-08-61c20d80f23325ad.webp",
           "firstFrame": 64,
           "frameCount": 8,
           "columns": 2,
@@ -75662,13 +75662,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 215446,
-          "sha256": "f74fd1094f6736ef1140c1d0bc259d4f2b8d22215438d324212d39fa332f219f",
-          "sourceRgbaSha256": "055d727b85687e4a9bcc56f707b3578d648e95ad6abd744f7a980a67ab13c1fd",
-          "decodedRgbaSha256": "9db2a72f92f90c53a17bc851f4a6b6751266d2b12b99cfbe227ab9a80a115fe7"
+          "encodedBytes": 214324,
+          "sha256": "61c20d80f23325adeff03d63022b8ff0da624e1c3201e79d412ff9bd0fe134a6",
+          "sourceRgbaSha256": "1b0b64d4c794fa45edf15fd9b2a0cd317e515ddbe18fd4bbe20fbde430258f3a",
+          "decodedRgbaSha256": "5e1635e1d56080cb768cb9ca6bf7b18a81603a83a5ce1a6132ba360ae92ab96a"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-09-32dbd7a1277400d6.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-09-b0f5277ecddd5e09.webp",
           "firstFrame": 72,
           "frameCount": 8,
           "columns": 2,
@@ -75676,13 +75676,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 211574,
-          "sha256": "32dbd7a1277400d6aba630dc95f632aab8df7319810fe2632d0631a5b07c623c",
-          "sourceRgbaSha256": "c0f0f2aca116feab2a6298274f08b2c0a2c1017384458c5ecdb45bf63246ec10",
-          "decodedRgbaSha256": "0adaa8522fc8282c9f06cf149d0340bf443eed0471f80ab8c602471a11fe9198"
+          "encodedBytes": 212478,
+          "sha256": "b0f5277ecddd5e09472e4abef4923e75c31d63b09bce09a5c909ee14b3dbf23c",
+          "sourceRgbaSha256": "6d4ce14e4b1e20fdd41e50a14e8135d94b29a6a923a29a7f4134afd784906e80",
+          "decodedRgbaSha256": "48faba0a876e90abf1fd70aba82b43d04cfb2682a291fb260b60e65a3de6689c"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-10-b710070b54587c52.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-10-085bc4619dc90863.webp",
           "firstFrame": 80,
           "frameCount": 8,
           "columns": 2,
@@ -75690,13 +75690,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 199432,
-          "sha256": "b710070b54587c5264dfb26c543abd35aa0e17f61bccb4537129856d8883bc57",
-          "sourceRgbaSha256": "45b02c497e953ba7c12356217397e242ff617535b6e304cb8bd75d7224e1fb99",
-          "decodedRgbaSha256": "30307fdbfd67b46dfa68cfacab440899818c0bee942e6b47cf38b13ea421f366"
+          "encodedBytes": 201340,
+          "sha256": "085bc4619dc9086350b2ce510152e08f6f2a6e9385fdde43696beb6ea66d4451",
+          "sourceRgbaSha256": "20ed0b99fcaa83f375b49a4713cb8d5f69b86bf9ea365c588bd4809807d059cd",
+          "decodedRgbaSha256": "31a5b8f3383d04596e5a1b4c03c10ccd253b3b19f00f58bc2a63b41fcbfeba58"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/attack/page-11-862a0f53e6dcb846.webp",
+          "src": "/sprites/arkamon-paged/79/front/attack/page-11-8a7bb3634c7207f3.webp",
           "firstFrame": 88,
           "frameCount": 8,
           "columns": 2,
@@ -75704,10 +75704,10 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 187602,
-          "sha256": "862a0f53e6dcb8462c1753dc1e619001e3870c44c18d5d2dfb204d479a2bad7a",
-          "sourceRgbaSha256": "9e97d032fbe9ba4a7f44365886c8518a541106b8858ad50a4fb60a709775afcf",
-          "decodedRgbaSha256": "4a90a56aa6275202af375881ee270fa4c03ccdc08b09c06509c933f692f6a462"
+          "encodedBytes": 188916,
+          "sha256": "8a7bb3634c7207f38921fd184e413f60aac6f01e79ab9896faca9a5a2b433de4",
+          "sourceRgbaSha256": "9d1802827392cd902928281847f6e364d119ff8104d953fdbbe284568d0576e8",
+          "decodedRgbaSha256": "8e93c5c273f106758a795826fe89c7332f1b07bb38cc64614f1564fe72851c83"
         }
       ]
     },
@@ -75716,7 +75716,7 @@
       "side": "front",
       "animation": "hit",
       "originalSrc": "/sprites/arkamon/79/front/hit.webp",
-      "sourceSha256": "9bd0d78ffd4ed4ea45e9e0438aee25521c8df8388ba0a72a89200124b79d5813",
+      "sourceSha256": "94f46f2514c41a830242c243a63e6e09feef695dfd134819bfc6a0c8d43a33b8",
       "frameWidth": 704,
       "frameHeight": 704,
       "frameCount": 96,
@@ -75729,7 +75729,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-00-6e87b8e0bec707d7.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-00-59e05cf413d96a4c.webp",
           "firstFrame": 0,
           "frameCount": 8,
           "columns": 2,
@@ -75737,13 +75737,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 63096,
-          "sha256": "6e87b8e0bec707d780c9f9065662144e6109ee206ea837b4ec5a833709eaf2d8",
-          "sourceRgbaSha256": "b97d8681d28155d42966ee3859815606d551b0e7bc1c60304d2faf01bf78efeb",
-          "decodedRgbaSha256": "d66bcc88c131a196868b23594895c9258bebe38e798528ce826e58c260682e72"
+          "encodedBytes": 65904,
+          "sha256": "59e05cf413d96a4c5236a4c9d002524a38d65efdf9a78a43c1c1797841117df6",
+          "sourceRgbaSha256": "8d5c4b78227a1e4c3189ed9b064704fe7ad515be2e7bd5fda3c102ab00073bba",
+          "decodedRgbaSha256": "44ef4ef6e801636b8f38b56519b24b39ae4130959fb30c0dbcd3c11d7f42cb98"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-01-d5b4374ba5bec8e0.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-01-dcb0731f4180aff7.webp",
           "firstFrame": 8,
           "frameCount": 8,
           "columns": 2,
@@ -75751,13 +75751,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 270042,
-          "sha256": "d5b4374ba5bec8e0191c89202dbbb253f33771f93fb57cb5f398b362d58d0fd4",
-          "sourceRgbaSha256": "b7af2c6c1db61539ab1b329de6a5a13b687a15bb89579b6982d3d89bd5014206",
-          "decodedRgbaSha256": "a9ea9b110b09266ee20bbacef236a75bc108e9eb8dc36f542dac3960aa4f906a"
+          "encodedBytes": 267572,
+          "sha256": "dcb0731f4180aff7f69da818926c59cec3d7b1b2ebe59f1f7b45e07bb6ae745c",
+          "sourceRgbaSha256": "aa5c4507b06db814af026c406bd81a9248dfa57ed456dd006a4931ecb331d3c9",
+          "decodedRgbaSha256": "2386a4fc087b3986bb5761b64af88c97b5a98f4a38153ebb538c54115cfc2545"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-02-c4d524de8de43b53.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-02-fe6d601955c3ed28.webp",
           "firstFrame": 16,
           "frameCount": 8,
           "columns": 2,
@@ -75765,13 +75765,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 204772,
-          "sha256": "c4d524de8de43b53bb9bb6782201e0a9e6eefe0e8fdc8659ae15f74cabbbf197",
-          "sourceRgbaSha256": "7063261336de36af25a6a12c163bd6603591933080c2aba5d8c19259b5d4f22f",
-          "decodedRgbaSha256": "255ff39810558a71e7db38a76222e40566a802e5205a5042cf212b2f589184c1"
+          "encodedBytes": 202536,
+          "sha256": "fe6d601955c3ed28747cc2f0c3f02ee6f4797b54d16bbb41486c52048d4c00bf",
+          "sourceRgbaSha256": "db251859149f3e56315765c8cd98225bd1bced5c2654a105e8c24edeededcbe9",
+          "decodedRgbaSha256": "bc3bf472c20939ba100cb182faa01c4e0ade151ce2f49b92c8c52a3860f8e7e5"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-03-e6477858c41a1601.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-03-9958fcf853181466.webp",
           "firstFrame": 24,
           "frameCount": 8,
           "columns": 2,
@@ -75779,13 +75779,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 203540,
-          "sha256": "e6477858c41a1601eee7a181c2f081faeb241ed68482cd15d69b8cb341fa7f02",
-          "sourceRgbaSha256": "140e98a6b65ec48a82a867c73ffb6c5ddc474d8aa5e1b76b6a49a6dc49a8abc5",
-          "decodedRgbaSha256": "cd85429a82c2f98ebeb74267f90ebaf02cb3b9fba512aab7a09fca3065b2e6fd"
+          "encodedBytes": 202340,
+          "sha256": "9958fcf8531814661b836c3bd83994664291b3ce3e79862fc4e5cc7b8da0e963",
+          "sourceRgbaSha256": "b336d33567db5437225326123413734576260c49ff97bc39d8129051f38e630c",
+          "decodedRgbaSha256": "bc5598d25c8fd1f7660b8d918595dbf44a68e8c7b902b940f01860cc14504115"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-04-e899aed1541a8370.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-04-d12c70e45a6b5caa.webp",
           "firstFrame": 32,
           "frameCount": 8,
           "columns": 2,
@@ -75793,13 +75793,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 210402,
-          "sha256": "e899aed1541a8370cfad0e992fd7bed01f890388a357403658eb3db97d967386",
-          "sourceRgbaSha256": "4ed474e2186477cb8490e119a4b7b993e1258fcc7accb9fc111ad4408d704ebc",
-          "decodedRgbaSha256": "c0dc11ce1c0bcbc926b5f94215179423e970cc3afc390e3bca2277744be0579b"
+          "encodedBytes": 208628,
+          "sha256": "d12c70e45a6b5caa6e0ff359131520f47a3776390641f00e568d49364bd7eff7",
+          "sourceRgbaSha256": "0a64a3691f18e75df59afb1eb3a2088ae57a47959b2865ffd4d8258b07433844",
+          "decodedRgbaSha256": "8a318da7bd646015f8977eeed86f07454dd1c748733dcec8c8de64934bc22a8b"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-05-d79f98e0bbffb16c.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-05-c27a8b938238ad3c.webp",
           "firstFrame": 40,
           "frameCount": 8,
           "columns": 2,
@@ -75807,13 +75807,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 202688,
-          "sha256": "d79f98e0bbffb16c490e6cb70e6e17e5065d9ec701e612d5d57f448817f47e24",
-          "sourceRgbaSha256": "23db95cf67b91c4a1a4a4f7cbfae5d93bb50f4e757f94db0d9c26dec0a3a6097",
-          "decodedRgbaSha256": "4f0e960ab74bea73eb318a0c2685138fa12428265c86bc325c1c16d9eb036975"
+          "encodedBytes": 200828,
+          "sha256": "c27a8b938238ad3c271818cdb5509f71b10c09be0f480387228b7ca41bcd6183",
+          "sourceRgbaSha256": "e2ff66ad60eb5edab68207089e6ba3d97d9f9f2f9badcfe75fa2a34cd0e3d70f",
+          "decodedRgbaSha256": "ee609d120b9532594a0c307464f8d194025d9efd876acbbb5505e55e09b254d2"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-06-8b2b97a92bafdb62.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-06-4de7ed1e506d735f.webp",
           "firstFrame": 48,
           "frameCount": 8,
           "columns": 2,
@@ -75821,13 +75821,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 191962,
-          "sha256": "8b2b97a92bafdb626fc20a127c049badbe4a37f9772d697c4c44ecb886239626",
-          "sourceRgbaSha256": "bd44557581488c3ad646b4989f7ccdc9d7a25b3d93514a27e3d5e91566a2d38d",
-          "decodedRgbaSha256": "4523b6e4b86e0491acda8da01ff0eba0ca09de64fdc2772831760386c4ba488e"
+          "encodedBytes": 191040,
+          "sha256": "4de7ed1e506d735fe12d0eaf10b4f6dd7b8bd2b9f143e4054f0ec484722b5e35",
+          "sourceRgbaSha256": "9f3bb17329b71d19ce2dcd187eee1e536a03815eb097cdc594ddb7b38d22b4ab",
+          "decodedRgbaSha256": "4021789c875565a8a60df9d9edf4d71880bf09075efc4ffb363bb486d5ae080d"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-07-88165e329ebb70a8.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-07-d1861b6d11bb4176.webp",
           "firstFrame": 56,
           "frameCount": 8,
           "columns": 2,
@@ -75835,13 +75835,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 214444,
-          "sha256": "88165e329ebb70a892579983189b94e6713d97f32af76037f3e15d8eeff6e515",
-          "sourceRgbaSha256": "fe58cedade2b9ea74590bc08462f847d0399803352cfdc11ec1a4130411d0a2a",
-          "decodedRgbaSha256": "2bd0c6d6b9f5a2884e588393324c0ca321623d098d5c49c76fda7e6e0064977a"
+          "encodedBytes": 211606,
+          "sha256": "d1861b6d11bb41766828a0a479a2fed6ff6ccee5664904eb1eaeab496de7c9ea",
+          "sourceRgbaSha256": "fd444c0d5b8cc85d74372efec526ed1f2d752af40c4095e8d6b1369c6e3c74ed",
+          "decodedRgbaSha256": "609e18b049128c082b0cc6e8f5f6c4dd65fec1dda9dda9049a30116c9bb0e420"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-08-3f8aafd390b4c19f.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-08-836276d65ce9e631.webp",
           "firstFrame": 64,
           "frameCount": 8,
           "columns": 2,
@@ -75849,13 +75849,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 213494,
-          "sha256": "3f8aafd390b4c19f242aeaecae7d503413f7f743194b1bed3f975a259b459944",
-          "sourceRgbaSha256": "ee23e7d4594eccadb65807b2357e2a89fcb72902962b67f6fc59675646686c52",
-          "decodedRgbaSha256": "73d29303eae31e3a7d6ae2d5809c7fd22ca623e123c111b5e3f61e3e764542ed"
+          "encodedBytes": 212664,
+          "sha256": "836276d65ce9e631632dbf467f97bed3411ad54dc6619a9b00ae4d162c9db288",
+          "sourceRgbaSha256": "91698784ebb80931d4d82dc27cdee6a30174e4726b4f14d25e38e990b68b77b4",
+          "decodedRgbaSha256": "8c33b352a603740101aa28a8b25be05ef446c64916fcbd0fefd2bdfccdd51634"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-09-274a2df14e640b86.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-09-518f428e9a5fcf7b.webp",
           "firstFrame": 72,
           "frameCount": 8,
           "columns": 2,
@@ -75863,13 +75863,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 208720,
-          "sha256": "274a2df14e640b86322089c7e1540613832b3f6386d3fe6f9cc69a74e11b4655",
-          "sourceRgbaSha256": "dd5808ad15d2628c2a203f6810eb1248bbb28ff42c170eb927158c3bfa0341a3",
-          "decodedRgbaSha256": "addf87920d88ac9fdb9c6b445ae2dcd06e4bd27489445365102f327628a998cf"
+          "encodedBytes": 208726,
+          "sha256": "518f428e9a5fcf7b74127deb257d415c4d08dadc90274811bbbc44921986453c",
+          "sourceRgbaSha256": "94865899530ec2b30ef173ca386b14f93efd9dc7431d9ff574afa2763377e8bc",
+          "decodedRgbaSha256": "28fad726d89ab7e744bf5709454aac45c0ce53b48f0c23f25662d8b637586493"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-10-a636318f5a512e3e.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-10-710a7387b71e2acb.webp",
           "firstFrame": 80,
           "frameCount": 8,
           "columns": 2,
@@ -75877,13 +75877,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 197254,
-          "sha256": "a636318f5a512e3ed59b30ca98fc15f3c5e22b730bc59d5d3b249e5bcc185999",
-          "sourceRgbaSha256": "aab58d7eb59707d9c0c7cfb27bf85fc1984ac1b908ac0f0e70809df6145df0fc",
-          "decodedRgbaSha256": "6c049884274d87be279fdb4731a0781f1f8c5afce90587bd2737a84be5b09002"
+          "encodedBytes": 199606,
+          "sha256": "710a7387b71e2acb0d1576da9be5eace990d66a6bf6558f498fb765056141e7c",
+          "sourceRgbaSha256": "285feb513d02907c23d3b6e84ed7de8268075068c452d150532ffa081e1be0c8",
+          "decodedRgbaSha256": "01e3d432bc644771264056b5d40c5ed4d7b6ad989625e56e28cff7a204fe869b"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/hit/page-11-ba97d2bc3202c5bf.webp",
+          "src": "/sprites/arkamon-paged/79/front/hit/page-11-2ea579ee50de8965.webp",
           "firstFrame": 88,
           "frameCount": 8,
           "columns": 2,
@@ -75891,10 +75891,10 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 199068,
-          "sha256": "ba97d2bc3202c5bf4e0540bbb1c89944a1896f5623a5e54a691a8c04eeabf3ff",
-          "sourceRgbaSha256": "6a8ba545edc0347234388ce11ea13634553680e853f5559aec1ac1cf80b68db9",
-          "decodedRgbaSha256": "c4948468db9048995c9a1673d1b0564f813b4c2cb34c605de6da32a47e7aba2d"
+          "encodedBytes": 200710,
+          "sha256": "2ea579ee50de89651ced8f8a05d6079439e08f401315cd38df62bad9f5fda73b",
+          "sourceRgbaSha256": "6108121d5daf65f8722ab581a0e2f6a828d074e096fc1122cf919f2fa834aa29",
+          "decodedRgbaSha256": "b1336c7373457d2fc8b72d9aa6842ce4ac8035f1acbdfd91794d468473c30b80"
         }
       ]
     },
@@ -75903,7 +75903,7 @@
       "side": "front",
       "animation": "victory",
       "originalSrc": "/sprites/arkamon/79/front/victory.webp",
-      "sourceSha256": "431b4859ddee562ea7e63363a497d1db3d0f8d74627fb6667a0cad58ff281f2c",
+      "sourceSha256": "2b52e1c59fee79aa3515f92245ddd45999a0f2bc0cd7ef8813c8b3aa152a52fa",
       "frameWidth": 704,
       "frameHeight": 704,
       "frameCount": 95,
@@ -75916,7 +75916,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-00-3e98ff1ea1274d72.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-00-3aaee8ecee8a2aca.webp",
           "firstFrame": 0,
           "frameCount": 8,
           "columns": 2,
@@ -75924,13 +75924,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 165132,
-          "sha256": "3e98ff1ea1274d72af4bfc2dd05ae0bf4ca7a5b902665382c39c69818901fbb7",
-          "sourceRgbaSha256": "6d475c68c33317e3b72c565b2ba43132d16ea562bc0e6b0ee541813bebd947e8",
-          "decodedRgbaSha256": "75262d8964b407a3ec1e32cc9e975afb49b5c29b3c9dc0f72d1e9ac59abdb5a6"
+          "encodedBytes": 164794,
+          "sha256": "3aaee8ecee8a2acaa655aa951103550d3b091df1572961fa183b29afe3e5ac2c",
+          "sourceRgbaSha256": "c80bf51374ddd7a2aeba99057213875e8a1d17c8007d68aa6b889d150cadc54c",
+          "decodedRgbaSha256": "19b9af33a207ee6e9459e7de5fad05089bcf70b273cd581b852e5473113cd2d0"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-01-fc245b0454848c0c.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-01-a9a9a1e84078a151.webp",
           "firstFrame": 8,
           "frameCount": 8,
           "columns": 2,
@@ -75938,13 +75938,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 195020,
-          "sha256": "fc245b0454848c0c7e6dbd9220b1a3c455a750e327e15c3f68a0a7693c4f0d86",
-          "sourceRgbaSha256": "7ed4525725f1ba1e6f5768149e7cf97774ce846fdb826a7e72f02c9df3467c2e",
-          "decodedRgbaSha256": "928af5eecffd9f6a207041a4b86113ecb15c935e5d896fc154a12b6d36308be7"
+          "encodedBytes": 196520,
+          "sha256": "a9a9a1e84078a151ab50373713e762f4e84232bfe2b25b61a58f35f2a31adef0",
+          "sourceRgbaSha256": "e2a7c6246f65e2297268ffdd78f74cdc09a4322bb4e96492b7d8b414a3feb9e1",
+          "decodedRgbaSha256": "92800cc455c485d532d2613dcc33c3a413795e9232a7f5efcacb97a277beaf50"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-02-632d10da1291babb.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-02-9fbe47295e151756.webp",
           "firstFrame": 16,
           "frameCount": 8,
           "columns": 2,
@@ -75952,13 +75952,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 205418,
-          "sha256": "632d10da1291babb57e96f69e75ca02b5d0b34199b7795532598c13633e15933",
-          "sourceRgbaSha256": "e9f7f70c80203c643351bee5404beaefe4e508efdf636eae97c61bc7877e3171",
-          "decodedRgbaSha256": "7151e8610ee1ddaec2b3677d9077ceb6abd131cd3136b92004d8a9d4c385faee"
+          "encodedBytes": 203972,
+          "sha256": "9fbe47295e1517567c5d22240b1e8a6e1259c6edf3af98006f3c1c6fa22ccf75",
+          "sourceRgbaSha256": "24f5c4d63dedfbf7dda64e6939d3b4303ca6a498ab7264c57af124b23ea750ff",
+          "decodedRgbaSha256": "881e816bba1aaaeba4b64196897123693619a193ab39d5bd51c6761ae5265971"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-03-993532b4d631a88b.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-03-a000763c8d518288.webp",
           "firstFrame": 24,
           "frameCount": 8,
           "columns": 2,
@@ -75966,13 +75966,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 195858,
-          "sha256": "993532b4d631a88ba8cd47a63b19c0c5e0f1745ebe79d9099c875346cf7ef532",
-          "sourceRgbaSha256": "a0b55a40f0ad7a08052d0d9f7535a402aec54259fae4118f95cbe5632a25d72d",
-          "decodedRgbaSha256": "6f48ae6c6c98e00e256975852f4891cbaf8cad4bfcbe77aa7df1383062ab8e6d"
+          "encodedBytes": 194634,
+          "sha256": "a000763c8d51828840d786d8d5e9e4f277fdbea080436e18ccb0974430aab8f0",
+          "sourceRgbaSha256": "c6582e5df9f196d4df9af3cb868bba8f2852361c384ac15192bbc386f8f6cf26",
+          "decodedRgbaSha256": "e70f1e0ef8981af7fe7a8d78d0e3393e029ee86b41b1eb9f8e3e3dc5dd143d0c"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-04-cc75c28488359a49.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-04-650052e17858a31d.webp",
           "firstFrame": 32,
           "frameCount": 8,
           "columns": 2,
@@ -75980,13 +75980,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 224040,
-          "sha256": "cc75c28488359a494ea8d945dfbc7117453b732b714ea153399c4a84ee79172e",
-          "sourceRgbaSha256": "23dc64d1f3e16468f5cfce07ebebe37193918f7bbd0856c84ac2971962948a70",
-          "decodedRgbaSha256": "6e023a13828bb90a94a52bedaad128389be6da2bab0d5865634f2e0f2a9fd7ab"
+          "encodedBytes": 221162,
+          "sha256": "650052e17858a31d806c6e058c5fcbfc386cd3f09316bed2f0aee8dee47f8f8b",
+          "sourceRgbaSha256": "e29c2ac402d29810751a359a8245318c1e02cf12f10b38fd27451074a5463b10",
+          "decodedRgbaSha256": "5c4abcc287cf718825e4e1dcc3b218680664d6929135c30a4177f37c0ca14dab"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-05-225a346e15668d7d.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-05-db8d201293fed132.webp",
           "firstFrame": 40,
           "frameCount": 8,
           "columns": 2,
@@ -75994,13 +75994,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 200458,
-          "sha256": "225a346e15668d7d4d777b10b3077f2bb233c608def736d8c71a807069eb0b38",
-          "sourceRgbaSha256": "c77577362db2845c71b43d1d919288422aaa52c160eacdb3e465735e8d95e407",
-          "decodedRgbaSha256": "f5d33db7c6a41487d6b7ae3e3dbfddc3e63efd4dea910a837781bba60ae9290c"
+          "encodedBytes": 198118,
+          "sha256": "db8d201293fed132870c039a0612cc099db93da33a496a76ab4f37918e67c48a",
+          "sourceRgbaSha256": "5337b4b81906610c698cbd1b074302a2bee3e430b836458abad21166d11ce0ad",
+          "decodedRgbaSha256": "fbb3c6f5af195cdd103a35ca066d826eed54a6f7e4437a46a1d3f5d014410706"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-06-b3082294f782f6b9.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-06-4cc59f04d5fbe237.webp",
           "firstFrame": 48,
           "frameCount": 8,
           "columns": 2,
@@ -76008,13 +76008,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 195916,
-          "sha256": "b3082294f782f6b905b003e6800106230698d40940c2137b77488d9e653a12f7",
-          "sourceRgbaSha256": "3368987708ad15e7591c01bce3a116dfafc040c0a69e0d87d85a860b4537d057",
-          "decodedRgbaSha256": "cdb78dca1b233e7cd7acbbd2da1312874f37b9d6c99b13c14de2318b4d8f4cab"
+          "encodedBytes": 195046,
+          "sha256": "4cc59f04d5fbe237fd0142052aa71b6c3521ed3131800a9d3f842c3d4db6e989",
+          "sourceRgbaSha256": "fe58a233d10192cc857f182cf826f35e8b30f4840523dfb09042d00ff2182134",
+          "decodedRgbaSha256": "ff11f26842c829c5ddbb4c992a3b52f6c13656259d896c2fc2f5b70c20473cb9"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-07-13e154844a2d6ec5.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-07-b5f829c41b965c3c.webp",
           "firstFrame": 56,
           "frameCount": 8,
           "columns": 2,
@@ -76022,13 +76022,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 186168,
-          "sha256": "13e154844a2d6ec56708d04b2cf858575efce5aab7e386715e7ea3843a5c8143",
-          "sourceRgbaSha256": "6e54f3188c88f2fdc116245f46405e172f8b492ecf2a295a494fa8fb3426a275",
-          "decodedRgbaSha256": "10a47427b01cf188e1f9dc757485b8a906efe37ed59ad8a7277fdc322a957487"
+          "encodedBytes": 183790,
+          "sha256": "b5f829c41b965c3c1693eff3137a7ead8657d9979bbac901223c9ec14da6a960",
+          "sourceRgbaSha256": "6f259be94846aa0dea46a2ed03f79780d81520a012616ae81ed645c1239f9d48",
+          "decodedRgbaSha256": "34262ed98d4d3308e00d5a66c21eead33c104b74ebba28ac6a2e5bc533e40a11"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-08-e59b74d6b15c86d3.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-08-3fead0f71a3ae8e8.webp",
           "firstFrame": 64,
           "frameCount": 8,
           "columns": 2,
@@ -76036,13 +76036,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 199576,
-          "sha256": "e59b74d6b15c86d3e179d91be4e0a040b7d05043396d99400e284e832045e834",
-          "sourceRgbaSha256": "2ab926f59bb33b049e5345de328a4457785e367882a9e0be6ee3771f58cbe416",
-          "decodedRgbaSha256": "63382c0a67bd883b7ff7dff5252a1b6ce8751074b2db3a94f3ba3e46adc9faa3"
+          "encodedBytes": 197516,
+          "sha256": "3fead0f71a3ae8e8d075cf713c72f2e5cdf89ed30748c4d6bdbcaa1b9682d134",
+          "sourceRgbaSha256": "5d592adf3614e38bd9634aafbe03647b2aa05d9f1d527bf6a59d5432c68da653",
+          "decodedRgbaSha256": "346e010b1ee65c6c47619bff543817909e255493d0e83f3080cc9f9d00b3fea2"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-09-59dbca191053fce8.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-09-8ec8cf758e8ee607.webp",
           "firstFrame": 72,
           "frameCount": 8,
           "columns": 2,
@@ -76050,13 +76050,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 202552,
-          "sha256": "59dbca191053fce83cd43cef5020f69ea68e2091800d2080e717b671254dc3f3",
-          "sourceRgbaSha256": "23118f707010e0616044742e0c53459cdb5937f0717d8cd6136e05e40e540f96",
-          "decodedRgbaSha256": "7716f419dc247579e2d74b5303ac1a43bdbaa83e63308d6c880efe7ba2ebbb6b"
+          "encodedBytes": 203344,
+          "sha256": "8ec8cf758e8ee607af64b5e5c91fae202e5174062d695ebaa1f1e6a1b1f412fb",
+          "sourceRgbaSha256": "c0037fb23fc4c228aa9bfcf3b562adb204bdd74e1801df8e451946efbe0aaee7",
+          "decodedRgbaSha256": "b0c9bf1125139902ee6499a86aaeec653f217240d6c8bae30c79476719bd680b"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-10-8e22e23884f06832.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-10-f0640fa85f751d68.webp",
           "firstFrame": 80,
           "frameCount": 8,
           "columns": 2,
@@ -76064,13 +76064,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 205060,
-          "sha256": "8e22e23884f068329cee1c3e81a14fd2e9eb585f0b46a3518ce686479205d34a",
-          "sourceRgbaSha256": "147c07db8de6e757fa8e4746de6ef48a8cdffde75966975d89b2ec68421abc3a",
-          "decodedRgbaSha256": "c92e8e249fb774e91d6cd49533bfbf64c8dfc7484e113353fcf5d5c957881bf5"
+          "encodedBytes": 205942,
+          "sha256": "f0640fa85f751d68b1e108a4ecf9c48384c9987b107fd307e68c5ae0fc94543c",
+          "sourceRgbaSha256": "b48ebd016035dde78542fe6115a13ebf03cdd737481e856617eb45b58e6014cf",
+          "decodedRgbaSha256": "1da3db4be8bd151b15e79b2351e4e59dc00671d62c0216820dfcf0a12b2dd51a"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/victory/page-11-6e107e6a3f1f757e.webp",
+          "src": "/sprites/arkamon-paged/79/front/victory/page-11-071d542acbb38c2a.webp",
           "firstFrame": 88,
           "frameCount": 7,
           "columns": 2,
@@ -76078,10 +76078,10 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 181222,
-          "sha256": "6e107e6a3f1f757eac201aaf88a1d902962e0bb1a14c84f1c3e8a22a11464e20",
-          "sourceRgbaSha256": "d52b0a564b6128d5a2e6f6a0ac23df9a9be0ab53ce92d3f65edab8ff3aad89f2",
-          "decodedRgbaSha256": "4de4839843660e7dc4d99d5463c142cddf6453bc58b9e857bf38c1ca1bc43c34"
+          "encodedBytes": 178882,
+          "sha256": "071d542acbb38c2abbd64a3c08331914a5dd8fe0d9781098b4c615878078ebcb",
+          "sourceRgbaSha256": "0ce53b9c49387b791689b4fff3479298bb5ecd5726870eb3a59bd99a49b1480c",
+          "decodedRgbaSha256": "124f74b88fbebc79dfbc6eec8cff73d725898a1a7f70ea09693ad56694cd8113"
         }
       ]
     },
@@ -76090,7 +76090,7 @@
       "side": "front",
       "animation": "ko",
       "originalSrc": "/sprites/arkamon/79/front/ko.webp",
-      "sourceSha256": "30b80adc5a0710d7d40be369ce88a6c07f923e293c96c7748c38feb991359405",
+      "sourceSha256": "2094213f63ac159f1861a390bd90ad2506c8389245572441e36db11096e35da7",
       "frameWidth": 704,
       "frameHeight": 704,
       "frameCount": 96,
@@ -76103,7 +76103,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-00-decee0e9bb98106d.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-00-25e9d9dce22dcabe.webp",
           "firstFrame": 0,
           "frameCount": 8,
           "columns": 2,
@@ -76111,13 +76111,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 242530,
-          "sha256": "decee0e9bb98106d6ff4fc07acea250cc758a541689bd9876ab81f40097dd427",
-          "sourceRgbaSha256": "176ab7e38073b014fd9070694ab708cbe170534701ac444f16bc33d329627a2c",
-          "decodedRgbaSha256": "cd8118fd12c1bb2a41025d593625ab6ac67bd6b2c7756faa3520b2b7659bc74c"
+          "encodedBytes": 238204,
+          "sha256": "25e9d9dce22dcabe90e4d0d5e2fca0796bfddc3c02b20ba671e6ff70c4beb789",
+          "sourceRgbaSha256": "80ef0647e1b8c5bbfc33c0c3d4efdae96ed6015a01c6a3e1c2c197cdf9264027",
+          "decodedRgbaSha256": "15e2f2a3bf3ab5bed8d6378bf5cb73141f60873afec6093779778e9adebedf0f"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-01-c50012b54bf9149d.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-01-0db59eafc00657a3.webp",
           "firstFrame": 8,
           "frameCount": 8,
           "columns": 2,
@@ -76125,13 +76125,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 596490,
-          "sha256": "c50012b54bf9149d4adf368e171773be50645b0c59e6045f66ef7be961cbf80b",
-          "sourceRgbaSha256": "aa2e3c50857f8162a96ffb88e9704633977b25455cc85f5d44b3a50a08b1e7a3",
-          "decodedRgbaSha256": "4cd4ca53d5d46b921f51594bf8242ef6bb5be61655dace1a4506958373db709e"
+          "encodedBytes": 554134,
+          "sha256": "0db59eafc00657a37af02b902f6c2ab0c9b1617293b787649116eab11f2059e1",
+          "sourceRgbaSha256": "7182ef713ffe230c5f3c26ee66fa75b0db43781636506988f043f11b08998a73",
+          "decodedRgbaSha256": "bb90aa7fa6a0b4b846e06aafa982b5555f1d8581c323d82211685043d8ac96c9"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-02-989631d0a7fcdd40.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-02-5b5a6ab72069b20b.webp",
           "firstFrame": 16,
           "frameCount": 8,
           "columns": 2,
@@ -76139,13 +76139,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 275858,
-          "sha256": "989631d0a7fcdd4044d342bedd0460c46754ea69e077cfc3af9ef4914d9cd1af",
-          "sourceRgbaSha256": "31fad38d9c2a0b5f51b973a2ecf78bf1bc3c1a6d55d1e970fe3510ae5234a9e6",
-          "decodedRgbaSha256": "4a50abb28a6360f46513989fd42cc406f0f0966757e0a23c9e1ff6fad6682542"
+          "encodedBytes": 271462,
+          "sha256": "5b5a6ab72069b20b69733046894b6326831f3ae4e539b7bbea549db0253c9b9a",
+          "sourceRgbaSha256": "22afe92c112a8b8b7607dc7f5b0e31e8af37d7fa8ec160f788bf016f3f34eb76",
+          "decodedRgbaSha256": "a386c60ec4c42bbf1c27aedea5c725199d3894a6a3d681eff40b96c6881bb83b"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-03-df780c5e30a4ac75.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-03-99f858a3f51e6ef2.webp",
           "firstFrame": 24,
           "frameCount": 8,
           "columns": 2,
@@ -76153,13 +76153,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 233632,
-          "sha256": "df780c5e30a4ac75b0147b7d3bad4368adf7be9f61ab280598a79535bd3cde98",
-          "sourceRgbaSha256": "7ddc77d35166653dd718a784e2a455af382cee1e5d83e830b9212a786b8cbe69",
-          "decodedRgbaSha256": "68c51da89077c6a4b0744c2eed43c25e333cdb9d1cbda352762ef684a813fa5d"
+          "encodedBytes": 232472,
+          "sha256": "99f858a3f51e6ef23e2bc0edb899061cf72b842cd15bd3de43fc8fff6ad03a92",
+          "sourceRgbaSha256": "044341177582356024eb47cd8d55b3930771df59335fa2116df2ede7c26272c8",
+          "decodedRgbaSha256": "9b9f1436840cb2233db9e55e82182923c066c46d56225f8a827c562711ab7399"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-04-e3b6049555b0ff03.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-04-3fcdd8bb1471f37f.webp",
           "firstFrame": 32,
           "frameCount": 8,
           "columns": 2,
@@ -76167,13 +76167,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 260764,
-          "sha256": "e3b6049555b0ff03fb025f113b898afc53db92e4b9350ce140cdd9d251581dff",
-          "sourceRgbaSha256": "8de231426e103caa6d09c59e8948d241ad31f3088d2680e8dad753ea06254bba",
-          "decodedRgbaSha256": "41943188ae33123fb70a4b2b4f00430245d8d893b429a8ec5ad76197a56f1a31"
+          "encodedBytes": 260910,
+          "sha256": "3fcdd8bb1471f37f5a5095f77c1164da537a35666c31baeb802234e2e58872de",
+          "sourceRgbaSha256": "d31ff4ee581f069e13fdbff955efe1ea617edc078cdfb642b229fa2d390722b5",
+          "decodedRgbaSha256": "6ed9810130c0254ea66410681bc168674de4e55f1f736a4863f8c339282f2254"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-05-b81bccfbdafda4d7.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-05-47c17f6b80f17537.webp",
           "firstFrame": 40,
           "frameCount": 8,
           "columns": 2,
@@ -76181,13 +76181,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 242764,
-          "sha256": "b81bccfbdafda4d7b27185dc0d96bfaa55c7039925ef46f1218946f4c59f571a",
-          "sourceRgbaSha256": "29de658d6617eeb7824d07321d4bdc3a7a16ae88fca1900fa057113d1035e851",
-          "decodedRgbaSha256": "6ca57365cfa0c9610644b74a3fbab0ff723e887d78cd6333cb957305dec08d24"
+          "encodedBytes": 245700,
+          "sha256": "47c17f6b80f1753794c2205695325f11b9dea313c7c37f53ca61b0613307b272",
+          "sourceRgbaSha256": "6ecc9f23d6323180e379bbe06178eb1f653fba7e679a25cebb255d43369992c7",
+          "decodedRgbaSha256": "2103d08fc1da50b62d62102effe49c733c53ae129c16769a05c744b076f6fadc"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-06-129082deee28e445.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-06-f4004d255c8e6cf5.webp",
           "firstFrame": 48,
           "frameCount": 8,
           "columns": 2,
@@ -76195,13 +76195,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 349802,
-          "sha256": "129082deee28e445770e6c4d9cefdf104913b122a8be368a06b7b11c0264dda5",
-          "sourceRgbaSha256": "878e023601805242375e5874c33ee9ddad4695e2af0d5ebaaf681cdedbc0e227",
-          "decodedRgbaSha256": "c9da8f82b35db07bdee3e89ec7cfdf1b4e8f78edd37b6288dc2006f169aa1daa"
+          "encodedBytes": 349140,
+          "sha256": "f4004d255c8e6cf5c5066b021014624ba839ee4d37990d1a9928154e0434d051",
+          "sourceRgbaSha256": "3c1920c0c5a609d6a5f483eb5d4bf5823e8087153ad1b005f00c2ea2d67f2405",
+          "decodedRgbaSha256": "274db71c0cca1e058d03b11a0bcd429aadad21bfe0e2d9e7def981b40b8a35a1"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-07-fc0fee803a42f54c.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-07-8ccbcada068a663b.webp",
           "firstFrame": 56,
           "frameCount": 8,
           "columns": 2,
@@ -76209,13 +76209,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 327038,
-          "sha256": "fc0fee803a42f54c90a1a9053378c29e0aebd9f47c0adb402f8c40e7d4faf6a3",
-          "sourceRgbaSha256": "13107f957f9764afe7b9ffef99fdbff8c5b72c92e7f26b3c3d6d65b226530b3b",
-          "decodedRgbaSha256": "0dc116b75e8e2c008ba765ff0ff6ee79389b9594497ac11f1d9e7f56451e8bdb"
+          "encodedBytes": 326386,
+          "sha256": "8ccbcada068a663b5c3d9d4e90ccbec4b8ef1e76ca2beb22da7bf87acac3b404",
+          "sourceRgbaSha256": "cad419e0bf2f8523a6ee1d8ac8bf3a5b0718239d007c39675fb545f1837cf734",
+          "decodedRgbaSha256": "c8bb54cdec38e2de5329e663e340488823e0a892c60a1346d661a3f6e4a9abff"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-08-1f49fb04e3bac073.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-08-db16890478013a31.webp",
           "firstFrame": 64,
           "frameCount": 8,
           "columns": 2,
@@ -76223,13 +76223,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 304186,
-          "sha256": "1f49fb04e3bac073a1d445a11939f0fc97141907eafb4171b2eb7ddb681b746a",
-          "sourceRgbaSha256": "73e2c5e91f4b437e3db4a95ba68b019c6957b250d05de0466a8a9179ed4d7cdc",
-          "decodedRgbaSha256": "061f7277d257f39119d95efc296aa07f4721669276f50012bb6f6eb6df2d6367"
+          "encodedBytes": 302778,
+          "sha256": "db16890478013a315ad44ae6595e60391412eebcd3b0f96386540324da8e424d",
+          "sourceRgbaSha256": "8ab6537b46dabad4ce57051958191d7ff1e410ad017437678ad221c7e920e33f",
+          "decodedRgbaSha256": "7e3637376cd46ee58093df0cc0f60f728b1ba7351568ee02ecba4453d44224ae"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-09-e1e945e0fa4c7a3f.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-09-c6df04cb55a70a62.webp",
           "firstFrame": 72,
           "frameCount": 8,
           "columns": 2,
@@ -76237,13 +76237,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 382756,
-          "sha256": "e1e945e0fa4c7a3f46509623aa775e19a33c65feca2a1d26c1197c60897a2abb",
-          "sourceRgbaSha256": "faf2ae28c90fe326ee7435018e2e344f36ee7c2f476f09e8dd5a669f602e5cc0",
-          "decodedRgbaSha256": "723abfe2869271bbf32f8c8902590abc644ad9df1997c8362132df33b370b8e5"
+          "encodedBytes": 377546,
+          "sha256": "c6df04cb55a70a62a7c61b008732853e424717a023c5517d80a86e76872b1f6f",
+          "sourceRgbaSha256": "ff6499f5d16dce16338c0bdfbd68196a606bf3f30c25536460d368bb922224c1",
+          "decodedRgbaSha256": "e69bbcc674b9addd1ce1586fdfd613ff3cf919ce4a70f55763892ed3a66e0eb6"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-10-ad60372d79fe547d.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-10-f01ceb75ccf17f8b.webp",
           "firstFrame": 80,
           "frameCount": 8,
           "columns": 2,
@@ -76251,13 +76251,13 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 420042,
-          "sha256": "ad60372d79fe547d711c04b029f5f1a5a9e1fa6f24d00662c9d2f467ed558f4e",
-          "sourceRgbaSha256": "a7241068cdcf1ad0837fa1b7e0223146896a092aa411808344e9465f084593f7",
-          "decodedRgbaSha256": "ae922441c7aeaa1ad4902dff3d337db485a04885f3b1b571977184845c7b62fb"
+          "encodedBytes": 416798,
+          "sha256": "f01ceb75ccf17f8b10e776325f2d5c4ab1f8a8a041e0b7574b8760111f1a8537",
+          "sourceRgbaSha256": "ff2d57306f35a4809cebacb3060a931e5ccc4b79e158d0fceef7e090d9dfed1d",
+          "decodedRgbaSha256": "543fc0aca279d1611e324942fbfe239c54da7c7e7e9082855312bb037a11433f"
         },
         {
-          "src": "/sprites/arkamon-paged/79/front/ko/page-11-3de99a20e7172013.webp",
+          "src": "/sprites/arkamon-paged/79/front/ko/page-11-028539b837b285af.webp",
           "firstFrame": 88,
           "frameCount": 8,
           "columns": 2,
@@ -76265,10 +76265,10 @@
           "width": 1408,
           "height": 2816,
           "decodedBytes": 15859712,
-          "encodedBytes": 129258,
-          "sha256": "3de99a20e7172013e4b1ed30cc466adca76d9137cb0b00522f62b4842407bd40",
-          "sourceRgbaSha256": "e975dde41cc9fb33a1eb081721784e964ac61742b675fae47850a12a62d0aa01",
-          "decodedRgbaSha256": "e975dde41cc9fb33a1eb081721784e964ac61742b675fae47850a12a62d0aa01"
+          "encodedBytes": 130084,
+          "sha256": "028539b837b285af4eb01320908128493cf4be58250f318f16723b6663d83382",
+          "sourceRgbaSha256": "24ab2b964d54714963efadcfb353c4018f3c4089b4f14c69f37ab31089974182",
+          "decodedRgbaSha256": "24ab2b964d54714963efadcfb353c4018f3c4089b4f14c69f37ab31089974182"
         }
       ]
     },
@@ -76277,7 +76277,7 @@
       "side": "front",
       "animation": "idle",
       "originalSrc": "/sprites/arkamon/80/front/idle.webp",
-      "sourceSha256": "d37e747f4345c7beecc78f902292e826d94b461c8d5f3e62a8be7b48e7f1f090",
+      "sourceSha256": "22a093b047cbbf0f7609a6e82db659fb7d57913cf14258ad83a0818100df4996",
       "frameWidth": 576,
       "frameHeight": 576,
       "frameCount": 96,
@@ -76290,7 +76290,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-00-ed00713fbca509d3.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-00-142aca115e8b234a.webp",
           "firstFrame": 0,
           "frameCount": 12,
           "columns": 3,
@@ -76298,13 +76298,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 398354,
-          "sha256": "ed00713fbca509d309e3553d79ce0efc811f568f80e3ce0d92f25ce8afbbaa86",
-          "sourceRgbaSha256": "d3f80a4faa1e7909d895ccfdd7ba6e67ea4c0438af6df6e79f3de694dcfee844",
-          "decodedRgbaSha256": "e578ce22cc2afbde81f1544a2abe3d118a601168c9265e1dc10b836e16d52e5d"
+          "encodedBytes": 397744,
+          "sha256": "142aca115e8b234ab8d172e7029079c941fff803920d1fb1a0583a248dfd0eaa",
+          "sourceRgbaSha256": "1c3eba292e0c0a2c2254f0cbb59d485bc3a74baa61d86870618687da4c8a2d02",
+          "decodedRgbaSha256": "23d2ffa029eaa97ca765b7864929f9c21a22e1b30a7b4464f132734aeb432dbb"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-01-7add571c4972709b.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-01-d9d548730011f231.webp",
           "firstFrame": 12,
           "frameCount": 12,
           "columns": 3,
@@ -76312,13 +76312,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 430516,
-          "sha256": "7add571c4972709b468dd3e51e4495061cebe0d59cef827c5062e8e6f620fb46",
-          "sourceRgbaSha256": "4d41f5131d415b159edd16c8c1978119f7b1c5f27dd5c2d0a35741a343889cfc",
-          "decodedRgbaSha256": "f6070353f0b8aabc78f02ed3b9e8b6a886b68ca25d09a1b29219ab21c841de56"
+          "encodedBytes": 424936,
+          "sha256": "d9d548730011f231d4915d2e54cf38fdcc1828d5fd78b638767de4756ff6ffaa",
+          "sourceRgbaSha256": "3ffe001a0f4e82ee906b26ce129cd430c7c1142798937dd937ee17989d690daa",
+          "decodedRgbaSha256": "7b608ab8fc10dd6f42418bc5e02b919ae7c1e33a4cb73b3428e73da6f262d7e2"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-02-15d43384467bece4.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-02-8f0e64d945a4f8d8.webp",
           "firstFrame": 24,
           "frameCount": 12,
           "columns": 3,
@@ -76326,13 +76326,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 435176,
-          "sha256": "15d43384467bece4e8cfe814a030b0fc0b344b19e01b1fde95a19b00fbaa4ddf",
-          "sourceRgbaSha256": "5438bff7eb662da024e19c927886894507e5a53a856ffe60639e3448abda478c",
-          "decodedRgbaSha256": "1932a7cdc440dfa5bb80b9aa1a10a9cb1a09495e2e221a82e7f566543adf1211"
+          "encodedBytes": 430630,
+          "sha256": "8f0e64d945a4f8d8e702b65d023aedefed984d99c858f0b8c460b917d6cde891",
+          "sourceRgbaSha256": "c5e24135258317c8b540df0122b7139e2b6df8c41b9ddd5effe2c0c967921703",
+          "decodedRgbaSha256": "4c59308c7f3ff974d6090043b5280377f5e910e6b89a3d120adb63fe643abb4e"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-03-67934eeb111ed7e4.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-03-b2add1c7c1576177.webp",
           "firstFrame": 36,
           "frameCount": 12,
           "columns": 3,
@@ -76340,13 +76340,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 419604,
-          "sha256": "67934eeb111ed7e4c7c826bed4c940440905b77332649dab63e3dcff9985bea9",
-          "sourceRgbaSha256": "cea24c5e3e0ce2d73716bdf9f1c15f1d61b6a15096e26d20d60bff5ec544edde",
-          "decodedRgbaSha256": "568c4684ad335f17717c458f075456e5e4e0cf70d5cea3499cf74a7d4439b2bc"
+          "encodedBytes": 416220,
+          "sha256": "b2add1c7c15761776723fdc0d86cf80a3258f99114c5f886bff84c6f4db96a4a",
+          "sourceRgbaSha256": "990f89190ebae4ae7597e352dcfc5d017484ac0d80f1562cb1d37e89b9583e65",
+          "decodedRgbaSha256": "79eea97f5a98e1dc3f4e2e8cfce008eeb831bfb8bdd57c78deff528615f4d7c0"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-04-abde9e753701a3ef.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-04-15fc83c25d966f71.webp",
           "firstFrame": 48,
           "frameCount": 12,
           "columns": 3,
@@ -76354,13 +76354,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 438990,
-          "sha256": "abde9e753701a3ef8c6343223825e529b9fe16b69362d7856b9ccab4de8db5dd",
-          "sourceRgbaSha256": "b59b070f4a2bd4f26e81e9de9afedcdc136470f527ab368671effc3a65a76e31",
-          "decodedRgbaSha256": "5649d7177338dbd36db78922f8855bb346057ce6760bc3e92743b17295be62c8"
+          "encodedBytes": 434502,
+          "sha256": "15fc83c25d966f710869dad9be6d9fcced96c7e793cb7ba66b8a2e93b87899c6",
+          "sourceRgbaSha256": "e4ffc10579b9aec9adfe36bb6fca8f02a47e17ac1b412b9216e93b56c6bb9448",
+          "decodedRgbaSha256": "2fd79cc7f81c4e31e92963d52bb18e1a5369c904e2a1874f69f38b2b8d1ad023"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-05-afb5f589280918d7.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-05-256f1c6bd9134ee5.webp",
           "firstFrame": 60,
           "frameCount": 12,
           "columns": 3,
@@ -76368,13 +76368,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 458730,
-          "sha256": "afb5f589280918d7ff83e15ac90688c795b3bf2aa8c546dfcf6c0328082c9442",
-          "sourceRgbaSha256": "615f86b0317c01dccbb5a30b45f13b8718d6511c57d7bc5d4a148ad15f68ac71",
-          "decodedRgbaSha256": "1b221433a44a7b6d3bd0d98631f181958f6d268b1daa6405d2828b2fa9beb003"
+          "encodedBytes": 452834,
+          "sha256": "256f1c6bd9134ee52b5a09fdd333b9fab1176a2c3dc28f60ef7f11d6cfa6c43f",
+          "sourceRgbaSha256": "1d44b0046b723635350331c824e2ef578be0772dbccfa49b358f98650758bfb5",
+          "decodedRgbaSha256": "1846207f5b5d38b4fd1239124026ff7923ebe814f8abd8b462c9764d779a9769"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-06-2eefdbaa0247345c.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-06-f8e2aa3a439d836b.webp",
           "firstFrame": 72,
           "frameCount": 12,
           "columns": 3,
@@ -76382,13 +76382,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 436670,
-          "sha256": "2eefdbaa0247345c368f683e4849d5ec3da7d7b0bd8db00bf875433d51f3df21",
-          "sourceRgbaSha256": "01c946d9cdc4bd75f4d0372c2036f4cf2135fbd482da318e029b5deccda2ac5b",
-          "decodedRgbaSha256": "47d48bb5e0f101b566b2b988126ba9abb355c2f62d779c24b38d937f82fe1abc"
+          "encodedBytes": 432976,
+          "sha256": "f8e2aa3a439d836bfaf229edd67e724bab5cfca8a938e21c06b5b9425bbd1fad",
+          "sourceRgbaSha256": "1d1c4aa1d8ae0b0f07e5243a2c896e9347a8dd22a0790bbb84dc144bb247390f",
+          "decodedRgbaSha256": "056e266b086747968abe0a3b2294069e4d386b61bcb78982ddcf6d5725bf29d4"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/idle/page-07-a810a45a75d79c0e.webp",
+          "src": "/sprites/arkamon-paged/80/front/idle/page-07-c290ee7bedf1434a.webp",
           "firstFrame": 84,
           "frameCount": 12,
           "columns": 3,
@@ -76396,10 +76396,10 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 427758,
-          "sha256": "a810a45a75d79c0e1638a18b1ed0f8af4b5ea11780a07dd1991262d414b8b094",
-          "sourceRgbaSha256": "921912c9e31aac5c65cd4ac1e714b8764702e25a90290dfab2c8069a9bbf25ab",
-          "decodedRgbaSha256": "1b5a30da437a6494bd49d919953915c21f8e1926ca0e47cf82278884952f4277"
+          "encodedBytes": 424926,
+          "sha256": "c290ee7bedf1434ad719f4017b8ab67fdcc959f87c41264ca618aef36870dba0",
+          "sourceRgbaSha256": "3d56bb798e0e90c1b75db37e538fe30baa2e1c29d1d997c4b54dc3a643a6da1e",
+          "decodedRgbaSha256": "14bb707090e621ec1f34d9252ec494a3e56041b6fee6f524a7842bfe71110d10"
         }
       ]
     },
@@ -76408,7 +76408,7 @@
       "side": "front",
       "animation": "attack",
       "originalSrc": "/sprites/arkamon/80/front/attack.webp",
-      "sourceSha256": "8bdc7506d99ef40a220a04eb3af0e2f1695944955107728cd5364a2b94374685",
+      "sourceSha256": "2bb8496d1290ed82d6bc8d0188a4b49e10a9d12112233b0635cf764499cef9b2",
       "frameWidth": 576,
       "frameHeight": 576,
       "frameCount": 96,
@@ -76421,7 +76421,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-00-ac54d70714efcfa2.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-00-ab31dc26f63877d4.webp",
           "firstFrame": 0,
           "frameCount": 12,
           "columns": 3,
@@ -76429,13 +76429,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 406790,
-          "sha256": "ac54d70714efcfa22e320ad500521641fea8ab3b277651b0bb138f183caea0a7",
-          "sourceRgbaSha256": "e02927016aa02c7dccd2e3cb2ede37ce60f9d2a31902687bcf07b5bfcd845521",
-          "decodedRgbaSha256": "4af8f8071b60d54e1647e5b4b012f22fe0fd37b28ce58f6f564484c55a1b8bc4"
+          "encodedBytes": 405830,
+          "sha256": "ab31dc26f63877d47a0ff510d773dc0d7e451818c92774265e0dde130cae2b9a",
+          "sourceRgbaSha256": "465e2daf356f41632e063d1ca83db978fa074a5871b3995c14b5f5a2400c94f5",
+          "decodedRgbaSha256": "a603036af4a2bbfc5c8729e74f66ce9246a3588bc1c61a7d80dc7a2ea481717f"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-01-6b0d65cf6586255b.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-01-c3e85a4530e9cb96.webp",
           "firstFrame": 12,
           "frameCount": 12,
           "columns": 3,
@@ -76443,13 +76443,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 415514,
-          "sha256": "6b0d65cf6586255b0e6b0bcc1a9be8472a369e99dfe431d35de839eb350fc452",
-          "sourceRgbaSha256": "2b057fe6e90e650e521f848553817d66d1b526ee01fabb57e78de9b943db0392",
-          "decodedRgbaSha256": "39ef4f3e5304b757b3d1f49265ac31492f8f243517e8127deac8c49b2cc9452c"
+          "encodedBytes": 415972,
+          "sha256": "c3e85a4530e9cb96851af0677fa5a8da10ecd17d0b2f235265ef1f746dd0e035",
+          "sourceRgbaSha256": "ce00febd60042b0a1f8c82d7eafb2ccbe8027ae5c628331450a7c4f0dbac1cb7",
+          "decodedRgbaSha256": "84a02237205b79ddcc6ef6e514ceb5f101a62661b06eca25bdbe515888631a97"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-02-51b9cad1964012a1.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-02-ef35df294504e80c.webp",
           "firstFrame": 24,
           "frameCount": 12,
           "columns": 3,
@@ -76457,13 +76457,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 600590,
-          "sha256": "51b9cad1964012a1b38dc80f46529ffbc1f3a93f5300ceb1cbc956ded013cfd8",
-          "sourceRgbaSha256": "be65acec7f140669cc0243f7eea6e93b5b595c90ef67a7c2e2b577b619228546",
-          "decodedRgbaSha256": "19e4764255980395f0b53f316edb5245cb8c4deee15ea8127f543d3d7bd8131c"
+          "encodedBytes": 591830,
+          "sha256": "ef35df294504e80ccfc2349c658abbdb1b51627f56ac7d612cba97b6c8d7a269",
+          "sourceRgbaSha256": "d516716198c63dd102efa8001f535131770b21a3bb48b6a11466a47bfd6ab875",
+          "decodedRgbaSha256": "f8bf37611deea0d6b78ec456ac411e8fca2629f9279d1ee07f38805eb3e293d1"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-03-ecdf4317c2133879.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-03-112d2244a88d8fd0.webp",
           "firstFrame": 36,
           "frameCount": 12,
           "columns": 3,
@@ -76471,13 +76471,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 968212,
-          "sha256": "ecdf4317c21338790096a8fc1621da95a972eca2ede1dee9b0059e863879fed2",
-          "sourceRgbaSha256": "3d0717e08e3cdc47a9afdd4c080c6f717a6fcdcdd42239a9bf0ad804ca105e51",
-          "decodedRgbaSha256": "a6c463fea367ec5819614a2bd1cb1b246287ef1c6f09cb246fa0047403a019cb"
+          "encodedBytes": 950696,
+          "sha256": "112d2244a88d8fd0863d4b6b433810bdffb7b3325cec20731959284198582dce",
+          "sourceRgbaSha256": "f4e6bf26ad7e839ab95a0f37d690b60ce1d81f9626694f74c579c284bcb9d2d0",
+          "decodedRgbaSha256": "f87ab13b3a79394c039d4c291d9a8131a46efd7017049e522bb47d9547853907"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-04-fb626c114c713446.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-04-bd8f3900464c695b.webp",
           "firstFrame": 48,
           "frameCount": 12,
           "columns": 3,
@@ -76485,13 +76485,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 1188640,
-          "sha256": "fb626c114c713446526ef3291680c431706c0dc2288576affea30071e6d1ee8c",
-          "sourceRgbaSha256": "3a56e9d549658ad806849e01dc5ddffc08ee717b06c7926431a41a419b202cc1",
-          "decodedRgbaSha256": "f2d89916454a5130e6ef8acdc0810294bfc1cc9a2045a0ad34dd8c19e110a6e0"
+          "encodedBytes": 1164758,
+          "sha256": "bd8f3900464c695b959c9e29f14f42f9263467d8aac7efc84a7c0a0c2348bbda",
+          "sourceRgbaSha256": "381d295d9167cf0d92e00b46525767aa98f13ab693733073c85d01ae6c7d0d26",
+          "decodedRgbaSha256": "f5115a21969842cbe4b6c399ebd5d82d64cb1b376919f46b0ecfe1f3f1a68546"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-05-3081b71960d80b37.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-05-871aa20ee716d1cd.webp",
           "firstFrame": 60,
           "frameCount": 12,
           "columns": 3,
@@ -76499,13 +76499,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 632266,
-          "sha256": "3081b71960d80b370a3004ff78575a5c83406100b1c7ad440f1667a5aeb86544",
-          "sourceRgbaSha256": "bcac1e174e8ccfae8de88e3c66c6f3fdb866b6e30c3f9cdb979dab7855df7d76",
-          "decodedRgbaSha256": "b6754485e6c8752d64561ca6baa5c0a1c3be8da25d621638025b06e2436ac492"
+          "encodedBytes": 610112,
+          "sha256": "871aa20ee716d1cd500402bce291a692fe91f08ac109da96525fcb00a09abac6",
+          "sourceRgbaSha256": "c678f08dc8c08b1bdf9af0a50e9a97fe7627f279fbb2faa1f422dadede85ff23",
+          "decodedRgbaSha256": "dc396ffb6f0f82b919d14d3806e28db4245d29b622ea1288bb7f691ce0647c72"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-06-004f8f327cf25732.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-06-dd4b343f55fa2219.webp",
           "firstFrame": 72,
           "frameCount": 12,
           "columns": 3,
@@ -76513,13 +76513,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 446368,
-          "sha256": "004f8f327cf2573273c7c80a578f742c1aede75f9d221e7d1ccfdd0f0be5c436",
-          "sourceRgbaSha256": "f599a6447c714fa25addd74e2c5779a7cac244468e3fd5ed7a18f43bfccbf01e",
-          "decodedRgbaSha256": "a515762c85e154540414d62a27c7d878231025d134c8692dab97c108324f2c91"
+          "encodedBytes": 440976,
+          "sha256": "dd4b343f55fa2219a308cbeaf0c27adebbe53068c879e7130518a2f4b341a6ad",
+          "sourceRgbaSha256": "105b2a2dfb4fbdce2500cf2b4c6f0e1f54925cc2e50dd3d2efb1da8507952b42",
+          "decodedRgbaSha256": "673a71c32dea386abfac257f3f6161212d494f0f72a8d6e1da6d5eda8fe14dc1"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/attack/page-07-ac2c6879520b76c8.webp",
+          "src": "/sprites/arkamon-paged/80/front/attack/page-07-4c119c976daf0366.webp",
           "firstFrame": 84,
           "frameCount": 12,
           "columns": 3,
@@ -76527,10 +76527,10 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 436834,
-          "sha256": "ac2c6879520b76c8f56e4de886656876cb117bce02b7f8be5b13d5fe64f701d4",
-          "sourceRgbaSha256": "f31b1019e3fcbe3f24880ff64f7adffa66f2f3cc9e7208541038249569babfa5",
-          "decodedRgbaSha256": "18faf335a67636050d13d1ce7be8f0c15f93d5ee71f9aaea0db96775bf00e328"
+          "encodedBytes": 430770,
+          "sha256": "4c119c976daf036693d3895ae90be7e9219559b48a1d4ca7a920c1433a0c505a",
+          "sourceRgbaSha256": "62a009141d4376999bf971d77b465efbe708942c8e12a41e2dd031e3a8a9b6a0",
+          "decodedRgbaSha256": "3862bd231f73fc50c3eddd80a14e0f23dc1bb404e7cd365cd744e873e97fc72e"
         }
       ]
     },
@@ -76539,7 +76539,7 @@
       "side": "front",
       "animation": "hit",
       "originalSrc": "/sprites/arkamon/80/front/hit.webp",
-      "sourceSha256": "2b0bd3df087fb2b1e9efd24f46f75116752bd13d4c0cd5d8b0306bac2948f7c3",
+      "sourceSha256": "9243758172bc8d086c8ada8de58fe549d1a3728662631599f2f5f60859b6a9fb",
       "frameWidth": 576,
       "frameHeight": 576,
       "frameCount": 96,
@@ -76552,7 +76552,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-00-3c1d0ff944151f40.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-00-4e190e8324e93c78.webp",
           "firstFrame": 0,
           "frameCount": 12,
           "columns": 3,
@@ -76560,13 +76560,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 407544,
-          "sha256": "3c1d0ff944151f4065f126c83131d50682dce7b3d13f9bc57170c8cecb79b602",
-          "sourceRgbaSha256": "a70300449094d9df4b3562137484ea65ba67e24533ed2f6edbe3fcecd24ad4e2",
-          "decodedRgbaSha256": "8759fbc9c7fccfb27e45111b3083171a5ff6150654977ac1234a8ae6b1e0d9cd"
+          "encodedBytes": 407756,
+          "sha256": "4e190e8324e93c78e28b7f09cb15b4f9b93f18f14c6fa48f993140dcc3596fb8",
+          "sourceRgbaSha256": "d31ba0d9a395c49d7cbe988e1b8b76c9abe371bf325b8e681559e85f4602f8fd",
+          "decodedRgbaSha256": "8bb2f86e8a11f41b6dab2532ac244e4be054237fc78f0be4eb301f68588c5eb3"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-01-ecb1b3a97ab6c9a3.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-01-1e74eec21085790f.webp",
           "firstFrame": 12,
           "frameCount": 12,
           "columns": 3,
@@ -76574,13 +76574,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 509476,
-          "sha256": "ecb1b3a97ab6c9a3e6d8606c7fc2ce4456a395a0fbdf388170e40abeec25026d",
-          "sourceRgbaSha256": "1d69d374e47dcd72e706d9c5d7f6ea1cda35be3c6513c77d657d1e81c7158e52",
-          "decodedRgbaSha256": "6b51ea1674a8f2c820dba7d592a709162bf632da8df401060e5f81948b0ee9e8"
+          "encodedBytes": 503900,
+          "sha256": "1e74eec21085790fe55aea4c9b958127d8d3de541a1631a89303c6d64bd3c0da",
+          "sourceRgbaSha256": "6bbf46c4241092deb065d701c0b8af67854eb9256dd942c2dde0117f2ab2eb85",
+          "decodedRgbaSha256": "23f324ed808a93650889f9f1aaae99be698ffdcc39af3c8b9dca305ae38e3bfa"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-02-815f2341beee8a01.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-02-5f16f68c9525d22a.webp",
           "firstFrame": 24,
           "frameCount": 12,
           "columns": 3,
@@ -76588,13 +76588,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 437126,
-          "sha256": "815f2341beee8a012a94721cc24fc82727c4cf16e69c09604b830ee8f88f36b9",
-          "sourceRgbaSha256": "d1ec8eec95b1d9962740f9b9dc5dd262c6fdd721ff79b9868ae65d8e27680f12",
-          "decodedRgbaSha256": "c916e8d1cc1bf01a96b78c307b3e62cc4507582890777c03a919108ecee166f2"
+          "encodedBytes": 432854,
+          "sha256": "5f16f68c9525d22a6f5b962504795465c2d6af5da1b0c81480e505a20b5ed2bf",
+          "sourceRgbaSha256": "abf50b7f2c3a86145c6374e88403fccd67c091fb2096704adc3a4b4bfb0e80ee",
+          "decodedRgbaSha256": "d2ac89e1372e31d5f596a9f6e7b998eeece70ab691a162bb4680c4667f54e98b"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-03-784cd83058c04591.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-03-80ec912d91d21cc4.webp",
           "firstFrame": 36,
           "frameCount": 12,
           "columns": 3,
@@ -76602,13 +76602,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 447628,
-          "sha256": "784cd83058c04591eb8abf7dcc592d5637712e3185379e03036b1f56c45a295b",
-          "sourceRgbaSha256": "d312abfeff8b1d0273600ed2896c31d28d377320cf9d3b4546e73f293cad9284",
-          "decodedRgbaSha256": "2982b29b9a3ddf67949e930ad96ab90464c239defbf6605c4f507da02f2bf824"
+          "encodedBytes": 440482,
+          "sha256": "80ec912d91d21cc4c58fdc6d1101521931a10dbe358dc4e658623d76730381a0",
+          "sourceRgbaSha256": "265168d94db1ef9b6e6f6662da5b2d283e92c1b89a0190037eabd9bbe0d05130",
+          "decodedRgbaSha256": "14e01d0020ab481f5e2cf63f32ec6600e1860f784efe63bffa1707f52e75f9e0"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-04-3f6ab750e08d3233.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-04-27475fd864cb3898.webp",
           "firstFrame": 48,
           "frameCount": 12,
           "columns": 3,
@@ -76616,13 +76616,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 434490,
-          "sha256": "3f6ab750e08d3233714ba6bd04db1b23670d1ca7a2a6980c248e2f8b433b059b",
-          "sourceRgbaSha256": "d24e2919b990d68458aa033e3ea94f88020d7af87f46e902705d03772ae4a4f3",
-          "decodedRgbaSha256": "9a7933da19696704d04477abd47f159ecc6202518a269ce22a0e8ba5e8e60ec2"
+          "encodedBytes": 433158,
+          "sha256": "27475fd864cb389807d850c2cf5db643028afb9380ee42f39a86bba5a316bfe4",
+          "sourceRgbaSha256": "f4c507487f934507853f5a89de006d9d1d61c15ce51a202056e4fc86b8b74a05",
+          "decodedRgbaSha256": "43193da73afa0ce9242a1431c1b3532d30316fcd9993f929dccbfc9c315cb96a"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-05-78605724c1f0064d.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-05-a8a78cccf397a87d.webp",
           "firstFrame": 60,
           "frameCount": 12,
           "columns": 3,
@@ -76630,13 +76630,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 425498,
-          "sha256": "78605724c1f0064daa19dbb2b44837d5887686a3f78ea5de6f15c19c790ad361",
-          "sourceRgbaSha256": "87eb1dbee19cc1e6ebdafd39f8dfae5d38b6df438873353a0682f2cd582d49f6",
-          "decodedRgbaSha256": "90934d9512db5e2ee3fb1914ba021e8363db8cd948a951ab2388d15799f6b4d0"
+          "encodedBytes": 427016,
+          "sha256": "a8a78cccf397a87d5936d35bd9d6f819ecfd7b9b9874937606d4c56efe4e9b6c",
+          "sourceRgbaSha256": "1834f39327fe8f7804d69cb04a3ec325456df4397fa6cef7c716fc138cc00a6f",
+          "decodedRgbaSha256": "c2d8f8c25615d29d1a42adbf4d84b36ab826236cbbf84083b940401b31be8442"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-06-dd6898861eaf29af.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-06-80bc31d87cefcabe.webp",
           "firstFrame": 72,
           "frameCount": 12,
           "columns": 3,
@@ -76644,13 +76644,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 422722,
-          "sha256": "dd6898861eaf29af40ebb9b5bb50a2ba26074dccfbb70951cffc3e4d4e7c166d",
-          "sourceRgbaSha256": "6b72a3534c26d55c02f7a3a6d36f0370c355035123d7c34df67bd4f67c476033",
-          "decodedRgbaSha256": "ea0f89192a733d83479759cf45149bbde5fefd2974ef4619922c2d23514f9479"
+          "encodedBytes": 419568,
+          "sha256": "80bc31d87cefcabe15a904655351eafb91461c3fb2f9e9072ebd717ac90e2e28",
+          "sourceRgbaSha256": "9877376f5f8e131d3221304677bb9af032f6588e3c9066c2a6d1027755d9c6b2",
+          "decodedRgbaSha256": "d08e4603811df2ef511e8223805e9103457751569406a1ad3c917594f5504133"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/hit/page-07-4ff282270ce5a970.webp",
+          "src": "/sprites/arkamon-paged/80/front/hit/page-07-e56440b431ed8dd8.webp",
           "firstFrame": 84,
           "frameCount": 12,
           "columns": 3,
@@ -76658,10 +76658,10 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 287786,
-          "sha256": "4ff282270ce5a97089c3d2c1db6a2bd7de0cea65ddba080138e246abfb3df882",
-          "sourceRgbaSha256": "0eb4eef76a9dcf6e8a4b1cc4df5e04662ad97f6a4d6fb35f4f28e0a67afbb51e",
-          "decodedRgbaSha256": "2a1bfe57d479686095763d2dee1a77e42877d0f010eabb429cb6b03999b04d0e"
+          "encodedBytes": 299080,
+          "sha256": "e56440b431ed8dd8b4b3ae66f0ac5b8848a062c38bfffc964ca8885b4a39b742",
+          "sourceRgbaSha256": "489488c3801da11444eb89be5468964b85c0640f29fb864376fb4ac7b3f30ee9",
+          "decodedRgbaSha256": "e9f1b5c2bbffd6c4456e3406485124a673f8887b8636cd587fe290f0f449c6d9"
         }
       ]
     },
@@ -76670,7 +76670,7 @@
       "side": "front",
       "animation": "victory",
       "originalSrc": "/sprites/arkamon/80/front/victory.webp",
-      "sourceSha256": "045494063c4eed31686211af449fdd83dbfcf19d429fc4d18d49090ccf238197",
+      "sourceSha256": "72be20f4d5496fd1ca43cde377d123e390f9ab332270b3470e701f28285eb63a",
       "frameWidth": 576,
       "frameHeight": 576,
       "frameCount": 96,
@@ -76683,7 +76683,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-00-a313a45d91e51d4e.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-00-4064577d8ba60618.webp",
           "firstFrame": 0,
           "frameCount": 12,
           "columns": 3,
@@ -76691,13 +76691,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 402246,
-          "sha256": "a313a45d91e51d4ec01586fa364c3e619593af7f1d08e03c5eb754b0de81683a",
-          "sourceRgbaSha256": "610922db1cfe77e4a78b688fd76092047bde46f8b3b0ca072bd9862d59015e63",
-          "decodedRgbaSha256": "336d1ddd73ffbe1026d39cee8491147f11b1b87d9deed599b0fbd48bdc690bfa"
+          "encodedBytes": 401810,
+          "sha256": "4064577d8ba606180ee25290feaaf9b63b413f9d1c3d5103c9419a0cbd643e5b",
+          "sourceRgbaSha256": "dce8df53ff34142a0f334fcea5d8ea65f47c23cb15ece85f8c60b2e27fee9724",
+          "decodedRgbaSha256": "fa45a3d5ad02f5a09d9dd298055caa8a8adf5fcd34fb12531f33a4c0be2585c8"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-01-1334b8d0e092fd36.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-01-25f9f3bb6a9b5e06.webp",
           "firstFrame": 12,
           "frameCount": 12,
           "columns": 3,
@@ -76705,13 +76705,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 429510,
-          "sha256": "1334b8d0e092fd36c02aee0060af8ec803429d396b60ebba7a18a3112aa5651e",
-          "sourceRgbaSha256": "bf0cfa220be11ce601e5205c9b5c4988f25b6e085c9622e6c2f2d43635e9617c",
-          "decodedRgbaSha256": "3c23c5efa84c6786348dbc1a0aafe35391a490ccdfe4d631395dfecd86d3b878"
+          "encodedBytes": 425050,
+          "sha256": "25f9f3bb6a9b5e06645aecce2b67a4728278d2cd27ab0172f61e1a1b5835ecd3",
+          "sourceRgbaSha256": "25f7815593ec9661afa7ed343b6e4aab2699cfb57a24fa3638d00d276f8593f1",
+          "decodedRgbaSha256": "5f0915f3ab492900a19e3c6478a6993c21c51ee75e8326673ca83887e9f8a42f"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-02-34a656e4b8671a30.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-02-a04898783b138cf4.webp",
           "firstFrame": 24,
           "frameCount": 12,
           "columns": 3,
@@ -76719,13 +76719,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 594978,
-          "sha256": "34a656e4b8671a307053a502ed856882aea5f94c8792597dfb19700d21b52eec",
-          "sourceRgbaSha256": "1eb231837b0912e4314dfd43842f49f76d2895653c7d682bb3d1390ebc2f59e4",
-          "decodedRgbaSha256": "afef865bfcf2c03ce9ca61cbe0955515391294a7ef1c7c8cd32d67c4fd66d3da"
+          "encodedBytes": 584756,
+          "sha256": "a04898783b138cf485b4f2673d363a4b6e80a883bf4029d337fb0f641f52c6c1",
+          "sourceRgbaSha256": "7ce6599eb90000b72502156a790a94027569e84967ef1c4c31c4e9b3dcb102e8",
+          "decodedRgbaSha256": "3b20040d911a20bd15c4ec02e5fb68ad1fbb4a360f5b6f92165e8712374539aa"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-03-ea88c03a812e71e1.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-03-e6a6f9bfb297b73f.webp",
           "firstFrame": 36,
           "frameCount": 12,
           "columns": 3,
@@ -76733,13 +76733,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 795116,
-          "sha256": "ea88c03a812e71e12e8be52be5d4f7f1a2ab6ff5113f61b2a3c9395b64587918",
-          "sourceRgbaSha256": "874077c484d61d6b466eb8143bfa7854afc99d55127783ea61b195759e6b5fdb",
-          "decodedRgbaSha256": "cc0eacb9d34d996a8ed7f129eb696ab39facc01c924b2b81e30d4008638d1bc1"
+          "encodedBytes": 752082,
+          "sha256": "e6a6f9bfb297b73f93f1f8e4235fc8f424a7f443e6c5410ab16d1f00d9a06fa9",
+          "sourceRgbaSha256": "02f4825dfdd12e1c9ab820f740405bbc06c828c5eb230c549fd20aa46b88f934",
+          "decodedRgbaSha256": "59b0450c86488d8bd42248c086a01511aaf089f3d9dd2d06f48d11789330b20d"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-04-6f38272dc838cb7d.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-04-974b9c6c396f653b.webp",
           "firstFrame": 48,
           "frameCount": 12,
           "columns": 3,
@@ -76747,13 +76747,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 548004,
-          "sha256": "6f38272dc838cb7ddf5e6fe7f384b6bdf284922da4507fce84f370ee40fba8ac",
-          "sourceRgbaSha256": "bc2cec2e7510526875c4ba61687e8b4904af34702628ec2ca4d96e5051e7b274",
-          "decodedRgbaSha256": "62b7c5b9d41f4b176c0aca8b7e3d77d9f135306270024b1fb10d4e07ea496adf"
+          "encodedBytes": 525172,
+          "sha256": "974b9c6c396f653b51303b2498ce4166a8a04fe2430416e76ab0747864c0a42b",
+          "sourceRgbaSha256": "32546f61274d75713072829049b2bc4531cabe2f1bd15486d6b7d3c1a1b4fa0b",
+          "decodedRgbaSha256": "260e8758144d25450468e55ebc2c5d3fe8c3b26e0fdd05867272b25fe70b8829"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-05-1797d69e3af5f4ae.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-05-ae24d490da476d45.webp",
           "firstFrame": 60,
           "frameCount": 12,
           "columns": 3,
@@ -76761,13 +76761,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 514842,
-          "sha256": "1797d69e3af5f4aef9fe5c61ed006ece802d9a7d8de7e4e0fea93d62566c5fdc",
-          "sourceRgbaSha256": "977b0f1d314baf082c19eba36ca151018a560d21664369d6e18171e44c38de6b",
-          "decodedRgbaSha256": "e1ff0efd22fa1b588fb21d6f9782c16a0f5bce0f939ea109237806a334f2fe33"
+          "encodedBytes": 506786,
+          "sha256": "ae24d490da476d454ca70f051d06e99c46033ac168f1b8543ee6de1abf72cb2c",
+          "sourceRgbaSha256": "f97ee8f38d0db585e28f1d03e6431499931cf9c4f9a44f35a05fd632b4737a14",
+          "decodedRgbaSha256": "eb9e51f6b3a5a629ed35388a83b63b5fdf0a3e1360c9ed4a68e4cccad2a517d4"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-06-0267aa9bf52fef90.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-06-7bf1f4d2095056e2.webp",
           "firstFrame": 72,
           "frameCount": 12,
           "columns": 3,
@@ -76775,13 +76775,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 499868,
-          "sha256": "0267aa9bf52fef903741c70824068f96a35b58c7d63107482f85feee37c0e938",
-          "sourceRgbaSha256": "39d4d9517e9e93591c32bd91e210cc0f7066f695cc198bb7cf69aeddab7f043b",
-          "decodedRgbaSha256": "0a7a4201fd5f9d252024dfbb8853749476071fdefc13774d09aec737ee3566c1"
+          "encodedBytes": 479834,
+          "sha256": "7bf1f4d2095056e233f32b81d23173547423a125c3a7c0f952ca6828bf80c833",
+          "sourceRgbaSha256": "cdccb3451a7ab6f9883ab896190d7a0b673c68bd40a3f915568a48702e58e13f",
+          "decodedRgbaSha256": "9522fbb802c94ba8615808b3705bbe7cdae70d5556daddb73e9baade24e0a42b"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/victory/page-07-3057e3dfcd423b65.webp",
+          "src": "/sprites/arkamon-paged/80/front/victory/page-07-3070e73a4ec1d00d.webp",
           "firstFrame": 84,
           "frameCount": 12,
           "columns": 3,
@@ -76789,10 +76789,10 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 427494,
-          "sha256": "3057e3dfcd423b65b171c85ed1dc02275052dcb15e113e00b0e976409af92c96",
-          "sourceRgbaSha256": "b9c88b9633977d929ed4bea603329efed0e5bdbbc835d44742a3e8f8275b4cdd",
-          "decodedRgbaSha256": "5de726e0e781458f49dcb47e6bcf23a56d345d83f74c4d9d5aa06648c65d1fed"
+          "encodedBytes": 426962,
+          "sha256": "3070e73a4ec1d00d7c142227c395ac9d355ae5ec79c78b03ec23af65af8fd2af",
+          "sourceRgbaSha256": "c716be70c8fd0322b8582fe5d0715432d5f2bc0f64a900a1995d922bf5c4e774",
+          "decodedRgbaSha256": "37b60147e28d4142dffdc781201e47655e70fbc1c26d16c6a9df99a638dc70bd"
         }
       ]
     },
@@ -76801,7 +76801,7 @@
       "side": "front",
       "animation": "ko",
       "originalSrc": "/sprites/arkamon/80/front/ko.webp",
-      "sourceSha256": "9e23eb282eed693deae83a1e3e9b4354e8346f4a9f0be8ca83a95424991eb338",
+      "sourceSha256": "2ab994c8677a7616e40dfe7a6e8f1e2b00ba977692d0100af527504d8a77eb89",
       "frameWidth": 576,
       "frameHeight": 576,
       "frameCount": 96,
@@ -76814,7 +76814,7 @@
       },
       "pages": [
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-00-cec10d0efc7f17a6.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-00-f021488bb51a4367.webp",
           "firstFrame": 0,
           "frameCount": 12,
           "columns": 3,
@@ -76822,13 +76822,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 598396,
-          "sha256": "cec10d0efc7f17a67c449b80c059c568ba32b58d7a40184ead3b21be8122a8b8",
-          "sourceRgbaSha256": "c155943a498c746f00beafdc80979447c1bf8a0db1958c2e5d4e9e1769ec616c",
-          "decodedRgbaSha256": "09d60f9fde07815c3906e1b4c2c789d5b13f3e784c645055800e5a085ba26312"
+          "encodedBytes": 592522,
+          "sha256": "f021488bb51a43674c4df99ed95333047319b1c4f283b4d61b976560e0dce804",
+          "sourceRgbaSha256": "bf22bae6003e1d615efeaeb4d448cb33a0427901bf7a6fdf6d84caddee5533df",
+          "decodedRgbaSha256": "a3dacd20e6f7eb34ca878ed54eaae67ba433a21e3423756a73b13ada5bccec1b"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-01-50b106bdee278968.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-01-550e7948ab609745.webp",
           "firstFrame": 12,
           "frameCount": 12,
           "columns": 3,
@@ -76836,13 +76836,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 601286,
-          "sha256": "50b106bdee278968f2779272a7d03475c3059c02c16a84a16cc444bb96e42aae",
-          "sourceRgbaSha256": "59b30dd8cc7633aaf5780423f1627b7c69d893af85372c0e35dae4dd8d63b2ca",
-          "decodedRgbaSha256": "7033cb37b2f6460ad639c52a29a14c64fdce7b3d5296a9f984a15375c654691b"
+          "encodedBytes": 591752,
+          "sha256": "550e7948ab60974597b1ec52ecfae8bb7df634eaf5fd6a83f1a1400aa24ad535",
+          "sourceRgbaSha256": "e439bbc22e0c8c77bf957efdaf784608c0b276b5947c197fdf55b6cac1e79b9a",
+          "decodedRgbaSha256": "530d5e837734a4167faf526e25e9d1d863d6894079404d259383adbda4515dc9"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-02-8681b064eaba3a7a.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-02-1f3e62c8d0f4a8bb.webp",
           "firstFrame": 24,
           "frameCount": 12,
           "columns": 3,
@@ -76850,13 +76850,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 425392,
-          "sha256": "8681b064eaba3a7ab0a418af6465ce82b28d372349ad832b572fe07622ae2d60",
-          "sourceRgbaSha256": "6ce28ea2bece94e62550bbd5df2b930f98926c894a895d337fbf5a20a350538f",
-          "decodedRgbaSha256": "d5bc756512773d94656a9ce9344f58150c7121fda79bdb8dba90d714836484b2"
+          "encodedBytes": 421494,
+          "sha256": "1f3e62c8d0f4a8bb4c8bbcee60807b8d545a4bad6eb079c85cf7d927ecb422c5",
+          "sourceRgbaSha256": "69a399b0ed51ab1e5581991df940c75133996a6ece18eebec14573c15952b643",
+          "decodedRgbaSha256": "077ee175f1efa74351247983790c3491d61c6f10951a4f8a641db01a02bc8607"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-03-b2efa307b8b537db.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-03-2a99d937bd37ca50.webp",
           "firstFrame": 36,
           "frameCount": 12,
           "columns": 3,
@@ -76864,13 +76864,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 428092,
-          "sha256": "b2efa307b8b537dbf6725d989c8436c2a02fcdf160f631e01511fb88d650c99b",
-          "sourceRgbaSha256": "41b2c631e53dc3f455af2bf0b10f2fefa643411940a16a89b2424db75be3b0b2",
-          "decodedRgbaSha256": "cc3f4d820b065453b06db48d22c5a089a27433f1f8c4a2a62ea035bd61cccfe4"
+          "encodedBytes": 425426,
+          "sha256": "2a99d937bd37ca507ac5fc627e5c90f4af8f86cf7e9f70f1552562e2b50cd196",
+          "sourceRgbaSha256": "8e1e0b331e039ab63cffecb3c5b4bcb52774aac44e60d49021ec13c798adb324",
+          "decodedRgbaSha256": "ce4f0fdb5b4145cdcbf02bbff437d80cfd33f86da620c3482edf5bcbf9e410d9"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-04-9f617da3a99f4d47.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-04-32dcf2970e5a26f6.webp",
           "firstFrame": 48,
           "frameCount": 12,
           "columns": 3,
@@ -76878,13 +76878,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 462974,
-          "sha256": "9f617da3a99f4d47531b1e735946081cb34dce6a5cb2a492ad07296d61686073",
-          "sourceRgbaSha256": "de86728d9fb4076227cc2baf8f2a5df9b82c42d9fcd421f9fe80301dc94f8a4a",
-          "decodedRgbaSha256": "df2701fad369e5653a3a65ddd5b00b5d75b40296b20d27690a820c8cdddbe346"
+          "encodedBytes": 459912,
+          "sha256": "32dcf2970e5a26f6757057262a88aa88ecc623444a9dcdb068b339a19e5dfab3",
+          "sourceRgbaSha256": "0e7a45b54cf333787b1325adf66628da36863d419a9dc69eb13b10074af0ffdb",
+          "decodedRgbaSha256": "c10721f9b1296d1070878e352490f67e892ceb5bb523517c2b737712e32b9d0b"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-05-d5d447ae037bf676.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-05-606103153d77c9d7.webp",
           "firstFrame": 60,
           "frameCount": 12,
           "columns": 3,
@@ -76892,13 +76892,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 752980,
-          "sha256": "d5d447ae037bf676ffb2f20cb41bf0fd7836f26542346547f4f5b9d6181867d6",
-          "sourceRgbaSha256": "097c9f56a22430c6cf5a0bd1acdb51180250910709e98c362e9f8a44c0643f10",
-          "decodedRgbaSha256": "ec16be61cf4425646b985abad857b636c73017e2c3820c12cbd2fea7e9286527"
+          "encodedBytes": 753468,
+          "sha256": "606103153d77c9d7e9e41426859d4c026da68fdbdedf07a6acb47e637b98fed5",
+          "sourceRgbaSha256": "05f561a1a5b7e322a7421dce5b7f8c37870aefe40247b2353d0c4fd6f2ef0ee4",
+          "decodedRgbaSha256": "efd5b9d8d2d384f2b25e8aa7a34d077bc26af79e0d924177b6bb6162888d8bd0"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-06-f37bf13fadf5b528.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-06-88b02e2b6d918336.webp",
           "firstFrame": 72,
           "frameCount": 12,
           "columns": 3,
@@ -76906,13 +76906,13 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 877948,
-          "sha256": "f37bf13fadf5b52871361a6389c8cbb3db757b655d676d671b8c5c5c8ffb934b",
-          "sourceRgbaSha256": "1670f0de33645e6b68b4284112dfa08bfbaf17a81809b715870a6cd27b2f1ebd",
-          "decodedRgbaSha256": "42620c0b84a54caba54f106140b14d478ee26dabd757d1beef1a003cfcb70463"
+          "encodedBytes": 877588,
+          "sha256": "88b02e2b6d918336272f76de45712d3f4ec8409c65f02ab28efa7aba7e529bb9",
+          "sourceRgbaSha256": "081a9d6478b0c5f524529ad165bc60f60db275a217f727045cea0496dac7c7bb",
+          "decodedRgbaSha256": "fbf73fc7f95910c1eb47ce40f672af80194db118d449f72a79cac18102748477"
         },
         {
-          "src": "/sprites/arkamon-paged/80/front/ko/page-07-996d227edbdac052.webp",
+          "src": "/sprites/arkamon-paged/80/front/ko/page-07-0fbe37aa2deeef2c.webp",
           "firstFrame": 84,
           "frameCount": 12,
           "columns": 3,
@@ -76920,10 +76920,10 @@
           "width": 1728,
           "height": 2304,
           "decodedBytes": 15925248,
-          "encodedBytes": 625962,
-          "sha256": "996d227edbdac0525a227a248d54da78c0fbe8ac3f39c849aebb8cfd46f074cf",
-          "sourceRgbaSha256": "94b962af5721b6d6c3e093a26b2bd2a86f8c133c7ff6d718e83eb85fe58ed964",
-          "decodedRgbaSha256": "048d9dd31f7027f7c7fc827f12669d570044ef8c8127f11b0a229d3180036894"
+          "encodedBytes": 616082,
+          "sha256": "0fbe37aa2deeef2c643842ba3b6b43ffc9590c24c2d1fde741cdd71ed1078b7c",
+          "sourceRgbaSha256": "7d425a1d35ac14c18cbd0d30eb3ba81461b8f5b4bcb0e0ea1569fad80a8429b1",
+          "decodedRgbaSha256": "49f3cc75174a36d1d48782c35a1a7d83fd52961b92f70acc73d651dee65ba67a"
         }
       ]
     },
