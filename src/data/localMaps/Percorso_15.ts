@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 15 · Via Vittoria, Parte 1 (1° dicembre 2026, documento INTERAZIONI): pittura «Percorso_15-1», era la seconda mappa di Via Vittoria. Ingresso al Punto 1; dai Punti 25 e 36 si prosegue verso la Parte 2. */
 export const Percorso15 = decodeLocalMap({
   id: 'Percorso_15',
-  image: '/maps/Percorso_15-1.png',
+  image: '/maps/Percorso_15-1.webp',
   startNode: 'n33',
   nodes:
     '1,54867,15211,16|2,38357,15376,18|3,43366,17981,17|4,59753,18857,15|5,12644,20021,24|6,83607,21504,11|'

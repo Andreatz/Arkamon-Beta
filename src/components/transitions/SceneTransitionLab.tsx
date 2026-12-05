@@ -30,7 +30,7 @@ function backgroundOf(navigation: NavigazioneScena): string {
   switch (navigation.scena) {
     case 'mappa-principale': return '/maps/Mappa-Finale.jpg'
     case 'citta': return place === 'Venezia' ? '/backgrounds/venezia.png' : '/backgrounds/roma.png'
-    case 'percorso': return '/maps/Percorso_1.png'
+    case 'percorso': return '/maps/Percorso_1.webp'
     case 'battaglia': return '/backgrounds/battle_forest.jpg'
     case 'evoluzione': return '/backgrounds/evolution.png'
     case 'laboratorio': return '/backgrounds/laboratory.png'

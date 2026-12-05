@@ -7,7 +7,9 @@ import { PENDING_LOCAL_MAP_ARTWORK } from '../localMaps/artworkInventory'
 import sixCityReferences from './fixtures/sixCityReferences.json'
 import routeTorinoReferences from './fixtures/routeTorinoReferences.json'
 
-const imageDirectory = fileURLToPath(new URL('../../../public/maps/', import.meta.url))
+// Dal 4 dicembre 2026 le pitture originali (PNG) stanno fra le sorgenti; il gioco usa le copie WebP e i tasselli HD.
+const imageDirectory = fileURLToPath(new URL('../../../data-source/maps/', import.meta.url))
+const sourceName = (image: string) => image.replace('/maps/', '').replace(/\.webp$/, '.png')
 const mapDefinitions = Object.values(LOCAL_MAPS)
 const LIGHT_MARKER_MAPS = new Set(['Leggendario_Percorso_3', 'Leggendario_Percorso_11', 'Nascondiglio_Team_Towers', 'Pescara'])
 /** Pallini che le foto aggiungono e il gioco disegna: non sono nella pittura. */
@@ -29,24 +31,24 @@ function distanceToSegment(point: LocalMapPoint, from: LocalMapPoint, to: LocalM
 describe('mappe locali disegnate', () => {
   it('accounts for every painting as reviewed geometry or pending source artwork', async () => {
     const images = (await readdir(imageDirectory)).filter((name) => name.endsWith('.png')).sort()
-    const reviewed = mapDefinitions.map(map => map.image.replace('/maps/', ''))
-    const pending = PENDING_LOCAL_MAP_ARTWORK.map(map => map.image.replace('/maps/', ''))
+    const reviewed = mapDefinitions.map(map => sourceName(map.image))
+    const pending = PENDING_LOCAL_MAP_ARTWORK.map(map => sourceName(map.image))
     expect([...reviewed, ...pending].sort()).toEqual(images)
     expect(new Set([...reviewed, ...pending]).size).toBe(images.length)
     for (const artwork of PENDING_LOCAL_MAP_ARTWORK) expect(getLocalMap(artwork.id)).toBeUndefined()
     expect(mapDefinitions).toHaveLength(35)
-    expect(PENDING_LOCAL_MAP_ARTWORK).toEqual([{ id: 'Lega_1', image: '/maps/Lega-1.png' }])
-    expect(getLocalMap('Via_Vittoria_3')?.image).toBe('/maps/Percorso_15-2.png')
-    expect(getLocalMap('ReggioCalabria')?.image).toBe('/maps/Reggio-Calabria.png')
+    expect(PENDING_LOCAL_MAP_ARTWORK).toEqual([{ id: 'Lega_1', image: '/maps/Lega-1.webp' }])
+    expect(getLocalMap('Via_Vittoria_3')?.image).toBe('/maps/Percorso_15-2.webp')
+    expect(getLocalMap('ReggioCalabria')?.image).toBe('/maps/Reggio-Calabria.webp')
     // 1° dicembre 2026: ogni pittura torna al suo percorso; la Parte 1 del Percorso 15 è «Percorso_15-1».
     expect(getLocalMap('Via_Vittoria_2')).toBeUndefined()
-    expect(getLocalMap('Percorso_15')?.image).toBe('/maps/Percorso_15-1.png')
-    expect(getLocalMap('Percorso_14')?.image).toBe('/maps/Percorso_14.png')
-    expect(getLocalMap('Percorso_13')?.image).toBe('/maps/Percorso_13.png')
+    expect(getLocalMap('Percorso_15')?.image).toBe('/maps/Percorso_15-1.webp')
+    expect(getLocalMap('Percorso_14')?.image).toBe('/maps/Percorso_14.webp')
+    expect(getLocalMap('Percorso_13')?.image).toBe('/maps/Percorso_13.webp')
     expect(getLocalMap('Lega_Roma')).toBeUndefined()
-    expect(getLocalMap('Nascondiglio_Team_Towers')?.image).toBe('/maps/Nascondiglio_Team_Towers.png')
-    expect(getLocalMap('Pordenone')?.image).toBe('/maps/Pordenone.png')
-    expect(getLocalMap('Lega_2')?.image).toBe('/maps/Lega-2.png')
+    expect(getLocalMap('Nascondiglio_Team_Towers')?.image).toBe('/maps/Nascondiglio_Team_Towers.webp')
+    expect(getLocalMap('Pordenone')?.image).toBe('/maps/Pordenone.webp')
+    expect(getLocalMap('Lega_2')?.image).toBe('/maps/Lega-2.webp')
     expect(getLocalMap('toString')).toBeUndefined()
   })
 
@@ -80,7 +82,7 @@ describe('mappe locali disegnate', () => {
   })
 
   it.each(mapDefinitions)('$id: i centri corrispondono ai pallini rossi del PNG originale', async (map) => {
-    const { data, info } = await sharp(`${imageDirectory}/${map.image.replace('/maps/', '')}`)
+    const { data, info } = await sharp(`${imageDirectory}/${sourceName(map.image)}`)
       .removeAlpha().raw().toBuffer({ resolveWithObject: true })
     for (const node of map.nodes) {
       // Le sole aggiunte delle foto sono congelate nei riferimenti indipendenti.

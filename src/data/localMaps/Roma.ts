@@ -2,7 +2,7 @@ import { decodeLocalMap } from './codec'
 
 export const Roma = decodeLocalMap({
   id: 'Roma',
-  image: '/maps/Roma.png',
+  image: '/maps/Roma.webp',
   startNode: 'n50',
   nodes:
     '1,29401,2101,37|2,67708,2204,42|3,68894,7961,41|4,28215,9846,36|5,94095,10433,50|6,70859,13697,43|'

@@ -2,7 +2,7 @@ import { decodeLocalMap } from './codec'
 
 export const Napoli = decodeLocalMap({
   id: 'Napoli',
-  image: '/maps/Napoli.png',
+  image: '/maps/Napoli.webp',
   startNode: 'n1',
   nodes:
     '1,3144,2513,22|2,30371,3172,15|3,53657,3563,10|4,35120,8661,14|5,57196,9918,9|6,4348,10875,21|'

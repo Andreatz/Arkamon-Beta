@@ -2,7 +2,7 @@ import { decodeLocalMap } from './codec'
 
 export const Piacenza = decodeLocalMap({
   id: 'Piacenza',
-  image: '/maps/Piacenza.png',
+  image: '/maps/Piacenza.webp',
   startNode: 'n55',
   nodes:
     '1,31396,2966,14|2,67603,2966,53|3,71618,11184,52|4,29203,11576,13|5,14243,13543,11|6,27486,16210,12|'

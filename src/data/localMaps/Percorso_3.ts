@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 3: rete dalla foto «Interazioni_Percorso_3» del 28 novembre 2026. Il Punto 12 non è dipinto e lo disegna il gioco; i pallini sul bordo della pittura sono le uscite, senza numero. */
 export const Percorso3 = decodeLocalMap({
   id: 'Percorso_3',
-  image: '/maps/Percorso_3.png',
+  image: '/maps/Percorso_3.webp',
   startNode: 'n1',
   nodes:
     '1,16677,36560|2,28536,40165|3,38913,21215|4,49413,27806|5,67078,35118|6,81223,43666|7,79802,55304|'

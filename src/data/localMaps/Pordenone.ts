@@ -6,7 +6,7 @@ import { decodeLocalMap } from './codec'
  */
 export const Pordenone = decodeLocalMap({
   id: 'Pordenone',
-  image: '/maps/Pordenone.png',
+  image: '/maps/Pordenone.webp',
   startNode: 'n1',
   nodes:
     '1,15556,12255,,*|2,84506,12358,,*|3,31543,18641,,*|4,68395,18435,,*|5,49877,28939,,*|6,29815,33883,,*|7,37284,43460,,*|'

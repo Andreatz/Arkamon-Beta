@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 8: rete dalla foto «Interazioni_Percorso_8» del 23 novembre 2026. */
 export const Percorso8 = decodeLocalMap({
   id: 'Percorso_8',
-  image: '/maps/Percorso_8.png',
+  image: '/maps/Percorso_8.webp',
   startNode: 'n1',
   nodes:
     '1,6177,11946|2,9666,19670|3,17109,24099|4,13218,32647|5,6424,41916|6,19734,50257|7,25479,59938|8,17480,63749|'

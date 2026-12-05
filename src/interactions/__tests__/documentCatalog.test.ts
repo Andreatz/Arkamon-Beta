@@ -42,9 +42,9 @@ describe('contenuti del documento INTERAZIONI (1° dicembre 2026)', () => {
   })
 
   it('le pitture dei Percorsi 13–15 sono quelle del documento', () => {
-    expect(getLocalMap('Percorso_13')?.image).toBe('/maps/Percorso_13.png')
-    expect(getLocalMap('Percorso_14')?.image).toBe('/maps/Percorso_14.png')
-    expect(getLocalMap('Percorso_15')?.image).toBe('/maps/Percorso_15-1.png')
+    expect(getLocalMap('Percorso_13')?.image).toBe('/maps/Percorso_13.webp')
+    expect(getLocalMap('Percorso_14')?.image).toBe('/maps/Percorso_14.webp')
+    expect(getLocalMap('Percorso_15')?.image).toBe('/maps/Percorso_15-1.webp')
     // Vincent al Punto 5 del Percorso 14, Mattia al Punto 9 del Percorso 13.
     const label = (entry: InteractionDefinition) => getLocalMap(entry.mapId)!.nodes.find((node) => node.id === entry.nodeId)!.label
     expect(label(byId('doc-percorso-14-vincent'))).toBe('Punto 5')

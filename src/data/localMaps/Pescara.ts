@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Pescara: rete dalla foto «Interazioni_Pescara» del 24 novembre 2026. Ingresso al Punto 39 («38-39 entrata»). Il Punto 54, all'uscita verso ovest, non è dipinto: il gioco lo disegna (drawMarker), come nelle altre foto con pallini aggiunti. */
 export const Pescara = decodeLocalMap({
   id: 'Pescara',
-  image: '/maps/Pescara.png',
+  image: '/maps/Pescara.webp',
   startNode: 'n39',
   nodes:
     '1,8704,23275|2,16543,29351|3,9907,40474|4,5864,52214|5,10556,64882|6,14290,80330|7,28148,77652|8,25401,68692|'

@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Luogo leggendario del Percorso 12: rete dalla foto del 23 novembre 2026. Ingresso al Punto 1. */
 export const LeggendarioPercorso12 = decodeLocalMap({
   id: 'Leggendario_Percorso_12',
-  image: '/maps/Leggendario_Percorso_12.png',
+  image: '/maps/Leggendario_Percorso_12.webp',
   startNode: 'n1',
   nodes:
     '1,91970,16993|2,86751,18023|3,78876,18126|4,75232,24202|5,71155,32235|6,80266,29660|7,87554,38311|'

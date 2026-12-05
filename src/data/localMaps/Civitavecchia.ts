@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Civitavecchia: rete dalla foto «Interazioni_Civitavecchia» del 23 novembre 2026 (45 punti). */
 export const Civitavecchia = decodeLocalMap({
   id: 'Civitavecchia',
-  image: '/maps/Civitavecchia.png',
+  image: '/maps/Civitavecchia.webp',
   startNode: 'n1',
   nodes:
     '1,6547,60865|2,7474,31205|3,12199,46138|4,16368,55510|5,22915,53759|6,26776,63955|7,21248,71988|8,34002,63440|'

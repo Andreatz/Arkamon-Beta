@@ -16,6 +16,11 @@
   container-type: inline-size;
 }
 
+/* Tasselli HD (4 dicembre 2026): sopra la pittura base, sotto pallini e animazioni; compaiono man mano che arrivano. */
+.local-map-hd { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.local-map-hd > img { position: absolute; display: block; max-width: none; opacity: 0; transition: opacity 160ms ease-out; user-select: none; }
+.local-map-hd > img[data-loaded] { opacity: 1; }
+
 .local-map-image {
   display: block;
   position: absolute;

@@ -159,6 +159,22 @@ Una strada bloccata resta disegnata (tratteggio rosso sulla mappa principale e n
 
 Prima della Lega Roma si raggiunge dal giro completo: Pescara → Percorso 15 → Roma. Percorso 2 → 4 e Percorso 5 → Grosseto restano aperti. I blocchi stanno nel catalogo delle interazioni (`roadBlocks`), si modificano nella sezione «Strade bloccate» dell'Admin e viaggiano con esportazioni, pacchetti di configurazione e backup.
 
+## Pitture e tasselli HD
+
+Dal 4 dicembre 2026 le mappe restano nitide anche con lo zoom massimo (richiesta dell'utente).
+
+- **Originali.** Le pitture (1619 × 971) stanno in `data-source/maps/*.png`. Sono la sorgente e non vanno nel sito; anche i test dei pallini rossi leggono da lì.
+- **Base.** Il gioco usa `public/maps/<nome>.webp`, alla stessa risoluzione: è quella che si scarica per prima ed è indicata nel campo `image` di ogni mappa.
+- **Tasselli.** `npm run maps:hd` (`scripts/maps/build-hd-maps.py`) ingrandisce le pitture 4 volte con Real-ESRGAN «x4plus-anime» (ncnn su CPU, circa 3,5 minuti per pittura). Poi taglia i livelli ×2 e ×4 in tasselli WebP da 512 px:
+  - i tasselli vanno in `public/maps/hd/<nome>/<livello>/<colonna>_<riga>.webp`;
+  - le misure di ogni pittura vanno in `src/data/mapTiles.json`.
+- **In partita.** `src/components/map/HdMapTiles.tsx` sceglie il livello dalla larghezza della mappa sullo schermo per la densità dei pixel:
+  - nessun tassello fino a 1,15 volte la pittura;
+  - poi il livello ×2 o ×4.
+
+  Scarica solo i tasselli in vista, più uno di margine, sopra la pittura base: finché un tassello non arriva si vede la base, senza buchi.
+- **Pitture nuove o ridipinte.** Si mettono in `data-source/maps/` e si lancia `npm run maps:hd <nome>`. Le versioni ×4 restano nella cache (`~/.cache/arkamon-hd-maps`) e `--tiles-only` rifà solo WebP e tasselli.
+
 ## Dati e salvataggi
 
 `src/data/localMaps.ts` contiene immagini, centri dei pallini, ingresso e collegamenti. Le strade includono solo i vertici intermedi: gli estremi sono i nodi. `src/engine/localMapMovement.ts` calcola adiacenze e percorsi senza dipendere dalla UI.

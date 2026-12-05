@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Percorso 14 (1° dicembre 2026): la pittura «Percorso_14.png» torna al suo percorso. Dal 18 novembre al 1° dicembre era la prima mappa di Via Vittoria. */
 export const Percorso14 = decodeLocalMap({
   id: 'Percorso_14',
-  image: '/maps/Percorso_14.png',
+  image: '/maps/Percorso_14.webp',
   startNode: 'n4',
   nodes:
     '1,36374,8877,44|2,97727,8950,8|3,69679,8980,11|4,2174,9650,48|5,22693,11946,45|6,10747,14130,47|'

@@ -1,5 +1,6 @@
 import { useGameMotionPreferences } from '@/settings/gamePreferences'
 import { LocalMapAmbience } from './LocalMapAmbience'
+import { HdMapTiles } from './HdMapTiles'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { motion, useAnimationControls } from 'framer-motion'
 import type { LocalMapDefinition, LocalMapNode, LocalMapPoint } from '@/data/localMaps'
@@ -465,6 +466,8 @@ export function LocalMapBoard({
           }}
           draggable={false}
         />
+        {size.width > 0 && <HdMapTiles image={map.image} plane={size}
+          view={stage ? { x: -cameraX, y: -cameraY, width: bounds.width, height: bounds.height } : { x: 0, y: 0, width: size.width, height: size.height }} />}
         {!ambienceStill && <LocalMapAmbience mapId={map.id} image={map.image} />}
         <svg
           className="local-map-road-hints"
