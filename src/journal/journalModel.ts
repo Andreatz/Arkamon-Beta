@@ -3,7 +3,7 @@ import { getAdjacentMainMapNodes } from '@/data/mainMapRoads'
 import { hasUnlockedSecretLocation, isHiddenLocation, SECRET_LOCATION_ID } from '@/data/secretLocation'
 import { mainRoadBlock } from '@/engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
-import { MAIN_MAP_BLOCK_ID, type RoadBlockDefinition } from '@/interactions/types'
+import { interactionPublicTitle, interactionTrigger, MAIN_MAP_BLOCK_ID, type RoadBlockDefinition } from '@/interactions/types'
 import { emptyLeagueState } from '@/league/leagueModel'
 import { interactionRequirementMessage, isInteractionComplete, type InteractionRuntimeState } from '@/interactions/runtime'
 import type { InteractionDefinition } from '@/interactions/types'
@@ -48,7 +48,8 @@ export function nextJournalObjective(state: InteractionRuntimeState & { league?:
   if (!player.squadra.some((pokemon) => pokemon.hp > 0)) return { title: 'Recupera la squadra', detail: 'Questo salvataggio precede la cura automatica di fine battaglia. Apri una città o un percorso e scegli «Recupera la squadra».' }
   if (hasUnlockedSecretLocation(player)) return { title: league?.players[playerId].status === 'defeated' ? 'Riprova la Lega a Roma' : 'Affronta la Lega a Roma', mapId: 'Roma',
     detail: `Hai completato le otto palestre. ${here === 'Roma' ? 'Apri la Lega dalla città.' : 'Raggiungi Roma per affrontare i Superquattro.'} Il passaggio segreto resta un’opportunità facoltativa.`, nextStep: route(here, 'Roma')?.[1], route: route(here, 'Roma') ?? undefined }
-  const candidates = definitions.filter((definition) => definition.enabled && !definition.repeatable
+  // Niente spoiler (5 dicembre 2026): gli eventi automatici non diventano obiettivi e il nome resta senza ricompensa.
+  const candidates = definitions.filter((definition) => definition.enabled && !definition.repeatable && interactionTrigger(definition) === 'interact'
     && !isInteractionComplete(state.interactionProgress, definition, playerId)
     && !interactionRequirementMessage(state, definition, playerId)
     // I luoghi nascosti sono facoltativi: non diventano l'obiettivo suggerito.
@@ -58,7 +59,7 @@ export function nextJournalObjective(state: InteractionRuntimeState & { league?:
   const nearest = candidates.map((definition) => ({ definition, route: route(here, definition.mapId) }))
     .filter((entry) => !!entry.route).sort((a, b) => a.route!.length - b.route!.length)[0]
   if (nearest) return {
-    title: nearest.definition.title, mapId: nearest.definition.mapId,
+    title: interactionPublicTitle(nearest.definition.title), mapId: nearest.definition.mapId,
     detail: nearest.definition.mapId === here ? 'Raggiungi il pallino dell’interazione in questa mappa.' : `Tappa disponibile a ${nearest.definition.mapId.replace(/_/g, ' ')}.`,
     nextStep: nearest.route?.[1], route: nearest.route ?? undefined,
   }
