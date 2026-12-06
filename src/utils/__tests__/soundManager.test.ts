@@ -98,8 +98,9 @@ describe('musica per scena', () => {
     const first = nextTrackFor('city')
     const second = nextTrackFor('city')
     expect(first).not.toBe(second)
-    expect(nextTrackFor('city', 'pixel-pulse' as MusicTrackId)).toBe('pixelated-groove')
-    expect(nextTrackFor('city', 'pixelated-groove' as MusicTrackId)).toBe('8-bit-groove-2')
+    // Scaletta delle città del 5 dicembre 2026: dopo l'ultimo brano si riparte dal primo.
+    expect(nextTrackFor('city', 'pixelated-swing' as MusicTrackId)).toBe('pixelated-groove')
+    expect(nextTrackFor('city', 'pixel-dembow' as MusicTrackId)).toBe('village-festival')
     expect(nextTrackFor('title', 'pixel-adventure' as MusicTrackId)).toBe('pixel-adventure')
   })
 })

@@ -46,3 +46,6 @@
   background: var(--arka-primary-hover);
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
+
+/* Evoluzione in battaglia (5 dicembre 2026): la scena classica dell'evoluzione, a tutto schermo sopra la battaglia. */
+.battle-evolution-cutscene { position: fixed; inset: 0; z-index: 90; }

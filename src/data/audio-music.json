@@ -101,6 +101,38 @@
     "8-bit-bittersweet": {
       "title": "8-Bit Bittersweet",
       "gain": 0.944
+    },
+    "village-festival": {
+      "title": "Village Festival",
+      "gain": 0.891
+    },
+    "village-festival-2": {
+      "title": "Village Festival (II)",
+      "gain": 0.966
+    },
+    "carnival-glitch": {
+      "title": "Carnival Glitch",
+      "gain": 1.023
+    },
+    "pixel-dembow": {
+      "title": "Pixel Dembow",
+      "gain": 0.977
+    },
+    "pixelated-nightmare": {
+      "title": "Pixelated Nightmare",
+      "gain": 0.977
+    },
+    "pixelated-palmas": {
+      "title": "Pixelated Palmas",
+      "gain": 0.966
+    },
+    "pixelated-swing": {
+      "title": "Pixelated Swing",
+      "gain": 1.012
+    },
+    "pixelated-swing-2": {
+      "title": "Pixelated Swing (II)",
+      "gain": 1.0
     }
   },
   "contexts": {
@@ -115,23 +147,29 @@
     ],
     "world-map": [
       "brisk-driving-groove",
-      "8-bit-adventure"
+      "8-bit-adventure",
+      "pixelated-swing-2"
     ],
     "city": [
+      "village-festival",
       "8-bit-groove-2",
-      "pixel-pulse",
-      "pixelated-groove"
+      "pixelated-swing",
+      "pixelated-groove",
+      "village-festival-2",
+      "pixel-dembow"
     ],
     "route": [
       "pixel-chase",
-      "pixel-chase-2",
-      "8-bit-adventure-2"
+      "pixel-pulse",
+      "8-bit-adventure-2",
+      "pixel-chase-2"
     ],
     "hidden": [
       "square-wave-shadow"
     ],
     "hideout": [
-      "8-bit-dark-pulse"
+      "8-bit-dark-pulse",
+      "carnival-glitch"
     ],
     "legendary": [
       "glitch-cadence"
@@ -148,13 +186,15 @@
       "bit-crushed-tension-2"
     ],
     "battle-pvp": [
-      "bit-crushed-pulse"
+      "bit-crushed-pulse",
+      "pixelated-palmas"
     ],
     "battle-gym": [
       "8-bit-metal-quest"
     ],
     "battle-elite": [
-      "arcade-nightmare"
+      "arcade-nightmare",
+      "pixelated-nightmare"
     ],
     "battle-champion": [
       "8-bit-nightmare"

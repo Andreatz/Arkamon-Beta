@@ -221,25 +221,8 @@ html .local-map-scene--stage[data-reference-ui="aurora"] > .local-map-footer > *
 .local-map-scene--stage .ref-local-squad > button { position: relative; padding: 4px 3px; border-color: #3f6f86; }
 /* 4 dicembre 2026: il pannello si riduce a icona e si riapre con lo stesso gesto. */
 .local-map-scene--stage .ref-local-squad { position: relative; }
-.local-map-scene--stage .ref-local-squad > button.ref-local-squad-minimize {
-  position: absolute;
-  top: -13px;
-  right: -13px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid var(--stage-gold);
-  border-radius: 50%;
-  background: var(--stage-panel);
-  box-shadow: 0 3px 8px #0008;
-  color: var(--stage-gold);
-  font: 700 20px/1 var(--arka-ui-font-display);
-}
-.local-map-scene--stage .ref-local-squad > button.ref-local-squad-minimize > span { font: inherit; color: inherit; }
-.local-map-scene--stage .ref-local-squad-minimize:hover,
+/* 5 dicembre 2026: stessa linguetta dei pannelli riducibili (PanelCollapse), sopra il bordo superiore. */
+.local-map-scene--stage .ref-local-squad > button.ref-local-squad-minimize { position: absolute; padding: 0; border-color: color-mix(in srgb, var(--stage-gold) 55%, transparent); }
 .local-map-scene--stage .ref-local-squad-icon:hover { filter: brightness(1.18); }
 .local-map-scene--stage .ref-local-squad-icon {
   display: flex;

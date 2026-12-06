@@ -1,0 +1,10 @@
+/* Dialogo del Prof. Arkamon nel laboratorio (5 dicembre 2026). */
+.lab-dialogue { position: fixed; z-index: 120; }
+.lab-dialogue .interaction-popup-text[data-narration] { font-style: italic; color: var(--arka-text-muted); }
+.lab-type-chart { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin: 4px 0 0; font-size: clamp(12px, .95vw, 15px); line-height: 1.25; }
+.lab-type-chart__type { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); column-gap: 8px; padding: 3px 0; border-bottom: 1px solid color-mix(in srgb, var(--arka-control-gold) 25%, transparent); }
+.lab-type-chart dt { grid-row: span 2; align-self: center; font-family: var(--arka-ui-font-display); color: var(--arka-control-gold); letter-spacing: .04em; }
+.lab-type-chart dd { margin: 0; }
+.lab-type-chart dd span { font-size: .85em; color: var(--arka-text-muted); }
+.lab-type-chart dd span[data-kind="strong"]::before { content: '▲ '; }
+.lab-type-chart dd span[data-kind="weak"]::before { content: '▼ '; }

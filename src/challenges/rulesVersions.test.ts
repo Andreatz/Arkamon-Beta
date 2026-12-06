@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { getMossa, getPokemon, POKEMON_BASE } from '@/data'
+import { getPokemon, POKEMON_BASE } from '@/data'
 import { calcolaDanno, calcolaHPMax } from '@/engine/battleEngine'
 import { createChallengeSession, exportChallengeCode, fantaSpeciesCost, fantaTeamCost, generateSeedTeam, importChallengeCode, speciesEvolutionStage, validateFantaTeam } from './challengeRules'
 import { canonicalChallengeSession } from './challengePersistence'
@@ -51,7 +51,8 @@ describe('updated rules v2 price offensive moves only', () => {
     // Le regole v1 e v2 sono fotografie delle 110 specie precedenti al Database.
     for (const species of POKEMON_BASE.filter((entry) => entry.id <= 110)) {
       expect(Number.isSafeInteger(fantaSpeciesCost(species.id, 2))).toBe(true)
-      const hasHeal = species.mosse.some((id) => ['CURA', 'CURA_PCT'].includes(getMossa(id)?.effetto ?? ''))
+      // Le cure ereditate dal prototipo (59, 66, 153, 154) non esistono più nei dati dal 5 dicembre 2026: le regole v1/v2 sono fotografie.
+      const hasHeal = species.mosse.some((id) => [59, 66, 153, 154].includes(id))
       if (!hasHeal) expect(fantaSpeciesCost(species.id, 2)).toBe(fantaSpeciesCost(species.id, 1))
     }
   })

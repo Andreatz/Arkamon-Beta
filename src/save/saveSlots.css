@@ -1,11 +1,20 @@
-/* Slot di salvataggio (5 dicembre 2026). */
+/* Slot di salvataggio (5 dicembre 2026); schede compatte dal 6 dicembre 2026. */
 .pu-backup-screen > .save-slots { grid-column: 1 / -1; }
-.save-slots > ol { margin: 0; padding: 0; list-style: none; }
-@media (min-width: 1200px) { .save-slots > ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.save-slots [data-save-slot] { height: 100%; align-content: start; }
+.save-slots-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.save-slots-header > * { margin: 0; }
+.save-slots-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 760px) { .save-slots-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .save-slots-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.save-slot { display: grid; gap: 4px; height: 100%; align-content: start; }
 .save-slots [data-save-slot]:not([data-filled]) { opacity: .82; }
-.save-slots [data-save-slot] ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; }
+.save-slot-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin: 0; }
+.save-slot-head > * { white-space: nowrap; }
+.save-slot-title { overflow: hidden; text-overflow: ellipsis; font-family: var(--arka-ui-font-display); font-weight: 400; }
+.save-slot-summary { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.save-slot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .save-slot-name {
+  flex: 1 1 140px;
+  min-width: 0;
   min-height: 34px;
   padding: 4px 10px;
   border: 1px solid var(--arka-ui-gold, #d9b67b);

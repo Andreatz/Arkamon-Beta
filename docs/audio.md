@@ -6,7 +6,7 @@ Comparto audio rifatto da zero il 26 novembre 2026. Sostituisce la libreria `pub
 
 | Parte | Dove | Note |
 |---|---|---|
-| Colonna sonora | `public/audio/music/<id>.mp3` (25 brani, 75 MB) | Fornita dall'utente il 26 novembre e il 5 dicembre 2026. Copertina e metadati tolti; dal 5 dicembre tutti i brani sono ricodificati in MP3 VBR (LAME `-V5`, circa 130 kbps) per restare sotto il limite di 900 MiB del pacchetto di GitHub Pages. |
+| Colonna sonora | `public/audio/music/<id>.mp3` (33 brani, 102 MB) | Fornita dall'utente il 26 novembre e il 5 dicembre 2026 (due consegne). Copertina e metadati tolti; dal 5 dicembre tutti i brani sono ricodificati in MP3 VBR (LAME `-V5`, circa 130 kbps) per restare sotto il limite di 900 MiB del pacchetto di GitHub Pages. |
 | Scalette per contesto | `src/data/audio-music.json` | Titolo e guadagno di ogni brano (tutti a −15,6 LUFS), contesti → brani. Entra nel bundle d'avvio: niente campi in più. |
 | Analisi dei brani | `src/data/audio-music-analysis.json` | Durata, tempo, tonalità e loudness integrata; la usa solo il laboratorio. Un test verifica che il guadagno corrisponda alla loudness. |
 | Effetti sonori | `public/audio/sfx/*.ogg` (88 file, 1,3 MB) | Sintetizzati da zero, stile 8 bit, Vorbis mono 44,1 kHz. |
@@ -25,21 +25,23 @@ Rigenerare gli effetti: `python3 scripts/audio/generate-sfx.py` (tutti) oppure `
 | `title` | Titolo | Pixel Adventure |
 | `laboratory` | Laboratorio | 8-Bit Groove |
 | `opening` | Pordenone, le case dei giocatori | 8-Bit Bittersweet |
-| `world-map` | Mappa principale | Brisk Driving Groove, 8-Bit Adventure |
-| `city` | Città | 8-Bit Groove (II), Pixel Pulse, Pixelated Groove |
-| `route` | Percorsi | Pixel Chase, Pixel Chase (II), 8-Bit Adventure (II) |
+| `world-map` | Mappa principale | Brisk Driving Groove, 8-Bit Adventure, Pixelated Swing (II) |
+| `city` | Città | Village Festival, 8-Bit Groove (II), Pixelated Swing, Pixelated Groove, Village Festival (II), Pixel Dembow |
+| `route` | Percorsi | Pixel Chase, Pixel Pulse, 8-Bit Adventure (II), Pixel Chase (II) |
 | `hidden` | Lega di Roma, terza mappa di Via Vittoria, scena Lega | Square Wave Shadow |
-| `hideout` | Nascondiglio del Team Towers | 8-Bit Dark Pulse |
+| `hideout` | Nascondiglio del Team Towers | 8-Bit Dark Pulse, Carnival Glitch |
 | `legendary` | Luoghi leggendari dei Percorsi 3, 11 e 12 | Glitch Cadence |
-| `evolution` | Evoluzione | Pixel Suspense |
+| `evolution` | Scena dell’evoluzione (in battaglia resta la musica della lotta) | Pixel Suspense |
 | `battle-wild` | Selvatici | Bit-Beast Dash, Pixelated Pulse |
 | `battle-trainer` | Allenatori | Bit-Crushed Tension, Bit-Crushed Tension (II) |
-| `battle-pvp` | PvP e Sfide | Bit-Crushed Pulse |
+| `battle-pvp` | PvP e Sfide | Bit-Crushed Pulse, Pixelated Palmas |
 | `battle-gym` | Capipalestra | 8-Bit Metal Quest |
-| `battle-elite` | Superquattro e Lega | Arcade Nightmare |
+| `battle-elite` | Superquattro e Lega | Arcade Nightmare, Pixelated Nightmare |
 | `battle-champion` | Campione | 8-Bit Nightmare |
 | `victory` | Dopo la fanfara di vittoria | Arcade Pulse |
 | `defeat` | Dopo la sconfitta | Game Over Groove |
+
+Scalette riorganizzate il 5 dicembre 2026 con la seconda consegna (otto brani nuovi), in base al carattere dei brani: le feste di paese, lo swing, il dembow e i brani in maggiore vanno alle città; lo swing veloce in fa minore alla mappa principale; Pixel Pulse, rapido e in minore, passa dalle città ai percorsi; Carnival Glitch, un luna park storto, al Nascondiglio del Team Towers; le palmas del flamenco alle sfide fra i giocatori; Pixelated Nightmare ai Superquattro con Arcade Nightmare.
 
 - Menù Partita, Deposito e Squadra non cambiano musica: resta quella del luogo.
 - Una scaletta con più brani ruota: a fine brano parte il successivo, e due visite di fila non ripartono dallo stesso.

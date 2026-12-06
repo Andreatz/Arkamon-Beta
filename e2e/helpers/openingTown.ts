@@ -18,3 +18,54 @@ export async function walkToLaboratory(page: Page) {
   await step('n5')
   await expect(page.locator('[data-presented-scene="laboratorio"]')).toHaveAttribute('aria-busy', 'false')
 }
+
+/**
+ * Laboratorio (5 dicembre 2026): il Prof. Arkamon parla prima della scelta («Salta» chiude il ripasso), poi i due
+ * starter, poi Professore e Poggio prima della prima sfida.
+ */
+export async function chooseStarters(page: Page, first: RegExp, second: RegExp) {
+  await page.getByRole('button', { name: 'Salta', exact: true }).click()
+  await page.getByRole('button', { name: first }).click()
+  await page.getByRole('button', { name: second }).click()
+}
+
+/** Battute dopo la scelta fino alla prima sfida fra i giocatori, che si apre in battaglia. */
+export async function startOpeningDuel(page: Page) {
+  const start = page.getByRole('button', { name: 'Inizia la sfida', exact: true })
+  for (let index = 0; index < 8 && !(await start.isVisible()); index++) await page.getByRole('button', { name: 'Avanti', exact: true }).click()
+  await start.click()
+  await expect(page.locator('[data-presented-scene="battaglia"]')).toHaveAttribute('aria-busy', 'false')
+}
+
+/** Gioca la prima sfida con la prima mossa disponibile, chiude l'avviso del Professore e resta a Pordenone. */
+export async function finishOpeningDuel(page: Page) {
+  const scene = page.locator('[data-presented-scene]').first()
+  for (let index = 0; index < 200 && (await scene.getAttribute('data-presented-scene')) === 'battaglia'; index++) {
+    // Moneta, passaggio di mano e fine: il comando sta in primo piano; altrimenti la prima mossa disponibile.
+    // Clic brevi: durante un'animazione il pulsante è coperto e si riprova al giro dopo.
+    const command = page.getByRole('button', { name: /^(Prosegui|Continua)$|Passa il controllo/ }).first()
+    if (await command.isVisible().catch(() => false) && await command.click({ timeout: 1500 }).then(() => true, () => false)) continue
+    const move = page.locator('button.battle-move-button:not([disabled])').first()
+    if (await move.isVisible().catch(() => false) && await move.click({ timeout: 1500 }).then(() => true, () => false)) continue
+    await page.waitForTimeout(400)
+  }
+  await expect(page.locator('[data-presented-scene="citta:Pordenone"]')).toHaveAttribute('aria-busy', 'false')
+  const notice = page.getByRole('alertdialog', { name: 'Prof. Arkamon' })
+  await expect(notice).toBeVisible()
+  await notice.getByRole('button', { name: 'Continua', exact: true }).click()
+}
+
+/** Nuova partita fino alla mappa principale: Pordenone, laboratorio, prima sfida. */
+export async function startCampaignToWorldMap(page: Page, names: [string, string], starters: [RegExp, RegExp] = [/Vyrath/, /Darklaw/]) {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
+  await walkToLaboratory(page)
+  await page.getByLabel('Giocatore 1', { exact: true }).fill(names[0])
+  await page.getByLabel('Giocatore 2', { exact: true }).fill(names[1])
+  await page.getByRole('button', { name: 'Continua', exact: true }).click()
+  await chooseStarters(page, ...starters)
+  await startOpeningDuel(page)
+  await finishOpeningDuel(page)
+  await page.getByRole('button', { name: /Mappa principale/ }).first().click()
+  await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
+}

@@ -57,15 +57,12 @@ export function getPendingEvolutionQueue(evoluzioni: EvoluzioneSpec[], squadra: 
 }
 
 export function EvoluzioneScene() {
-  const { reducedMotion, speed } = useGameMotionPreferences()
+  const { reducedMotion } = useGameMotionPreferences()
   const scenaCorrente = useSceneNavigation()
   const aggiornaPokemon = useGameStore((s) => s.aggiornaPokemon)
   const vaiAScena = useGameStore((s) => s.vaiAScena)
   const giocatore1 = useGameStore((s) => s.giocatore1)
   const giocatore2 = useGameStore((s) => s.giocatore2)
-  const layoutEditing = useAdminStore((s) => s.layoutEditing)
-  const evolutionLayout = useAdminStore((s) => s.theme.layouts.evolution)
-  const updateSceneLayout = useAdminStore((s) => s.updateSceneLayout)
   const setBusy = useRegiaStore((s) => s.setBusy)
 
   const initialPayloadRef = useRef(scenaCorrente.payload)
@@ -84,8 +81,6 @@ export function EvoluzioneScene() {
   const [fase, setFase] = useState<'pre' | 'morphing' | 'post'>('pre')
   const evolutionTimerRef = useRef<number | null>(null)
   const navigationRequestedRef = useRef(false)
-  const updateEvolutionLayout = (key: AdminEvolutionLayoutKey, rect: AdminLayoutRect) =>
-    updateSceneLayout({ scene: 'evolution', key, rect })
 
   const corrente = evoluzioni[indice]
 
@@ -187,6 +182,30 @@ export function EvoluzioneScene() {
   }
 
   return (
+    <EvolutionView fase={fase} oldSpecieId={oldSpec.id} newSpecieId={newSpec.id} nome={istanza.nome} livello={istanza.livello}
+      indice={indice} totale={evoluzioni.length} onStart={avvia} onContinue={continua}
+      continueLabel={indice + 1 < evoluzioni.length ? 'Continua' : 'Fine'} />
+  )
+}
+
+/**
+ * Presentazione dell'evoluzione (5 dicembre 2026): la stessa per la scena dell'evoluzione e per l'evoluzione
+ * in battaglia (`BattleEvolutionCutscene`). Sfondo, stelline, sagome, lampo, illustrazione, scintille e testi.
+ */
+export function EvolutionView({ fase, oldSpecieId, newSpecieId, nome, livello, indice, totale, onStart, onContinue, continueLabel }: {
+  fase: 'pre' | 'morphing' | 'post'; oldSpecieId: number; newSpecieId: number; nome: string; livello: number
+  indice: number; totale: number; onStart: () => void; onContinue: () => void; continueLabel: string
+}) {
+  const { reducedMotion, speed } = useGameMotionPreferences()
+  const layoutEditing = useAdminStore((s) => s.layoutEditing)
+  const evolutionLayout = useAdminStore((s) => s.theme.layouts.evolution)
+  const updateSceneLayout = useAdminStore((s) => s.updateSceneLayout)
+  const updateEvolutionLayout = (key: AdminEvolutionLayoutKey, rect: AdminLayoutRect) =>
+    updateSceneLayout({ scene: 'evolution', key, rect })
+  const oldSpec = getPokemon(oldSpecieId)
+  const newSpec = getPokemon(newSpecieId)
+  if (!oldSpec || !newSpec) return null
+  return (
     <div
       data-admin-layout-root
       className="rpg-evolution-scene w-full h-full relative bg-gradient-to-br from-violet-950 via-fuchsia-900 to-indigo-950 overflow-hidden bg-cover bg-center"
@@ -229,7 +248,7 @@ export function EvoluzioneScene() {
       >
       <div className="arka-panel flex h-full w-full items-center justify-center px-3 py-1">
         <span className="arka-layout-content text-xs text-arka-text-muted">
-          Evoluzione {indice + 1} di {evoluzioni.length}
+          Evoluzione {indice + 1} di {totale}
         </span>
       </div>
       </AdminLayoutItem>
@@ -297,13 +316,13 @@ export function EvoluzioneScene() {
         {fase === 'pre' && (
           <>
             <h2 className="arka-layout-content arka-readable-title text-3xl font-bold text-white">
-              {istanza.nome} sta per evolversi!
+              {nome} sta per evolversi!
             </h2>
             <p className="arka-layout-content arka-readable-text text-arka-text-muted text-center max-w-md">
-              {oldSpec.nome} (livello {istanza.livello}) ha raggiunto la soglia
+              {oldSpec.nome} (livello {livello}) ha raggiunto la soglia
               di evoluzione.
             </p>
-            <RpgCommand tone="primary" onClick={avvia} className="mt-4">
+            <RpgCommand tone="primary" onClick={onStart} className="mt-4">
               <span className="arka-layout-content">Evolvi!</span>
             </RpgCommand>
           </>
@@ -320,9 +339,9 @@ export function EvoluzioneScene() {
               transition={{ duration: reducedMotion ? 0 : 0.45 / speed, delay: reducedMotion ? 0 : 0.35 / speed, ease: [0.16, 1, 0.3, 1] }}>
               {oldSpec.nome} si è evoluto!
             </motion.h2>
-            <RpgCommand tone="primary" onClick={continua} className="mt-4">
+            <RpgCommand tone="primary" onClick={onContinue} className="mt-4">
               <span className="arka-layout-content">
-                {indice + 1 < evoluzioni.length ? 'Continua' : 'Fine'}
+                {continueLabel}
               </span>
             </RpgCommand>
           </>
@@ -338,7 +357,7 @@ export function EvoluzioneScene() {
  * trasformazione, il lampo bianco finale e l'illustrazione della nuova
  * specie che emerge dal bianco.
  */
-function EvolutionStageLayers({ fase, newSpecieId, reducedMotion, speed }: { fase: 'pre' | 'morphing' | 'post'; newSpecieId: number; reducedMotion: boolean; speed: number }) {
+export function EvolutionStageLayers({ fase, newSpecieId, reducedMotion, speed }: { fase: 'pre' | 'morphing' | 'post'; newSpecieId: number; reducedMotion: boolean; speed: number }) {
   const artwork = getSplashArtwork(newSpecieId)
   const morph = getAnimationDuration(EVOLUTION_MORPH_MS) / 1000
   return (
@@ -366,7 +385,7 @@ function EvolutionStageLayers({ fase, newSpecieId, reducedMotion, speed }: { fas
 }
 
 /** Sagome bianche che si alternano sempre più in fretta dentro un vortice di luce. */
-function EvolutionMorph({ oldId, newId, oldFallback, newFallback, reducedMotion, speed }: { oldId: number; newId: number; oldFallback: string; newFallback: string; reducedMotion: boolean; speed: number }) {
+export function EvolutionMorph({ oldId, newId, oldFallback, newFallback, reducedMotion, speed }: { oldId: number; newId: number; oldFallback: string; newFallback: string; reducedMotion: boolean; speed: number }) {
   const duration = getAnimationDuration(EVOLUTION_MORPH_MS) / 1000
   const { times, oldOpacity, newOpacity } = evolutionAlternation()
   if (reducedMotion) {
@@ -396,7 +415,7 @@ function EvolutionMorph({ oldId, newId, oldFallback, newFallback, reducedMotion,
   )
 }
 
-function SpriteOrEmoji({
+export function SpriteOrEmoji({
   specieId,
   fallback,
 }: {
@@ -420,7 +439,7 @@ function SpriteOrEmoji({
   </svg>
 }
 
-function spriteFor(tipo: string): string {
+export function spriteFor(tipo: string): string {
   switch (tipo) {
     case 'Fuoco':
       return '🔥'

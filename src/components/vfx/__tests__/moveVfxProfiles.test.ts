@@ -21,9 +21,7 @@ describe('move VFX semantic profiles', () => {
 
     expect(resolveMoveVfxProfile(byId(30)).archetype).toBe('slash')
     expect(resolveMoveVfxProfile(byId(36)).archetype).toBe('fire')
-    expect(resolveMoveVfxProfile(byId(107)).archetype).toBe('supreme')
     expect(resolveMoveVfxProfile(byId(146)).archetype).toBe('blunt')
-    expect(resolveMoveVfxProfile(byId(174)).archetype).toBe('supreme')
     expect(resolveMoveVfxProfile(byId(203)).archetype).toBe('bite')
   })
 

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
-import { walkToLaboratory } from './helpers/openingTown'
+import { chooseStarters, startCampaignToWorldMap, startOpeningDuel, walkToLaboratory } from './helpers/openingTown'
 
 async function tools(page: Page, tab: string) {
   await page.getByRole('button', { name: 'Partita', exact: true }).click()
@@ -36,38 +36,36 @@ test('preferences persist independently and dialog is keyboard accessible', asyn
   expect(errors).toEqual([])
 })
 
-test('new campaign chooses two starters and survives reload', async ({ page }) => {
+test('new campaign chooses two starters, hears the Professor and survives reload in the first duel', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
   await walkToLaboratory(page)
   await page.getByLabel('Giocatore 1', { exact: true }).fill('E2E Uno')
   await page.getByLabel('Giocatore 2', { exact: true }).fill('E2E Due')
   await page.getByRole('button', { name: 'Continua', exact: true }).click()
+  // 5 dicembre 2026: il Prof. Arkamon accoglie i giocatori prima della scelta.
+  const intro = page.getByRole('dialog', { name: 'Laboratorio' })
+  await expect(intro).toContainText('E2E Uno e E2E Due entrano nel laboratorio')
+  await page.getByRole('button', { name: 'Avanti', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'Prof. Arkamon' })).toContainText('Eccovi finalmente!')
   await expect(page.locator('.live-laboratory-capsule')).toHaveCount(3)
   for (const color of ['blu', 'nera', 'viola']) {
     await expect(page.locator(`[data-studio-source="/ui/studio/Comuni/capsula-lab-${color}.svg"]`)).toBeVisible()
   }
-  await page.getByRole('button', { name: /Vyrath/ }).click()
-  await page.getByRole('button', { name: /Darklaw/ }).click()
-  await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
+  await chooseStarters(page, /Vyrath/, /Darklaw/)
+  await expect(page.getByRole('dialog', { name: 'Laboratorio' })).toContainText('Poggio sceglie per ultimo')
+  await startOpeningDuel(page)
   await page.reload()
-  await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('[data-presented-scene="battaglia"]')).toHaveAttribute('aria-busy', 'false')
   const data = await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save') || '{}'))
   // Test the persisted game contract rather than loading a second Vite store instance.
   expect(data.state.giocatore1.squadra[0].specieId).toBe(1)
   expect(data.state.giocatore2.squadra[0].specieId).toBe(5)
+  expect(data.state.interactionProgress.pendingBattle.interactionId).toBe('sfida-iniziale-pordenone')
 })
 
 test('backup export, preview, cancellation and confirmed restore preserve the campaign', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await walkToLaboratory(page)
-  await page.getByLabel('Giocatore 1', { exact: true }).fill('Backup Uno')
-  await page.getByLabel('Giocatore 2', { exact: true }).fill('Backup Due')
-  await page.getByRole('button', { name: 'Continua', exact: true }).click()
-  await page.getByRole('button', { name: /Vyrath/ }).click()
-  await page.getByRole('button', { name: /Darklaw/ }).click()
-  await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
+  await startCampaignToWorldMap(page, ['Backup Uno', 'Backup Due'])
   const before = await page.evaluate(() => localStorage.getItem('arkamon-save'))
   const dialog = await tools(page, 'Backup')
   const downloadPromise = page.waitForEvent('download')
@@ -100,6 +98,12 @@ test('backup export, preview, cancellation and confirmed restore preserve the ca
 })
 
 test('interaction editor persists definitions and journal shows per-player requirements', async ({ page }) => {
+  // Catalogo vuoto e già aggiornato: con i 445 contenuti del gioco il diario mostra la nuova tappa solo molte pagine dopo.
+  await page.addInitScript(() => {
+    if (localStorage.getItem('e2e-empty-catalog')) return
+    localStorage.setItem('arkamon-interactions-v1', JSON.stringify({ version: 0, state: { interactions: [], roadBlocks: [], dataVersion: 4, builtInRevision: 1000 } }))
+    localStorage.setItem('e2e-empty-catalog', 'ready')
+  })
   await page.goto('/')
   await page.getByRole('button', { name: 'Admin', exact: true }).click()
   await page.getByRole('button', { name: 'Interazioni', exact: true }).click()
@@ -127,15 +131,9 @@ test('interaction editor persists definitions and journal shows per-player requi
   await test.info().attach('Editor delle interazioni', { body: await page.screenshot(), contentType: 'image/png' })
 })
 
-test('a configured interaction pays once, ends the turn and preserves separate player progress', async ({ page }) => {
-  await page.goto('/')
+test('a configured interaction pays once, spends one action and preserves separate player progress', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', (error) => errors.push(error.message))
-  await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await walkToLaboratory(page)
-  await page.getByRole('button', { name: 'Continua', exact: true }).click()
-  await page.getByRole('button', { name: /Vyrath/ }).click()
-  await page.getByRole('button', { name: /Darklaw/ }).click()
-  await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
+  await startCampaignToWorldMap(page, ['Giocatore 1', 'Giocatore 2'])
   await page.getByRole('button', { name: 'Admin', exact: true }).click()
   await page.getByRole('button', { name: 'Interazioni', exact: true }).click()
   const editor = page.getByRole('region', { name: 'Editor delle interazioni' })
@@ -170,7 +168,8 @@ test('a configured interaction pays once, ends the turn and preserves separate p
   expect(completed.giocatore2.monete).toBe(100)
   expect(completed.interactionProgress.completed1).toEqual([definition.id])
   expect(completed.interactionProgress.completed2).toEqual([])
-  expect(completed.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+  // Dal 5 dicembre 2026 l'interazione consuma una sola azione: resta un movimento.
+  expect(completed.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await page.keyboard.press('Escape'); await page.reload()
   await expect(scene).toHaveAttribute('aria-busy', 'false')
   await scene.getByRole('button', { name: 'Interagisci sul punto', exact: true }).click()

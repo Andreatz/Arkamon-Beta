@@ -196,7 +196,8 @@ test('battaglia: asset originali delle mosse, stato del lancio SVG e fondo dei d
     Object.assign(window, { svgDiceRevealEvidence: evidence })
     const observer = new MutationObserver(() => {
       const result = document.querySelector('[data-dice-revealed="true"]')
-      if (result && !evidence.length) evidence.push({ at: performance.now(), damage: result.textContent ?? '' })
+      // Vassoio in due tempi (4 dicembre 2026): prima i dadi, poi il danno; si registra la rivelazione del danno.
+      if (result && !evidence.length && result.textContent?.includes('Danno finale')) evidence.push({ at: performance.now(), damage: result.textContent ?? '' })
     })
     observer.observe(document.body, { subtree: true, childList: true, attributes: true })
   })

@@ -23,7 +23,7 @@ vi.mock('@/store/gameStore', () => ({ useGameStore: { getState: () => ({ ...cont
   context.checkpoint?.write('arkamon-save', JSON.stringify({ state: { ...context.game, ...patch }, version: 0 }))
   Object.assign(context.game, patch); return true
 } }) } }))
-vi.mock('@/interactions/interactionStore', () => ({ INTERACTION_STORAGE_KEY: 'arkamon-interactions-v1', useInteractionStore: {
+vi.mock('@/interactions/interactionStore', () => ({ INTERACTION_STORAGE_KEY: 'arkamon-interactions-v1', loadDocumentContent: () => Promise.resolve(null), useInteractionStore: {
   getState: () => ({ interactions: context.interactions, roadBlocks: [] }), setState: (patch: { interactions: unknown[] }) => { context.interactions = patch.interactions },
   persist: { getOptions: () => ({ storage: { getItem: () => null, setItem: () => undefined, removeItem: () => undefined } }), setOptions: () => undefined },
 } }))
@@ -50,7 +50,8 @@ describe('applicazione durevole della sola configurazione', () => {
     expect(context.interactions).toEqual([entry])
     // Il catalogo salvato porta versione dei dati e revisione: al ricaricamento non viene migrato di nuovo.
     const stored = JSON.parse(context.values.get(catalogKey)!).state
-    expect(stored).toMatchObject({ dataVersion: GAME_DATA_VERSION, builtInRevision: BUILT_IN_REVISION, roadBlocks: [] })
+    // Revisione almeno 6: una configurazione importata non si azzera con i contenuti del gioco (6 dicembre 2026).
+    expect(stored).toMatchObject({ dataVersion: GAME_DATA_VERSION, builtInRevision: Math.max(BUILT_IN_REVISION, 6), roadBlocks: [] })
     expect(context.game.giocatore1).toBe(player)
     expect(context.game.posizione1).toBe(position)
     expect(context.game.interactionProgress).toBe(progress)

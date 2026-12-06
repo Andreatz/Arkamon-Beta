@@ -48,29 +48,24 @@ export function SaveSlotsPanel({ mode = 'manage', onLoaded }: { mode?: 'manage' 
   const bySlot = new Map((slots ?? []).map((record) => [record.slot, record]))
   const numbers = Array.from({ length: SAVE_SLOT_COUNT }, (_, index) => index + 1).filter((slot) => mode === 'manage' || bySlot.has(slot))
   return <section aria-label="Slot di salvataggio" className="save-slots grid gap-3">
-    {mode === 'manage' && <header className="grid gap-1">
+    {mode === 'manage' && <header className="save-slots-header">
       <h3 className="arka-ds-card-title">Slot di salvataggio</h3>
-      <p className="arka-ds-note">Il gioco salva da solo ad ogni azione. Negli slot conservi delle copie con un nome, da ricaricare quando vuoi, anche dal titolo. Restano su questo computer.</p>
+      <p className="arka-ds-note">Il gioco salva da solo ad ogni azione. Negli slot conservi copie con un nome, da ricaricare quando vuoi (anche dal titolo).</p>
     </header>}
     {slots === null && <p className="arka-ds-note" role="status">Lettura degli slot…</p>}
     {slots !== null && mode === 'load' && !numbers.length && <p className="arka-ds-note">Nessuno slot salvato. Salva dal menu Partita → Salvataggio durante il gioco.</p>}
-    {slots !== null && <ol className="grid gap-2 md:grid-cols-2" role="list">
+    {/* 6 dicembre 2026: schede compatte (due righe), così la pagina Salvataggio entra anche a 1366×768. */}
+    {slots !== null && <ol className="save-slots-list" role="list">
       {numbers.map((slot) => {
         const record = bySlot.get(slot)
-        return <li key={slot}><ArkaPanel as="article" density="compact" className="grid gap-2" data-save-slot={slot} data-filled={!!record || undefined}>
-          <p className="arka-ds-kicker">Slot {slot}</p>
-          {record ? <>
-            <h4 className="arka-ds-card-title">{record.name}</h4>
-            <p className="arka-ds-note">{when(record.savedAt)}{record.summary.battle ? ' · in battaglia' : ''}</p>
-            <ul className="arka-ds-text" role="list">{record.summary.players.map((player, index) => <li key={index}>
-              <strong>{player.name}</strong>{index + 1 === record.summary.activePlayer ? ' (di turno)' : ''}: {player.location}, {player.medals} medaglie, {player.team} in squadra{player.level ? `, livello massimo ${player.level}` : ''}
-            </li>)}</ul>
-          </> : <p className="arka-ds-note">Vuoto</p>}
-          {mode === 'manage' && <label className="arka-ds-text grid gap-1">Nome
-            <input className="save-slot-name" maxLength={40} placeholder={record?.name ?? `Salvataggio ${slot}`} value={names[slot] ?? ''}
-              onChange={(event) => setNames((current) => ({ ...current, [slot]: event.target.value }))} />
-          </label>}
-          <div className="flex flex-wrap gap-2">
+        const summary = record ? record.summary.players.map((player, index) => `${player.name}${index + 1 === record.summary.activePlayer ? ' (di turno)' : ''}: ${player.location}, ${player.medals} medaglie, ${player.team} in squadra${player.level ? `, livello massimo ${player.level}` : ''}`).join(' · ') : ''
+        return <li key={slot}><ArkaPanel as="article" density="compact" className="save-slot" data-save-slot={slot} data-filled={!!record || undefined}>
+          <p className="save-slot-head"><span className="arka-ds-kicker">Slot {slot}</span>
+            {record ? <><strong className="save-slot-title">{record.name}</strong><span className="arka-ds-note">{when(record.savedAt)}{record.summary.battle ? ' · in battaglia' : ''}</span></> : <span className="arka-ds-note">Vuoto</span>}</p>
+          {record && <p className="save-slot-summary arka-ds-note" title={summary}>{summary}</p>}
+          <div className="save-slot-actions">
+            {mode === 'manage' && <input className="save-slot-name" aria-label={`Nome dello slot ${slot}`} maxLength={40} placeholder={record?.name ?? `Salvataggio ${slot}`} value={names[slot] ?? ''}
+              onChange={(event) => setNames((current) => ({ ...current, [slot]: event.target.value }))} />}
             {mode === 'manage' && <ArkaButton tone="primary" disabled={busy !== null} onClick={() => void save(slot, record)}>{busy === slot ? 'Salvataggio…' : record ? 'Sovrascrivi' : 'Salva qui'}</ArkaButton>}
             {record && <ArkaButton tone={mode === 'load' ? 'primary' : undefined} disabled={busy !== null} onClick={() => void load(record)}>Carica</ArkaButton>}
             {record && mode === 'manage' && <ArkaButton tone="ghost" disabled={busy !== null} onClick={() => void remove(record)}>Elimina</ArkaButton>}

@@ -5,7 +5,7 @@ import { finalizeConfiguredBattle, resolveAutomaticInteractions, type Interactio
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { applicaFusioniAxolux, messaggioFusione } from '@/engine/fusion'
 import { levelUpTeamAfterGym } from '@/engine/gymVictory'
-import { OPENING_DUEL_ID, OPENING_DUEL_LEVEL, raiseToOpeningLevel } from '@/interactions/openingDuel'
+import { OPENING_DUEL_ID, OPENING_DUEL_LEVEL, OPENING_DUEL_PROFESSOR, professorAfterDuel, raiseToOpeningLevel } from '@/interactions/openingDuel'
 import { recordArkadex } from '@/arkadex/arkadexModel'
 import type { GameState } from '../gameStore'
 import type { NavigazioneScena, PokemonIstanza, StatoBattaglia, StatoGiocatore } from '@/types'
@@ -127,7 +127,9 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
     const next = resolveAutomaticInteractions(base, useInteractionStore.getState().interactions, playerId, { trigger: 'capture', speciesId: entry.dopo.specieId })
     fusionEvents = { patch: { ...fusionEvents.patch, ...next.patch } as Partial<GameState>, notices: [...fusionEvents.notices, ...next.notices] }
   }
-  const allNotices = [...(notices ?? []), ...fusionEvents.notices]
+  const allNotices = [...(notices ?? []), ...fusionEvents.notices,
+    // Prof. Arkamon dopo la prima sfida (5 dicembre 2026): gli Appunti sugli Arkamon e la vacanza.
+    ...(openingDuel ? [{ playerId: 1 as const, ...OPENING_DUEL_PROFESSOR, kicker: 'Laboratorio di Pordenone', message: professorAfterDuel() }] : [])]
   const settledPlayers = { ...players, [key]: fusion.giocatore, ...fusionEvents.patch } as Pick<GameState, 'giocatore1' | 'giocatore2'>
   const opening = openingDuel ? {
     giocatore1: raiseToOpeningLevel(settledPlayers.giocatore1), giocatore2: raiseToOpeningLevel(settledPlayers.giocatore2),

@@ -92,7 +92,7 @@ test('Arkastore checkout and explicit item cures persist without changing the ot
   expect(saved.giocatore1.inventario).toMatchObject({ potion: 1, 'paralysis-heal': 1, masterball: 1, sacchettino: 1 })
   expect(saved.giocatore1.squadra[0]).toMatchObject({ hp: 3, livello: 5, xp: 0, stato: { tipo: 'Paralizzato', turniRimanenti: -1 } })
   expect(saved.giocatore2).toEqual(playerTwoBefore)
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
 
   await page.reload()
   await expect(page.locator(sceneSelector)).toHaveAttribute('aria-busy', 'false')
@@ -119,7 +119,7 @@ test('Arkastore checkout and explicit item cures persist without changing the ot
   expect(saved.giocatore1.monete).toBe(200)
   expect(saved.giocatore1.inventario.potion).toBe(1)
   expect(saved.giocatore2).toEqual(playerTwoBefore)
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await expect(bag.getByRole('button', { name: 'Usa Pozione', exact: true })).toBeDisabled()
 
   await page.keyboard.press('Escape')
@@ -137,7 +137,7 @@ test('Arkastore checkout and explicit item cures persist without changing the ot
   expect(saved.giocatore1.squadra[0].stato).toBeUndefined()
   expect(saved.giocatore1.squadra[0].livello).toBe(5)
   expect(saved.giocatore2).toEqual(playerTwoBefore)
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await page.keyboard.press('Escape')
   await page.reload()
   await expect(page.locator(sceneSelector)).toHaveAttribute('aria-busy', 'false')

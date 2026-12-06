@@ -3,16 +3,15 @@ import { describe, expect, it } from 'vitest'
 import { PokemonMoves } from '../kit'
 
 describe('informazioni sulle mosse del compagno', () => {
+  // 5 dicembre 2026: le mosse di danno non hanno effetti secondari; quelle che prima curavano sono attacchi a dadi.
   it.each([
-    [53, 'Risveglio verde', 40], [84, 'Respiro profondo', 30],
-    [85, 'Tocco di pace', 50], [95, 'Assorbilinfa', 25],
-  ] as const)('mostra la cura effettiva della specie %i senza presentarla come un attacco a dadi', (speciesId, name, percent) => {
+    [53, 'Risveglio verde'], [84, 'Respiro profondo'],
+    [85, 'Tocco di pace'], [95, 'Assorbilinfa'],
+  ] as const)('mostra %i · %s come attacco a dadi, senza cura', (speciesId, name) => {
     const markup = renderToStaticMarkup(<PokemonMoves pokemon={{ istanzaId: 'move-facts', specieId: speciesId, nome: 'Compagno', livello: 20, hp: 3, xp: 0 }} />)
     const row = markup.split('class="pu-move"').find(part => part.includes(`<strong>${name}</strong>`))!
-    expect(row).toContain(`Cura ${percent}%`)
-    // Stesse etichette della battaglia (battleMoveFacts).
-    expect(row).toContain(`Cura ${percent}% HP. Rimuove veleno e paralisi`)
-    expect(row).not.toMatch(/\d+d6/)
+    expect(row).toMatch(/\d+d6/)
+    expect(row).not.toContain('Cura')
   })
 
   it('conserva dadi e incremento delle mosse offensive e la distinzione degli status puri', () => {
