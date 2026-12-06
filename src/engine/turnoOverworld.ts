@@ -6,33 +6,47 @@ import type { StatoTurnoOverworld } from '@/types'
  * vecchia mappa a griglia rimossa il 18 novembre 2026.
  */
 
+/** Pallino di un'interazione, per riconoscere le altre interazioni dello stesso pallino nel turno. */
+export function puntoInterazione(mapId: string, nodeId: string): string {
+  return `${mapId}:${nodeId}`
+}
+
 /**
  * Consuma azioni nel turno corrente.
- *   - `'movimento'`: -1 (clamp a 0)
+ *   - `'movimento'`: -1 (clamp a 0); lasciato il pallino, le sue interazioni non sono più a portata nel turno.
  *   - `'interazione'`: -1 e segna l'interazione del turno (5 dicembre 2026, richiesta dell'utente: con due
- *     azioni l'interazione ne consuma una sola; la seconda può essere solo un movimento). Prima chiudeva il turno.
+ *     azioni l'interazione ne consuma una sola; la seconda è un movimento oppure, dal 6 dicembre 2026,
+ *     un'altra interazione dello stesso pallino). Prima chiudeva il turno.
  *
  * Funzione pura: restituisce un nuovo stato, non muta l'input.
  */
 export function consumaAzione(
   stato: StatoTurnoOverworld,
-  tipo: 'movimento' | 'interazione'
+  tipo: 'movimento' | 'interazione',
+  punto?: string,
 ): StatoTurnoOverworld {
   const azioniRimaste = Math.max(0, stato.azioniRimaste - 1)
-  return tipo === 'interazione' ? { ...stato, azioniRimaste, interazioneUsata: true } : { ...stato, azioniRimaste }
+  const { interazionePunto: _punto, ...resto } = stato
+  if (tipo === 'movimento') return { ...resto, azioniRimaste }
+  return { ...resto, azioniRimaste, interazioneUsata: true, ...(punto ? { interazionePunto: punto } : {}) }
 }
 
-/** Il giocatore può ancora interagire in questo turno: ha un'azione e non ha già interagito. */
-export function puoInteragire(stato: StatoTurnoOverworld, giocatoreId: 1 | 2): boolean {
-  return stato.giocatoreAttivo === giocatoreId && stato.azioniRimaste > 0 && !stato.interazioneUsata
+/**
+ * Il giocatore può ancora interagire in questo turno: ha un'azione e non ha già interagito, oppure (6 dicembre 2026,
+ * richiesta dell'utente) l'interazione precedente era sullo stesso pallino, così Safari, market e allenatori dello
+ * stesso pallino si fanno nel turno senza un passo indietro.
+ */
+export function puoInteragire(stato: StatoTurnoOverworld, giocatoreId: 1 | 2, punto?: string): boolean {
+  return stato.giocatoreAttivo === giocatoreId && stato.azioniRimaste > 0
+    && (!stato.interazioneUsata || (!!punto && stato.interazionePunto === punto))
 }
 
 /**
  * Turno dopo un'interazione (o un acquisto, o un oggetto usato fuori dalla battaglia): resta l'eventuale
- * movimento; senza azioni il turno passa all'altro giocatore, come prima.
+ * movimento o un'altra interazione dello stesso pallino; senza azioni il turno passa all'altro giocatore.
  */
-export function turnoDopoInterazione(stato: StatoTurnoOverworld, giocatoreId: 1 | 2): StatoTurnoOverworld {
-  const dopo = consumaAzione({ ...stato, giocatoreAttivo: giocatoreId }, 'interazione')
+export function turnoDopoInterazione(stato: StatoTurnoOverworld, giocatoreId: 1 | 2, punto?: string): StatoTurnoOverworld {
+  const dopo = consumaAzione({ ...stato, giocatoreAttivo: giocatoreId }, 'interazione', punto)
   return dopo.azioniRimaste > 0 ? dopo : nuovoTurno(giocatoreId)
 }
 

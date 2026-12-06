@@ -956,5 +956,15 @@ NOTES['Roma'] = ['I tre puzzle si completano quando il Master conferma la rispos
                  'Negozio di Cicciogamer (48): vende il Cornetto del Capobranco a 700 monete, una volta a testa (prezzo provvisorio).',
                  'Stadio (10): chi possiede la Maglia della Lazio riceve dai tifosi un Boost velocità, una volta.']
 
-NOTES['Pordenone'] = ['Apertura del gioco: case 1 e 2 e laboratorio 5 già nel gioco. La casa chiusa di Poggio e le mamme fuori dal laboratorio non hanno un pallino indicato; dopo il laboratorio Pordenone non si riapre. Non inserite.']
+# PORDENONE (6 dicembre 2026, richiesta dell'utente): la mamma dà i soldi di partenza, 1.000 monete a ciascuno;
+# il primo che interagisce li riceve per entrambi. Sta al pallino 9, da cui si parte per Venezia.
+R['Pordenone'] = [
+    E(p=9, k='npc', slug='mamma', title='La mamma', npc='Mamma',
+      text=('La mamma vi raggiunge di corsa prima della partenza: «Aspettate! Non vorrete mica partire per Venezia senza un soldo in tasca? '
+            'Tenete: mille monete a testa. E fatevi sentire ogni tanto!»'),
+      outcome='La mamma vi mette in mano 1.000 monete a testa.',
+      coins=1000, scope='shared', both_reward=True),
+]
+NOTES['Pordenone'] = ['Apertura del gioco: case 1 e 2 e laboratorio 5 già nel gioco. La casa chiusa di Poggio non ha un pallino indicato. Non inserita.',
+                      'La mamma (6 dicembre 2026, richiesta dell’utente) al pallino 9: 1.000 monete a ciascun giocatore, una volta sola.']
 NOTES['Lega'] = ['La Lega resta la sequenza di battaglie da Roma: Superquattro dal Database (lato sinistro: Damiano, Ceccio, Anime e Topi, Giorgia Falci; lato destro: FedeAsc, Paradox, Daniele, Massmediologo). Testa o croce sul lato e scontro finale fra i due giocatori o contro Poggio restano al Master.']

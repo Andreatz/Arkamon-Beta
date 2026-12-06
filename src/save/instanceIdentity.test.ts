@@ -69,3 +69,15 @@ describe('recovery of creature identity and live references', () => {
     expect(restored.giocatore1.squadra.map((pokemon) => pokemon.specieId)).toEqual([1, 5])
   })
 })
+
+describe('tentativi delle palestre nel salvataggio (6 dicembre 2026)', () => {
+  it('conserva le sconfitte valide contro i capipalestra e scarta i valori non validi', () => {
+    const state = initialGameSave()
+    state.giocatore1.sconfittePalestra = { 203: 2 }
+    const raw = JSON.parse(JSON.stringify(serializeGameState(state)))
+    raw.giocatore2.sconfittePalestra = { 203: 1, abc: 4, 220: -1, 221: 1.5 }
+    const restored = normalizeGameSave(raw).state
+    expect(restored.giocatore1.sconfittePalestra).toEqual({ 203: 2 })
+    expect(restored.giocatore2.sconfittePalestra).toEqual({ 203: 1 })
+  })
+})

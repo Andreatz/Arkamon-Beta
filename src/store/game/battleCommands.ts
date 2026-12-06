@@ -1,3 +1,4 @@
+import { recordGymLoss } from '@/engine/gymAttempts'
 import { getAllenatore, getPokemon } from '@/data'
 import { calcolaHPMax, calcolaVariazioneMonete, clearStoredExperience, stessaLineaEvolutiva, type EsitoBattaglia, type TipoAvversario } from '@/engine/battleEngine'
 import { isTeamWithinLevelCap, teamCapMessage, teamLevelRange, TEAM_LEVEL_GAP } from '@/engine/teamLevelCap'
@@ -56,7 +57,9 @@ export function npcBattleReward(player: StatoGiocatore, battle: StatoBattaglia, 
   const type: TipoAvversario = trainer?.tipo === 'Capopalestra' ? 'Capopalestra' : trainer?.tipo === 'PVP' ? 'PVP' : 'NPC'
   const defeated = new Set(player.allenatoriSconfitti)
   if (outcome === 'vittoria') defeated.add(battle.allenatoreId)
-  return { ...player, monete: Math.max(0, player.monete + calcolaVariazioneMonete(outcome, type)), allenatoriSconfitti: defeated }
+  // 6 dicembre 2026: una sconfitta contro un capopalestra consuma uno dei due tentativi per la medaglia.
+  const counted = outcome === 'sconfitta' ? recordGymLoss(player, battle.allenatoreId) : player
+  return { ...counted, monete: Math.max(0, player.monete + calcolaVariazioneMonete(outcome, type)), allenatoriSconfitti: defeated }
 }
 
 /** Only a durable ended checkpoint can settle a campaign battle. The complete

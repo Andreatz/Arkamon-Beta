@@ -15,7 +15,7 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 9
+export const DOCUMENT_REVISION = 10
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
@@ -25,6 +25,7 @@ export const DOCUMENT_REVISION = 9
 // Revisione 8 (5 dicembre 2026, decisioni dell'utente): Poggio esce una volta sola dalla prima palestra e dà 10 Sacchettini a ciascun giocatore;
 // il passante snob di Milano ha una battuta per il giocatore 1 (Maggi) e una per il giocatore 2 (Melia) su entrambi i pallini.
 // Revisione 9 (5 dicembre 2026, decisione dell'utente): il capopalestra di Milano Dimi si chiama Dimitri.
+// Revisione 10 (6 dicembre 2026, richiesta dell'utente): a Pordenone, pallino 9, la mamma dà 1.000 monete a ciascun giocatore (una volta sola).
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 

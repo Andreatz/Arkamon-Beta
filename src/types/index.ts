@@ -172,6 +172,8 @@ export interface StatoGiocatore {
   monete: number
   /** Inventario oggetti (id → quantità). 0 o assente = nessuno. */
   inventario: Partial<Record<OggettoId, number>>
+  /** Sconfitte contro ciascun capopalestra (id → numero); dal 6 dicembre 2026 i tentativi per medaglia sono due. */
+  sconfittePalestra?: Record<number, number>
 }
 
 /** Stato della battaglia in corso (analogo del foglio Battaglia_Corrente VBA) */
@@ -329,6 +331,8 @@ export interface StatoTurnoOverworld {
   azioniRimaste: number
   /** Interazione già usata in questo turno: l'azione che resta è un movimento (5 dicembre 2026). */
   interazioneUsata?: true
+  /** Pallino dell'interazione del turno (`luogo:pallino`): le altre interazioni dello stesso pallino restano possibili. */
+  interazionePunto?: string
 }
 
 /** Un nodo locale per ogni città/percorso visitato, indipendente dal nodo della mappa principale. */
