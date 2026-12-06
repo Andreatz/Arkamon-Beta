@@ -169,7 +169,7 @@ test('a configured interaction pays once, spends one action and preserves separa
   expect(completed.interactionProgress.completed1).toEqual([definition.id])
   expect(completed.interactionProgress.completed2).toEqual([])
   // Dal 5 dicembre 2026 l'interazione consuma una sola azione: resta un movimento.
-  expect(completed.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+  expect(completed.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await page.keyboard.press('Escape'); await page.reload()
   await expect(scene).toHaveAttribute('aria-busy', 'false')
   await scene.getByRole('button', { name: 'Interagisci sul punto', exact: true }).click()

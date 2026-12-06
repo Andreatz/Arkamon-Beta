@@ -1,10 +1,10 @@
-import { puoInteragire } from '@/engine/turnoOverworld'
+import { puntoInterazione, puoInteragire } from '@/engine/turnoOverworld'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { getShopItem } from '@/shop/catalog'
 import { useGameStore } from '@/store/gameStore'
 import { useInteractionStore } from './interactionStore'
 import { interactionRequirementMessage, isInteractionComplete, isReadOnlyDialogue } from './runtime'
-import { interactionTrigger, interactionVisibleTo, type InteractionDefinition } from './types'
+import { interactionPublicTitle, interactionTrigger, interactionVisibleTo, type InteractionDefinition } from './types'
 import { placeLabel } from '@/utils/placeLabel'
 import { assetUrl } from '@/utils/assetUrl'
 import { openPlayerUi } from '@/player-ui/navigation'
@@ -51,7 +51,6 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const turn = useGameStore((s) => s.turnoOverworld)
   const battle = useGameStore((s) => s.battaglia)
   const execute = useGameStore((s) => s.eseguiInterazioneConfigurata)
-  const read = useGameStore((s) => s.leggiDialogo)
   const [index, setIndex] = useState(0)
   const [replies, setReplies] = useState<Record<string, string>>({})
   useEffect(() => { setIndex(0); setReplies({}) }, [playerId, mapId, nodeId, open])
@@ -90,7 +89,7 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const scent = !!explored && (owner.inventario['special-scent'] ?? 0) > 0
   const done = !!entry && !scent && !entry.repeatable && (explored || isInteractionComplete(progress, entry, playerId))
   const requirement = entry ? interactionRequirementMessage(state, entry, playerId) : null
-  const disabled = !entry || inputBlocked || !!battle || !!progress.pendingBattle || done || !!requirement || !puoInteragire(turn, playerId)
+  const disabled = !entry || inputBlocked || !!battle || !!progress.pendingBattle || done || !!requirement || !puoInteragire(turn, playerId, entry && puntoInterazione(entry.mapId, entry.nodeId))
   const resources = (value: InteractionDefinition['reward']) => [value.coins ? `${value.coins} monete` : '',
     ...Object.entries(value.items).filter(([, quantity]) => (quantity ?? 0) > 0).map(([id, quantity]) => `${quantity} ${getShopItem(id)?.name ?? id}`)].filter(Boolean).join(' e ')
   const reward = entry ? resources(entry.reward) : ''
@@ -99,10 +98,14 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const label = !entry ? '' : done ? 'Completata' : scent ? 'Usa Profumo speciale' : entry.action.kind === 'shop' ? 'Apri Arkastore'
     : entry.action.kind === 'heal' ? 'Cura la squadra' : encounter ? 'Avvia incontro' : entry.action.kind === 'travel' ? 'Parti'
       : entry.action.kind === 'check' ? 'Tenta la prova' : 'Interagisci'
-  const text = reply ?? entry?.dialogue?.trim() ?? ''
-  // 6 dicembre 2026: un dialogo di sola battuta si legge qui; aprirlo lo completa senza consumare azioni.
+  // 6 dicembre 2026 (richiesta dell'utente): parlare con un NPC è l'interazione e consuma un'azione. Prima del
+  // comando il riquadro dice solo chi c'è; dopo, la battuta si rilegge senza altri costi e il comando sparisce.
   const readOnly = !!entry && isReadOnlyDialogue(entry)
-  useEffect(() => { if (open && entry && readOnly) read(playerId, entry.id) }, [open, entry?.id, readOnly, playerId, read])
+  const heard = readOnly && (isInteractionComplete(progress, entry!, playerId)
+    || progress[playerId === 1 ? 'log1' : 'log2'].some((line) => line.interactionId === entry!.id))
+  const teaser = entry ? (portrait ? `${interactionPublicTitle(entry.title)} è qui. Interagisci per ascoltare che cosa ha da dirti.`
+    : 'Interagisci per guardare da vicino.') : ''
+  const text = reply ?? (readOnly && !heard ? teaser : entry?.dialogue?.trim() ?? '')
   const run = () => {
     if (!entry) return
     const result = execute(playerId, entry.id)
@@ -148,7 +151,7 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
           </> : <p className="interaction-popup-text">{onPoint.length ? 'Su questo pallino ci sono solo eventi che partono da soli.' : 'Non ci sono interazioni definite su questo pallino.'}</p>}
         </div>
         <footer className="interaction-popup-actions">
-          {entry && !readOnly && <GameButton tone="primary" disabled={disabled} onClick={run}>{label}</GameButton>}
+          {entry && !heard && <GameButton tone="primary" disabled={disabled} onClick={run}>{label}</GameButton>}
           <GameButton ref={close} onClick={onClose}>Chiudi</GameButton>
         </footer>
       </section>

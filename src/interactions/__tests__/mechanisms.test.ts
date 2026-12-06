@@ -58,7 +58,7 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(battle.tipo).toBe('PVP')
     expect(battle.duello).toEqual({ sfidante: 1, avversario: 2 })
     expect(battle.squadraB?.[0].specieId).toBe(5)
-    expect(store().turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+    expect(store().turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     expect(finish('vittoria').ok).toBe(true)
     expect(store().giocatore1.monete).toBe(300)
     expect(store().giocatore2.monete).toBe(100)
@@ -114,6 +114,47 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(store().giocatore1.inventario['verbale-bicicletta']).toBe(1)
     expect(store().avvisoInterazione?.[0]).toMatchObject({ playerId: 1, title: 'Prova furto' })
     expect(store().interactionProgress.completedShared).toContain('furto')
+  })
+
+  it('due sconfitte contro un capopalestra chiudono la palestra per quel giocatore (6 dicembre 2026)', () => {
+    const gym = ALLENATORI.find((trainer) => trainer.tipo === 'Capopalestra')!
+    save(entry('palestra', { action: { kind: 'trainer', trainerId: gym.id } }))
+    for (let attempt = 0; attempt < 2; attempt++) {
+      useGameStore.setState({ turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 }, giocatoreAttivo: 1 })
+      expect(store().eseguiInterazioneConfigurata(1, 'palestra').ok).toBe(true)
+      expect(finish('sconfitta').ok).toBe(true)
+      useGameStore.setState({ scenaCorrente: { scena: 'citta', payload: { luogo: map.id } } })
+    }
+    expect(store().giocatore1.sconfittePalestra).toEqual({ [gym.id]: 2 })
+    useGameStore.setState({ turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 }, giocatoreAttivo: 1 })
+    expect(store().eseguiInterazioneConfigurata(1, 'palestra')).toMatchObject({ ok: false, message: 'Hai già usato i due tentativi per la medaglia di questa palestra.' })
+    // La God Mode azzera i tentativi.
+    expect(store().godMode(1, { sconfittePalestra: {} }).ok).toBe(true)
+    expect(store().eseguiInterazioneConfigurata(1, 'palestra').ok).toBe(true)
+  })
+
+  it('la God Mode porta un giocatore su un pallino di un altro luogo', () => {
+    const milano = getLocalMap('Milano')!
+    const node = milano.nodes[3].id
+    expect(store().godModeTeleport(1, 'Milano', node).ok).toBe(true)
+    expect(store().posizione1.luogo).toBe('Milano')
+    expect(store().posizioniLocali1.Milano).toBe(node)
+    expect(store().scenaCorrente).toEqual({ scena: 'citta', payload: { luogo: 'Milano' } })
+    expect(store().godModeTeleport(2, 'Milano', 'n-inesistente').ok).toBe(false)
+  })
+
+  it('un selvatico con l’identificatore di una creatura posseduta riceve un nuovo identificatore alla cattura', () => {
+    // Cespuglio riesplorato col Profumo speciale (6 dicembre 2026): prima la battaglia non si chiudeva più.
+    const first = { ...creaIstanza(20, 5)!, istanzaId: 'interaction-cespuglio-1' }
+    useGameStore.setState({ giocatore1: { ...store().giocatore1, squadra: [...store().giocatore1.squadra, first] } })
+    const wild = { ...creaIstanza(20, 5)!, istanzaId: 'interaction-cespuglio-1' }
+    useGameStore.setState({ battaglia: { tipo: 'Selvatico', pokemonA: store().giocatore1.squadra[0], pokemonB: wild, squadraA: store().giocatore1.squadra, hpMaxA: 12, hpMaxB: 12,
+      turnoCorrente: 'A', luogoRitorno: map.id, log: [], evoluzioneInAttesa: null }, scenaCorrente: { scena: 'battaglia' } })
+    expect(store().concludiCattura(1, wild, { checkpoint: ended('vittoria') })).toBe(true)
+    const ids = store().giocatore1.squadra.map((pokemon) => pokemon.istanzaId)
+    expect(new Set(ids).size).toBe(3)
+    expect(ids[2]).toBe('interaction-cespuglio-1-2')
+    expect(store().concludiBattaglia('vittoria').ok).toBe(true)
   })
 
   it('la cattura di una specie indicata fa partire l’evento condiviso una sola volta', () => {

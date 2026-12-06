@@ -7,11 +7,16 @@ import {
 } from '@/engine/godMode'
 import { creaIstanza } from '@/engine/pokemonFactory'
 import { SHOP_ITEMS, type ShopItemId } from '@/shop/catalog'
+import { LOCAL_MAPS } from '@/data/localMaps'
+import { GYM_ATTEMPTS, gymLosses } from '@/engine/gymAttempts'
+import { placeLabel } from '@/utils/placeLabel'
 import { useGameStore } from '@/store/gameStore'
 import type { PokemonIstanza, StatoAlterato, StatoGiocatore } from '@/types'
 
 const STATUSES: StatoAlterato[] = ['Paralizzato', 'Confuso', 'Addormentato', 'Avvelenato']
 const GYMS = ALLENATORI.filter((trainer) => trainer.tipo === 'Capopalestra')
+const PLACES = Object.keys(LOCAL_MAPS).sort((a, b) => placeLabel(a).localeCompare(placeLabel(b), 'it'))
+const nodeNumber = (label: string | undefined, id: string) => Number(/\d+/.exec(label ?? id)?.[0] ?? 0)
 const field = 'min-w-0 rounded border border-[var(--arka-border)] bg-[var(--arka-bg)] p-2'
 const button = 'rounded border border-[var(--arka-border)] px-3 py-2'
 
@@ -74,6 +79,15 @@ export function AdminGodModePanel() {
   const [newSpecies, setNewSpecies] = useState(POKEMON_BASE[0]?.id ?? 1)
   const [newLevel, setNewLevel] = useState('5')
   const [depositFilter, setDepositFilter] = useState('')
+  const position = useGameStore((state) => state[playerId === 1 ? 'posizione1' : 'posizione2'])
+  const localPositions = useGameStore((state) => state[playerId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'])
+  const [place, setPlace] = useState('')
+  const [node, setNode] = useState('')
+  const here = position.luogo ?? ''
+  const targetPlace = place || here || 'Venezia'
+  const targetMap = LOCAL_MAPS[targetPlace]
+  const nodes = targetMap ? [...targetMap.nodes].sort((a, b) => nodeNumber(a.label, a.id) - nodeNumber(b.label, b.id)) : []
+  const targetNode = node && nodes.some((entry) => entry.id === node) ? node : (localPositions[targetPlace] ?? targetMap?.startNode ?? '')
 
   const apply = (patch: Parameters<ReturnType<typeof useGameStore.getState>['godMode']>[1], azioni?: number) =>
     setMessage(useGameStore.getState().godMode(playerId, patch, azioni).message)
@@ -94,7 +108,7 @@ export function AdminGodModePanel() {
       <p className="mt-2">Cambia a piacere i dati dei giocatori. Le regole del gioco (fascia di livelli, prezzi, catture) non valgono qui. Ogni modifica si salva subito nella partita.</p></div>
     <div className="flex gap-2" role="group" aria-label="Giocatore">
       {([1, 2] as const).map((id) => <button key={id} className={`${button} ${playerId === id ? 'font-bold' : ''}`} aria-pressed={playerId === id}
-        onClick={() => { setPlayerId(id); setItems({}); setCoins(''); setMessage('') }}>{id === playerId ? name : otherName || `Giocatore ${id}`} · G{id}</button>)}
+        onClick={() => { setPlayerId(id); setItems({}); setCoins(''); setMessage(''); setPlace(''); setNode('') }}>{id === playerId ? name : otherName || `Giocatore ${id}`} · G{id}</button>)}
     </div>
     {inBattle && <p role="alert">C’è una battaglia in corso: concludila per modificare i giocatori.</p>}
     <fieldset disabled={inBattle} className="space-y-5">
@@ -109,6 +123,17 @@ export function AdminGodModePanel() {
         </div>
         {turn.giocatoreAttivo === playerId && <div className="flex flex-wrap items-center gap-2"><span>Azioni del turno: {turn.azioniRimaste}</span>
           {[0, 1, 2].map((value) => <button key={value} className={button} onClick={() => apply({}, value)}>{value}</button>)}</div>}
+      </section>
+
+      <section className="space-y-2" aria-label="Teletrasporto"><h4 className="font-bold">Teletrasporto</h4>
+        <p className="text-sm">Ora {here ? `a ${placeLabel(here)}` : 'sulla mappa principale'}{here && localPositions[here] ? ` · ${LOCAL_MAPS[here]?.nodes.find((entry) => entry.id === localPositions[here])?.label ?? localPositions[here]}` : ''}. Il viaggio non consuma azioni e non fa partire gli eventi all’arrivo.</p>
+        <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] items-end gap-2">
+          <label className="grid text-sm">Luogo<select className={field} aria-label="Luogo del teletrasporto" value={targetPlace} onChange={(e) => { setPlace(e.target.value); setNode('') }}>
+            {PLACES.map((id) => <option key={id} value={id}>{placeLabel(id)}</option>)}</select></label>
+          <label className="grid text-sm">Pallino<select className={field} aria-label="Pallino del teletrasporto" value={targetNode} onChange={(e) => setNode(e.target.value)}>
+            {nodes.map((entry) => <option key={entry.id} value={entry.id}>{entry.label ?? entry.id}{entry.id === targetMap?.startNode ? ' (ingresso)' : ''}</option>)}</select></label>
+          <button className={`${button} font-bold`} disabled={!targetNode} onClick={() => { setMessage(useGameStore.getState().godModeTeleport(playerId, targetPlace, targetNode).message); setPlace(''); setNode('') }}>Teletrasporta</button>
+        </div>
       </section>
 
       <section className="space-y-2" aria-label="Oggetti"><h4 className="font-bold">Oggetti</h4>
@@ -131,6 +156,13 @@ export function AdminGodModePanel() {
             if (e.target.checked) next.add(gym.id); else next.delete(gym.id)
             apply({ allenatoriSconfitti: next })
           }} />{gym.nome} · {gym.luogo}</label>)}</div>
+        {/* 6 dicembre 2026: due tentativi per medaglia; qui si azzerano le sconfitte. */}
+        <div className="grid grid-cols-2 gap-1">{GYMS.filter((gym) => gymLosses(player, gym.id) > 0).map((gym) => <div key={gym.id} className="flex items-center gap-2 text-sm">
+          <span>{gym.luogo}: {gymLosses(player, gym.id)}/{GYM_ATTEMPTS} sconfitte</span>
+          <button className={button} onClick={() => {
+            const { [gym.id]: _removed, ...rest } = player.sconfittePalestra ?? {}
+            apply({ sconfittePalestra: rest })
+          }}>Azzera</button></div>)}</div>
       </section>
 
       <section className="space-y-2" aria-label="Aggiungi un Arkamon"><h4 className="font-bold">Aggiungi un Arkamon</h4>

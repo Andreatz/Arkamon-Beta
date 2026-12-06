@@ -52,10 +52,16 @@ describe('checkout Arkastore', () => {
     expect(result.patch?.giocatore1?.inventario).toEqual({ potion: 2, revive: 1, sacchettino: 2 })
     expect(result.patch?.giocatore1?.squadra).toEqual(state.giocatore1.squadra)
     expect(result.patch?.giocatore2).toBeUndefined()
-    expect(result.patch?.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+    expect(result.patch?.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     expect(state).toEqual(before)
+    // 6 dicembre 2026: un secondo acquisto allo stesso pallino è un'altra interazione dello stesso pallino;
+    // usa l'ultima azione e il turno passa. Altrove resta solo il movimento.
     const replay = resolveShopPurchase({ ...state, ...result.patch }, 1, { potion: 2 }, 'Venezia')
-    expect(replay).toEqual({ ok: false, message: 'Hai già interagito in questo turno: resta un movimento.' })
+    expect(replay.ok).toBe(true)
+    expect(replay.patch?.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+    const elsewhere = { ...result.patch!.turnoOverworld!, interazionePunto: 'Venezia:altrove' }
+    expect(resolveShopPurchase({ ...state, ...result.patch, turnoOverworld: elsewhere }, 1, { potion: 2 }, 'Venezia'))
+      .toEqual({ ok: false, message: 'Hai già interagito in questo turno: resta un movimento.' })
   })
 
   it('keeps inventories and wallets independent for player two', () => {
@@ -65,7 +71,7 @@ describe('checkout Arkastore', () => {
     expect(result.patch?.giocatore2?.monete).toBe(3850)
     expect(result.patch?.giocatore2?.inventario).toEqual({ sacchettino: 3, potion: 1 })
     expect(state.giocatore1.inventario).toEqual({ sacchettino: 1 })
-    expect(result.patch?.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 1, interazioneUsata: true })
+    expect(result.patch?.turnoOverworld).toMatchObject({ giocatoreAttivo: 2, azioniRimaste: 1, interazioneUsata: true })
   })
 
   it('permits checkout after one movement with one action left', () => {

@@ -2,12 +2,13 @@ import { ALLENATORI, getAllenatore, getIncontri, getPokemon, squadraAllenatore }
 import { getLocalMap } from '@/data/localMaps'
 import { SECRET_LOCATION_ID, canAccessSecretLocation } from '@/data/secretLocation'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
-import { nuovoTurno, puoInteragire, turnoDopoInterazione } from '@/engine/turnoOverworld'
+import { nuovoTurno, puntoInterazione, puoInteragire, turnoDopoInterazione } from '@/engine/turnoOverworld'
 import type { NavigazioneScena, PokemonIstanza, PosizioneAvatar, PosizioniMappeLocali, StatoBattaglia, StatoGiocatore, StatoTurnoOverworld } from '@/types'
 import { validateInteraction } from './schema'
 import type { InteractionDefinition, InteractionLogEntry, InteractionLoss, InteractionProgress, InteractionResources, InteractionTrigger, PendingInteractionBattle } from './types'
 import { ARRIVAL_ACTION_KINDS, interactionTrigger, interactionVisibleTo, isAutomaticTrigger } from './types'
 import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
+import { GYM_EXHAUSTED_MESSAGE, gymAttemptsExhausted } from '@/engine/gymAttempts'
 import { isRouteLocation } from '@/data/routeLocation'
 import { getShopItem } from '@/shop/catalog'
 import { contentPlaceOf } from '@/data/contentPlace'
@@ -71,6 +72,7 @@ export function interactionRequirementMessage(
   if (definition.action.kind === 'trainer' && !player.allenatoriSconfitti.has(definition.action.trainerId)) {
     const other = state[playerId === 1 ? 'giocatore2' : 'giocatore1']
     if (takenByOtherPlayer(definition.action.trainerId, other)) return `${other.nome || 'L’altro giocatore'} ha già sconfitto questo allenatore.`
+    if (gymAttemptsExhausted(player, definition.action.trainerId)) return GYM_EXHAUSTED_MESSAGE
   }
   if ((r.withOtherPlayer || definition.action.kind === 'duel') && !otherPlayerOnPoint(state, playerId, definition.mapId, definition.nodeId)) return 'Serve anche l’altro giocatore su questo pallino.'
   return null
@@ -98,6 +100,17 @@ function makePokemon(speciesId: number, level: number, token: string): PokemonIs
   const pokemon: PokemonIstanza = { istanzaId: token, specieId: speciesId, nome: species.nome, livello: level, xp: 0, hp: 0 }
   pokemon.hp = calcolaHPMax(pokemon)
   return pokemon
+}
+/**
+ * Identificatore libero per un selvatico (6 dicembre 2026): con il Profumo speciale lo stesso cespuglio si
+ * riesplora, e il secondo catturato riceveva l'identificatore del primo (squadra con due creature uguali e
+ * battaglia che non si chiudeva più). Si aggiunge un suffisso finché nessun giocatore lo possiede.
+ */
+export function freeInstanceId(state: Pick<InteractionRuntimeState, 'giocatore1' | 'giocatore2'>, base: string): string {
+  const owned = new Set([state.giocatore1, state.giocatore2].flatMap((player) => [...player.squadra, ...Object.values(player.deposito)]).map((pokemon) => pokemon.istanzaId))
+  let id = base, suffix = 1
+  while (owned.has(id)) id = `${base}-${++suffix}`
+  return id
 }
 function makeBattle(state: InteractionRuntimeState, definition: InteractionDefinition, player: StatoGiocatore, rng: () => number): StatoBattaglia | null {
   const pokemonA = player.squadra.find((p) => p.hp > 0)
@@ -130,7 +143,7 @@ function makeBattle(state: InteractionRuntimeState, definition: InteractionDefin
       luogoRitorno: definition.mapId, log: [intro], evoluzioneInAttesa: null,
     }
   } else if (a.kind === 'encounter') {
-    const pokemon = makePokemon(a.speciesId, a.level, `interaction-${definition.id}-${player.id}`)
+    const pokemon = makePokemon(a.speciesId, a.level, freeInstanceId(state, `interaction-${definition.id}-${player.id}`))
     if (pokemon) opponents = [pokemon]
   } else if (a.kind === 'bush') {
     const entries = getIncontri(contentPlaceOf(definition.mapId), a.bush)
@@ -139,7 +152,7 @@ function makeBattle(state: InteractionRuntimeState, definition: InteractionDefin
     const entry = entries.find((e) => { choice -= weight(e.probabilita); return choice < 0 })
     if (entry) {
       const level = entry.livelloMin + Math.floor(Math.min(.99999999, Math.max(0, rng())) * (entry.livelloMax - entry.livelloMin + 1))
-      const pokemon = makePokemon(entry.pokemonId, level, `interaction-${definition.id}-${player.id}`)
+      const pokemon = makePokemon(entry.pokemonId, level, freeInstanceId(state, `interaction-${definition.id}-${player.id}`))
       if (pokemon) opponents = [pokemon]
     }
   }
@@ -214,32 +227,13 @@ function travelPatch(state: InteractionRuntimeState, playerId: 1 | 2, travel: { 
 }
 
 /**
- * Dialoghi da leggere (6 dicembre 2026, richiesta dell'utente): un'interazione di sola battuta, senza costi, premi
- * né esito, si legge aprendo il riquadro. Non consuma azioni e non ha il comando «Interagisci».
+ * Dialoghi di sola battuta (senza costi, premi né esito). Dal 6 dicembre 2026 (richiesta dell'utente) parlare con
+ * l'NPC è l'interazione e consuma un'azione: prima di «Interagisci» il riquadro mostra soltanto chi c'è, poi la
+ * battuta resta da rileggere senza altri costi.
  */
 export function isReadOnlyDialogue(definition: Pick<InteractionDefinition, 'action' | 'cost' | 'reward' | 'outcome' | 'rewardBothPlayers'>): boolean {
   const empty = (value: InteractionDefinition['cost']) => !value.coins && !Object.values(value.items).some((quantity) => (quantity ?? 0) > 0)
   return definition.action.kind === 'dialogue' && empty(definition.cost) && empty(definition.reward) && !definition.outcome?.trim() && !definition.rewardBothPlayers
-}
-
-/**
- * Lettura di un dialogo: lo segna come completato (pallino già usato, missioni e strade che lo richiedono) e lo
- * scrive nel giornale, senza toccare il turno. Null se non c'è niente da registrare o non si può leggere ora.
- */
-export function resolveDialogueReading(state: InteractionRuntimeState, definition: InteractionDefinition | undefined, playerId: 1 | 2): InteractionPatch | null {
-  if (!definition || !definition.enabled || !isReadOnlyDialogue(definition) || definition.repeatable) return null
-  if (isAutomaticTrigger(interactionTrigger(definition)) || !interactionVisibleTo(definition, playerId)) return null
-  if (state.battaglia || state.interactionProgress.pendingBattle || state.giocatoreAttivo !== playerId) return null
-  if (isInteractionComplete(state.interactionProgress, definition, playerId)) return null
-  const world = state[playerId === 1 ? 'posizione1' : 'posizione2']
-  const positions = state[playerId === 1 ? 'posizioniLocali1' : 'posizioniLocali2']
-  const map = getLocalMap(definition.mapId)
-  if (!map || world.mappaId !== 'mappa-principale' || world.luogo !== definition.mapId || (positions[map.id] ?? map.startNode) !== definition.nodeId) return null
-  if (definition.mapId === SECRET_LOCATION_ID && !canAccessSecretLocation(state[playerId === 1 ? 'giocatore1' : 'giocatore2'], world)) return null
-  if (interactionRequirementMessage(state, definition, playerId)) return null
-  let progress = complete(state.interactionProgress, { interactionId: definition.id, playerId, scope: definition.scope })
-  progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId: map.id, nodeId: definition.nodeId, message: definition.dialogue.trim().slice(0, 4000) })
-  return { interactionProgress: progress }
 }
 
 export function resolveConfiguredInteraction(state: InteractionRuntimeState, definition: InteractionDefinition | undefined, playerId: 1 | 2, rng: () => number = Math.random): InteractionResolution {
@@ -254,7 +248,8 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   const map = getLocalMap(definition.mapId)!
   if (state.battaglia || state.interactionProgress.pendingBattle) return failure('Concludi prima la battaglia in corso.')
   if (state.giocatoreAttivo !== playerId || state.turnoOverworld.giocatoreAttivo !== playerId || state.turnoOverworld.azioniRimaste <= 0) return failure('Il turno di questo giocatore è concluso.')
-  if (!puoInteragire(state.turnoOverworld, playerId)) return failure('Hai già interagito in questo turno: resta un movimento.')
+  const point = puntoInterazione(definition.mapId, definition.nodeId)
+  if (!puoInteragire(state.turnoOverworld, playerId, point)) return failure('Hai già interagito in questo turno: resta un movimento.')
   if (world.mappaId !== 'mappa-principale' || world.luogo !== definition.mapId || (positions[map.id] ?? map.startNode) !== definition.nodeId) return failure('Raggiungi il pallino di questa interazione.')
   if (definition.mapId === SECRET_LOCATION_ID && !canAccessSecretLocation(player, world)) return failure('Il passaggio segreto non è ancora disponibile.')
   const bushKey = definition.action.kind === 'bush' ? `${map.id}:${definition.action.bush}` : null
@@ -288,7 +283,7 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
       ok: true, message: special.message,
       patch: {
         // Fermo e viaggio chiudono il turno; le altre attività lasciano l'eventuale movimento.
-        [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: special.endsTurn ? nuovoTurno(playerId) : turnoDopoInterazione(state.turnoOverworld, playerId),
+        [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: special.endsTurn ? nuovoTurno(playerId) : turnoDopoInterazione(state.turnoOverworld, playerId, point),
         ...(special.travel ? travelPatch(state, playerId, special.travel) : {}),
       },
     }
@@ -315,7 +310,7 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   return {
     ok: true, message: useScent ? 'Usi un Profumo speciale: il cespuglio si anima di nuovo.' : [interactionMessage(definition, battle ? 'La sfida ha inizio.' : a.kind === 'heal' ? 'La squadra è stata curata.' : recap ? '' : 'Interazione completata.'), recap].filter(Boolean).join('\n\n'),
     patch: {
-      ...bothPatch, [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: turnoDopoInterazione(state.turnoOverworld, playerId),
+      ...bothPatch, [playerKey]: updatedPlayer, interactionProgress: progress, turnoOverworld: turnoDopoInterazione(state.turnoOverworld, playerId, point),
       ...(battle ? { battaglia: battle, scenaPrecedente: state.scenaCorrente, scenaCorrente: { scena: 'battaglia' as const } } : {}),
     },
   }

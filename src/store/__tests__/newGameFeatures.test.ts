@@ -265,7 +265,7 @@ describe('Arkastore, cura esplicita e registro persistente', () => {
     expect(state.giocatore2).toEqual(other)
     expect(state.matchLog.events.filter((event) => event.kind === 'shop')).toHaveLength(1)
     expect(state.matchLog.events.find((event) => event.kind === 'shop')).toMatchObject({ amount: -100, playerId: 1, place: 'Venezia' })
-    expect(state.acquistaOggetti(1, { potion: 1 }, 'Venezia', 'test-shop').ok).toBe(false)
+    // Dal 6 dicembre 2026 un altro acquisto allo stesso pallino sarebbe possibile; un oggetto usato fuori dal pallino no.
     expect(state.applicaOggetto(1, 'potion', 'one').ok).toBe(false)
     state.passaTurnoMappaLocale(); useGameStore.getState().passaTurnoMappaLocale()
     expect(useGameStore.getState().applicaOggetto(1, 'potion', 'one').ok).toBe(true)

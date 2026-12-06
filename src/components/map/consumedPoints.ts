@@ -1,4 +1,5 @@
 import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
+import { gymAttemptsExhausted } from '@/engine/gymAttempts'
 import { isInteractionComplete } from '@/interactions/runtime'
 import { interactionTrigger, type InteractionDefinition, type InteractionProgress } from '@/interactions/types'
 import type { StatoGiocatore } from '@/types'
@@ -10,12 +11,14 @@ export const CONSUMED_LABELS: Record<ConsumedMark, string> = {
   explored: 'Già esplorato', defeated: 'Già sconfitto', done: 'Già fatto',
 }
 
-function isDone(definition: InteractionDefinition, player: Pick<StatoGiocatore, 'cespugliVisitati' | 'allenatoriSconfitti'>, progress: InteractionProgress, playerId: 1 | 2,
+function isDone(definition: InteractionDefinition, player: Pick<StatoGiocatore, 'cespugliVisitati' | 'allenatoriSconfitti' | 'sconfittePalestra'>, progress: InteractionProgress, playerId: 1 | 2,
   other?: Pick<StatoGiocatore, 'allenatoriSconfitti'>): boolean {
   if (definition.action.kind === 'bush' && player.cespugliVisitati.has(`${definition.mapId}:${definition.action.bush}`)) return true
   if (definition.action.kind === 'trainer' && player.allenatoriSconfitti.has(definition.action.trainerId)) return true
   // 5 dicembre 2026: un allenatore normale battuto dall'altro giocatore non si sfida più.
   if (definition.action.kind === 'trainer' && other && takenByOtherPlayer(definition.action.trainerId, other)) return true
+  // 6 dicembre 2026: dopo due sconfitte la palestra è chiusa per questo giocatore.
+  if (definition.action.kind === 'trainer' && gymAttemptsExhausted(player, definition.action.trainerId)) return true
   return isInteractionComplete(progress, definition, playerId)
 }
 
@@ -32,7 +35,7 @@ function markFor(definition: InteractionDefinition): ConsumedMark {
 export function consumedPoints(
   definitions: readonly InteractionDefinition[],
   mapId: string,
-  player: Pick<StatoGiocatore, 'cespugliVisitati' | 'allenatoriSconfitti'>,
+  player: Pick<StatoGiocatore, 'cespugliVisitati' | 'allenatoriSconfitti' | 'sconfittePalestra'>,
   progress: InteractionProgress,
   playerId: 1 | 2,
   other?: Pick<StatoGiocatore, 'allenatoriSconfitti'>,

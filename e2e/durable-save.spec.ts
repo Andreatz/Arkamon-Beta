@@ -138,7 +138,7 @@ test('a shop save dialog traps focus above PlayerUi and retries a purchase once'
   expect(saved.giocatore1.monete).toBe(650)
   expect(saved.giocatore1.inventario.potion).toBe(1)
   expect(saved.giocatore1.squadra).toEqual(before.giocatore1.squadra)
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+  expect(saved.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   expect(await page.evaluate(() => (window as unknown as { durableSuccesses: number }).durableSuccesses)).toBe(1)
   await page.keyboard.press('Tab')
   expect(await shop.evaluate(element => element.contains(document.activeElement))).toBe(true)
