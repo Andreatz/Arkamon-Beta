@@ -216,6 +216,8 @@ test('a battle item heals once, consumes the move and resumes at the opponent tu
   await expect(bag).toBeVisible()
   // 6 dicembre 2026: le illustrazioni degli oggetti restano nella loro scatola, senza coprire i nomi.
   const iconsFit = await bag.locator('.pu-kit-icon').evaluateAll(spans => spans.map(span => {
+    // Sul telefono l'illustrazione grande del dettaglio è nascosta.
+    if (!span.getClientRects().length) return true
     const box = span.getBoundingClientRect(), art = span.firstElementChild?.getBoundingClientRect()
     return box.width > 0 && box.width <= 90 && (!art || (art.width <= box.width + 1 && art.height <= box.height + 1))
   }))
