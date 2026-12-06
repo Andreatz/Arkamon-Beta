@@ -48,6 +48,7 @@
   - God Mode nell'Admin (Ctrl+Shift+A → «God Mode», `src/engine/godMode.ts`, `AdminGodModePanel.tsx`, azione `godMode` dello store): monete, azioni del turno, oggetti, medaglie, Arkamon di squadra e deposito (specie, nome, livello, HP, status, cura, aggiunta, rimozione, spostamento). Non durante una battaglia; la squadra resta fra 1 e 6.
   - Pannelli riducibili: linguetta con freccia appesa al bordo del pannello (`MinimizeButton` con `edge`).
   - Musica: 33 brani, otto nuovi distribuiti per umore (vedi `docs/audio.md`).
+  - Limite di Pages (900 MiB): gli SVG di `public/ui/reference-assets` (raster incorporati, ~116 MiB, tutti con gemello .webp) restano nella repo ma non si pubblicano né entrano nello studio (`isSourceOnlyAsset` di `scripts/package-web-assets.mjs`). Il gioco non li carica mai.
   - Pupazzetti: un pallino mostra la figura dell'NPC anche quando i requisiti dell'interazione non sono ancora soddisfatti.
   - Dialoghi di sola lettura (dialogo senza costo, premi né esito, non ripetibile): si leggono aprendo il riquadro, che li segna come fatti senza consumare azioni; il pulsante «Interagisci» non compare (`isReadOnlyDialogue`, `resolveDialogueReading`, azione `leggiDialogo`).
   - Cataloghi importati o applicati dalla configurazione non subiscono l'azzeramento della revisione 6 (`DOCUMENT_RESET_BELOW`).
