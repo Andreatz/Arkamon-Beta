@@ -200,6 +200,19 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
     expect(risolto.messaggi.some((messaggio) => messaggio.includes('evolvendo'))).toBe(true)
   })
 
+  it('gli HP del nuovo livello non salvano dal contraccolpo (6 dicembre 2026)', () => {
+    // Lv. 6, 13 HP massimi, 6 attuali: il costo di prima (6) lo manda KO; col livello sarebbe rimasto a 1 HP.
+    const att = mkIstanza(1, 6, 6)
+    const ris = calcolaAzioneSuprema(att, mkIstanza(13, 5, 1), 0, () => 0)!
+    const risolto = risolviAttaccanteDopoMossa(ris)
+    expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 7, hp: 8 })
+    expect(risolto.autodanno).toBe(7)
+    expect(risolto.istanza).toMatchObject({ livello: 7, hp: 0 })
+    // Con HP sufficienti sopravvive e tiene gli HP del livello.
+    const sano = risolviAttaccanteDopoMossa(calcolaAzioneSuprema(mkIstanza(1, 6, 13), mkIstanza(13, 5, 1), 0, () => 0)!)
+    expect(sano.istanza).toMatchObject({ livello: 7, hp: 8 })
+  })
+
   it('senza KO del bersaglio mantiene il livello, azzera XP legacy e applica soltanto il costo corrente', () => {
     const att = { ...mkIstanza(1, 10, 5), xp: 0.5 }
     const dif = mkIstanza(13, 40)

@@ -792,7 +792,8 @@ export function applicaXPDopoKO(
  * del contraccolpo. Il KO diretto assegna XP anche se la Suprema esaurirà poi
  * l'attaccante; il livello aumenta gli HP attuali quanto i massimi e l'eventuale
  * evoluzione avviene subito. Il costo della Suprema usa gli HP massimi della forma
- * raggiunta. I messaggi sostituiscono il costo preventivo di calcolaDanno e rispettano
+ * raggiunta; se gli HP di prima della mossa non bastano a pagarlo l'attaccante va KO, anche se il
+ * livello ne ha aggiunti. I messaggi sostituiscono il costo preventivo di calcolaDanno e rispettano
  * l'ordine danno/KO → livello → evoluzione → contraccolpo.
  */
 export function risolviAttaccanteDopoMossa(risultato: RisultatoMossa, levelLimit = LIVELLO_MAX, guadagnaEsperienza = true): {
@@ -828,9 +829,12 @@ export function risolviAttaccanteDopoMossa(risultato: RisultatoMossa, levelLimit
   }
   if (autodanno > 0) messaggi.push(`${attaccante.nome} si scarica e perde ${autodanno} HP!`)
 
+  // 6 dicembre 2026 (segnalazione dell'utente): gli HP guadagnati salendo di livello non salvano dal contraccolpo.
+  // Se gli HP di prima della mossa non bastano a pagarlo, l'attaccante va KO comunque.
+  const esaurito = autodanno > 0 && attaccante.hp - autodanno <= 0
   return {
     ...progressione,
-    istanza: { ...istanzaPrimaDelContraccolpo, hp: Math.max(0, istanzaPrimaDelContraccolpo.hp - autodanno) },
+    istanza: { ...istanzaPrimaDelContraccolpo, hp: esaurito ? 0 : Math.max(0, istanzaPrimaDelContraccolpo.hp - autodanno) },
     istanzaPrimaDelContraccolpo,
     xpAssegnata,
     autodanno,

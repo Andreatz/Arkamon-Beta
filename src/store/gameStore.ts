@@ -20,8 +20,9 @@ import { emptyInteractionProgress, freeDuelDefinition } from '@/interactions/typ
 import { isOpeningDuelDone, isOpeningDuelPending, openingDuelDefinition } from '@/interactions/openingDuel'
 import { recordMove, undoableMove, type MoveUndoEntry } from './game/moveUndo'
 import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
+import { gymAttemptsExhausted } from '@/engine/gymAttempts'
 import { useInteractionStore } from '@/interactions/interactionStore'
-import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, resolveDialogueReading, type InteractionNotice } from '@/interactions/runtime'
+import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, freeInstanceId, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
 import { appendMatchEvent, emptyMatchLog } from '@/match/matchLog'
 import { trackGameChange } from '@/match/trackGameChange'
@@ -63,6 +64,7 @@ import { campaignActivityBlock, commandApplied, commandFailure, type CommandFail
 import { resolveRosterSwap } from './game/rosterCommands'
 import { cleanupBattlePlayer, clearBattleExperience, npcBattleReward, prepareBattleEntry, resolveBattleConclusion } from './game/battleCommands'
 import { getLocalMap } from '@data/localMaps'
+import { placeLabel } from '@/utils/placeLabel'
 import { canTeleport } from '@/engine/teleport'
 import {
   canAccessSecretLocation,
@@ -109,7 +111,6 @@ export interface GameState extends GameSaveState {
   dismissSaveRecoveryWarnings: () => void
   eseguiInterazioneConfigurata: (giocatoreId: 1 | 2, interactionId: string) => { ok: boolean; message: string }
   /** Dialogo di sola battuta letto nel riquadro (6 dicembre 2026): completato senza consumare azioni. */
-  leggiDialogo: (giocatoreId: 1 | 2, interactionId: string) => void
   /** Sfida libera 1 contro 1 (1° dicembre 2026): entrambi i giocatori sullo stesso pallino, nessun premio. */
   sfidaGiocatore: (giocatoreId: 1 | 2) => { ok: boolean; message: string }
   /** Teletrasporto con l'Abbonamento a Vita sugli Spostamenti: un movimento verso un luogo già visitato. */
@@ -198,7 +199,9 @@ export interface GameState extends GameSaveState {
    * God Mode (5 dicembre 2026): la regia sostituisce monete, oggetti, squadra, deposito e medaglie di un
    * giocatore e le azioni del turno. Rifiutata durante una battaglia. Ritorna un messaggio d'esito.
    */
-  godMode: (giocatoreId: 1 | 2, patch: Partial<Pick<StatoGiocatore, 'monete' | 'inventario' | 'squadra' | 'deposito' | 'allenatoriSconfitti'>>, azioniRimaste?: number) => { ok: boolean; message: string }
+  godMode: (giocatoreId: 1 | 2, patch: Partial<Pick<StatoGiocatore, 'monete' | 'inventario' | 'squadra' | 'deposito' | 'allenatoriSconfitti' | 'sconfittePalestra'>>, azioniRimaste?: number) => { ok: boolean; message: string }
+  /** God Mode (6 dicembre 2026): porta un giocatore su un pallino di un luogo. */
+  godModeTeleport: (giocatoreId: 1 | 2, luogo: string, nodeId: string) => { ok: boolean; message: string }
 
   /** Avvia una battaglia contro un allenatore NPC. Ritorna false se non avviabile */
   iniziaBattagliaNPC: (allenatoreId: number, luogoRitorno: string) => boolean
@@ -549,7 +552,9 @@ export const useGameStore = create<GameState>()(
         // 5 dicembre 2026: l'Arkamon catturato entra a HP pieni e senza status anche quando va nel deposito,
         // che a fine battaglia non viene curato (in squadra lo cura comunque la fine della battaglia).
         const { stato: _status, immunitaStati: _immunity, ...clean } = istanza
-        const caught: PokemonIstanza = { ...clean, hp: calcolaHPMax(clean) }
+        // 6 dicembre 2026: se l'identificatore è già di una creatura posseduta (cespuglio riesplorato col
+        // Profumo speciale), il catturato ne riceve uno nuovo; altrimenti la battaglia non si chiudeva più.
+        const caught: PokemonIstanza = { ...clean, istanzaId: freeInstanceId(state, clean.istanzaId), hp: calcolaHPMax(clean) }
         const nextPlayer = {
           ...player,
           squadra: slot ? player.squadra : [...player.squadra, caught],
@@ -655,6 +660,23 @@ export const useGameStore = create<GameState>()(
         return { ok: true, message: `God Mode: ${player.nome || `Giocatore ${giocatoreId}`} aggiornato.` }
       },
 
+      godModeTeleport: (giocatoreId, luogo, nodeId) => {
+        const state = get()
+        if (state.battaglia || state.interactionProgress.pendingBattle) return { ok: false, message: 'Concludi la battaglia prima di usare la God Mode.' }
+        const map = getLocalMap(luogo)
+        if (!map || !map.nodes.some((node) => node.id === nodeId)) return { ok: false, message: 'Luogo o pallino non valido.' }
+        const positionKey = giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'
+        const active = state.giocatoreAttivo === giocatoreId
+        // Il giocatore di turno vede subito il luogo; l'altro lo troverà lì al suo turno. Niente eventi all'arrivo.
+        set({
+          [giocatoreId === 1 ? 'posizione1' : 'posizione2']: { mappaId: 'mappa-principale', x: 0, y: 0, direzione: 'S', luogo },
+          [positionKey]: { ...state[positionKey], [luogo]: nodeId },
+          movimentiAnnullabili: [],
+          ...(active ? { scenaPrecedente: state.scenaCorrente, scenaCorrente: { scena: isRouteLocation(luogo) ? 'percorso' : 'citta', payload: { luogo } } } : {}),
+        } as Partial<GameState>)
+        return { ok: true, message: `God Mode: ${state[giocatoreId === 1 ? 'giocatore1' : 'giocatore2'].nome || `Giocatore ${giocatoreId}`} è a ${placeLabel(luogo)}.` }
+      },
+
       aggiungiOggetto: (giocatoreId, oggettoId, delta) =>
         set((s) => {
           if (!isShopItemId(oggettoId) || !Number.isSafeInteger(delta)) return s
@@ -714,7 +736,8 @@ export const useGameStore = create<GameState>()(
           state.giocatoreAttivo === 1 ? state.giocatore1 : state.giocatore2
         if (giocatore.squadra.length === 0) return false
         if (!isTeamWithinLevelCap(giocatore.squadra)) { set({ teamRuleMessage: teamCapMessage(giocatore.squadra) }); return false }
-        if (giocatore.allenatoriSconfitti.has(allenatoreId) || takenByOtherPlayer(allenatoreId, state.giocatoreAttivo === 1 ? state.giocatore2 : state.giocatore1)) return false
+        if (giocatore.allenatoriSconfitti.has(allenatoreId) || takenByOtherPlayer(allenatoreId, state.giocatoreAttivo === 1 ? state.giocatore2 : state.giocatore1)
+          || gymAttemptsExhausted(giocatore, allenatoreId)) return false
         const pokemonA = giocatore.squadra.find((p) => p.hp > 0)
         if (!pokemonA) return false
 
@@ -849,13 +872,6 @@ export const useGameStore = create<GameState>()(
         if (result.patch?.battaglia && !isTeamWithinLevelCap(result.patch.battaglia.squadraA ?? [])) return { ok: false, message: teamCapMessage(result.patch.battaglia.squadraA ?? []) }
         if (result.ok && result.patch && !set(result.patch)) return { ok: false, message: 'Interazione non salvata. Costi, ricompense e azioni restano intatti.' }
         return { ok: result.ok, message: result.message }
-      },
-
-      leggiDialogo: (giocatoreId, interactionId) => {
-        if (commandWriteBlock()) return
-        const definition = useInteractionStore.getState().interactions.find((entry) => entry.id === interactionId)
-        const patch = resolveDialogueReading(get(), definition, giocatoreId)
-        if (patch) set(patch)
       },
 
       sfidaGiocatore: (giocatoreId) => {

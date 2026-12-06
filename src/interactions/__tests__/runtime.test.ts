@@ -57,7 +57,7 @@ describe('interazioni configurate: regole, risorse e persistenza atomica', () =>
     expect(writes[0].giocatore1.inventario.masterball).toBe(1)
     expect(writes[0].interactionProgress.completed1).toEqual([entry.id])
     // 5 dicembre 2026: con due azioni l'interazione ne consuma una e resta un movimento.
-    expect(writes[0].turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+    expect(writes[0].turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     useGameStore.setState({ turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 } })
     expect(useGameStore.getState().eseguiInterazioneConfigurata(1, entry.id).ok).toBe(false)
     expect(useGameStore.getState().giocatore1.monete).toBe(125)
@@ -116,21 +116,31 @@ describe('interazioni configurate: regole, risorse e persistenza atomica', () =>
     useGameStore.setState({ giocatore2: { ...other, allenatoriSconfitti: new Set([gym.id]) } })
     expect(resolveConfiguredInteraction(useGameStore.getState(), { ...entry, action: { kind: 'trainer' as const, trainerId: gym.id } }, 1).message ?? '').not.toMatch(/già sconfitto/)
   })
-  // 6 dicembre 2026: un dialogo di sola battuta si legge aprendo il riquadro, senza consumare azioni.
-  it('leggere un dialogo lo completa senza toccare il turno; con premi o costi resta un comando', () => {
+  // 6 dicembre 2026 (richiesta dell'utente): parlare con un NPC consuma un'azione, anche senza premi.
+  it('un dialogo di sola battuta è un’interazione: consuma un’azione e si completa', () => {
     const entry = { ...definition('read-only'), reward: { coins: 0, items: {} } }
     expect(isReadOnlyDialogue(entry)).toBe(true)
     expect(isReadOnlyDialogue(definition())).toBe(false)
     expect(isReadOnlyDialogue({ ...entry, outcome: 'Esito' })).toBe(false)
-    useInteractionStore.getState().saveInteraction(entry)
-    const before = useGameStore.getState()
-    before.leggiDialogo(1, entry.id)
-    const after = useGameStore.getState()
-    expect(after.interactionProgress.completed1).toEqual([entry.id])
-    expect(after.turnoOverworld).toBe(before.turnoOverworld)
-    expect(after.giocatore1).toBe(before.giocatore1)
-    after.leggiDialogo(1, entry.id)
-    expect(useGameStore.getState().interactionProgress).toBe(after.interactionProgress)
+    const result = resolveConfiguredInteraction(useGameStore.getState(), entry, 1)
+    expect(result.ok).toBe(true)
+    expect(result.patch?.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+    expect(result.patch?.interactionProgress?.completed1).toEqual([entry.id])
+  })
+  it('dopo un’interazione si può fare un’altra interazione dello stesso pallino, non di un altro', () => {
+    const first = { ...definition('primo'), reward: { coins: 0, items: {} } }
+    const second = { ...definition('secondo'), reward: { coins: 0, items: {} } }
+    const done = resolveConfiguredInteraction(useGameStore.getState(), first, 1)
+    useGameStore.setState(done.patch!)
+    const other = getLocalMap(first.mapId)!.nodes.find((node) => node.id !== first.nodeId)!.id
+    const positions = useGameStore.getState().posizioniLocali1
+    useGameStore.setState({ posizioniLocali1: { ...positions, [first.mapId]: other } })
+    expect(resolveConfiguredInteraction(useGameStore.getState(), { ...second, nodeId: other }, 1).message).toMatch(/già interagito/)
+    useGameStore.setState({ posizioniLocali1: positions })
+    const again = resolveConfiguredInteraction(useGameStore.getState(), second, 1)
+    expect(again.ok).toBe(true)
+    // Due interazioni sullo stesso pallino esauriscono le due azioni: il turno passa.
+    expect(again.patch?.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
   })
   it.each(['coins', 'level', 'gym', 'item', 'quest'] as const)('il requisito %s fallito non consuma risorse né azioni', (kind) => {
     const entry = definition()

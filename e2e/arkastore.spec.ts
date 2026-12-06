@@ -92,7 +92,7 @@ test('Arkastore checkout and explicit item cures persist without changing the ot
   expect(saved.giocatore1.inventario).toMatchObject({ potion: 1, 'paralysis-heal': 1, masterball: 1, sacchettino: 1 })
   expect(saved.giocatore1.squadra[0]).toMatchObject({ hp: 3, livello: 5, xp: 0, stato: { tipo: 'Paralizzato', turniRimanenti: -1 } })
   expect(saved.giocatore2).toEqual(playerTwoBefore)
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+  expect(saved.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
 
   await page.reload()
   await expect(page.locator(sceneSelector)).toHaveAttribute('aria-busy', 'false')
@@ -119,7 +119,7 @@ test('Arkastore checkout and explicit item cures persist without changing the ot
   expect(saved.giocatore1.monete).toBe(200)
   expect(saved.giocatore1.inventario.potion).toBe(1)
   expect(saved.giocatore2).toEqual(playerTwoBefore)
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+  expect(saved.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await expect(bag.getByRole('button', { name: 'Usa Pozione', exact: true })).toBeDisabled()
 
   await page.keyboard.press('Escape')
@@ -137,7 +137,7 @@ test('Arkastore checkout and explicit item cures persist without changing the ot
   expect(saved.giocatore1.squadra[0].stato).toBeUndefined()
   expect(saved.giocatore1.squadra[0].livello).toBe(5)
   expect(saved.giocatore2).toEqual(playerTwoBefore)
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+  expect(saved.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await page.keyboard.press('Escape')
   await page.reload()
   await expect(page.locator(sceneSelector)).toHaveAttribute('aria-busy', 'false')
@@ -214,6 +214,13 @@ test('a battle item heals once, consumes the move and resumes at the opponent tu
   await battleScene.getByRole('button', { name: 'Borsa', exact: true }).click()
   const bag = page.getByRole('dialog', { name: 'Borsa in battaglia' })
   await expect(bag).toBeVisible()
+  // 6 dicembre 2026: le illustrazioni degli oggetti restano nella loro scatola, senza coprire i nomi.
+  const iconsFit = await bag.locator('.pu-kit-icon').evaluateAll(spans => spans.map(span => {
+    const box = span.getBoundingClientRect(), art = span.firstElementChild?.getBoundingClientRect()
+    return box.width > 0 && box.width <= 90 && (!art || (art.width <= box.width + 1 && art.height <= box.height + 1))
+  }))
+  expect(iconsFit.length).toBeGreaterThan(1)
+  expect(iconsFit.every(Boolean)).toBe(true)
   const target = bag.getByRole('group', { name: 'Arkamon da curare', exact: true }).getByRole('button', { name: 'Vyrath Borsa Lv. 5 · 3/12 HP', exact: true })
   await expect(target).toHaveAttribute('aria-pressed', 'true')
   await target.click()

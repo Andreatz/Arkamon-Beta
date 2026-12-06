@@ -136,6 +136,14 @@ function restorePokemon(value: unknown, warn: Warn, label: string): PokemonIstan
   return pokemon
 }
 
+/** Sconfitte contro i capipalestra (6 dicembre 2026): solo id e conteggi interi validi. */
+function restoreGymLosses(value: unknown): Pick<StatoGiocatore, 'sconfittePalestra'> {
+  if (!isSaveRecord(value)) return {}
+  const entries = Object.entries(value).filter(([id, count]) => /^\d+$/.test(id) && Number(id) > 0 && finite(count) && Number.isInteger(count) && count > 0)
+    .map(([id, count]) => [Number(id), Math.min(99, count as number)] as const)
+  return entries.length ? { sconfittePalestra: Object.fromEntries(entries) } : {}
+}
+
 function restorePlayer(value: unknown, fallback: StatoGiocatore, warn: Warn): StatoGiocatore {
   const g = isSaveRecord(value) ? value : {}
   const label = `Giocatore ${fallback.id}`
@@ -169,6 +177,7 @@ function restorePlayer(value: unknown, fallback: StatoGiocatore, warn: Warn): St
     cespugliVisitati: restoreSet(g.cespugliVisitati, fallback.cespugliVisitati, (v): v is string => typeof v === 'string', warn, label),
     allenatoriSconfitti: restoreSet(g.allenatoriSconfitti, fallback.allenatoriSconfitti, (v): v is number => finite(v) && Number.isInteger(v) && v > 0, warn, label),
     inventario: g.inventario === undefined ? fallback.inventario : normalizeShopInventory(g.inventario, warn),
+    ...restoreGymLosses(g.sconfittePalestra),
   }
   if (g.monete !== undefined && g.monete !== player.monete) warn(`${label}: saldo monete corretto a un numero intero valido.`)
   if (g.inventario !== undefined && JSON.stringify(g.inventario) !== JSON.stringify(player.inventario)) warn(`${label}: inventario non valido corretto.`)
@@ -357,6 +366,7 @@ export function normalizeGameSave(persisted: unknown, fallback: GameSaveState = 
     giocatoreAttivo: turn.giocatoreAttivo === 2 ? 2 : 1,
     azioniRimaste: finite(turn.azioniRimaste) && Number.isInteger(turn.azioniRimaste) ? Math.min(2, Math.max(0, turn.azioniRimaste)) : 2,
     ...(turn.interazioneUsata === true ? { interazioneUsata: true as const } : {}),
+    ...(turn.interazioneUsata === true && typeof turn.interazionePunto === 'string' && turn.interazionePunto.length <= 200 ? { interazionePunto: turn.interazionePunto } : {}),
   }
   if (p.turnoOverworld !== undefined && (turn.giocatoreAttivo !== turnoOverworld.giocatoreAttivo || turn.azioniRimaste !== turnoOverworld.azioniRimaste)) warn('Recuperato il turno della mappa.')
   const state: GameSaveState = {

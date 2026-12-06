@@ -13385,5 +13385,35 @@
    "kind": "dialogue"
   },
   "outcome": "Ricomposta la foto di loro tre con i 3 frammenti, la porta si apre.\n\nSorpresa per Qualche_D_Uno: il Master attiva il link segreto preparato da Andrea."
+ },
+ {
+  "id": "doc-pordenone-mamma",
+  "mapId": "Pordenone",
+  "nodeId": "n9",
+  "title": "La mamma",
+  "dialogue": "La mamma vi raggiunge di corsa prima della partenza: «Aspettate! Non vorrete mica partire per Venezia senza un soldo in tasca? Tenete: mille monete a testa. E fatevi sentire ogni tanto!»",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 1000,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "La mamma vi mette in mano 1.000 monete a testa.",
+  "rewardBothPlayers": true
  }
 ]

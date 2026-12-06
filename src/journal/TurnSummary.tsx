@@ -20,7 +20,7 @@ export function TurnSummary({ compact = false }: { compact?: boolean }) {
     posizione1: world1, posizione2: world2, battaglia: battle, interactionProgress: progress }, actor, interactions, roadBlocks)
   return <div className={`turn-summary${compact ? ' turn-summary--compact' : ''}`} aria-label="Riepilogo del turno">
     <span>G{actor} · {remaining} {remaining === 1 ? 'azione rimasta' : 'azioni rimaste'}</span>
-    <span>{remaining === 0 ? 'Turno concluso: passa il controllo.' : turn.interazioneUsata ? 'Interazione usata: resta un movimento.' : remaining === 1 ? '1 movimento oppure 1 interazione.' : '2 movimenti oppure 1 movimento + 1 interazione.'}</span>
+    <span>{remaining === 0 ? 'Turno concluso: passa il controllo.' : turn.interazioneUsata ? 'Interazione usata: resta un movimento o un’altra interazione dello stesso pallino.' : remaining === 1 ? '1 movimento oppure 1 interazione.' : '2 movimenti oppure 1 movimento + 1 interazione.'}</span>
     <span title={objective.detail}>Obiettivo: {objective.title}{objective.nextStep ? ` · via ${objective.nextStep.replace(/_/g, ' ')}` : ''}</span>
   </div>
 }
