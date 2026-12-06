@@ -206,7 +206,8 @@ test('an NPC ballot resumes its same saved turn after reload and applies the moc
 test('healing moves show their real effect in team, analysis and Arkadex without changing the campaign', async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1920, height: 1080 })
   await page.addInitScript(() => {
-    const creature = { istanzaId: 'healing-facts', specieId: 95, nome: 'Beestrix', livello: 10, hp: 3, xp: 0 }
+    // 6 dicembre 2026: Assorbilinfa è una mossa di danno; la cura è una mossa Status del Database (Tocco Risanante di Hoppiox).
+    const creature = { istanzaId: 'healing-facts', specieId: 66, nome: 'Hoppiox', livello: 25, hp: 3, xp: 0 }
     const player = (id: 1 | 2) => ({ id, nome: `Giocatore ${id}`, squadra: id === 1 ? [creature] : [], deposito: {}, cespugliVisitati: [], allenatoriSconfitti: [], monete: 0, inventario: {} })
     const position = { mappaId: 'mappa-principale', x: 0, y: 0, direzione: 'S', luogo: 'Venezia' }
     localStorage.setItem('arkamon-save', JSON.stringify({ version: 0, state: { dataVersion: 3,
@@ -226,7 +227,7 @@ test('healing moves show their real effect in team, analysis and Arkadex without
     await dialog.getByRole('button', { name: screen, exact: true }).click()
     if (screen === 'Squadra') await dialog.getByRole('tab', { name: 'Mosse', exact: true }).click()
     else await dialog.getByRole('button', { name: 'Mosse', exact: true }).click()
-    const move = dialog.locator('.pu-move').filter({ hasText: 'Assorbilinfa' })
+    const move = dialog.locator('.pu-move').filter({ hasText: 'Tocco Risanante' })
     await expect(move.locator('.pu-dice')).toHaveText('Cura 25% HP')
     await expect(move.locator('.pu-dice')).toHaveAttribute('aria-label', 'Cura 25% HP. Rimuove veleno e paralisi; conserva sonno e confusione. Nessun tiro offensivo.')
     await expect(move).not.toContainText(/\d+d6/)
