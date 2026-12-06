@@ -9,7 +9,8 @@ ritratto. Lo sfondo magenta diventa trasparente:
 
 1. il colore della chiave è la mediana del bordo dell'immagine;
 2. è sfondo tutto ciò che è vicino alla chiave e collegato al bordo, più le zone chiuse quasi identiche alla
-   chiave (gli spazi fra braccia e corpo). Il rosa e il viola dei vestiti, chiusi dal contorno scuro, restano;
+   chiave (gli spazi fra braccia e corpo) e, dal 6 dicembre 2026, le lenti degli occhiali (`glass`). Il rosa e il
+   viola dei vestiti, chiusi dal contorno scuro, restano;
 3. nella fascia di pochi pixel attorno allo sfondo l'opacità segue la distanza dalla chiave e il colore viene
    «smescolato» dal magenta, così il bordo non resta rosa.
 
@@ -31,7 +32,30 @@ HOLE_KEY = 34      # zone chiuse: sfondo solo se quasi identiche alla chiave
 EDGE_PX = 3        # larghezza della fascia di transizione
 SOLID = 150        # oltre questa distanza dalla chiave il pixel è pieno
 
-def cut_out(image: Image.Image) -> Image.Image:
+LENS_SEED = 80     # lenti: pixel chiusi vicini alla chiave da cui parte la lente (come NEAR_KEY, più un margine per i riflessi)
+LENS_MIN = 8       # semi più piccoli sono rumore
+
+
+def glass(rgb: np.ndarray, dist: np.ndarray, background: np.ndarray) -> np.ndarray:
+    """Lenti degli occhiali (6 dicembre 2026, pupazzetti nuovi del lotto 2): dentro la montatura si vede il magenta
+    dello sfondo, schiarito dai riflessi. È vetro: parte dai pixel chiusi quasi identici alla chiave e si allarga
+    sui pixel di tinta magenta vicini, se la zona nel complesso ha ancora il colore della chiave. Il rosa e il viola
+    dei vestiti, i cristalli e le aure restano."""
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    seeds = (dist < LENS_SEED) & ~background
+    tint = (r > 120) & (b > 120) & (g < r - 60) & (g < b - 60) & ~background
+    regions, count = ndimage.label(tint | seeds)
+    if not count: return np.zeros_like(background)
+    index = np.arange(1, count + 1)
+    seeded = ndimage.sum(seeds, regions, index=index)
+    # Il vetro lascia vedere il magenta della chiave (rosso ≈ blu, verde basso, rosso alto); cristalli, aure e
+    # bagliori viola dei personaggi hanno il blu sopra il rosso o un rosso più scuro e restano.
+    mean_r, mean_g, mean_b = (ndimage.mean(channel, regions, index=index) for channel in (r, g, b))
+    keep = (seeded >= LENS_MIN) & (mean_r > 200) & (mean_g < 100) & (mean_r - mean_b > -10)
+    return np.isin(regions, index[keep])
+
+
+def cut_out(image: Image.Image, lenses: bool = False) -> Image.Image:
     rgb = np.asarray(image.convert('RGB')).astype(np.float32)
     h, w, _ = rgb.shape
     border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
@@ -45,6 +69,7 @@ def cut_out(image: Image.Image) -> Image.Image:
     if hole_count:
         sizes = ndimage.sum(np.ones_like(dist), holes, index=np.arange(1, hole_count + 1))
         background |= np.isin(holes, np.flatnonzero(sizes >= 24) + 1)
+    if lenses: background |= glass(rgb, dist, background)
 
     band = ndimage.binary_dilation(background, iterations=EDGE_PX) & ~background
     alpha = np.where(background, 0.0, 1.0)
@@ -90,7 +115,7 @@ def main() -> None:
         if not path.exists():
             missing.append(f'{portrait} ({name})')
             continue
-        image = cut_out(Image.open(path))
+        image = cut_out(Image.open(path), lenses=True)
         if image.height > HEIGHT: image = image.resize((round(image.width * HEIGHT / image.height), HEIGHT), Image.LANCZOS)
         target = out / f'{portrait}.webp'
         image.save(target, 'WEBP', quality=QUALITY, method=6)
