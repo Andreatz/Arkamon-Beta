@@ -75,7 +75,8 @@ test('local map focus previews one movement without exposing node numbers on the
   await expect(page.locator('[data-local-road-preview]')).toHaveCount(1)
   await expect(page.getByText('Movimento · 1 azione', { exact: true })).toBeVisible()
   const labels = await page.locator('[data-local-map-node]').allTextContents()
-  expect(labels.every((label) => label.trim() === '')).toBe(true)
+  // Le uscite mostrano il luogo di destinazione («↓Percorso 1»); nessun pallino mostra il suo numero.
+  expect(labels.every((label) => !/^\s*\d+\s*$/.test(label) && !/Punto\s*\d/.test(label))).toBe(true)
   const state = await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state)
   expect(state.turnoOverworld.azioniRimaste).toBe(2)
 })

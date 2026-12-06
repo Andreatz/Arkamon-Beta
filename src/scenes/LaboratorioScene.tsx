@@ -12,7 +12,8 @@ import { useEffect, useRef, useState } from 'react'
 import { LABORATORY_BG } from '@data/backgrounds'
 import { assetUrl } from '@/utils/assetUrl'
 import { getOwnedPokemon, hasOwnedPokemon } from '@/engine/pokemonOwnership'
-import { professorLine, type ProfessorMoment } from './laboratoryLines'
+import { professorAfterChoice, professorIntro, professorLine, type ProfessorMoment } from './laboratoryLines'
+import { LabDialogue } from './LabDialogue'
 import { playSfx } from '@/utils/soundManager'
 
 const capsuleColors = ['blu', 'nera', 'viola'] as const
@@ -56,6 +57,9 @@ export function LaboratorioScene() {
   // Audit fase 6: battuta del Professore che segue la capsula indicata e la scelta appena fatta.
   const [momento, setMomento] = useState<ProfessorMoment>({ kind: 'intro' })
   const [appenaScelto, setAppenaScelto] = useState<number | null>(null)
+  // 5 dicembre 2026: dialogo del Prof. Arkamon prima della scelta (ripasso delle regole) e dopo (Poggio e la sfida).
+  const [introStep, setIntroStep] = useState<number | null>(g1HaStarter || g2HaStarter ? null : 0)
+  const [afterStep, setAfterStep] = useState(0)
 
   useEffect(() => {
     if (sceneRef.current) sceneRef.current.scrollTop = 0
@@ -86,15 +90,14 @@ export function LaboratorioScene() {
     setMomento({ kind: 'chosen', player, name: nome })
   }
 
-  useEffect(() => {
-    if (!tuttiHannoStarter) return
-    const timer = window.setTimeout(() => {
-      if (useGameStore.getState().scenaCorrente.scena !== 'laboratorio') return
-      // 5 dicembre 2026: nelle partite nate a Pordenone segue la prima sfida fra i giocatori.
-      if (!useGameStore.getState().avviaSfidaIniziale().ok) vaiAScena('mappa-principale')
-    }, 1600)
-    return () => window.clearTimeout(timer)
-  }, [tuttiHannoStarter, vaiAScena])
+  const nomi = [giocatore1.nome || 'Giocatore 1', giocatore2.nome || 'Giocatore 2'] as const
+  const intro = professorIntro(...nomi)
+  const dopoScelta = professorAfterChoice(...nomi)
+  const iniziaSfida = () => {
+    if (useGameStore.getState().scenaCorrente.scena !== 'laboratorio') return
+    // 5 dicembre 2026: nelle partite nate a Pordenone segue la prima sfida fra i giocatori.
+    if (!useGameStore.getState().avviaSfidaIniziale().ok) vaiAScena('mappa-principale')
+  }
 
   const confermaNomi = () => {
     setConfermaRichiesta(true)
@@ -203,6 +206,15 @@ export function LaboratorioScene() {
         </>
       )}
       </div>
+      {nomiConfermati && !tuttiHannoStarter && introStep !== null && (
+        <LabDialogue lines={intro} index={introStep} doneLabel="Scegliamo!"
+          onNext={() => setIntroStep((step) => step === null || step >= intro.length - 1 ? null : step + 1)}
+          onSkip={() => setIntroStep(null)} />
+      )}
+      {tuttiHannoStarter && (
+        <LabDialogue lines={dopoScelta} index={afterStep} doneLabel="Inizia la sfida"
+          onNext={() => (afterStep >= dopoScelta.length - 1 ? iniziaSfida() : setAfterStep((step) => step + 1))} />
+      )}
     </div>
   )
 }

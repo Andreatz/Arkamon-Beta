@@ -8,6 +8,12 @@ export const MAX_WEB_BYTES = 900 * 1024 * 1024
 /** L'installer desktop non ha il limite di GitHub Pages: resta un tetto contro errori grossolani. */
 export const MAX_DESKTOP_BYTES = 4 * 1024 * 1024 * 1024
 export const STATIC_DIRS = ['ui', 'maps', 'backgrounds', 'assets', 'sprites/back_sprites', 'sprites/small_sprites', 'audio']
+/**
+ * Sorgenti che il gioco non carica mai (6 dicembre 2026): gli SVG di `ui/reference-assets` contengono
+ * raster incorporati (circa 116 MiB) e hanno tutti il gemello .webp, l'unico usato da
+ * `import-game-art.mjs`. Restano nella repo ma non nel sito né nell'installer, così entra la musica.
+ */
+export const isSourceOnlyAsset = relative => /^ui\/reference-assets\/[^/]+\.svg$/i.test(relative)
 /** The authored game catalog decides which portraits are needed locally during play. */
 export function readPlayableFrontSpriteIds(root) {
   const species = JSON.parse(readFileSync(path.join(root, 'src/data/pokemon.json'), 'utf8'))
@@ -81,9 +87,9 @@ export async function packageWebAssets({ root, output, revision, requireComplete
     safeRelative(relative)
     const file = path.join(publicRoot, relative), stat = await fs.stat(file)
     const front = /^sprites\/front_sprites\/([1-9]\d*)\.png$/.exec(relative)
-    const local = relative === '.nojekyll' || STATIC_DIRS.some(dir => relative.startsWith(dir + '/'))
+    const local = !isSourceOnlyAsset(relative) && (relative === '.nojekyll' || STATIC_DIRS.some(dir => relative.startsWith(dir + '/'))
       || (front && localFrontSpriteIds.has(Number(front[1])))
-      || (relative.startsWith('sprites/arkamon/') && relative.endsWith('/idle-poster.webp'))
+      || (relative.startsWith('sprites/arkamon/') && relative.endsWith('/idle-poster.webp')))
     if (local) {
       const destination = path.join(staticOutput, relative)
       await fs.mkdir(path.dirname(destination), { recursive: true })

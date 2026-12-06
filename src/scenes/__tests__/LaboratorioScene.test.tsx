@@ -16,7 +16,8 @@ vi.mock('@store/gameStore', async (importOriginal) => {
 })
 
 function starterButtons(markup: string): string[] {
-  return [...markup.matchAll(/<button\b[^>]*>.*?<\/button>/g)].map(([button]) => button)
+  // Solo le capsule: dal 5 dicembre 2026 il dialogo del Prof. Arkamon ha i suoi pulsanti.
+  return [...markup.matchAll(/<button\b[^>]*>.*?<\/button>/g)].map(([button]) => button).filter((button) => button.includes('live-laboratory-capsule'))
 }
 
 function restoreBoxedStarter(playerId: 1 | 2) {
@@ -44,6 +45,14 @@ describe('laboratorio al rientro', () => {
     const buttons = starterButtons(renderToStaticMarkup(<LaboratorioScene />))
     expect(buttons).toHaveLength(3)
     expect(buttons.every((button) => button.includes('disabled=""'))).toBe(true)
+  })
+
+  it('dopo le due scelte il Prof. Arkamon e Poggio parlano prima della sfida', () => {
+    useGameStore.getState().scegliStarter(1)
+    useGameStore.getState().scegliStarter(5)
+    const markup = renderToStaticMarkup(<LaboratorioScene />)
+    expect(markup).toContain('Laboratorio di Pordenone')
+    expect(markup).toContain('Poggio sceglie per ultimo')
   })
 
   it('mostra Continua anche con una scelta parziale salvata', () => {

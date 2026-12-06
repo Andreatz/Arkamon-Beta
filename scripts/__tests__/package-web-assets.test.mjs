@@ -17,7 +17,7 @@ async function fixture() {
   await write('src/data/arkamon-paged.json', JSON.stringify(manifest))
   await write('src/data/pokemon.json', JSON.stringify([{ id: 13 }]))
   for (const file of ['public' + src, 'public/ui/button.svg', 'public/maps/world.jpg', 'public/sprites/front_sprites/13.png', 'public/sprites/front_sprites/150.png',
-    'public/sprites/small_sprites/Sprite Small 1.png', 'public/sprites/arkamon/1/front/idle-poster.webp', 'public/sprites/arkamon/1/front/idle.webp', 'public/sounds/sound.wav', 'public/vfx/move.webp']) await write(file)
+    'public/sprites/small_sprites/Sprite Small 1.png', 'public/sprites/arkamon/1/front/idle-poster.webp', 'public/sprites/arkamon/1/front/idle.webp', 'public/sounds/sound.wav', 'public/vfx/move.webp', 'public/ui/reference-assets/coin.svg', 'public/ui/reference-assets/coin.webp']) await write(file)
   await write('dist/index.html', 'shell')
   return { root, output, manifest, write, args: { root, output, revision: 'a'.repeat(40), requireComplete: false } }
 }
@@ -28,7 +28,9 @@ describe('bounded web asset packaging', () => {
     expect(proof.localAssets.map(file => file.path)).toContain('sprites/front_sprites/13.png')
     expect(proof.externalAssets.map(file => file.path)).toContain('sprites/front_sprites/150.png')
     expect(proof.externalAssets.map(file => file.path)).toHaveLength(4)
-    expect(proof.sourceOnlyAssets.map(file => file.path)).toEqual(['sprites/arkamon/1/front/idle.webp'])
+    expect(proof.sourceOnlyAssets.map(file => file.path).sort()).toEqual(['sprites/arkamon/1/front/idle.webp', 'ui/reference-assets/coin.svg'])
+    expect(proof.localAssets.map(file => file.path)).toContain('ui/reference-assets/coin.webp')
+    await expect(fs.access(path.join(f.output, 'ui/reference-assets/coin.svg'))).rejects.toThrow()
     await expect(fs.access(path.join(f.output, 'sprites/arkamon/1/front/idle.webp'))).rejects.toThrow()
     await expect(fs.access(path.join(f.output, 'sprites/front_sprites/150.png'))).rejects.toThrow()
     expect(await fs.readFile(path.join(f.root, 'public/sprites/front_sprites/150.png'), 'utf8')).toBe('fixture')

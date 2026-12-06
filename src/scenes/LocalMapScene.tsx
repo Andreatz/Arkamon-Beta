@@ -207,16 +207,20 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   } : {}
   const names = buildPointNames({ map, overrides: pointSettings.names, interactionTitles, exits: pointSettings.exits, special, kinds: interactionKinds })
   const consumed = consumedPoints(definitions, map.id, actor === 1 ? player1 : player2, progress, actor, actor === 1 ? player2 : player1)
-  // Pupazzetti degli NPC (5 dicembre 2026): al posto della pietra compare il personaggio della prima interazione
-  // col ritratto, quando il giocatore di turno può già incontrarlo (o l'ha già incontrato).
+  // Pupazzetti degli NPC (5 dicembre 2026): al posto della pietra compare il personaggio di un'interazione col
+  // ritratto. Prima quella che il giocatore di turno può già incontrare (o ha già incontrato); dal 6 dicembre
+  // (richiesta dell'utente: Giovi e Luca del Team Towers non avevano il pupazzetto) anche le altre, con i requisiti
+  // ancora da soddisfare: il personaggio c'è, il riquadro dice che cosa manca.
   const figures: Record<string, { src: string; name: string; portrait: string }> = {}
-  for (const entry of definitions) {
-    if (!entry.enabled || entry.mapId !== map.id || figures[entry.nodeId] || interactionTrigger(entry) !== 'interact') continue
-    const portrait = interactionPortrait(entry)
-    if (!portrait) continue
-    const met = isInteractionComplete(progress, entry, actor)
-      || !interactionRequirementMessage({ giocatore1: player1, giocatore2: player2, interactionProgress: progress }, entry, actor)
-    if (met) figures[entry.nodeId] = { src: figureUrl(portrait), portrait: portraitUrl(portrait), name: interactionPublicTitle(entry.title) }
+  for (const metOnly of [true, false]) {
+    for (const entry of definitions) {
+      if (!entry.enabled || entry.mapId !== map.id || figures[entry.nodeId] || interactionTrigger(entry) !== 'interact') continue
+      const portrait = interactionPortrait(entry)
+      if (!portrait) continue
+      const met = isInteractionComplete(progress, entry, actor)
+        || !interactionRequirementMessage({ giocatore1: player1, giocatore2: player2, interactionProgress: progress }, entry, actor)
+      if (met || !metOnly) figures[entry.nodeId] = { src: figureUrl(portrait), portrait: portraitUrl(portrait), name: interactionPublicTitle(entry.title) }
+    }
   }
   const currentFigure = currentNode ? figures[currentNode.id] : undefined
   const nodeLabel = (id: string) => names[id] ?? getLocalMapNode(map, id).label ?? id
@@ -324,8 +328,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     onClick={() => setSquadCollapsed(false)}>
     {lead && <CreaturePortrait pokemon={lead} />}<strong>Squadra</strong><span>{player.squadra.filter((pokemon) => pokemon.hp > 0).length}/{player.squadra.length}</span>
   </button> : <div className="ref-local-squad" aria-label={`Squadra di ${player.nome}`} data-squad-slots="6">
-    <button type="button" className="ref-local-squad-minimize" aria-expanded="true" aria-label="Riduci a icona la squadra" title="Riduci a icona"
-      onClick={() => setSquadCollapsed(true)}><span aria-hidden="true">–</span></button>{player.squadra.map(pokemon=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined} onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
+    <button type="button" className="ref-local-squad-minimize arka-panel-minimize" data-edge="top" aria-expanded="true" aria-label="Riduci a icona la squadra" title="Riduci a icona"
+      onClick={() => setSquadCollapsed(true)}><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 6.5 6 2l4.5 4.5" /></svg></button>{player.squadra.map(pokemon=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined} onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
     {Array.from({ length: Math.max(0, 6 - player.squadra.length) }, (_, index) => <span key={`empty-${index}`} className="ref-local-squad-empty" aria-hidden="true" />)}</div>
   const menu = <button type="button" className="ref-local-menu" aria-label="Partita" onClick={()=>openPlayerUi('partita',{playerId:actor})}><KitIcon id="icon-home"/>Partita</button>
 
@@ -383,7 +387,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
         </PanelIcon>
         {menu}
       </div> : <div className="ref-local-card arka-panel-collapsible" data-kind={currentKind} data-covered={interactionOpen || undefined}>
-        <MinimizeButton label="scheda del punto" onClick={() => setCardCollapsed(true)} />
+        <MinimizeButton label="scheda del punto" edge="top" onClick={() => setCardCollapsed(true)} />
         <div className="ref-local-card-head">
           <span className="ref-local-card-medal" aria-hidden="true">{currentKind && hasGameArt(`node-${currentKind}`) ? <GameArt id={`node-${currentKind}`} /> : hasGameArt('menu-map') ? <GameArt id="menu-map" className="ref-local-card-place" /> : <KitIcon id="icon-map" />}</span>
           {pointInfo}

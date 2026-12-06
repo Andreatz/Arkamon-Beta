@@ -30,7 +30,7 @@ async function seedCampaign(page: Page, location: 'map' | 'city' | 'route' | 'de
     const first = { istanzaId: 'integration-g1-first', specieId: 1, nome: 'Vyrath di Arianna', livello: 10, hp: 3, xp: 0, stato: { tipo: 'Paralizzato', turniRimanenti: -1 } }
     const teammate = { istanzaId: 'integration-g1-second', specieId: 5, nome: 'Darklaw compagno', livello: 5, hp: 6, xp: 0 }
     const reserve = { istanzaId: 'integration-g1-reserve', specieId: 9, nome: 'Felyss in riserva', livello: 7, hp: 2, xp: 0, stato: { tipo: 'Avvelenato', turniRimanenti: -1, turniTrascorsi: 2 } }
-    const outsideCap = { istanzaId: 'integration-g1-outside-cap', specieId: 13, nome: 'Wormaren fuori fascia', livello: 20, hp: 4, xp: 0 }
+    const outsideCap = { istanzaId: 'integration-g1-outside-cap', specieId: 13, nome: 'Wormaren fuori fascia', livello: 21, hp: 4, xp: 0 }
     const foreign = { istanzaId: 'integration-g2-first', specieId: 5, nome: 'Darklaw di Bruno', livello: 6, hp: 9, xp: 0 }
     const player = (id: 1 | 2) => ({ id, nome: id === 1 ? 'Arianna' : 'Bruno', squadra: id === 1 ? [first, teammate] : [foreign],
       deposito: id === 1 ? { '1:1': reserve, '1:2': outsideCap } : {}, cespugliVisitati: [], allenatoriSconfitti: [],
@@ -41,7 +41,7 @@ async function seedCampaign(page: Page, location: 'map' | 'city' | 'route' | 'de
     localStorage.setItem(key, JSON.stringify({ version: 0, state: { dataVersion: 3,
       giocatore1: player(1), giocatore2: player(2), giocatoreAttivo: 1, rivaleStarterId: 9, battaglia: null,
       posizione1: position(place), posizione2: position('Torino'), turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 },
-      posizioniLocali1: location === 'city' ? { Venezia: 'n56' } : {}, posizioniLocali2: {},
+      posizioniLocali1: location === 'city' || location === 'deposit' ? { Venezia: 'n56' } : {}, posizioniLocali2: {},
       scenaCorrente: location === 'deposit' ? { scena: 'deposito' } : location === 'city' ? { scena: 'citta', payload: { luogo: 'Venezia' } } : { scena: 'mappa-principale' },
       scenaPrecedente: location === 'deposit' ? { scena: 'citta', payload: { luogo: 'Venezia' } } : location === 'city' ? { scena: 'mappa-principale' } : null, audioMuted: true,
       arkadex: { seen1: [1, 5, 9, 13], caught1: [1, 5, 9, 13], seen2: [5], caught2: [5] },
@@ -253,10 +253,10 @@ test('deposit swaps persist exact owned instances and reject a team-cap violatio
   await expect(dialog.locator('.pu-content')).toContainText('Avvelenato')
 
   await dialog.getByRole('button', { name: 'Deposito', exact: true }).click()
-  await dialog.getByRole('button', { name: 'Box 1, posto 2: Wormaren fuori fascia, livello 20', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Box 1, posto 2: Wormaren fuori fascia, livello 21', exact: true }).click()
   await dialog.getByRole('button', { name: 'Sposta o scambia', exact: true }).click()
   await dialog.getByRole('button', { name: 'Squadra, posto 2: Felyss in riserva, livello 7', exact: true }).click()
-  await expect(page.getByRole('alert')).toContainText('al massimo 5 livelli')
+  await expect(page.getByRole('alert')).toContainText('al massimo 10 livelli')
   expect((await campaign(page)).giocatore1).toEqual(swapped.giocatore1)
   await page.getByRole('button', { name: 'Ho capito', exact: true }).click()
   await page.reload()
@@ -319,7 +319,7 @@ test('the integrated bag cures paralysis once, preserves HP and persists the spe
   expect(after.giocatore1.inventario.potion).toBe(2)
   expect(after.giocatore1.monete).toBe(before.giocatore1.monete)
   expect(after.giocatore2).toEqual(before.giocatore2)
-  expect(after.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+  expect(after.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await expect(bag.getByLabel('Arkamon da curare')).toHaveValue('integration-g1-first')
   await expect(bag.getByRole('button', { name: 'Antiparalisi: 1 disponibile', exact: true })).toHaveCount(0)
   await expect(bag.getByRole('button', { name: /^Usa / })).toHaveCount(1)
@@ -347,7 +347,7 @@ test('the integrated city checkout charges the real cart once without healing or
   expect(after.giocatore1.inventario).toMatchObject({ potion: 3, 'paralysis-heal': 1, sacchettino: 1 })
   expect(after.giocatore1.squadra).toEqual(before.giocatore1.squadra)
   expect(after.giocatore2).toEqual(before.giocatore2)
-  expect(after.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
+  expect(after.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
   await expect(shop.getByLabel('Quantità di Sacchettino', { exact: true })).toBeDisabled()
   await expect(shop.getByRole('button', { name: 'Acquista carrello', exact: true })).toBeDisabled()
   await page.reload()

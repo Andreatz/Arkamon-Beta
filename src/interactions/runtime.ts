@@ -33,7 +33,8 @@ export type InteractionPatch = Partial<Pick<InteractionRuntimeState, 'giocatore1
   | 'giocatoreAttivo' | 'posizione1' | 'posizione2' | 'posizioniLocali1' | 'posizioniLocali2'>>
 export interface InteractionResolution { ok: boolean; message: string; patch?: InteractionPatch }
 /** Messaggio da mostrare dopo un evento all'arrivo o all'inizio di un turno saltato. */
-export interface InteractionNotice { playerId: 1 | 2; title: string; message: string }
+/** `portrait` e `kicker` (5 dicembre 2026): ritratto dell'NPC e riga sopra il titolo al posto del nome del giocatore. */
+export interface InteractionNotice { playerId: 1 | 2; title: string; message: string; portrait?: string; kicker?: string }
 /** Battuta e, se c'è, esito privato: quello che legge chi ha completato l'interazione. */
 export function interactionMessage(definition: Pick<InteractionDefinition, 'dialogue' | 'outcome'>, fallback: string): string {
   const text = [definition.dialogue.trim(), definition.outcome?.trim() ?? ''].filter(Boolean).join('\n\n')
@@ -210,6 +211,35 @@ function travelPatch(state: InteractionRuntimeState, playerId: 1 | 2, travel: { 
     scenaPrecedente: state.scenaCorrente,
     scenaCorrente: { scena: isRouteLocation(travel.mapId) ? 'percorso' : 'citta', payload: { luogo: travel.mapId } },
   }
+}
+
+/**
+ * Dialoghi da leggere (6 dicembre 2026, richiesta dell'utente): un'interazione di sola battuta, senza costi, premi
+ * né esito, si legge aprendo il riquadro. Non consuma azioni e non ha il comando «Interagisci».
+ */
+export function isReadOnlyDialogue(definition: Pick<InteractionDefinition, 'action' | 'cost' | 'reward' | 'outcome' | 'rewardBothPlayers'>): boolean {
+  const empty = (value: InteractionDefinition['cost']) => !value.coins && !Object.values(value.items).some((quantity) => (quantity ?? 0) > 0)
+  return definition.action.kind === 'dialogue' && empty(definition.cost) && empty(definition.reward) && !definition.outcome?.trim() && !definition.rewardBothPlayers
+}
+
+/**
+ * Lettura di un dialogo: lo segna come completato (pallino già usato, missioni e strade che lo richiedono) e lo
+ * scrive nel giornale, senza toccare il turno. Null se non c'è niente da registrare o non si può leggere ora.
+ */
+export function resolveDialogueReading(state: InteractionRuntimeState, definition: InteractionDefinition | undefined, playerId: 1 | 2): InteractionPatch | null {
+  if (!definition || !definition.enabled || !isReadOnlyDialogue(definition) || definition.repeatable) return null
+  if (isAutomaticTrigger(interactionTrigger(definition)) || !interactionVisibleTo(definition, playerId)) return null
+  if (state.battaglia || state.interactionProgress.pendingBattle || state.giocatoreAttivo !== playerId) return null
+  if (isInteractionComplete(state.interactionProgress, definition, playerId)) return null
+  const world = state[playerId === 1 ? 'posizione1' : 'posizione2']
+  const positions = state[playerId === 1 ? 'posizioniLocali1' : 'posizioniLocali2']
+  const map = getLocalMap(definition.mapId)
+  if (!map || world.mappaId !== 'mappa-principale' || world.luogo !== definition.mapId || (positions[map.id] ?? map.startNode) !== definition.nodeId) return null
+  if (definition.mapId === SECRET_LOCATION_ID && !canAccessSecretLocation(state[playerId === 1 ? 'giocatore1' : 'giocatore2'], world)) return null
+  if (interactionRequirementMessage(state, definition, playerId)) return null
+  let progress = complete(state.interactionProgress, { interactionId: definition.id, playerId, scope: definition.scope })
+  progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId: map.id, nodeId: definition.nodeId, message: definition.dialogue.trim().slice(0, 4000) })
+  return { interactionProgress: progress }
 }
 
 export function resolveConfiguredInteraction(state: InteractionRuntimeState, definition: InteractionDefinition | undefined, playerId: 1 | 2, rng: () => number = Math.random): InteractionResolution {

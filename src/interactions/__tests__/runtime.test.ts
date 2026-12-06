@@ -4,7 +4,7 @@ import { ALLENATORI } from '@/data'
 import { useGameStore, creaIstanza } from '@/store/gameStore'
 import { useInteractionStore } from '../interactionStore'
 import { emptyInteractionProgress, newInteractionDefinition } from '../types'
-import { finalizeConfiguredBattle, resolveConfiguredInteraction } from '../runtime'
+import { finalizeConfiguredBattle, isReadOnlyDialogue, resolveConfiguredInteraction } from '../runtime'
 
 vi.hoisted(() => {
   const values = new Map<string, string>()
@@ -115,6 +115,22 @@ describe('interazioni configurate: regole, risorse e persistenza atomica', () =>
     const gym = ALLENATORI.find((item) => item.tipo === 'Capopalestra')!
     useGameStore.setState({ giocatore2: { ...other, allenatoriSconfitti: new Set([gym.id]) } })
     expect(resolveConfiguredInteraction(useGameStore.getState(), { ...entry, action: { kind: 'trainer' as const, trainerId: gym.id } }, 1).message ?? '').not.toMatch(/già sconfitto/)
+  })
+  // 6 dicembre 2026: un dialogo di sola battuta si legge aprendo il riquadro, senza consumare azioni.
+  it('leggere un dialogo lo completa senza toccare il turno; con premi o costi resta un comando', () => {
+    const entry = { ...definition('read-only'), reward: { coins: 0, items: {} } }
+    expect(isReadOnlyDialogue(entry)).toBe(true)
+    expect(isReadOnlyDialogue(definition())).toBe(false)
+    expect(isReadOnlyDialogue({ ...entry, outcome: 'Esito' })).toBe(false)
+    useInteractionStore.getState().saveInteraction(entry)
+    const before = useGameStore.getState()
+    before.leggiDialogo(1, entry.id)
+    const after = useGameStore.getState()
+    expect(after.interactionProgress.completed1).toEqual([entry.id])
+    expect(after.turnoOverworld).toBe(before.turnoOverworld)
+    expect(after.giocatore1).toBe(before.giocatore1)
+    after.leggiDialogo(1, entry.id)
+    expect(useGameStore.getState().interactionProgress).toBe(after.interactionProgress)
   })
   it.each(['coins', 'level', 'gym', 'item', 'quest'] as const)('il requisito %s fallito non consuma risorse né azioni', (kind) => {
     const entry = definition()

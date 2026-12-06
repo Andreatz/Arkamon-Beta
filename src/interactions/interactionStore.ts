@@ -1,3 +1,4 @@
+import { DOCUMENT_RESET_BELOW } from './documentReset'
 import { GAME_DATA_VERSION } from '@/data/trainerMigration'
 import { migrateCatalogPayload } from './catalogMigration'
 export { migrateCatalogPayload } from './catalogMigration'
@@ -137,7 +138,7 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
       const validated = validateCatalog(prepared.payload)
       if (validated.error) return validated.error
       const catalog = withBuiltInContent({ interactions: validated.catalog!.interactions, roadBlocks: validated.catalog!.roadBlocks ?? [] }, prepared.revision)
-      const error = commitCatalog(catalog.interactions, catalog.roadBlocks, set, false, Math.max(prepared.revision, BUILT_IN_REVISION))
+      const error = commitCatalog(catalog.interactions, catalog.roadBlocks, set, false, Math.max(prepared.revision, BUILT_IN_REVISION, DOCUMENT_RESET_BELOW))
       if (!error) loadDocumentContent()
       return error
     } catch { return 'Il file non contiene un JSON valido.' }
@@ -149,7 +150,7 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
       const validated = validateCatalog(prepared.payload)
       if (validated.error) return validated.error
       const catalog = withBuiltInContent({ interactions: validated.catalog!.interactions, roadBlocks: validated.catalog!.roadBlocks ?? [] }, prepared.revision)
-      const error = commitCatalog(catalog.interactions, catalog.roadBlocks, set, true, Math.max(prepared.revision, BUILT_IN_REVISION))
+      const error = commitCatalog(catalog.interactions, catalog.roadBlocks, set, true, Math.max(prepared.revision, BUILT_IN_REVISION, DOCUMENT_RESET_BELOW))
       if (!error) loadDocumentContent()
       return error
     } catch { return 'Il file non contiene un JSON valido.' }

@@ -3,6 +3,7 @@
  * Le interazioni sono generate da `scripts/data/interazioni-documento/build.py` (schedatura in
  * `spec.py`, con i numeri dei pallini delle foto): non modificare a mano il JSON.
  */
+import { DOCUMENT_RESET_BELOW } from './documentReset'
 import type { DocumentContent } from './builtInCatalog'
 import { BUILT_IN_INTERACTIONS, BUILT_IN_ROAD_BLOCKS } from './builtInCatalog'
 import { MAIN_MAP_BLOCK_ID, type InteractionDefinition, type RoadBlockDefinition } from './types'
@@ -49,7 +50,7 @@ const lieutenants = ['ingiustamente', 'bluedryze', 'bradipop', 'tabernacolo', 's
 
 export const DOCUMENT_CONTENT: DocumentContent = {
   revision: DOCUMENT_REVISION,
-  reset: { below: 6, fresh: () => ({ interactions: structuredClone([...BUILT_IN_INTERACTIONS]), roadBlocks: structuredClone([...BUILT_IN_ROAD_BLOCKS]) }) },
+  reset: { below: DOCUMENT_RESET_BELOW, fresh: () => ({ interactions: structuredClone([...BUILT_IN_INTERACTIONS]), roadBlocks: structuredClone([...BUILT_IN_ROAD_BLOCKS]) }) },
   interactions,
   roadBlocks,
   removals: changes.removals,

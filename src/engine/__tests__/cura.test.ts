@@ -8,7 +8,7 @@ import {
   risolviStatoInizioTurno,
 } from '@engine/battleEngine'
 import type { PokemonIstanza, MossaDef } from '@/types'
-import { getMossa } from '@data/index'
+import { getMossa, MOSSE } from '@data/index'
 
 function mkIstanza(specieId: number, livello: number, hp?: number): PokemonIstanza {
   const istanza: PokemonIstanza = {
@@ -127,9 +127,10 @@ describe('applicaMossaCura', () => {
     expect(nuovoTick.istanza.stato?.turniTrascorsi).toBe(1)
     expect(secondo.istanza.stato?.turniTrascorsi).toBe(2)
   })
-  it.each([59, 66, 153, 154])('la cura runtime %i rimuove la paralisi anche a HP pieni', (id) => {
+  // 5 dicembre 2026: nessuna mossa del Database cura come effetto secondario; il motore resta provato con mosse finte.
+  it.each([25, 40, 30, 50])('una cura del %i%% rimuove la paralisi anche a HP pieni', (percentuale) => {
     const iniziale = applicaStato(mkIstanza(1, 5), 'Paralizzato')
-    const risultato = applicaMossaCura(iniziale, getMossa(id)!, 12)
+    const risultato = applicaMossaCura(iniziale, mkMossa('CURA_PCT', percentuale, 'Erba'), 12)
     expect(risultato.istanza.stato).toBeUndefined()
     expect(risultato.istanza.hp).toBe(12)
     expect(risultato.hpRecuperato).toBe(0)
@@ -138,7 +139,7 @@ describe('applicaMossaCura', () => {
   })
   it('una cura a HP parziali ripristina gli HP e rimuove la paralisi', () => {
     const iniziale = applicaStato(mkIstanza(95, 5, 4), 'Paralizzato')
-    const risultato = applicaMossaCura(iniziale, getMossa(59)!, 12)
+    const risultato = applicaMossaCura(iniziale, mkMossa('CURA_PCT', 25, 'Erba'), 12)
     expect(risultato.istanza.hp).toBe(7)
     expect(risultato.hpRecuperato).toBe(3)
     expect(risultato.istanza.stato).toBeUndefined()
@@ -147,7 +148,7 @@ describe('applicaMossaCura', () => {
   })
   it.each(['Addormentato', 'Confuso'] as const)('le cure HP non eliminano %s', (tipo) => {
     const iniziale = applicaStato(mkIstanza(1, 5, 4), tipo)
-    const risultato = applicaMossaCura(iniziale, getMossa(59)!, 12)
+    const risultato = applicaMossaCura(iniziale, mkMossa('CURA_PCT', 25, 'Erba'), 12)
     expect(risultato.istanza.stato).toEqual(iniziale.stato)
     expect(risultato.hpRecuperato).toBe(3)
   })
@@ -157,7 +158,7 @@ describe('applicaMossaCura', () => {
       throw new Error('La cura non deve tirare per la paralisi')
     }, false)
     expect(primaDellaCura.puoAgire).toBe(true)
-    const curato = applicaMossaCura(primaDellaCura.istanza, getMossa(59)!, 12)
+    const curato = applicaMossaCura(primaDellaCura.istanza, mkMossa('CURA_PCT', 25, 'Erba'), 12)
     const attaccoSuccessivo = risolviStatoInizioTurno(curato.istanza, 12, () => {
       throw new Error('La paralisi curata non tira nei turni successivi')
     })
@@ -181,14 +182,14 @@ describe('scegliMossaIA — priorità mosse curative', () => {
     expect(idx).toBeGreaterThanOrEqual(0)
     expect(idx).toBeLessThanOrEqual(2)
   })
-  it.each([
-    [53, 0], [84, 1], [85, 1], [95, 0],
-  ] as const)('specie %i preferisce la cura %i per la paralisi permanente anche a HP pieni e livello alto', (specieId, slot) => {
-    for (const livello of [5, 100]) {
-      const attaccante = applicaStato(mkIstanza(specieId, livello), 'Paralizzato')
-      const difensore = mkIstanza(13, livello)
-      expect(scegliMossaIA(attaccante, difensore, () => 0)).toBe(slot)
-      expect(attaccante.stato?.tipo).toBe('Paralizzato')
-    }
+})
+
+// 5 dicembre 2026 (verifica dell'utente): il foglio Mosse non prevede effetti secondari per le mosse di danno.
+describe('mosse del Database', () => {
+  it('nessuna mossa di danno ha un effetto secondario (cura, veleno, confusione, sonno, Suprema)', () => {
+    const conEffetto = MOSSE.filter((mossa) => !mossa.soloStato && mossa.effetto).map((mossa) => `${mossa.id} ${mossa.nome}`)
+    expect(conEffetto).toEqual([])
+    expect(getMossa(59)?.effetto ?? null).toBeNull()
+    expect(getMossa(169)?.effetto ?? null).toBeNull()
   })
 })

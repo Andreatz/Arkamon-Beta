@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
-import { walkToLaboratory } from './helpers/openingTown'
+import { startCampaignToWorldMap } from './helpers/openingTown'
 
 async function openTools(page: Page, tab: 'Arkadex' | 'Registro del match') {
   await page.getByRole('button', { name: 'Partita', exact: true }).click()
@@ -15,15 +15,8 @@ async function startCampaign(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('arkamon-preferences-v1', JSON.stringify({ version: 1, state: { musicVolume: 0, effectsVolume: 0, animationSpeed: 'fast', reducedMotion: 'on' } }))
   })
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Nuova Partita', exact: true }).click()
-  await walkToLaboratory(page)
-  await page.getByLabel('Giocatore 1', { exact: true }).fill('Dex Uno')
-  await page.getByLabel('Giocatore 2', { exact: true }).fill('Dex Due')
-  await page.getByRole('button', { name: 'Continua', exact: true }).click()
-  await page.getByRole('button', { name: /Vyrath/ }).click()
-  await page.getByRole('button', { name: /Darklaw/ }).click()
-  await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
+  // 5 dicembre 2026: laboratorio col Prof. Arkamon e prima sfida di Pordenone prima della mappa principale.
+  await startCampaignToWorldMap(page, ['Dex Uno', 'Dex Due'])
 }
 
 async function battleFixture(page: Page, fixture: 'battle' | 'evolution' | 'final-stage' = 'battle') {
@@ -63,9 +56,10 @@ test('Arkadex keeps starter discoveries personal, locks unknown search and is ac
   await startCampaign(page)
   const dialog = await openTools(page, 'Arkadex')
   const dex = dialog.getByRole('region', { name: 'Arkadex', exact: true })
-  await expect(dex).toContainText('1 / 206 viste · 1 / 206 ottenute')
+  // Nella prima sfida di Pordenone il giocatore 1 ha visto il Darklaw del giocatore 2 (5 dicembre 2026).
+  await expect(dex).toContainText('2 / 206 viste · 1 / 206 ottenute')
   await expect(dex.getByRole('button', { name: 'Numero 1: Vyrath · Ottenuto', exact: true })).toBeVisible()
-  await expect(dex.getByRole('button', { name: 'Numero 5: specie da scoprire · Da scoprire', exact: true })).toBeVisible()
+  await expect(dex.getByRole('button', { name: 'Numero 5: Darklaw · Visto', exact: true })).toBeVisible()
   await dex.getByLabel('Cerca specie scoperta o numero').fill('Voider')
   await expect(dex.getByRole('status')).toContainText('0 schede')
   await expect(dex.getByRole('button', { name: /Numero 110:/ })).toHaveCount(0)
@@ -78,7 +72,8 @@ test('Arkadex keeps starter discoveries personal, locks unknown search and is ac
   await expect(dex.getByRole('button', { name: 'Numero 5: Darklaw · Ottenuto', exact: true })).toBeVisible()
   await expect(dex.getByRole('button', { name: 'Numero 1: specie da scoprire · Da scoprire', exact: true })).toBeVisible()
   await dex.getByLabel('Cerca specie scoperta o numero').fill('Darklaw')
-  await expect(dex.getByRole('article', { name: 'Scheda di Darklaw', exact: true })).toContainText('livello 5')
+  // Dopo la prima sfida gli starter sono al livello 6.
+  await expect(dex.getByRole('article', { name: 'Scheda di Darklaw', exact: true })).toContainText('livello 6')
   expect((await new AxeBuilder({ page }).include('[data-game-dialog]').analyze()).violations).toEqual([])
   await test.info().attach('Arkadex personale', { body: await page.screenshot(), contentType: 'image/png' })
   await page.keyboard.press('Escape'); await page.reload()
@@ -130,7 +125,8 @@ test('Masterball capture records one event, persists discovered species and leav
   const captured = await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state)
   expect(captured.arkadex.caught1).toEqual([1, 13]); expect(captured.arkadex.caught2).toEqual([5])
   expect(captured.giocatore1.inventario.masterball).toBe(0)
-  expect(captured.giocatore1.squadra.find((pokemon: { specieId: number }) => pokemon.specieId === 13)).toMatchObject({ livello: 5, hp: 4 })
+  // Dal 5 dicembre 2026 l'Arkamon catturato entra a HP pieni e senza status.
+  expect(captured.giocatore1.squadra.find((pokemon: { specieId: number }) => pokemon.specieId === 13)).toMatchObject({ livello: 5, hp: 12 })
   expect(captured.matchLog.events.filter((event: { kind: string }) => event.kind === 'capture')).toHaveLength(1)
   await page.reload()
   await expect(page.getByRole('button', { name: 'Prosegui', exact: true })).toBeVisible()
@@ -165,11 +161,13 @@ test('Masterball capture records one event, persists discovered species and leav
 test('a real battle evolution retains both obtained stages and logs the change once', async ({ page }) => {
   await battleFixture(page, 'evolution')
   await page.getByRole('button', { name: /Soffio/ }).click()
-  await expect(page.getByRole('button', { name: 'Prosegui', exact: true })).toBeVisible()
+  // 5 dicembre 2026: l'evoluzione avviene in battaglia, con la stessa scena dell'evoluzione sopra la lotta.
+  const evolution = page.locator('[data-battle-evolution="2"]')
+  await expect(evolution).toBeVisible()
+  await evolution.getByRole('button', { name: /Evolvi!/ }).click()
+  await evolution.getByRole('button', { name: 'Continua', exact: true }).click()
+  await expect(evolution).toHaveCount(0)
   await page.getByRole('button', { name: 'Prosegui', exact: true }).click()
-  await expect(page.locator('[data-presented-scene="evoluzione"]')).toHaveAttribute('aria-busy', 'false')
-  await page.getByRole('button', { name: /Evolvi!/ }).click()
-  await page.getByRole('button', { name: 'Fine', exact: true }).click()
   await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
   const evolved = await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state)
   // Cura completa della squadra a fine battaglia (regola del 21 novembre 2026): 27 HP al livello 15.
@@ -207,8 +205,9 @@ test('the evolution tab conceals all thresholds and artwork of undiscovered ance
   await expect(page.locator('[data-presented-scene="citta:Venezia"]')).toHaveAttribute('aria-busy', 'false')
   // The scene module loads on demand; wait for its initialization, then verify
   // that browsing the encyclopedia introduces no additional campaign writes.
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.posizioniLocali1.Venezia)).toBe('n56')
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.posizioniLocali2.Venezia)).toBe('n56')
+  // Il pallino d'ingresso dipende dalla provenienza (LOCAL_MAP_ACCESS): basta che la scena l'abbia scritto.
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.posizioniLocali1.Venezia)).toBeTruthy()
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.posizioniLocali2.Venezia)).toBeTruthy()
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state)
   const dialog = await openTools(page, 'Arkadex')
   const dex = dialog.getByRole('region', { name: 'Arkadex', exact: true })

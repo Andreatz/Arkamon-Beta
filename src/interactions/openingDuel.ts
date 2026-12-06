@@ -59,3 +59,12 @@ export function raiseToOpeningLevel<T extends Pick<StatoGiocatore, 'squadra'>>(p
     return { ...raised, hp: calcolaHPMax(raised) }
   }) }
 }
+
+/** Dopo la prima sfida (documento INTERAZIONI, PORDENONE): il Prof. Arkamon consegna gli Appunti sugli Arkamon. */
+export const OPENING_DUEL_PROFESSOR = { title: 'Prof. Arkamon', portrait: 'npc-prof-arkamon' } as const
+export function professorAfterDuel(): string {
+  return 'Il Professore consegna a entrambi un fascicolo rilegato: gli Appunti sugli Arkamon.\n\n'
+    + '«Bravi entrambi, avete stoffa! Adesso però ascoltatemi bene: nell’ultimo periodo avete lavorato fin troppo. '
+    + 'Vi ordino ufficialmente di prendervi una vacanza! Portate con voi i miei appunti, viaggiate, esplorate le città '
+    + 'e imparate tutto ciò che c’è da sapere sugli Arkamon direttamente sul campo. Ogni tanto vi chiamerò per sapere come procedono le ricerche!»'
+}

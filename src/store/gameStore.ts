@@ -21,11 +21,12 @@ import { isOpeningDuelDone, isOpeningDuelPending, openingDuelDefinition } from '
 import { recordMove, undoableMove, type MoveUndoEntry } from './game/moveUndo'
 import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
 import { useInteractionStore } from '@/interactions/interactionStore'
-import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, type InteractionNotice } from '@/interactions/runtime'
+import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, resolveDialogueReading, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
 import { appendMatchEvent, emptyMatchLog } from '@/match/matchLog'
 import { trackGameChange } from '@/match/trackGameChange'
 import { canJoinTeam, isTeamWithinLevelCap, TEAM_LEVEL_GAP, teamCapMessage, teamLevelRange } from '@/engine/teamLevelCap'
+import { godModeCoins } from '@/engine/godMode'
 import { getOwnedPokemon, hasOwnedPokemon } from '@/engine/pokemonOwnership'
 import { cancelPendingRecoveryCopy, scheduleRecoveryCopy, reportSaveFailure, useSaveWriteStatus } from '@/save/durableWrites'
 import { recoverInterruptedBackupRestore, useBackupRestoreRecoveryStatus } from '@/save/restoreJournal'
@@ -107,6 +108,8 @@ export interface GameState extends GameSaveState {
   saveRecoveryWarnings: string[]
   dismissSaveRecoveryWarnings: () => void
   eseguiInterazioneConfigurata: (giocatoreId: 1 | 2, interactionId: string) => { ok: boolean; message: string }
+  /** Dialogo di sola battuta letto nel riquadro (6 dicembre 2026): completato senza consumare azioni. */
+  leggiDialogo: (giocatoreId: 1 | 2, interactionId: string) => void
   /** Sfida libera 1 contro 1 (1° dicembre 2026): entrambi i giocatori sullo stesso pallino, nessun premio. */
   sfidaGiocatore: (giocatoreId: 1 | 2) => { ok: boolean; message: string }
   /** Teletrasporto con l'Abbonamento a Vita sugli Spostamenti: un movimento verso un luogo già visitato. */
@@ -190,6 +193,12 @@ export interface GameState extends GameSaveState {
 
   /** Aggiunge (o crea) `delta` unità di un oggetto. */
   aggiungiOggetto: (giocatoreId: 1 | 2, oggettoId: OggettoId, delta: number) => void
+
+  /**
+   * God Mode (5 dicembre 2026): la regia sostituisce monete, oggetti, squadra, deposito e medaglie di un
+   * giocatore e le azioni del turno. Rifiutata durante una battaglia. Ritorna un messaggio d'esito.
+   */
+  godMode: (giocatoreId: 1 | 2, patch: Partial<Pick<StatoGiocatore, 'monete' | 'inventario' | 'squadra' | 'deposito' | 'allenatoriSconfitti'>>, azioniRimaste?: number) => { ok: boolean; message: string }
 
   /** Avvia una battaglia contro un allenatore NPC. Ritorna false se non avviabile */
   iniziaBattagliaNPC: (allenatoreId: number, luogoRitorno: string) => boolean
@@ -634,6 +643,18 @@ export const useGameStore = create<GameState>()(
         return commitDurable({ [chiaveG]: { ...g, inventario: { ...g.inventario, [oggettoId]: q - 1 } } } as Partial<GameState>)
       },
 
+      godMode: (giocatoreId, patch, azioniRimaste) => {
+        const state = get()
+        if (state.battaglia) return { ok: false, message: 'Concludi la battaglia prima di usare la God Mode.' }
+        if (patch.squadra && (patch.squadra.length < 1 || patch.squadra.length > 6)) return { ok: false, message: 'La squadra deve avere da 1 a 6 Arkamon.' }
+        const chiaveG = giocatoreId === 1 ? 'giocatore1' : 'giocatore2'
+        const player = { ...state[chiaveG], ...patch, ...(patch.monete !== undefined ? { monete: godModeCoins(patch.monete) } : {}) }
+        const turno = azioniRimaste !== undefined && state.turnoOverworld.giocatoreAttivo === giocatoreId
+          ? { turnoOverworld: { giocatoreAttivo: giocatoreId, azioniRimaste: Math.min(2, Math.max(0, Math.round(azioniRimaste))) } } : {}
+        set({ [chiaveG]: player, ...turno } as Partial<GameState>)
+        return { ok: true, message: `God Mode: ${player.nome || `Giocatore ${giocatoreId}`} aggiornato.` }
+      },
+
       aggiungiOggetto: (giocatoreId, oggettoId, delta) =>
         set((s) => {
           if (!isShopItemId(oggettoId) || !Number.isSafeInteger(delta)) return s
@@ -828,6 +849,13 @@ export const useGameStore = create<GameState>()(
         if (result.patch?.battaglia && !isTeamWithinLevelCap(result.patch.battaglia.squadraA ?? [])) return { ok: false, message: teamCapMessage(result.patch.battaglia.squadraA ?? []) }
         if (result.ok && result.patch && !set(result.patch)) return { ok: false, message: 'Interazione non salvata. Costi, ricompense e azioni restano intatti.' }
         return { ok: result.ok, message: result.message }
+      },
+
+      leggiDialogo: (giocatoreId, interactionId) => {
+        if (commandWriteBlock()) return
+        const definition = useInteractionStore.getState().interactions.find((entry) => entry.id === interactionId)
+        const patch = resolveDialogueReading(get(), definition, giocatoreId)
+        if (patch) set(patch)
       },
 
       sfidaGiocatore: (giocatoreId) => {

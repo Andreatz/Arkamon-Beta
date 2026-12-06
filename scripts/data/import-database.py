@@ -224,8 +224,11 @@ def main() -> int:
         bonus = {k: v for k, v in bonus.items() if v is not None}
         if not bonus and dice:
             bonus = {k: 0 for k in dice}
-        effect = (previous or {}).get('effetto')
-        value = (previous or {}).get('valoreEffetto')
+        # 5 dicembre 2026 (verifica dell'utente): il foglio Mosse non dà effetti secondari alle mosse
+        # di danno. Gli effetti ereditati dal prototipo (Assorbilinfa che cura, Ronzio Psichico che
+        # confonde…) non valgono più: solo le mosse Status hanno un effetto.
+        effect = None
+        value = None
         moves.append({
             'id': mid, 'nome': name, 'tipo': kind, 'effetto': effect, 'valoreEffetto': value,
             'dadiPerLivello': fill_table(dice, (previous or {}).get('dadiPerLivello')),

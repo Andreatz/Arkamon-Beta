@@ -1,4 +1,4 @@
-import { afterEach, describe, it, expect, vi } from 'vitest'
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
 import {
   èMossaSuprema,
   autodannoSuprema,
@@ -13,6 +13,17 @@ import {
 import * as gameData from '@data/index'
 import type { PokemonIstanza, MossaDef } from '@/types'
 
+// 5 dicembre 2026: le mosse del Database non hanno più effetti secondari. Il motore continua a
+// gestirli: questi test ridanno a sei mosse gli effetti del prototipo per provarlo.
+const getMossaReale = gameData.getMossa
+const EFFETTI_LEGACY: Record<number, [string, number]> = {
+  59: ['CURA_PCT', 25], 66: ['CURA_PCT', 40], 72: ['VELENO', 30], 107: ['SUPREMA', 50], 110: ['SUPREMA', 50], 174: ['SUPREMA', 50],
+}
+function mossaLegacy(id: number): MossaDef | undefined {
+  const mossa = getMossaReale(id), effetto = EFFETTI_LEGACY[id]
+  return mossa && effetto ? { ...mossa, effetto: effetto[0], valoreEffetto: effetto[1] } as MossaDef : mossa
+}
+beforeEach(() => { vi.spyOn(gameData, 'getMossa').mockImplementation(mossaLegacy) })
 afterEach(() => vi.restoreAllMocks())
 
 function mkIstanza(specieId: number, livello: number, hp?: number): PokemonIstanza {
@@ -315,9 +326,8 @@ describe('scegliMossaIA — euristica Suprema', () => {
     { valoreLegacy: 30, hp: 5, mossaAttesa: 1 },
     { valoreLegacy: 75, hp: 8, mossaAttesa: 0 },
   ])('valuta il costo fisso50 anche se il dato legacy vale $valoreLegacy', ({ valoreLegacy, hp, mossaAttesa }) => {
-    const getMossaOriginale = gameData.getMossa
     vi.spyOn(gameData, 'getMossa').mockImplementation((id) => {
-      const mossa = getMossaOriginale(id)
+      const mossa = mossaLegacy(id)
       return mossa?.effetto === 'SUPREMA' ? { ...mossa, valoreEffetto: valoreLegacy } : mossa
     })
     expect(scegliMossaIA(mkIstanza(107, 5, hp), mkIstanza(1, 5), () => 0)).toBe(mossaAttesa)

@@ -10,7 +10,8 @@ export async function seedConfiguredShop(page: Page) {
       dialogue: 'Rifornisci la borsa prima di ripartire.', scope: 'player', enabled: true, repeatable: true,
       requirements: { gymIds: [], minLevel: 0, minCoins: 0, items: {}, completedInteractions: [] },
       cost: { coins: 0, items: {} }, reward: { coins: 0, items: {} }, action: { kind: 'shop' },
-    }] } }))
+    // Catalogo già aggiornato: senza revisione i contenuti del gioco lo azzererebbero (revisione 6 del 4 dicembre 2026).
+    }], roadBlocks: [], dataVersion: 4, builtInRevision: 1000 } }))
   })
 }
 

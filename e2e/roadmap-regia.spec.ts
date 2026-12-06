@@ -20,7 +20,8 @@ async function seed(context: BrowserContext, names = false, recent = false) {
       scope: 'player', enabled: true, repeatable: true,
       requirements: { gymIds: [], minLevel: 0, minCoins: 0, items: {}, completedInteractions: [] },
       cost: { coins: 0, items: {} }, reward: { coins: 0, items: {} }, action: { kind: 'shop' },
-    }] } }))
+    // Catalogo già aggiornato: senza revisione i contenuti del gioco lo azzererebbero (revisione 6 del 4 dicembre 2026).
+    }], roadBlocks: [], dataVersion: 4, builtInRevision: 1000 } }))
     localStorage.setItem('arkamon-preferences-v1', JSON.stringify({ version: 1, state: { musicVolume: 0, effectsVolume: 0, reducedMotion: 'on', animationSpeed: 'fast' } }))
     localStorage.setItem('roadmap-fixture', 'ready')
   }, { names, recent })
@@ -183,6 +184,8 @@ test('configuration import, subsequent editing and backup restore retain a writa
   for (const key of ['giocatore1', 'giocatore2', 'posizione1', 'posizione2', 'turnoOverworld']) expect(after[key]).toEqual(before[key])
   await panel.getByRole('navigation', { name: 'Sezioni Admin' }).getByRole('button', { name: 'Interazioni', exact: true }).click()
   const editor = panel.getByRole('region', { name: 'Editor delle interazioni', exact: true })
+  // Con i contenuti del gioco il catalogo copre tutti i luoghi: l'editor mostra un luogo alla volta.
+  await editor.getByRole('combobox', { name: 'Luogo', exact: true }).selectOption('Venezia')
   const select = editor.getByRole('combobox', { name: 'Interazione esistente', exact: true })
   await expect(select).toBeVisible()
   await select.selectOption(await select.getByRole('option', { name: /Arkastore importato/ }).getAttribute('value') ?? '')
@@ -201,6 +204,7 @@ test('configuration import, subsequent editing and backup restore retain a writa
   const again = await admin(page)
   await again.getByRole('navigation', { name: 'Sezioni Admin' }).getByRole('button', { name: 'Interazioni', exact: true }).click()
   const restored = again.getByRole('region', { name: 'Editor delle interazioni', exact: true })
+  await restored.getByRole('combobox', { name: 'Luogo', exact: true }).selectOption('Venezia')
   const restoredSelect = restored.getByRole('combobox', { name: 'Interazione esistente', exact: true })
   await expect(restoredSelect).toBeVisible()
   await restoredSelect.selectOption(await restoredSelect.getByRole('option', { name: /Arkastore originale/ }).getAttribute('value') ?? '')

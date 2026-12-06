@@ -16,12 +16,14 @@ import { VisualRecoveryNotice } from '@/presentation/VisualRecoveryNotice'
 const ADMIN_MODE_MARKER = 'ARKAMON_ADMIN_MODE_V1_THEME_EDITOR'
 const AdminInteractionEditor = lazy(() => import('@/interactions/AdminInteractionEditor').then((module) => ({ default: module.AdminInteractionEditor })))
 const AdminLeaguePanel = lazy(() => import('@/league/AdminLeaguePanel').then((module) => ({ default: module.AdminLeaguePanel })))
+const AdminGodModePanel = lazy(() => import('./AdminGodModePanel').then((module) => ({ default: module.AdminGodModePanel })))
 const AdminSessionPanel = lazy(() => import('@/readiness/AdminSessionPanel').then((module) => ({ default: module.AdminSessionPanel })))
 
-type AdminTab = 'session' | 'project' | 'colors' | 'ui' | 'layout' | 'assets' | 'sprites' | 'vfx' | 'presets' | 'json' | 'audience' | 'interactions' | 'league'
+type AdminTab = 'god' | 'session' | 'project' | 'colors' | 'ui' | 'layout' | 'assets' | 'sprites' | 'vfx' | 'presets' | 'json' | 'audience' | 'interactions' | 'league'
 
 const tabs: { id: AdminTab; label: string }[] = [
   { id: 'session', label: 'Regia' },
+  { id: 'god', label: 'God Mode' },
   { id: 'project', label: 'Progetto visivo' },
   { id: 'colors', label: 'Colori' },
   { id: 'ui', label: 'UI' },
@@ -98,6 +100,7 @@ export function AdminPanel() {
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         {activeTab === 'session' ? <Suspense fallback={<p role="status">Caricamento regia…</p>}><AdminSessionPanel onNavigate={setActiveTab} /></Suspense> : null}
+        {activeTab === 'god' ? <Suspense fallback={<p role="status">Caricamento God Mode…</p>}><AdminGodModePanel /></Suspense> : null}
         {activeTab === 'project' ? <PresentationProjectPanel /> : null}
         {activeTab === 'colors' ? <AdminColorEditor /> : null}
         {activeTab === 'ui' ? <AdminUiEditor /> : null}

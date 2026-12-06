@@ -119,6 +119,7 @@ import {
 } from '@/components/battle/battleDiceAssets'
 import { getMoveVfxFeedback } from '@/components/vfx/resolveMoveVfxAsset'
 import { VFX_TYPE_COLORS } from '@/components/vfx/vfxTypeColors'
+import { BattleEvolutionCutscene, type BattleEvolution } from '@/components/battle/BattleEvolutionCutscene'
 
 
 
@@ -350,6 +351,12 @@ export function BattagliaScene() {
   const [evoluzioniInAttesa] = useState<
     { istanzaId: string; oldSpecieId: number; newSpecieId: number }[]
   >(initialCheckpoint?.evolutions ?? [])
+  // 5 dicembre 2026 (richiesta dell'utente): l'evoluzione avvenuta in battaglia ha la sua animazione, sopra la battaglia.
+  const [evoluzioniInScena, setEvoluzioniInScena] = useState<BattleEvolution[]>([])
+  const annunciaEvoluzione = (prima: PokemonIstanza, dopo: PokemonIstanza) => {
+    if (prima.specieId === dopo.specieId) return
+    setEvoluzioniInScena((coda) => [...coda, { key: `${dopo.istanzaId}:${dopo.specieId}`, oldSpecieId: prima.specieId, newSpecieId: dopo.specieId, nome: prima.nome, nuovoNome: dopo.nome, livello: dopo.livello }])
+  }
   const luogoRitornoRef = useRef(battaglia?.luogoRitorno ?? 'mappa-principale')
   const paused = useRegiaStore(state => state.paused)
   // In un incontro selvatico non c'è alcun rivale: il turno è dell'Arkamon selvatico.
@@ -1079,7 +1086,7 @@ export function BattagliaScene() {
     }
     // 5 dicembre 2026: l'evoluzione avviene subito in battaglia (applicaXPDopoKO ha già cambiato specie).
     if (xpRes.evoluzionePendente && xpRes.istanza.specieId !== attivo.specieId) {
-      playSfx('ui.notify', { delayMs: 900 })
+      annunciaEvoluzione(attivo, xpRes.istanza)
       if (annunciaLivello) messaggi.push(`Cosa? ${attivo.nome} si sta evolvendo!`, messaggioEvoluzione(attivo.nome, xpRes.istanza.nome))
     }
     mostraMessaggi(messaggi)
@@ -1107,6 +1114,7 @@ export function BattagliaScene() {
     if (!isChallenge) return rivale
     const xpRes = applicaXPDopoKO(rivale, sconfittoPrima, sconfittoDopo, teamProgressionLimit(squadraB, rivale.istanzaId))
     appendChronicle(xpEvent(rivale, xpRes, 'B', `${beginAction()}:xp`))
+    annunciaEvoluzione(rivale, xpRes.istanza)
     if (xpRes.livelliGuadagnati > 0) {
       playSfx('jingle.levelup', { delayMs: 350 })
       mostraMessaggi([`${rivale.nome} è salito al livello ${xpRes.istanza.livello}!`,
@@ -1231,6 +1239,7 @@ export function BattagliaScene() {
 
       if (settlement.defenderProgression?.livelliGuadagnati) {
         playSfx('jingle.levelup', { delayMs: 350 })
+        annunciaEvoluzione(nuovoB, settlement.defender)
         mostraMessaggi([`${nuovoB.nome} è salito al livello ${settlement.defender.livello}!`,
           ...(settlement.defender.specieId !== nuovoB.specieId ? [messaggioEvoluzione(nuovoB.nome, settlement.defender.nome)] : [])])
       }
@@ -1590,6 +1599,7 @@ export function BattagliaScene() {
       appendChronicle(settledAttackEvents(ris, settlement, 'B', actionId))
       mostraMessaggi([...messaggiIniziali, ...risoluzione.messaggi])
       if (risoluzione.livelliGuadagnati > 0) playSfx('jingle.levelup', { delayMs: 350 })
+      annunciaEvoluzione(ris.attaccante, risoluzione.istanzaPrimaDelContraccolpo)
       // La squadra B resta nella battaglia; la coda evoluzioni appartiene ad A.
       setPkmnB(bDopoAutodanno)
       const nuovaSquadraB = settlement.squadB
@@ -1696,6 +1706,7 @@ export function BattagliaScene() {
       data-battle-decoded-native-bytes={assetReadiness.metrics.pages.decodedBytes}
     >
       <ChallengeBanner embedded />
+      {evoluzioniInScena[0] && <BattleEvolutionCutscene key={evoluzioniInScena[0].key} evolution={evoluzioniInScena[0]} onDone={() => setEvoluzioniInScena((coda) => coda.slice(1))} />}
       <BattleLogPanel chronicle={chronicle} busy={azioneInCorso || coinOpen || !!statusRoll} />
       {previewView === 'dice' && <DiceRollOverlay staticPreview roll={{ id: -1, side: 'A', moveName: 'Attacco di esempio', rolls: [2, 4, 6], increment: 2, damage: 14 }} />}
       {previewView === 'bag' && <BattleItemDialog squad={squadraA} inventory={giocatore.inventario} onUse={() => ({ ok: false, message: 'Anteprima del layout: nessun oggetto usato.' })} onClose={() => {}} />}

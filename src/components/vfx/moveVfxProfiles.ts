@@ -57,6 +57,12 @@ const EXPLICIT_ARCHETYPE_BY_MOVE_ID: Partial<
   Record<number, { archetype: VfxArchetype; intensity?: VfxIntensity }>
 > = {
   1: { archetype: 'beam', intensity: 'light' },
+  // 5 dicembre 2026: queste mosse non curano né avvelenano più (nessun effetto secondario nel Database).
+  59: { archetype: 'plant', intensity: 'light' },
+  66: { archetype: 'plant', intensity: 'medium' },
+  153: { archetype: 'aura', intensity: 'light' },
+  154: { archetype: 'aura', intensity: 'medium' },
+  209: { archetype: 'blunt', intensity: 'medium' },
   // Initial visual tiers for the curated families; these do not affect damage.
   6: { archetype: 'electric', intensity: 'heavy' },
   29: { archetype: 'blunt', intensity: 'light' },

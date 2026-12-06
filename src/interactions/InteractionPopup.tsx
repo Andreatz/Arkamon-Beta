@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { getShopItem } from '@/shop/catalog'
 import { useGameStore } from '@/store/gameStore'
 import { useInteractionStore } from './interactionStore'
-import { interactionRequirementMessage, isInteractionComplete } from './runtime'
+import { interactionRequirementMessage, isInteractionComplete, isReadOnlyDialogue } from './runtime'
 import { interactionTrigger, interactionVisibleTo, type InteractionDefinition } from './types'
 import { placeLabel } from '@/utils/placeLabel'
 import { assetUrl } from '@/utils/assetUrl'
@@ -51,6 +51,7 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const turn = useGameStore((s) => s.turnoOverworld)
   const battle = useGameStore((s) => s.battaglia)
   const execute = useGameStore((s) => s.eseguiInterazioneConfigurata)
+  const read = useGameStore((s) => s.leggiDialogo)
   const [index, setIndex] = useState(0)
   const [replies, setReplies] = useState<Record<string, string>>({})
   useEffect(() => { setIndex(0); setReplies({}) }, [playerId, mapId, nodeId, open])
@@ -99,6 +100,9 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
     : entry.action.kind === 'heal' ? 'Cura la squadra' : encounter ? 'Avvia incontro' : entry.action.kind === 'travel' ? 'Parti'
       : entry.action.kind === 'check' ? 'Tenta la prova' : 'Interagisci'
   const text = reply ?? entry?.dialogue?.trim() ?? ''
+  // 6 dicembre 2026: un dialogo di sola battuta si legge qui; aprirlo lo completa senza consumare azioni.
+  const readOnly = !!entry && isReadOnlyDialogue(entry)
+  useEffect(() => { if (open && entry && readOnly) read(playerId, entry.id) }, [open, entry?.id, readOnly, playerId, read])
   const run = () => {
     if (!entry) return
     const result = execute(playerId, entry.id)
@@ -131,7 +135,7 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
         <div className="interaction-popup-body">
           {entry ? <>
             <p key={`${entry.id}:${reply ? 'reply' : 'line'}`} className="interaction-popup-text" data-reply={reply ? 'true' : undefined} aria-live="polite">{text}</p>
-            <div className="configured-interaction-meta">
+            {!readOnly && <div className="configured-interaction-meta">
               <span>{entry.scope === 'shared' ? 'Una volta per la partita: il premio va a chi la completa' : 'Ogni giocatore la completa per conto suo'}</span>
               {entry.repeatable && <span>Ripetibile</span>}
               {cost && <span data-kind="cost">Costo: {cost}</span>}
@@ -139,12 +143,12 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
               {entry.action.kind === 'travel' && <span>Destinazione: {placeLabel(entry.action.mapId)}</span>}
               {entry.action.kind === 'hold' && <span data-kind="cost">Fermo: {entry.action.turns === 1 ? '1 turno' : `${entry.action.turns} turni`}</span>}
               {reward && <span data-kind="reward">Ricompensa: {reward}{encounter ? ' (dopo vittoria o cattura)' : ''}</span>}
-            </div>
+            </div>}
             {requirement && <p className="configured-interaction-requirement">{requirement}</p>}
           </> : <p className="interaction-popup-text">{onPoint.length ? 'Su questo pallino ci sono solo eventi che partono da soli.' : 'Non ci sono interazioni definite su questo pallino.'}</p>}
         </div>
         <footer className="interaction-popup-actions">
-          {entry && <GameButton tone="primary" disabled={disabled} onClick={run}>{label}</GameButton>}
+          {entry && !readOnly && <GameButton tone="primary" disabled={disabled} onClick={run}>{label}</GameButton>}
           <GameButton ref={close} onClick={onClose}>Chiudi</GameButton>
         </footer>
       </section>

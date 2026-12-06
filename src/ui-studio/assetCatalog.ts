@@ -2636,23 +2636,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/arkamon-logo.svg",
-    "name": "arkamon logo",
-    "source": "/ui/reference-assets/arkamon-logo.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/arkamon-logo.webp",
     "name": "arkamon logo",
     "source": "/ui/reference-assets/arkamon-logo.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/arrow-down.svg",
-    "name": "arrow down",
-    "source": "/ui/reference-assets/arrow-down.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2664,23 +2650,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/arrow-left.svg",
-    "name": "arrow left",
-    "source": "/ui/reference-assets/arrow-left.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/arrow-left.webp",
     "name": "arrow left",
     "source": "/ui/reference-assets/arrow-left.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/arrow-right.svg",
-    "name": "arrow right",
-    "source": "/ui/reference-assets/arrow-right.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2692,23 +2664,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/button-disabled.svg",
-    "name": "button disabled",
-    "source": "/ui/reference-assets/button-disabled.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/button-disabled.webp",
     "name": "button disabled",
     "source": "/ui/reference-assets/button-disabled.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/button-hover.svg",
-    "name": "button hover",
-    "source": "/ui/reference-assets/button-hover.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2720,23 +2678,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/button-normal.svg",
-    "name": "button normal",
-    "source": "/ui/reference-assets/button-normal.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/button-normal.webp",
     "name": "button normal",
     "source": "/ui/reference-assets/button-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/button-selected.svg",
-    "name": "button selected",
-    "source": "/ui/reference-assets/button-selected.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2748,23 +2692,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/card-normal.svg",
-    "name": "card normal",
-    "source": "/ui/reference-assets/card-normal.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/card-normal.webp",
     "name": "card normal",
     "source": "/ui/reference-assets/card-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/card-selected.svg",
-    "name": "card selected",
-    "source": "/ui/reference-assets/card-selected.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2776,23 +2706,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/category-capture.svg",
-    "name": "category capture",
-    "source": "/ui/reference-assets/category-capture.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/category-capture.webp",
     "name": "category capture",
     "source": "/ui/reference-assets/category-capture.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/category-heal.svg",
-    "name": "category heal",
-    "source": "/ui/reference-assets/category-heal.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2804,23 +2720,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/category-tools.svg",
-    "name": "category tools",
-    "source": "/ui/reference-assets/category-tools.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/category-tools.webp",
     "name": "category tools",
     "source": "/ui/reference-assets/category-tools.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/close-control.svg",
-    "name": "close control",
-    "source": "/ui/reference-assets/close-control.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2832,23 +2734,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/coin.svg",
-    "name": "coin",
-    "source": "/ui/reference-assets/coin.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/coin.webp",
     "name": "coin",
     "source": "/ui/reference-assets/coin.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/corner-gold.svg",
-    "name": "corner gold",
-    "source": "/ui/reference-assets/corner-gold.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2860,23 +2748,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/corner-rune.svg",
-    "name": "corner rune",
-    "source": "/ui/reference-assets/corner-rune.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/corner-rune.webp",
     "name": "corner rune",
     "source": "/ui/reference-assets/corner-rune.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-row-disabled.svg",
-    "name": "creature row disabled",
-    "source": "/ui/reference-assets/creature-row-disabled.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2888,23 +2762,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/creature-row-hover.svg",
-    "name": "creature row hover",
-    "source": "/ui/reference-assets/creature-row-hover.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/creature-row-hover.webp",
     "name": "creature row hover",
     "source": "/ui/reference-assets/creature-row-hover.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-row-normal.svg",
-    "name": "creature row normal",
-    "source": "/ui/reference-assets/creature-row-normal.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2916,23 +2776,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/creature-row-selected.svg",
-    "name": "creature row selected",
-    "source": "/ui/reference-assets/creature-row-selected.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/creature-row-selected.webp",
     "name": "creature row selected",
     "source": "/ui/reference-assets/creature-row-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-tile-normal.svg",
-    "name": "creature tile normal",
-    "source": "/ui/reference-assets/creature-tile-normal.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2944,23 +2790,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/creature-tile-selected.svg",
-    "name": "creature tile selected",
-    "source": "/ui/reference-assets/creature-tile-selected.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/creature-tile-selected.webp",
     "name": "creature tile selected",
     "source": "/ui/reference-assets/creature-tile-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/divider-gem.svg",
-    "name": "divider gem",
-    "source": "/ui/reference-assets/divider-gem.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2972,23 +2804,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/divider-gold.svg",
-    "name": "divider gold",
-    "source": "/ui/reference-assets/divider-gold.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/divider-gold.webp",
     "name": "divider gold",
     "source": "/ui/reference-assets/divider-gold.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/divider-thin.svg",
-    "name": "divider thin",
-    "source": "/ui/reference-assets/divider-thin.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3000,23 +2818,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/evolution-empty.svg",
-    "name": "evolution empty",
-    "source": "/ui/reference-assets/evolution-empty.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/evolution-empty.webp",
     "name": "evolution empty",
     "source": "/ui/reference-assets/evolution-empty.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/evolution-locked.svg",
-    "name": "evolution locked",
-    "source": "/ui/reference-assets/evolution-locked.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3028,23 +2832,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/filter-field-focus.svg",
-    "name": "filter field focus",
-    "source": "/ui/reference-assets/filter-field-focus.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/filter-field-focus.webp",
     "name": "filter field focus",
     "source": "/ui/reference-assets/filter-field-focus.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/filter-field.svg",
-    "name": "filter field",
-    "source": "/ui/reference-assets/filter-field.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3056,23 +2846,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/gem-cyan.svg",
-    "name": "gem cyan",
-    "source": "/ui/reference-assets/gem-cyan.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/gem-cyan.webp",
     "name": "gem cyan",
     "source": "/ui/reference-assets/gem-cyan.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/habitat-frame.svg",
-    "name": "habitat frame",
-    "source": "/ui/reference-assets/habitat-frame.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3084,23 +2860,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/header-empty.svg",
-    "name": "header empty",
-    "source": "/ui/reference-assets/header-empty.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/header-empty.webp",
     "name": "header empty",
     "source": "/ui/reference-assets/header-empty.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-book.svg",
-    "name": "icon book",
-    "source": "/ui/reference-assets/icon-book.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3112,23 +2874,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/icon-capture.svg",
-    "name": "icon capture",
-    "source": "/ui/reference-assets/icon-capture.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/icon-capture.webp",
     "name": "icon capture",
     "source": "/ui/reference-assets/icon-capture.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-filter.svg",
-    "name": "icon filter",
-    "source": "/ui/reference-assets/icon-filter.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3140,23 +2888,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/icon-height.svg",
-    "name": "icon height",
-    "source": "/ui/reference-assets/icon-height.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/icon-height.webp",
     "name": "icon height",
     "source": "/ui/reference-assets/icon-height.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-lock.svg",
-    "name": "icon lock",
-    "source": "/ui/reference-assets/icon-lock.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3168,23 +2902,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/icon-search.svg",
-    "name": "icon search",
-    "source": "/ui/reference-assets/icon-search.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/icon-search.webp",
     "name": "icon search",
     "source": "/ui/reference-assets/icon-search.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-seen.svg",
-    "name": "icon seen",
-    "source": "/ui/reference-assets/icon-seen.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3196,23 +2916,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/icon-talent.svg",
-    "name": "icon talent",
-    "source": "/ui/reference-assets/icon-talent.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/icon-talent.webp",
     "name": "icon talent",
     "source": "/ui/reference-assets/icon-talent.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-weight.svg",
-    "name": "icon weight",
-    "source": "/ui/reference-assets/icon-weight.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3224,23 +2930,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/item-antidote.svg",
-    "name": "item antidote",
-    "source": "/ui/reference-assets/item-antidote.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/item-antidote.webp",
     "name": "item antidote",
     "source": "/ui/reference-assets/item-antidote.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/item-awakening.svg",
-    "name": "item awakening",
-    "source": "/ui/reference-assets/item-awakening.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3252,23 +2944,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/item-potion.svg",
-    "name": "item potion",
-    "source": "/ui/reference-assets/item-potion.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/item-potion.webp",
     "name": "item potion",
     "source": "/ui/reference-assets/item-potion.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/item-revive.svg",
-    "name": "item revive",
-    "source": "/ui/reference-assets/item-revive.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3280,23 +2958,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/item-superpotion.svg",
-    "name": "item superpotion",
-    "source": "/ui/reference-assets/item-superpotion.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/item-superpotion.webp",
     "name": "item superpotion",
     "source": "/ui/reference-assets/item-superpotion.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/map-pin.svg",
-    "name": "map pin",
-    "source": "/ui/reference-assets/map-pin.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3308,23 +2972,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/medal-1.svg",
-    "name": "medal 1",
-    "source": "/ui/reference-assets/medal-1.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/medal-1.webp",
     "name": "medal 1",
     "source": "/ui/reference-assets/medal-1.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-2.svg",
-    "name": "medal 2",
-    "source": "/ui/reference-assets/medal-2.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3336,23 +2986,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/medal-3.svg",
-    "name": "medal 3",
-    "source": "/ui/reference-assets/medal-3.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/medal-3.webp",
     "name": "medal 3",
     "source": "/ui/reference-assets/medal-3.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-4.svg",
-    "name": "medal 4",
-    "source": "/ui/reference-assets/medal-4.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3364,23 +3000,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/medal-5.svg",
-    "name": "medal 5",
-    "source": "/ui/reference-assets/medal-5.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/medal-5.webp",
     "name": "medal 5",
     "source": "/ui/reference-assets/medal-5.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-6.svg",
-    "name": "medal 6",
-    "source": "/ui/reference-assets/medal-6.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3392,23 +3014,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/medal-7.svg",
-    "name": "medal 7",
-    "source": "/ui/reference-assets/medal-7.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/medal-7.webp",
     "name": "medal 7",
     "source": "/ui/reference-assets/medal-7.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-8.svg",
-    "name": "medal 8",
-    "source": "/ui/reference-assets/medal-8.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3420,23 +3028,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/medal-empty.svg",
-    "name": "medal empty",
-    "source": "/ui/reference-assets/medal-empty.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/medal-empty.webp",
     "name": "medal empty",
     "source": "/ui/reference-assets/medal-empty.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-arkadex-art.svg",
-    "name": "menu arkadex art",
-    "source": "/ui/reference-assets/menu-arkadex-art.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3448,23 +3042,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/menu-bag-art.svg",
-    "name": "menu bag art",
-    "source": "/ui/reference-assets/menu-bag-art.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/menu-bag-art.webp",
     "name": "menu bag art",
     "source": "/ui/reference-assets/menu-bag-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-card-normal.svg",
-    "name": "menu card normal",
-    "source": "/ui/reference-assets/menu-card-normal.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3476,23 +3056,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/menu-card-selected.svg",
-    "name": "menu card selected",
-    "source": "/ui/reference-assets/menu-card-selected.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/menu-card-selected.webp",
     "name": "menu card selected",
     "source": "/ui/reference-assets/menu-card-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-deposit-art.svg",
-    "name": "menu deposit art",
-    "source": "/ui/reference-assets/menu-deposit-art.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3504,23 +3070,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/menu-diary-art.svg",
-    "name": "menu diary art",
-    "source": "/ui/reference-assets/menu-diary-art.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/menu-diary-art.webp",
     "name": "menu diary art",
     "source": "/ui/reference-assets/menu-diary-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-map-art.svg",
-    "name": "menu map art",
-    "source": "/ui/reference-assets/menu-map-art.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3532,23 +3084,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/menu-register-art.svg",
-    "name": "menu register art",
-    "source": "/ui/reference-assets/menu-register-art.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/menu-register-art.webp",
     "name": "menu register art",
     "source": "/ui/reference-assets/menu-register-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-save-art.svg",
-    "name": "menu save art",
-    "source": "/ui/reference-assets/menu-save-art.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3560,23 +3098,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/menu-settings-art.svg",
-    "name": "menu settings art",
-    "source": "/ui/reference-assets/menu-settings-art.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/menu-settings-art.webp",
     "name": "menu settings art",
     "source": "/ui/reference-assets/menu-settings-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-team-art.svg",
-    "name": "menu team art",
-    "source": "/ui/reference-assets/menu-team-art.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3588,23 +3112,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/parchment-compact.svg",
-    "name": "parchment compact",
-    "source": "/ui/reference-assets/parchment-compact.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/parchment-compact.webp",
     "name": "parchment compact",
     "source": "/ui/reference-assets/parchment-compact.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/purchase-button-active.svg",
-    "name": "purchase button active",
-    "source": "/ui/reference-assets/purchase-button-active.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3616,23 +3126,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/purchase-button.svg",
-    "name": "purchase button",
-    "source": "/ui/reference-assets/purchase-button.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/purchase-button.webp",
     "name": "purchase button",
     "source": "/ui/reference-assets/purchase-button.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/quantity-field.svg",
-    "name": "quantity field",
-    "source": "/ui/reference-assets/quantity-field.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3644,23 +3140,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/quantity-minus.svg",
-    "name": "quantity minus",
-    "source": "/ui/reference-assets/quantity-minus.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/quantity-minus.webp",
     "name": "quantity minus",
     "source": "/ui/reference-assets/quantity-minus.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/quantity-plus.svg",
-    "name": "quantity plus",
-    "source": "/ui/reference-assets/quantity-plus.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3672,23 +3154,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/search-field-focus.svg",
-    "name": "search field focus",
-    "source": "/ui/reference-assets/search-field-focus.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/search-field-focus.webp",
     "name": "search field focus",
     "source": "/ui/reference-assets/search-field-focus.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/search-field.svg",
-    "name": "search field",
-    "source": "/ui/reference-assets/search-field.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3700,23 +3168,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/sign-alchemy.svg",
-    "name": "sign alchemy",
-    "source": "/ui/reference-assets/sign-alchemy.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/sign-alchemy.webp",
     "name": "sign alchemy",
     "source": "/ui/reference-assets/sign-alchemy.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/sign-battle.svg",
-    "name": "sign battle",
-    "source": "/ui/reference-assets/sign-battle.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3728,23 +3182,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/sign-heal.svg",
-    "name": "sign heal",
-    "source": "/ui/reference-assets/sign-heal.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/sign-heal.webp",
     "name": "sign heal",
     "source": "/ui/reference-assets/sign-heal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/sign-inventory.svg",
-    "name": "sign inventory",
-    "source": "/ui/reference-assets/sign-inventory.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3756,23 +3196,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/summoning-ring.svg",
-    "name": "summoning ring",
-    "source": "/ui/reference-assets/summoning-ring.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/summoning-ring.webp",
     "name": "summoning ring",
     "source": "/ui/reference-assets/summoning-ring.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/tab-active.svg",
-    "name": "tab active",
-    "source": "/ui/reference-assets/tab-active.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3784,23 +3210,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/tab-end.svg",
-    "name": "tab end",
-    "source": "/ui/reference-assets/tab-end.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/tab-end.webp",
     "name": "tab end",
     "source": "/ui/reference-assets/tab-end.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/tab-middle.svg",
-    "name": "tab middle",
-    "source": "/ui/reference-assets/tab-middle.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3812,23 +3224,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/team-row-disabled.svg",
-    "name": "team row disabled",
-    "source": "/ui/reference-assets/team-row-disabled.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/team-row-disabled.webp",
     "name": "team row disabled",
     "source": "/ui/reference-assets/team-row-disabled.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/team-row-hover.svg",
-    "name": "team row hover",
-    "source": "/ui/reference-assets/team-row-hover.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3840,23 +3238,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/team-row-normal.svg",
-    "name": "team row normal",
-    "source": "/ui/reference-assets/team-row-normal.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/team-row-normal.webp",
     "name": "team row normal",
     "source": "/ui/reference-assets/team-row-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/team-row-selected.svg",
-    "name": "team row selected",
-    "source": "/ui/reference-assets/team-row-selected.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3868,23 +3252,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/type-dark.svg",
-    "name": "type dark",
-    "source": "/ui/reference-assets/type-dark.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/type-dark.webp",
     "name": "type dark",
     "source": "/ui/reference-assets/type-dark.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-earth.svg",
-    "name": "type earth",
-    "source": "/ui/reference-assets/type-earth.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3896,23 +3266,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/type-electric.svg",
-    "name": "type electric",
-    "source": "/ui/reference-assets/type-electric.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/type-electric.webp",
     "name": "type electric",
     "source": "/ui/reference-assets/type-electric.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-fire.svg",
-    "name": "type fire",
-    "source": "/ui/reference-assets/type-fire.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3924,23 +3280,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/type-grass.svg",
-    "name": "type grass",
-    "source": "/ui/reference-assets/type-grass.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/type-grass.webp",
     "name": "type grass",
     "source": "/ui/reference-assets/type-grass.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-normal.svg",
-    "name": "type normal",
-    "source": "/ui/reference-assets/type-normal.svg",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -3952,23 +3294,9 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/reference-assets/type-psychic.svg",
-    "name": "type psychic",
-    "source": "/ui/reference-assets/type-psychic.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
     "id": "builtin:ui/reference-assets/type-psychic.webp",
     "name": "type psychic",
     "source": "/ui/reference-assets/type-psychic.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-water.svg",
-    "name": "type water",
-    "source": "/ui/reference-assets/type-water.svg",
     "category": "Asset originali",
     "kind": "image"
   },

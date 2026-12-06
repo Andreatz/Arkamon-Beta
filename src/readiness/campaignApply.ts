@@ -1,5 +1,6 @@
+import { DOCUMENT_RESET_BELOW } from '@/interactions/documentReset'
 import { useGameStore } from '@/store/gameStore'
-import { INTERACTION_STORAGE_KEY, useInteractionStore } from '@/interactions/interactionStore'
+import { INTERACTION_STORAGE_KEY, loadDocumentContent, useInteractionStore } from '@/interactions/interactionStore'
 import { isCampaignWritable, readCampaignCheckpoint, removeCampaignCheckpoint, sessionOwnershipMessage, writeCampaignCheckpoint } from '@/session/sessionOwnership'
 import { GAME_SAVE_STORAGE_KEY } from '@/save/gamePersistence'
 import { useSaveWriteStatus } from '@/save/durableWrites'
@@ -36,14 +37,18 @@ function sameCatalog(left: string | null, right: string | null): boolean {
   } catch { return false }
 }
 
-interface StoredCatalogState { interactions: InteractionDefinition[]; roadBlocks?: RoadBlockDefinition[] }
+interface StoredCatalogState { interactions: InteractionDefinition[]; roadBlocks?: RoadBlockDefinition[]; builtInRevision?: number }
 function publishCatalog(state: StoredCatalogState) {
   // The catalog was already written synchronously in the compound transaction.
   const storage = useInteractionStore.persist.getOptions().storage
   useInteractionStore.persist.setOptions({ storage: storage ? { ...storage, setItem: () => undefined } : undefined })
   // Un catalogo senza strade bloccate (pacchetti precedenti) conserva quelle già presenti.
-  try { useInteractionStore.setState(state.roadBlocks ? { interactions: state.interactions, roadBlocks: state.roadBlocks } : { interactions: state.interactions }) }
+  const revision = typeof state.builtInRevision === 'number' ? { builtInRevision: state.builtInRevision } : {}
+  try { useInteractionStore.setState(state.roadBlocks ? { interactions: state.interactions, roadBlocks: state.roadBlocks, ...revision } : { interactions: state.interactions, ...revision }) }
   finally { useInteractionStore.persist.setOptions({ storage }) }
+  // 6 dicembre 2026: il catalogo pubblicato riceve i contenuti del documento che gli mancano (personaggi, strade
+  // bloccate e le interazioni che queste richiedono), come al caricamento.
+  if (revision.builtInRevision !== undefined) void loadDocumentContent()
 }
 /**
  * Le interazioni che lo store ha caricato da questo archivio: un catalogo senza archivio o precedente
@@ -61,7 +66,8 @@ function loadedInteractions(raw: string | null): unknown {
 function storedCatalog(config: CampaignPackage): string {
   const roadBlocks = config.catalog.roadBlocks ?? useInteractionStore.getState().roadBlocks
   const interactions = config.catalog.roadBlocks ? config.catalog.interactions : withRequiredBuiltIns(config.catalog.interactions, roadBlocks)
-  return JSON.stringify({ state: { interactions, roadBlocks, dataVersion: GAME_DATA_VERSION, builtInRevision: BUILT_IN_REVISION }, version: 0 })
+  // Una configurazione importata non si azzera con i contenuti del gioco (6 dicembre 2026): le sue voci restano.
+  return JSON.stringify({ state: { interactions, roadBlocks, dataVersion: GAME_DATA_VERSION, builtInRevision: Math.max(BUILT_IN_REVISION, DOCUMENT_RESET_BELOW) }, version: 0 })
 }
 function restoreRawCatalog(raw: string | null) {
   if (raw === null) removeCampaignCheckpoint(INTERACTION_STORAGE_KEY)

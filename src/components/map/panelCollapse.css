@@ -1,25 +1,30 @@
-/* Pannelli riducibili a icona (5 dicembre 2026): stesso aspetto del tondo e della pastiglia della squadra. */
+/* Pannelli riducibili a icona (5 dicembre 2026): linguetta per ridurre, pastiglia per riaprire. */
 .arka-panel-collapsible { position: relative; }
 .arka-panel-minimize {
+  /* Linguetta appesa al bordo del pannello, come la maniglia di un cassetto: discreta finché non la si punta. */
   position: absolute;
-  top: -11px;
-  right: -11px;
+  top: 100%;
+  right: 22px;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 15px;
   padding: 0;
-  border: 1px solid var(--arka-ui-gold, #d9b67b);
-  border-radius: 50%;
-  background: rgb(4 22 40 / 0.92);
-  box-shadow: 0 3px 8px #0008;
+  border: 1px solid color-mix(in srgb, var(--arka-ui-gold, #d9b67b) 75%, transparent);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background: rgb(4 22 40 / 0.94);
   color: var(--arka-ui-gold, #d9b67b);
-  font: 700 18px/1 var(--arka-ui-font-display);
+  opacity: .88;
   cursor: pointer;
   pointer-events: auto;
+  transition: opacity .16s ease, height .16s ease, background-color .16s ease;
 }
-.arka-panel-minimize > span { font: inherit; color: inherit; }
+.arka-panel-minimize[data-edge="top"] { top: auto; bottom: 100%; border-top: 1px solid color-mix(in srgb, var(--arka-ui-gold, #d9b67b) 60%, transparent); border-bottom: 0; border-radius: 9px 9px 0 0; }
+.arka-panel-minimize[data-edge="top"] svg { transform: rotate(180deg); }
+.arka-panel-minimize svg { width: 11px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.arka-panel-minimize:hover, .arka-panel-minimize:focus-visible { opacity: 1; height: 19px; background: rgb(10 40 66 / 0.97); }
 .arka-panel-icon {
   display: inline-flex;
   align-items: center;
@@ -49,7 +54,7 @@
   object-position: 50% 12%;
   background: #0b2a44;
 }
-.arka-panel-minimize:hover, .arka-panel-icon:hover { filter: brightness(1.18); }
+.arka-panel-icon:hover { filter: brightness(1.18); }
 .arka-panel-minimize:focus-visible, .arka-panel-icon:focus-visible { outline: 2px solid var(--arka-ui-gold-bright, #f4dca0); outline-offset: 2px; }
 /* Mappa principale: le icone dei pannelli ridotti stanno in colonna sotto la barra in alto. */
 .world-map-panel-dock {
@@ -63,7 +68,7 @@
   gap: 8px;
   pointer-events: none;
 }
-/* Pannelli della mappa principale: il tondo sta dentro il pannello, che taglia ciò che sporge. */
+/* Pannelli della mappa principale: la linguetta sta dentro il pannello, che taglia ciò che sporge. */
 .world-map-collapsible { position: relative; }
-:is(.world-map-collapsible, .race-bar) > .arka-panel-minimize { top: 3px; right: 3px; width: 22px; height: 22px; font-size: 16px; }
+:is(.world-map-collapsible, .race-bar) > .arka-panel-minimize { top: 0; bottom: auto; right: 14px; }
 .world-map-panel-dock > .arka-panel-icon { min-height: 40px; }

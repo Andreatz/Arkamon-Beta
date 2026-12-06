@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isSourceOnlyAsset } from './package-web-assets.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const entries = []
@@ -8,7 +9,8 @@ async function scan(relative) {
   for (const entry of await fs.readdir(path.join(root, 'public', relative), { withFileTypes: true })) {
     const next = `${relative}/${entry.name}`
     if (entry.isDirectory()) await scan(next)
-    else if (/\.(svg|png|jpg|jpeg|webp|gif|avif)$/i.test(entry.name)) entries.push({
+    // Gli SVG di reference-assets non vengono pubblicati (isSourceOnlyAsset): lo studio offre i gemelli .webp.
+    else if (/\.(svg|png|jpg|jpeg|webp|gif|avif)$/i.test(entry.name) && !isSourceOnlyAsset(next)) entries.push({
       id: `builtin:${next}`, name: entry.name.replace(/\.[^.]+$/, '').replaceAll('-', ' '),
       source: `/${next}`, category: next.startsWith('ui/studio/') ? next.split('/').slice(2, -1).join(' · ') || 'Kit aggiornato'
         : next.startsWith('ui/reference-png/') ? 'UI PNG fornita'
