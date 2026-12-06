@@ -163,9 +163,10 @@ test('a full deposit blocks an out-of-range capture before consuming a Masterbal
   await openFixture(page, true)
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('arkamon-save')!)
-    save.state.giocatore1.squadra[0].livello = 11
-    save.state.battaglia.pokemonA.livello = 11
-    save.state.battaglia.squadraA[0].livello = 11
+    // Lv. 16 contro il selvatico di Lv. 5: fuori dalla fascia di 10 livelli.
+    save.state.giocatore1.squadra[0].livello = 16
+    save.state.battaglia.pokemonA.livello = 16
+    save.state.battaglia.squadraA[0].livello = 16
     for (let box = 1; box <= 30; box++) for (let slot = 1; slot <= 35; slot++) {
       save.state.giocatore1.deposito[`${box}:${slot}`] = { ...save.state.giocatore1.squadra[0], istanzaId: `full-${box}-${slot}` }
     }

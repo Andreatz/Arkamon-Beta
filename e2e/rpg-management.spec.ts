@@ -9,7 +9,7 @@ async function seed(page: Page) {
     if (localStorage.getItem('arkamon-save')) return
     const creature = (id: string, specieId: number, livello: number, hp: number) => ({ istanzaId: id, specieId, nome: id, livello, hp, xp: 0 })
     const one = { id: 1, nome: 'Melia', squadra: [{ ...creature('Vyrath squadra', 1, 20, 3), stato: { tipo: 'Paralizzato', turniRimanenti: -1 } }, creature('Felyss squadra', 9, 25, 0)],
-      deposito: { '1:1': creature('Darklaw riserva', 5, 26, 3), '2:35': creature('Darklaw lontano', 5, 22, 7) },
+      deposito: { '1:1': creature('Darklaw riserva', 5, 31, 3), '2:35': creature('Darklaw lontano', 5, 22, 7) },
       cespugliVisitati: [], allenatoriSconfitti: [], monete: 500, inventario: { potion: 2, masterball: 1 } }
     const two = { id: 2, nome: 'Maggi', squadra: [creature('Vyrath Maggi', 1, 20, 20)], deposito: {}, cespugliVisitati: [], allenatoriSconfitti: [], monete: 300, inventario: {} }
     const position = (luogo: string) => ({ mappaId: 'mappa-principale', luogo, x: 0, y: 0, direzione: 'S' })
@@ -33,7 +33,7 @@ test('filters retain box coordinates and a blocked swap previews the cap without
   await dialog.getByLabel('Nome o numero', { exact: true }).fill('darklaw')
   await expect(dialog.getByRole('button', { name: /^Box 1, posto/ })).toHaveCount(35)
   await expect(dialog.locator('.pu-deposit-filter-result')).toContainText('1 risultati in questo box · 2 in tutto il deposito')
-  await expect(dialog.getByRole('button', { name: 'Box 1, posto 1: Darklaw riserva, livello 26', exact: true })).toHaveAttribute('data-filter-match', 'true')
+  await expect(dialog.getByRole('button', { name: 'Box 1, posto 1: Darklaw riserva, livello 31', exact: true })).toHaveAttribute('data-filter-match', 'true')
   await dialog.getByRole('button', { name: 'Prossimo box con risultati', exact: true }).click()
   await expect(dialog.getByLabel('Scegli box del deposito', { exact: true })).toHaveValue('2')
   await expect(dialog.getByRole('button', { name: 'Box 2, posto 35: Darklaw lontano, livello 22', exact: true })).toHaveAttribute('data-filter-match', 'true')
@@ -42,7 +42,7 @@ test('filters retain box coordinates and a blocked swap previews the cap without
   await dialog.getByRole('button', { name: 'Sposta o scambia', exact: true }).click()
   const target = dialog.getByRole('button', { name: 'Squadra, posto 2: Felyss squadra, livello 25', exact: true })
   await target.focus()
-  await expect(dialog.locator('.pu-swap-preview')).toContainText('Lv. 20–26 · Δ 6 / 5')
+  await expect(dialog.locator('.pu-swap-preview')).toContainText('Lv. 20–31 · Δ 11 / 10')
   await expect(dialog.locator('.pu-swap-preview')).toContainText('Scambio bloccato')
   const screenshot = test.info().outputPath('deposito-rpg-cap-preview.png')
   await page.screenshot({ path: screenshot })
@@ -79,9 +79,9 @@ test('dragging between the box and the team uses the same move rules, including 
   const dialog = await seed(page)
   const before = await read(page)
   await dialog.getByRole('button', { name: 'Deposito', exact: true }).click()
-  const reserve = dialog.getByRole('button', { name: 'Box 1, posto 1: Darklaw riserva, livello 26', exact: true })
+  const reserve = dialog.getByRole('button', { name: 'Box 1, posto 1: Darklaw riserva, livello 31', exact: true })
   await expect(reserve).toHaveAttribute('draggable', 'true')
-  // Lv. 26 accanto a Lv. 20: il trascinamento viene rifiutato come «Sposta o scambia».
+  // Lv. 31 accanto a Lv. 20 (fascia di 10 livelli): il trascinamento viene rifiutato come «Sposta o scambia».
   await reserve.dragTo(dialog.getByRole('button', { name: 'Squadra, posto 3: vuoto', exact: true }))
   expect((await read(page)).giocatore1).toEqual(before.giocatore1)
   // Riporre un compagno della squadra in un posto libero del box è consentito.

@@ -221,7 +221,7 @@ function PlayerDepositScreen({ playerId, onAnalyse }: DepositScreenProps) {
           {mayManage && moving && <p className="pu-note">Scegli un posto del box o della squadra. Un posto occupato scambia i due Arkamon.</p>}
           {swapPreview && <div className={`pu-swap-preview${swapPreview.allowed ? '' : ' is-blocked'}`} role="status" aria-live="polite">
             <span className="pu-kicker">Squadra dopo lo spostamento</span>
-            <strong>{swapPreview.count} / 6 · Lv. {swapPreview.range.min}–{swapPreview.range.max} · Δ {swapPreview.range.gap} / 5</strong>
+            <strong>{swapPreview.count} / 6 · Lv. {swapPreview.range.min}–{swapPreview.range.max} · Δ {swapPreview.range.gap} / {TEAM_LEVEL_GAP}</strong>
             <span>{swapPreview.balanced ? 'Fascia valida' : swapPreview.allowed ? 'Rimozione consentita: continua a riordinare la squadra fuori fascia.' : `Scambio bloccato: supera la differenza massima di ${TEAM_LEVEL_GAP} livelli.`}</span>
           </div>}
           {/* Fase U6: il riquadro occupa già il suo spazio durante lo spostamento. Sul telefono la squadra sta

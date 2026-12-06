@@ -148,7 +148,7 @@ test('a poison KO rewards the challenge rival without exceeding its team level c
     const battle = envelope.state.battaglia
     battle.pokemonA = { ...battle.pokemonA, hp: 1, stato: { tipo: 'Avvelenato', turniRimanenti: -1, turniAttivi: 0 } }
     battle.squadraA = battle.squadraA.map((entry: { istanzaId: string }) => entry.istanzaId === battle.pokemonA.istanzaId ? battle.pokemonA : { ...entry, hp: 0 })
-    battle.pokemonB = { ...battle.pokemonB, livello: 25, hp: 3, xp: 0 }
+    battle.pokemonB = { ...battle.pokemonB, livello: 30, hp: 3, xp: 0 }
     battle.squadraB = battle.squadraB.map((entry: { istanzaId: string }) => entry.istanzaId === battle.pokemonB.istanzaId ? battle.pokemonB : entry)
     envelope.state.giocatore1.squadra = battle.squadraA
     battle.turnoCorrente = 'A'
@@ -162,12 +162,12 @@ test('a poison KO rewards the challenge rival without exceeding its team level c
   await expect(page.getByRole('button', { name: 'Prosegui', exact: true })).toBeVisible()
   const ended = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).state.battaglia, ACTIVE_CHALLENGE_KEY)
   expect(ended.pokemonA.hp).toBe(0)
-  expect(ended.pokemonB).toMatchObject({ livello: 25, hp: 3, xp: 0 })
+  expect(ended.pokemonB).toMatchObject({ livello: 30, hp: 3, xp: 0 })
   expect(ended.squadraB.slice(1).every((entry: { livello: number }) => entry.livello === 20)).toBe(true)
   expect(ended.checkpoint.outcome).toBe('sconfitta')
   expect(await page.evaluate((key) => localStorage.getItem(key), CAMPAIGN_KEY)).toBe(campaign)
   await page.reload()
-  expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).state.battaglia.pokemonB, ACTIVE_CHALLENGE_KEY)).toMatchObject({ livello: 25, hp: 3, xp: 0 })
+  expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).state.battaglia.pokemonB, ACTIVE_CHALLENGE_KEY)).toMatchObject({ livello: 30, hp: 3, xp: 0 })
   expect(errors).toEqual([])
 })
 
