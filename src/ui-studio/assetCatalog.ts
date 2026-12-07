@@ -1236,569 +1236,156 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/acqua.png",
-    "name": "acqua",
-    "source": "/ui/acqua.png",
+    "id": "builtin:ui/dialog/frame.webp",
+    "name": "frame",
+    "source": "/ui/dialog/frame.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/aurora/hp-plate.svg",
-    "name": "hp plate",
-    "source": "/ui/aurora/hp-plate.svg",
+    "id": "builtin:ui/dialog/gem-bottom.webp",
+    "name": "gem bottom",
+    "source": "/ui/dialog/gem-bottom.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/aurora/infobox.svg",
-    "name": "infobox",
-    "source": "/ui/aurora/infobox.svg",
+    "id": "builtin:ui/dialog/gem-top.webp",
+    "name": "gem top",
+    "source": "/ui/dialog/gem-top.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/aurora/move-frame.svg",
-    "name": "move frame",
-    "source": "/ui/aurora/move-frame.svg",
+    "id": "builtin:ui/frames/tab-crest.webp",
+    "name": "tab crest",
+    "source": "/ui/frames/tab-crest.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/banner-azioni.svg",
-    "name": "banner azioni",
-    "source": "/ui/blu/banner-azioni.svg",
+    "id": "builtin:ui/frames/tab-frame-plain.webp",
+    "name": "tab frame plain",
+    "source": "/ui/frames/tab-frame-plain.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/banner-qr.svg",
-    "name": "banner qr",
-    "source": "/ui/blu/banner-qr.svg",
+    "id": "builtin:ui/game-art/battle-dice-tray.webp",
+    "name": "battle dice tray",
+    "source": "/ui/game-art/battle-dice-tray.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/banner.svg",
-    "name": "banner",
-    "source": "/ui/blu/banner.svg",
+    "id": "builtin:ui/game-art/battle-hp-banner.webp",
+    "name": "battle hp banner",
+    "source": "/ui/game-art/battle-hp-banner.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/barra-bianca.svg",
-    "name": "barra bianca",
-    "source": "/ui/blu/barra-bianca.svg",
+    "id": "builtin:ui/game-art/battle-hp-medallion.webp",
+    "name": "battle hp medallion",
+    "source": "/ui/game-art/battle-hp-medallion.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/barra-scura.svg",
-    "name": "barra scura",
-    "source": "/ui/blu/barra-scura.svg",
+    "id": "builtin:ui/game-art/battle-hp-track.webp",
+    "name": "battle hp track",
+    "source": "/ui/game-art/battle-hp-track.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/bottone-bianco.svg",
-    "name": "bottone bianco",
-    "source": "/ui/blu/bottone-bianco.svg",
+    "id": "builtin:ui/game-art/battle-message-frame-left.webp",
+    "name": "battle message frame left",
+    "source": "/ui/game-art/battle-message-frame-left.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/bottone-selezionato.svg",
-    "name": "bottone selezionato",
-    "source": "/ui/blu/bottone-selezionato.svg",
+    "id": "builtin:ui/game-art/battle-message-frame-right.webp",
+    "name": "battle message frame right",
+    "source": "/ui/game-art/battle-message-frame-right.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/bottone.svg",
-    "name": "bottone",
-    "source": "/ui/blu/bottone.svg",
+    "id": "builtin:ui/game-art/battle-message-frame.webp",
+    "name": "battle message frame",
+    "source": "/ui/game-art/battle-message-frame.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/box-1.svg",
-    "name": "box 1",
-    "source": "/ui/blu/box-1.svg",
+    "id": "builtin:ui/game-art/battle-move-frame-left.webp",
+    "name": "battle move frame left",
+    "source": "/ui/game-art/battle-move-frame-left.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/box-2.svg",
-    "name": "box 2",
-    "source": "/ui/blu/box-2.svg",
+    "id": "builtin:ui/game-art/battle-move-frame-right.webp",
+    "name": "battle move frame right",
+    "source": "/ui/game-art/battle-move-frame-right.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/box-inventario.svg",
-    "name": "box inventario",
-    "source": "/ui/blu/box-inventario.svg",
+    "id": "builtin:ui/game-art/battle-move-frame-selected-left.webp",
+    "name": "battle move frame selected left",
+    "source": "/ui/game-art/battle-move-frame-selected-left.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/button-chiusura-rosso.svg",
-    "name": "button chiusura rosso",
-    "source": "/ui/blu/button-chiusura-rosso.svg",
+    "id": "builtin:ui/game-art/battle-move-frame-selected-right.webp",
+    "name": "battle move frame selected right",
+    "source": "/ui/game-art/battle-move-frame-selected-right.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/button-chiusura.svg",
-    "name": "button chiusura",
-    "source": "/ui/blu/button-chiusura.svg",
+    "id": "builtin:ui/game-art/battle-move-frame-selected.webp",
+    "name": "battle move frame selected",
+    "source": "/ui/game-art/battle-move-frame-selected.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/button-circolare-check.svg",
-    "name": "button circolare check",
-    "source": "/ui/blu/button-circolare-check.svg",
+    "id": "builtin:ui/game-art/battle-move-frame.webp",
+    "name": "battle move frame",
+    "source": "/ui/game-art/battle-move-frame.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/button-circolare-off.svg",
-    "name": "button circolare off",
-    "source": "/ui/blu/button-circolare-off.svg",
+    "id": "builtin:ui/game-art/battle-supreme-frame-left.webp",
+    "name": "battle supreme frame left",
+    "source": "/ui/game-art/battle-supreme-frame-left.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/button-circolare-on.svg",
-    "name": "button circolare on",
-    "source": "/ui/blu/button-circolare-on.svg",
+    "id": "builtin:ui/game-art/battle-supreme-frame-right.webp",
+    "name": "battle supreme frame right",
+    "source": "/ui/game-art/battle-supreme-frame-right.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/checkbox.svg",
-    "name": "checkbox",
-    "source": "/ui/blu/checkbox.svg",
+    "id": "builtin:ui/game-art/battle-supreme-frame.webp",
+    "name": "battle supreme frame",
+    "source": "/ui/game-art/battle-supreme-frame.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/blu/checker-off.svg",
-    "name": "checker off",
-    "source": "/ui/blu/checker-off.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/chiusura.svg",
-    "name": "chiusura",
-    "source": "/ui/blu/chiusura.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/cornice-arkamon.svg",
-    "name": "cornice arkamon",
-    "source": "/ui/blu/cornice-arkamon.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/cornice-piccola-selezionata.svg",
-    "name": "cornice piccola selezionata",
-    "source": "/ui/blu/cornice-piccola-selezionata.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/cornice-piccola.svg",
-    "name": "cornice piccola",
-    "source": "/ui/blu/cornice-piccola.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/cornice-ritratto.svg",
-    "name": "cornice ritratto",
-    "source": "/ui/blu/cornice-ritratto.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/cornice-selezione.svg",
-    "name": "cornice selezione",
-    "source": "/ui/blu/cornice-selezione.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/cornice.svg",
-    "name": "cornice",
-    "source": "/ui/blu/cornice.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/dialogo-bianco.svg",
-    "name": "dialogo bianco",
-    "source": "/ui/blu/dialogo-bianco.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/dialogo-scuro.svg",
-    "name": "dialogo scuro",
-    "source": "/ui/blu/dialogo-scuro.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/divisore-orizzontale.svg",
-    "name": "divisore orizzontale",
-    "source": "/ui/blu/divisore-orizzontale.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/divisori-orizzontali.svg",
-    "name": "divisori orizzontali",
-    "source": "/ui/blu/divisori-orizzontali.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/gemma.svg",
-    "name": "gemma",
-    "source": "/ui/blu/gemma.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icona-generica-accesa.svg",
-    "name": "icona generica accesa",
-    "source": "/ui/blu/icona-generica-accesa.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icona-generica.svg",
-    "name": "icona generica",
-    "source": "/ui/blu/icona-generica.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icona-home.svg",
-    "name": "icona home",
-    "source": "/ui/blu/icona-home.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icona-movimenti.svg",
-    "name": "icona movimenti",
-    "source": "/ui/blu/icona-movimenti.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icona-zaino.svg",
-    "name": "icona zaino",
-    "source": "/ui/blu/icona-zaino.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icone-menu.svg",
-    "name": "icone menu",
-    "source": "/ui/blu/icone-menu.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icone-mosse.svg",
-    "name": "icone mosse",
-    "source": "/ui/blu/icone-mosse.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icone-stati.svg",
-    "name": "icone stati",
-    "source": "/ui/blu/icone-stati.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icone-tipi-mosse.svg",
-    "name": "icone tipi mosse",
-    "source": "/ui/blu/icone-tipi-mosse.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/icone.svg",
-    "name": "icone",
-    "source": "/ui/blu/icone.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/indicatore-circolare-acceso.svg",
-    "name": "indicatore circolare acceso",
-    "source": "/ui/blu/indicatore-circolare-acceso.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/indicatore-circolare-spento.svg",
-    "name": "indicatore circolare spento",
-    "source": "/ui/blu/indicatore-circolare-spento.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/monete.svg",
-    "name": "monete",
-    "source": "/ui/blu/monete.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/pulsante-checkbox.svg",
-    "name": "pulsante checkbox",
-    "source": "/ui/blu/pulsante-checkbox.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/pulsante-freccia-destra.svg",
-    "name": "pulsante freccia destra",
-    "source": "/ui/blu/pulsante-freccia-destra.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/pulsante-freccia-sinistra.svg",
-    "name": "pulsante freccia sinistra",
-    "source": "/ui/blu/pulsante-freccia-sinistra.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/pulsante-fuga.svg",
-    "name": "pulsante fuga",
-    "source": "/ui/blu/pulsante-fuga.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/pulsante-negozio.svg",
-    "name": "pulsante negozio",
-    "source": "/ui/blu/pulsante-negozio.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/pulsanti-connessione.svg",
-    "name": "pulsanti connessione",
-    "source": "/ui/blu/pulsanti-connessione.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/pulsanti-sistema.svg",
-    "name": "pulsanti sistema",
-    "source": "/ui/blu/pulsanti-sistema.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/selettore-numerico.svg",
-    "name": "selettore numerico",
-    "source": "/ui/blu/selettore-numerico.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/slider-orizzontale.svg",
-    "name": "slider orizzontale",
-    "source": "/ui/blu/slider-orizzontale.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/slider-verticale.svg",
-    "name": "slider verticale",
-    "source": "/ui/blu/slider-verticale.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/squadra.svg",
-    "name": "squadra",
-    "source": "/ui/blu/squadra.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/toggle-off.svg",
-    "name": "toggle off",
-    "source": "/ui/blu/toggle-off.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/blu/toggle-on.svg",
-    "name": "toggle on",
-    "source": "/ui/blu/toggle-on.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/box_deposit.png",
-    "name": "box_deposit",
-    "source": "/ui/box_deposit.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/cities.png",
-    "name": "cities",
-    "source": "/ui/cities.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/barra-giocatore.svg",
-    "name": "barra giocatore",
-    "source": "/ui/comuni/barra-giocatore.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/bottone-bronzo.svg",
-    "name": "bottone bronzo",
-    "source": "/ui/comuni/bottone-bronzo.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/bottone-grigio.svg",
-    "name": "bottone grigio",
-    "source": "/ui/comuni/bottone-grigio.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/capsula-lab-blu.svg",
-    "name": "capsula lab blu",
-    "source": "/ui/comuni/capsula-lab-blu.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/capsula-lab-nera.svg",
-    "name": "capsula lab nera",
-    "source": "/ui/comuni/capsula-lab-nera.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/capsula-lab-viola.svg",
-    "name": "capsula lab viola",
-    "source": "/ui/comuni/capsula-lab-viola.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/dialogo-lab.svg",
-    "name": "dialogo lab",
-    "source": "/ui/comuni/dialogo-lab.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/giocatore1.svg",
-    "name": "giocatore1",
-    "source": "/ui/comuni/giocatore1.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/giocatore2.svg",
-    "name": "giocatore2",
-    "source": "/ui/comuni/giocatore2.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/hp-bar-enemy.svg",
-    "name": "hp bar enemy",
-    "source": "/ui/comuni/hp-bar-enemy.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/hp-bar.svg",
-    "name": "hp bar",
-    "source": "/ui/comuni/hp-bar.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/infobox.svg",
-    "name": "infobox",
-    "source": "/ui/comuni/infobox.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/nuova-partita.svg",
-    "name": "nuova partita",
-    "source": "/ui/comuni/nuova-partita.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/comuni/percorso.svg",
-    "name": "percorso",
-    "source": "/ui/comuni/percorso.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/countries.png",
-    "name": "countries",
-    "source": "/ui/countries.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/elettro.png",
-    "name": "elettro",
-    "source": "/ui/elettro.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/erba.png",
-    "name": "erba",
-    "source": "/ui/erba.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/freccia.png",
-    "name": "freccia",
-    "source": "/ui/freccia.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/fuoco.png",
-    "name": "fuoco",
-    "source": "/ui/fuoco.png",
+    "id": "builtin:ui/game-art/battle-turn-banner.webp",
+    "name": "battle turn banner",
+    "source": "/ui/game-art/battle-turn-banner.webp",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2146,6 +1733,34 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:ui/game-art/status-confusion.webp",
+    "name": "status confusion",
+    "source": "/ui/game-art/status-confusion.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/status-paralysis.webp",
+    "name": "status paralysis",
+    "source": "/ui/game-art/status-paralysis.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/status-poison.webp",
+    "name": "status poison",
+    "source": "/ui/game-art/status-poison.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/status-sleep.webp",
+    "name": "status sleep",
+    "source": "/ui/game-art/status-sleep.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
     "id": "builtin:ui/game-art/summoning-ring.webp",
     "name": "summoning ring",
     "source": "/ui/game-art/summoning-ring.webp",
@@ -2153,30 +1768,65 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/general_button.png",
-    "name": "general_button",
-    "source": "/ui/general_button.png",
+    "id": "builtin:ui/game-art/title-keyart.webp",
+    "name": "title keyart",
+    "source": "/ui/game-art/title-keyart.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/hp_bar_enemy.png",
-    "name": "hp_bar_enemy",
-    "source": "/ui/hp_bar_enemy.png",
+    "id": "builtin:ui/game-art/type-acqua.webp",
+    "name": "type acqua",
+    "source": "/ui/game-art/type-acqua.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/hp_bar_player.png",
-    "name": "hp_bar_player",
-    "source": "/ui/hp_bar_player.png",
+    "id": "builtin:ui/game-art/type-elettro.webp",
+    "name": "type elettro",
+    "source": "/ui/game-art/type-elettro.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/hp_bar.png",
-    "name": "hp_bar",
-    "source": "/ui/hp_bar.png",
+    "id": "builtin:ui/game-art/type-erba.webp",
+    "name": "type erba",
+    "source": "/ui/game-art/type-erba.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/type-fuoco.webp",
+    "name": "type fuoco",
+    "source": "/ui/game-art/type-fuoco.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/type-normale.webp",
+    "name": "type normale",
+    "source": "/ui/game-art/type-normale.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/type-oscurita.webp",
+    "name": "type oscurita",
+    "source": "/ui/game-art/type-oscurita.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/type-psico.webp",
+    "name": "type psico",
+    "source": "/ui/game-art/type-psico.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/type-terra.webp",
+    "name": "type terra",
+    "source": "/ui/game-art/type-terra.webp",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2195,65 +1845,2284 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:ui/infobox.png",
-    "name": "infobox",
-    "source": "/ui/infobox.png",
+    "id": "builtin:ui/npc-figure/npc-abitante-di-namek.webp",
+    "name": "npc abitante di namek",
+    "source": "/ui/npc-figure/npc-abitante-di-namek.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/logo_arkamon.png",
-    "name": "logo_arkamon",
-    "source": "/ui/logo_arkamon.png",
+    "id": "builtin:ui/npc-figure/npc-acrobata-greta.webp",
+    "name": "npc acrobata greta",
+    "source": "/ui/npc-figure/npc-acrobata-greta.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/map_ui.png",
-    "name": "map_ui",
-    "source": "/ui/map_ui.png",
+    "id": "builtin:ui/npc-figure/npc-agricoltore-nicola.webp",
+    "name": "npc agricoltore nicola",
+    "source": "/ui/npc-figure/npc-agricoltore-nicola.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/move_button.png",
-    "name": "move_button",
-    "source": "/ui/move_button.png",
+    "id": "builtin:ui/npc-figure/npc-alberto-lavoratore.webp",
+    "name": "npc alberto lavoratore",
+    "source": "/ui/npc-figure/npc-alberto-lavoratore.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/moves_box.png",
-    "name": "moves_box",
-    "source": "/ui/moves_box.png",
+    "id": "builtin:ui/npc-figure/npc-allenatore-aniello.webp",
+    "name": "npc allenatore aniello",
+    "source": "/ui/npc-figure/npc-allenatore-aniello.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/name_box.png",
-    "name": "name_box",
-    "source": "/ui/name_box.png",
+    "id": "builtin:ui/npc-figure/npc-allenatore-claudio.webp",
+    "name": "npc allenatore claudio",
+    "source": "/ui/npc-figure/npc-allenatore-claudio.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/nodes.png",
-    "name": "nodes",
-    "source": "/ui/nodes.png",
+    "id": "builtin:ui/npc-figure/npc-allenatore-lorenzo.webp",
+    "name": "npc allenatore lorenzo",
+    "source": "/ui/npc-figure/npc-allenatore-lorenzo.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/normale.png",
-    "name": "normale",
-    "source": "/ui/normale.png",
+    "id": "builtin:ui/npc-figure/npc-allenatore-mirko.webp",
+    "name": "npc allenatore mirko",
+    "source": "/ui/npc-figure/npc-allenatore-mirko.webp",
     "category": "Asset originali",
     "kind": "image"
   },
   {
-    "id": "builtin:ui/oscurità.png",
-    "name": "oscurità",
-    "source": "/ui/oscurità.png",
+    "id": "builtin:ui/npc-figure/npc-allenatore-nicola.webp",
+    "name": "npc allenatore nicola",
+    "source": "/ui/npc-figure/npc-allenatore-nicola.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-allenatore-samuele.webp",
+    "name": "npc allenatore samuele",
+    "source": "/ui/npc-figure/npc-allenatore-samuele.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-allenatore-saverio.webp",
+    "name": "npc allenatore saverio",
+    "source": "/ui/npc-figure/npc-allenatore-saverio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-allenatore-valerio.webp",
+    "name": "npc allenatore valerio",
+    "source": "/ui/npc-figure/npc-allenatore-valerio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-allenatrice-assunta.webp",
+    "name": "npc allenatrice assunta",
+    "source": "/ui/npc-figure/npc-allenatrice-assunta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-alvise-seguace.webp",
+    "name": "npc alvise seguace",
+    "source": "/ui/npc-figure/npc-alvise-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-amalia-trekking.webp",
+    "name": "npc amalia trekking",
+    "source": "/ui/npc-figure/npc-amalia-trekking.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-amedeo-vinellista.webp",
+    "name": "npc amedeo vinellista",
+    "source": "/ui/npc-figure/npc-amedeo-vinellista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-analista-filippo.webp",
+    "name": "npc analista filippo",
+    "source": "/ui/npc-figure/npc-analista-filippo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-angelo-studente.webp",
+    "name": "npc angelo studente",
+    "source": "/ui/npc-figure/npc-angelo-studente.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-annunciatore-arena.webp",
+    "name": "npc annunciatore arena",
+    "source": "/ui/npc-figure/npc-annunciatore-arena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-antonino-operaio.webp",
+    "name": "npc antonino operaio",
+    "source": "/ui/npc-figure/npc-antonino-operaio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-anziano-peppino.webp",
+    "name": "npc anziano peppino",
+    "source": "/ui/npc-figure/npc-anziano-peppino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-araldo-ottavio.webp",
+    "name": "npc araldo ottavio",
+    "source": "/ui/npc-figure/npc-araldo-ottavio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-arbitro-maurizio.webp",
+    "name": "npc arbitro maurizio",
+    "source": "/ui/npc-figure/npc-arbitro-maurizio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-asciugamano.webp",
+    "name": "npc asciugamano",
+    "source": "/ui/npc-figure/npc-asciugamano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-astronomo-niccolo.webp",
+    "name": "npc astronomo niccolo",
+    "source": "/ui/npc-figure/npc-astronomo-niccolo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-aut.webp",
+    "name": "npc aut",
+    "source": "/ui/npc-figure/npc-aut.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-avventuriera-noemi.webp",
+    "name": "npc avventuriera noemi",
+    "source": "/ui/npc-figure/npc-avventuriera-noemi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-bagarino.webp",
+    "name": "npc bagarino",
+    "source": "/ui/npc-figure/npc-bagarino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-beatrice-musa.webp",
+    "name": "npc beatrice musa",
+    "source": "/ui/npc-figure/npc-beatrice-musa.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-beniamino.webp",
+    "name": "npc beniamino",
+    "source": "/ui/npc-figure/npc-beniamino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-bianca-seguace.webp",
+    "name": "npc bianca seguace",
+    "source": "/ui/npc-figure/npc-bianca-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-camilla-escursionista.webp",
+    "name": "npc camilla escursionista",
+    "source": "/ui/npc-figure/npc-camilla-escursionista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-camionista-rocco.webp",
+    "name": "npc camionista rocco",
+    "source": "/ui/npc-figure/npc-camionista-rocco.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-carmen.webp",
+    "name": "npc carmen",
+    "source": "/ui/npc-figure/npc-carmen.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-carmine.webp",
+    "name": "npc carmine",
+    "source": "/ui/npc-figure/npc-carmine.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-caverna-di-platone.webp",
+    "name": "npc caverna di platone",
+    "source": "/ui/npc-figure/npc-caverna-di-platone.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-cicciogamer.webp",
+    "name": "npc cicciogamer",
+    "source": "/ui/npc-figure/npc-cicciogamer.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-cloirid.webp",
+    "name": "npc cloirid",
+    "source": "/ui/npc-figure/npc-cloirid.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-collezionista-mattia.webp",
+    "name": "npc collezionista mattia",
+    "source": "/ui/npc-figure/npc-collezionista-mattia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-commesso-moda-meme.webp",
+    "name": "npc commesso moda meme",
+    "source": "/ui/npc-figure/npc-commesso-moda-meme.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-compare-gaetano.webp",
+    "name": "npc compare gaetano",
+    "source": "/ui/npc-figure/npc-compare-gaetano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-daniele-seguace.webp",
+    "name": "npc daniele seguace",
+    "source": "/ui/npc-figure/npc-daniele-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-danilo-culturista.webp",
+    "name": "npc danilo culturista",
+    "source": "/ui/npc-figure/npc-danilo-culturista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-dante-scrittore.webp",
+    "name": "npc dante scrittore",
+    "source": "/ui/npc-figure/npc-dante-scrittore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-eleonora.webp",
+    "name": "npc eleonora",
+    "source": "/ui/npc-figure/npc-eleonora.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-elettricista-gennaro.webp",
+    "name": "npc elettricista gennaro",
+    "source": "/ui/npc-figure/npc-elettricista-gennaro.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-enrico-studioso.webp",
+    "name": "npc enrico studioso",
+    "source": "/ui/npc-figure/npc-enrico-studioso.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-erborista-viola.webp",
+    "name": "npc erborista viola",
+    "source": "/ui/npc-figure/npc-erborista-viola.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-erwin-rudolf.webp",
+    "name": "npc erwin rudolf",
+    "source": "/ui/npc-figure/npc-erwin-rudolf.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-escursionista-dario.webp",
+    "name": "npc escursionista dario",
+    "source": "/ui/npc-figure/npc-escursionista-dario.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-esploratrice-nadia.webp",
+    "name": "npc esploratrice nadia",
+    "source": "/ui/npc-figure/npc-esploratrice-nadia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-evion.webp",
+    "name": "npc evion",
+    "source": "/ui/npc-figure/npc-evion.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-fabio.webp",
+    "name": "npc fabio",
+    "source": "/ui/npc-figure/npc-fabio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-fan-blink.webp",
+    "name": "npc fan blink",
+    "source": "/ui/npc-figure/npc-fan-blink.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-fattore-ciro.webp",
+    "name": "npc fattore ciro",
+    "source": "/ui/npc-figure/npc-fattore-ciro.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-fausto-vecchietto.webp",
+    "name": "npc fausto vecchietto",
+    "source": "/ui/npc-figure/npc-fausto-vecchietto.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-fotografa-chiara.webp",
+    "name": "npc fotografa chiara",
+    "source": "/ui/npc-figure/npc-fotografa-chiara.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-fotoreporter-gaia.webp",
+    "name": "npc fotoreporter gaia",
+    "source": "/ui/npc-figure/npc-fotoreporter-gaia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-francesca-manager.webp",
+    "name": "npc francesca manager",
+    "source": "/ui/npc-figure/npc-francesca-manager.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-fruttivendola-antonia.webp",
+    "name": "npc fruttivendola antonia",
+    "source": "/ui/npc-figure/npc-fruttivendola-antonia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-geologa-giulia.webp",
+    "name": "npc geologa giulia",
+    "source": "/ui/npc-figure/npc-geologa-giulia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-ggino.webp",
+    "name": "npc ggino",
+    "source": "/ui/npc-figure/npc-ggino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-giornalista-simone.webp",
+    "name": "npc giornalista simone",
+    "source": "/ui/npc-figure/npc-giornalista-simone.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-giovi.webp",
+    "name": "npc giovi",
+    "source": "/ui/npc-figure/npc-giovi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-giustina-vecchietta.webp",
+    "name": "npc giustina vecchietta",
+    "source": "/ui/npc-figure/npc-giustina-vecchietta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-guardiano-silvano.webp",
+    "name": "npc guardiano silvano",
+    "source": "/ui/npc-figure/npc-guardiano-silvano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-guida-turistica-anziana.webp",
+    "name": "npc guida turistica anziana",
+    "source": "/ui/npc-figure/npc-guida-turistica-anziana.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-il-499-cliente.webp",
+    "name": "npc il 499 cliente",
+    "source": "/ui/npc-figure/npc-il-499-cliente.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-il-re.webp",
+    "name": "npc il re",
+    "source": "/ui/npc-figure/npc-il-re.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-illusionista-riccardo.webp",
+    "name": "npc illusionista riccardo",
+    "source": "/ui/npc-figure/npc-illusionista-riccardo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-ispettore-questura.webp",
+    "name": "npc ispettore questura",
+    "source": "/ui/npc-figure/npc-ispettore-questura.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-istruttore-corrado.webp",
+    "name": "npc istruttore corrado",
+    "source": "/ui/npc-figure/npc-istruttore-corrado.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-josef-alexander.webp",
+    "name": "npc josef alexander",
+    "source": "/ui/npc-figure/npc-josef-alexander.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-juddepi.webp",
+    "name": "npc juddepi",
+    "source": "/ui/npc-figure/npc-juddepi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-lempo.webp",
+    "name": "npc lempo",
+    "source": "/ui/npc-figure/npc-lempo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-leonardo-inventore.webp",
+    "name": "npc leonardo inventore",
+    "source": "/ui/npc-figure/npc-leonardo-inventore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-luchino.webp",
+    "name": "npc luchino",
+    "source": "/ui/npc-figure/npc-luchino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-manlio.webp",
+    "name": "npc manlio",
+    "source": "/ui/npc-figure/npc-manlio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-margherita-astrofisica.webp",
+    "name": "npc margherita astrofisica",
+    "source": "/ui/npc-figure/npc-margherita-astrofisica.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-marinaia-serena.webp",
+    "name": "npc marinaia serena",
+    "source": "/ui/npc-figure/npc-marinaia-serena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-marinaio-sisinnio.webp",
+    "name": "npc marinaio sisinnio",
+    "source": "/ui/npc-figure/npc-marinaio-sisinnio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-martina.webp",
+    "name": "npc martina",
+    "source": "/ui/npc-figure/npc-martina.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-mascherata-2.webp",
+    "name": "npc mascherata 2",
+    "source": "/ui/npc-figure/npc-mascherata-2.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-mascherato-1.webp",
+    "name": "npc mascherato 1",
+    "source": "/ui/npc-figure/npc-mascherato-1.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-massicande.webp",
+    "name": "npc massicande",
+    "source": "/ui/npc-figure/npc-massicande.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-massimiliano-ippico.webp",
+    "name": "npc massimiliano ippico",
+    "source": "/ui/npc-figure/npc-massimiliano-ippico.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-matteo-politico.webp",
+    "name": "npc matteo politico",
+    "source": "/ui/npc-figure/npc-matteo-politico.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-mauro-tirchio.webp",
+    "name": "npc mauro tirchio",
+    "source": "/ui/npc-figure/npc-mauro-tirchio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-mhanz.webp",
+    "name": "npc mhanz",
+    "source": "/ui/npc-figure/npc-mhanz.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-michela.webp",
+    "name": "npc michela",
+    "source": "/ui/npc-figure/npc-michela.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-montanaro-pasquale.webp",
+    "name": "npc montanaro pasquale",
+    "source": "/ui/npc-figure/npc-montanaro-pasquale.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-osservatore-raffaele.webp",
+    "name": "npc osservatore raffaele",
+    "source": "/ui/npc-figure/npc-osservatore-raffaele.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-pablo-spazzino.webp",
+    "name": "npc pablo spazzino",
+    "source": "/ui/npc-figure/npc-pablo-spazzino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-pastore-antonio.webp",
+    "name": "npc pastore antonio",
+    "source": "/ui/npc-figure/npc-pastore-antonio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-poky.webp",
+    "name": "npc poky",
+    "source": "/ui/npc-figure/npc-poky.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-prof-arkamon.webp",
+    "name": "npc prof arkamon",
+    "source": "/ui/npc-figure/npc-prof-arkamon.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-programmatore-gavino.webp",
+    "name": "npc programmatore gavino",
+    "source": "/ui/npc-figure/npc-programmatore-gavino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-ranger-flavio.webp",
+    "name": "npc ranger flavio",
+    "source": "/ui/npc-figure/npc-ranger-flavio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-ricercatore.webp",
+    "name": "npc ricercatore",
+    "source": "/ui/npc-figure/npc-ricercatore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-ricercatrice-irene.webp",
+    "name": "npc ricercatrice irene",
+    "source": "/ui/npc-figure/npc-ricercatrice-irene.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-rob-mcquack.webp",
+    "name": "npc rob mcquack",
+    "source": "/ui/npc-figure/npc-rob-mcquack.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-rosa-fioraia.webp",
+    "name": "npc rosa fioraia",
+    "source": "/ui/npc-figure/npc-rosa-fioraia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-salvatore-turista.webp",
+    "name": "npc salvatore turista",
+    "source": "/ui/npc-figure/npc-salvatore-turista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-sfidante-alessio.webp",
+    "name": "npc sfidante alessio",
+    "source": "/ui/npc-figure/npc-sfidante-alessio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-sfidante-giacomo.webp",
+    "name": "npc sfidante giacomo",
+    "source": "/ui/npc-figure/npc-sfidante-giacomo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-sfiduciato-manuel.webp",
+    "name": "npc sfiduciato manuel",
+    "source": "/ui/npc-figure/npc-sfiduciato-manuel.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-six.webp",
+    "name": "npc six",
+    "source": "/ui/npc-figure/npc-six.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-sofia-tirchia.webp",
+    "name": "npc sofia tirchia",
+    "source": "/ui/npc-figure/npc-sofia-tirchia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-sommobuta.webp",
+    "name": "npc sommobuta",
+    "source": "/ui/npc-figure/npc-sommobuta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-stratega-claudia.webp",
+    "name": "npc stratega claudia",
+    "source": "/ui/npc-figure/npc-stratega-claudia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-studiosa-lavinia.webp",
+    "name": "npc studiosa lavinia",
+    "source": "/ui/npc-figure/npc-studiosa-lavinia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-studiosa-minca.webp",
+    "name": "npc studiosa minca",
+    "source": "/ui/npc-figure/npc-studiosa-minca.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-tattico-gregorio.webp",
+    "name": "npc tattico gregorio",
+    "source": "/ui/npc-figure/npc-tattico-gregorio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-the-man.webp",
+    "name": "npc the man",
+    "source": "/ui/npc-figure/npc-the-man.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-tifoso-gennaro.webp",
+    "name": "npc tifoso gennaro",
+    "source": "/ui/npc-figure/npc-tifoso-gennaro.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-tifoso-lazio.webp",
+    "name": "npc tifoso lazio",
+    "source": "/ui/npc-figure/npc-tifoso-lazio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-tifoso-pio.webp",
+    "name": "npc tifoso pio",
+    "source": "/ui/npc-figure/npc-tifoso-pio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-tommaso.webp",
+    "name": "npc tommaso",
+    "source": "/ui/npc-figure/npc-tommaso.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-trono.webp",
+    "name": "npc trono",
+    "source": "/ui/npc-figure/npc-trono.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-uomo-in-divisa-da-forestale.webp",
+    "name": "npc uomo in divisa da forestale",
+    "source": "/ui/npc-figure/npc-uomo-in-divisa-da-forestale.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-valeria-guida.webp",
+    "name": "npc valeria guida",
+    "source": "/ui/npc-figure/npc-valeria-guida.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-vedetta-losca.webp",
+    "name": "npc vedetta losca",
+    "source": "/ui/npc-figure/npc-vedetta-losca.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-venditore-ambulante.webp",
+    "name": "npc venditore ambulante",
+    "source": "/ui/npc-figure/npc-venditore-ambulante.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-veronica-seguace.webp",
+    "name": "npc veronica seguace",
+    "source": "/ui/npc-figure/npc-veronica-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-veronica.webp",
+    "name": "npc veronica",
+    "source": "/ui/npc-figure/npc-veronica.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-veterana-azzurra.webp",
+    "name": "npc veterana azzurra",
+    "source": "/ui/npc-figure/npc-veterana-azzurra.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-veterano-ruggero.webp",
+    "name": "npc veterano ruggero",
+    "source": "/ui/npc-figure/npc-veterano-ruggero.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-viaggiatore-davide.webp",
+    "name": "npc viaggiatore davide",
+    "source": "/ui/npc-figure/npc-viaggiatore-davide.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-vigno.webp",
+    "name": "npc vigno",
+    "source": "/ui/npc-figure/npc-vigno.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-vincent.webp",
+    "name": "npc vincent",
+    "source": "/ui/npc-figure/npc-vincent.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-violinista-stefania.webp",
+    "name": "npc violinista stefania",
+    "source": "/ui/npc-figure/npc-violinista-stefania.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-volontaria-maddalena.webp",
+    "name": "npc volontaria maddalena",
+    "source": "/ui/npc-figure/npc-volontaria-maddalena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-vulcanologa-elisa.webp",
+    "name": "npc vulcanologa elisa",
+    "source": "/ui/npc-figure/npc-vulcanologa-elisa.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/npc-zeccarossa.webp",
+    "name": "npc zeccarossa",
+    "source": "/ui/npc-figure/npc-zeccarossa.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-andrea.webp",
+    "name": "trainer andrea",
+    "source": "/ui/npc-figure/trainer-andrea.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-anime-e-topi.webp",
+    "name": "trainer anime e topi",
+    "source": "/ui/npc-figure/trainer-anime-e-topi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-asso.webp",
+    "name": "trainer asso",
+    "source": "/ui/npc-figure/trainer-asso.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-bluedryze.webp",
+    "name": "trainer bluedryze",
+    "source": "/ui/npc-figure/trainer-bluedryze.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-bradipop.webp",
+    "name": "trainer bradipop",
+    "source": "/ui/npc-figure/trainer-bradipop.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-ceccio.webp",
+    "name": "trainer ceccio",
+    "source": "/ui/npc-figure/trainer-ceccio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-concetto.webp",
+    "name": "trainer concetto",
+    "source": "/ui/npc-figure/trainer-concetto.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-damiano.webp",
+    "name": "trainer damiano",
+    "source": "/ui/npc-figure/trainer-damiano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-daniele.webp",
+    "name": "trainer daniele",
+    "source": "/ui/npc-figure/trainer-daniele.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-dimitri.webp",
+    "name": "trainer dimitri",
+    "source": "/ui/npc-figure/trainer-dimitri.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-elena.webp",
+    "name": "trainer elena",
+    "source": "/ui/npc-figure/trainer-elena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-ettore.webp",
+    "name": "trainer ettore",
+    "source": "/ui/npc-figure/trainer-ettore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-falsh.webp",
+    "name": "trainer falsh",
+    "source": "/ui/npc-figure/trainer-falsh.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-fedeasc.webp",
+    "name": "trainer fedeasc",
+    "source": "/ui/npc-figure/trainer-fedeasc.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-giorgia-falci.webp",
+    "name": "trainer giorgia falci",
+    "source": "/ui/npc-figure/trainer-giorgia-falci.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-ingiustamente.webp",
+    "name": "trainer ingiustamente",
+    "source": "/ui/npc-figure/trainer-ingiustamente.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-luca.webp",
+    "name": "trainer luca",
+    "source": "/ui/npc-figure/trainer-luca.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-marco-cugia.webp",
+    "name": "trainer marco cugia",
+    "source": "/ui/npc-figure/trainer-marco-cugia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-marta.webp",
+    "name": "trainer marta",
+    "source": "/ui/npc-figure/trainer-marta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-massmediologo.webp",
+    "name": "trainer massmediologo",
+    "source": "/ui/npc-figure/trainer-massmediologo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-matteo.webp",
+    "name": "trainer matteo",
+    "source": "/ui/npc-figure/trainer-matteo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-med.webp",
+    "name": "trainer med",
+    "source": "/ui/npc-figure/trainer-med.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-paradox.webp",
+    "name": "trainer paradox",
+    "source": "/ui/npc-figure/trainer-paradox.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-pelle.webp",
+    "name": "trainer pelle",
+    "source": "/ui/npc-figure/trainer-pelle.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-poggio.webp",
+    "name": "trainer poggio",
+    "source": "/ui/npc-figure/trainer-poggio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-sara-capopalestra.webp",
+    "name": "trainer sara capopalestra",
+    "source": "/ui/npc-figure/trainer-sara-capopalestra.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-sara.webp",
+    "name": "trainer sara",
+    "source": "/ui/npc-figure/trainer-sara.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-tabernacolo.webp",
+    "name": "trainer tabernacolo",
+    "source": "/ui/npc-figure/trainer-tabernacolo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc-figure/trainer-vik.webp",
+    "name": "trainer vik",
+    "source": "/ui/npc-figure/trainer-vik.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-abitante-di-namek.webp",
+    "name": "npc abitante di namek",
+    "source": "/ui/npc/npc-abitante-di-namek.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-acrobata-greta.webp",
+    "name": "npc acrobata greta",
+    "source": "/ui/npc/npc-acrobata-greta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-agricoltore-nicola.webp",
+    "name": "npc agricoltore nicola",
+    "source": "/ui/npc/npc-agricoltore-nicola.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-alberto-lavoratore.webp",
+    "name": "npc alberto lavoratore",
+    "source": "/ui/npc/npc-alberto-lavoratore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-aniello.webp",
+    "name": "npc allenatore aniello",
+    "source": "/ui/npc/npc-allenatore-aniello.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-claudio.webp",
+    "name": "npc allenatore claudio",
+    "source": "/ui/npc/npc-allenatore-claudio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-lorenzo.webp",
+    "name": "npc allenatore lorenzo",
+    "source": "/ui/npc/npc-allenatore-lorenzo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-mirko.webp",
+    "name": "npc allenatore mirko",
+    "source": "/ui/npc/npc-allenatore-mirko.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-nicola.webp",
+    "name": "npc allenatore nicola",
+    "source": "/ui/npc/npc-allenatore-nicola.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-samuele.webp",
+    "name": "npc allenatore samuele",
+    "source": "/ui/npc/npc-allenatore-samuele.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-saverio.webp",
+    "name": "npc allenatore saverio",
+    "source": "/ui/npc/npc-allenatore-saverio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatore-valerio.webp",
+    "name": "npc allenatore valerio",
+    "source": "/ui/npc/npc-allenatore-valerio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-allenatrice-assunta.webp",
+    "name": "npc allenatrice assunta",
+    "source": "/ui/npc/npc-allenatrice-assunta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-alvise-seguace.webp",
+    "name": "npc alvise seguace",
+    "source": "/ui/npc/npc-alvise-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-amalia-trekking.webp",
+    "name": "npc amalia trekking",
+    "source": "/ui/npc/npc-amalia-trekking.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-amedeo-vinellista.webp",
+    "name": "npc amedeo vinellista",
+    "source": "/ui/npc/npc-amedeo-vinellista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-analista-filippo.webp",
+    "name": "npc analista filippo",
+    "source": "/ui/npc/npc-analista-filippo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-angelo-studente.webp",
+    "name": "npc angelo studente",
+    "source": "/ui/npc/npc-angelo-studente.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-annunciatore-arena.webp",
+    "name": "npc annunciatore arena",
+    "source": "/ui/npc/npc-annunciatore-arena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-antonino-operaio.webp",
+    "name": "npc antonino operaio",
+    "source": "/ui/npc/npc-antonino-operaio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-anziano-peppino.webp",
+    "name": "npc anziano peppino",
+    "source": "/ui/npc/npc-anziano-peppino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-araldo-ottavio.webp",
+    "name": "npc araldo ottavio",
+    "source": "/ui/npc/npc-araldo-ottavio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-arbitro-maurizio.webp",
+    "name": "npc arbitro maurizio",
+    "source": "/ui/npc/npc-arbitro-maurizio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-asciugamano.webp",
+    "name": "npc asciugamano",
+    "source": "/ui/npc/npc-asciugamano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-astronomo-niccolo.webp",
+    "name": "npc astronomo niccolo",
+    "source": "/ui/npc/npc-astronomo-niccolo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-aut.webp",
+    "name": "npc aut",
+    "source": "/ui/npc/npc-aut.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-avventuriera-noemi.webp",
+    "name": "npc avventuriera noemi",
+    "source": "/ui/npc/npc-avventuriera-noemi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-bagarino.webp",
+    "name": "npc bagarino",
+    "source": "/ui/npc/npc-bagarino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-beatrice-musa.webp",
+    "name": "npc beatrice musa",
+    "source": "/ui/npc/npc-beatrice-musa.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-beniamino.webp",
+    "name": "npc beniamino",
+    "source": "/ui/npc/npc-beniamino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-bianca-seguace.webp",
+    "name": "npc bianca seguace",
+    "source": "/ui/npc/npc-bianca-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-camilla-escursionista.webp",
+    "name": "npc camilla escursionista",
+    "source": "/ui/npc/npc-camilla-escursionista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-camionista-rocco.webp",
+    "name": "npc camionista rocco",
+    "source": "/ui/npc/npc-camionista-rocco.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-carmen.webp",
+    "name": "npc carmen",
+    "source": "/ui/npc/npc-carmen.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-carmine.webp",
+    "name": "npc carmine",
+    "source": "/ui/npc/npc-carmine.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-caverna-di-platone.webp",
+    "name": "npc caverna di platone",
+    "source": "/ui/npc/npc-caverna-di-platone.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-cicciogamer.webp",
+    "name": "npc cicciogamer",
+    "source": "/ui/npc/npc-cicciogamer.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-cloirid.webp",
+    "name": "npc cloirid",
+    "source": "/ui/npc/npc-cloirid.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-collezionista-mattia.webp",
+    "name": "npc collezionista mattia",
+    "source": "/ui/npc/npc-collezionista-mattia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-commesso-moda-meme.webp",
+    "name": "npc commesso moda meme",
+    "source": "/ui/npc/npc-commesso-moda-meme.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-compare-gaetano.webp",
+    "name": "npc compare gaetano",
+    "source": "/ui/npc/npc-compare-gaetano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-daniele-seguace.webp",
+    "name": "npc daniele seguace",
+    "source": "/ui/npc/npc-daniele-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-danilo-culturista.webp",
+    "name": "npc danilo culturista",
+    "source": "/ui/npc/npc-danilo-culturista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-dante-scrittore.webp",
+    "name": "npc dante scrittore",
+    "source": "/ui/npc/npc-dante-scrittore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-eleonora.webp",
+    "name": "npc eleonora",
+    "source": "/ui/npc/npc-eleonora.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-elettricista-gennaro.webp",
+    "name": "npc elettricista gennaro",
+    "source": "/ui/npc/npc-elettricista-gennaro.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-enrico-studioso.webp",
+    "name": "npc enrico studioso",
+    "source": "/ui/npc/npc-enrico-studioso.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-erborista-viola.webp",
+    "name": "npc erborista viola",
+    "source": "/ui/npc/npc-erborista-viola.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-erwin-rudolf.webp",
+    "name": "npc erwin rudolf",
+    "source": "/ui/npc/npc-erwin-rudolf.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-escursionista-dario.webp",
+    "name": "npc escursionista dario",
+    "source": "/ui/npc/npc-escursionista-dario.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-esploratrice-nadia.webp",
+    "name": "npc esploratrice nadia",
+    "source": "/ui/npc/npc-esploratrice-nadia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-evion.webp",
+    "name": "npc evion",
+    "source": "/ui/npc/npc-evion.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-fabio.webp",
+    "name": "npc fabio",
+    "source": "/ui/npc/npc-fabio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-fan-blink.webp",
+    "name": "npc fan blink",
+    "source": "/ui/npc/npc-fan-blink.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-fattore-ciro.webp",
+    "name": "npc fattore ciro",
+    "source": "/ui/npc/npc-fattore-ciro.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-fausto-vecchietto.webp",
+    "name": "npc fausto vecchietto",
+    "source": "/ui/npc/npc-fausto-vecchietto.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-fotografa-chiara.webp",
+    "name": "npc fotografa chiara",
+    "source": "/ui/npc/npc-fotografa-chiara.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-fotoreporter-gaia.webp",
+    "name": "npc fotoreporter gaia",
+    "source": "/ui/npc/npc-fotoreporter-gaia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-francesca-manager.webp",
+    "name": "npc francesca manager",
+    "source": "/ui/npc/npc-francesca-manager.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-fruttivendola-antonia.webp",
+    "name": "npc fruttivendola antonia",
+    "source": "/ui/npc/npc-fruttivendola-antonia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-geologa-giulia.webp",
+    "name": "npc geologa giulia",
+    "source": "/ui/npc/npc-geologa-giulia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-ggino.webp",
+    "name": "npc ggino",
+    "source": "/ui/npc/npc-ggino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-giornalista-simone.webp",
+    "name": "npc giornalista simone",
+    "source": "/ui/npc/npc-giornalista-simone.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-giovi.webp",
+    "name": "npc giovi",
+    "source": "/ui/npc/npc-giovi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-giustina-vecchietta.webp",
+    "name": "npc giustina vecchietta",
+    "source": "/ui/npc/npc-giustina-vecchietta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-guardiano-silvano.webp",
+    "name": "npc guardiano silvano",
+    "source": "/ui/npc/npc-guardiano-silvano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-guida-turistica-anziana.webp",
+    "name": "npc guida turistica anziana",
+    "source": "/ui/npc/npc-guida-turistica-anziana.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-il-499-cliente.webp",
+    "name": "npc il 499 cliente",
+    "source": "/ui/npc/npc-il-499-cliente.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-il-re.webp",
+    "name": "npc il re",
+    "source": "/ui/npc/npc-il-re.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-illusionista-riccardo.webp",
+    "name": "npc illusionista riccardo",
+    "source": "/ui/npc/npc-illusionista-riccardo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-ispettore-questura.webp",
+    "name": "npc ispettore questura",
+    "source": "/ui/npc/npc-ispettore-questura.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-istruttore-corrado.webp",
+    "name": "npc istruttore corrado",
+    "source": "/ui/npc/npc-istruttore-corrado.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-josef-alexander.webp",
+    "name": "npc josef alexander",
+    "source": "/ui/npc/npc-josef-alexander.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-juddepi.webp",
+    "name": "npc juddepi",
+    "source": "/ui/npc/npc-juddepi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-lempo.webp",
+    "name": "npc lempo",
+    "source": "/ui/npc/npc-lempo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-leonardo-inventore.webp",
+    "name": "npc leonardo inventore",
+    "source": "/ui/npc/npc-leonardo-inventore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-luchino.webp",
+    "name": "npc luchino",
+    "source": "/ui/npc/npc-luchino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-manlio.webp",
+    "name": "npc manlio",
+    "source": "/ui/npc/npc-manlio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-margherita-astrofisica.webp",
+    "name": "npc margherita astrofisica",
+    "source": "/ui/npc/npc-margherita-astrofisica.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-marinaia-serena.webp",
+    "name": "npc marinaia serena",
+    "source": "/ui/npc/npc-marinaia-serena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-marinaio-sisinnio.webp",
+    "name": "npc marinaio sisinnio",
+    "source": "/ui/npc/npc-marinaio-sisinnio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-martina.webp",
+    "name": "npc martina",
+    "source": "/ui/npc/npc-martina.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-mascherata-2.webp",
+    "name": "npc mascherata 2",
+    "source": "/ui/npc/npc-mascherata-2.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-mascherato-1.webp",
+    "name": "npc mascherato 1",
+    "source": "/ui/npc/npc-mascherato-1.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-massicande.webp",
+    "name": "npc massicande",
+    "source": "/ui/npc/npc-massicande.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-massimiliano-ippico.webp",
+    "name": "npc massimiliano ippico",
+    "source": "/ui/npc/npc-massimiliano-ippico.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-matteo-politico.webp",
+    "name": "npc matteo politico",
+    "source": "/ui/npc/npc-matteo-politico.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-mauro-tirchio.webp",
+    "name": "npc mauro tirchio",
+    "source": "/ui/npc/npc-mauro-tirchio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-mhanz.webp",
+    "name": "npc mhanz",
+    "source": "/ui/npc/npc-mhanz.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-michela.webp",
+    "name": "npc michela",
+    "source": "/ui/npc/npc-michela.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-montanaro-pasquale.webp",
+    "name": "npc montanaro pasquale",
+    "source": "/ui/npc/npc-montanaro-pasquale.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-osservatore-raffaele.webp",
+    "name": "npc osservatore raffaele",
+    "source": "/ui/npc/npc-osservatore-raffaele.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-pablo-spazzino.webp",
+    "name": "npc pablo spazzino",
+    "source": "/ui/npc/npc-pablo-spazzino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-pastore-antonio.webp",
+    "name": "npc pastore antonio",
+    "source": "/ui/npc/npc-pastore-antonio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-poky.webp",
+    "name": "npc poky",
+    "source": "/ui/npc/npc-poky.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-prof-arkamon.webp",
+    "name": "npc prof arkamon",
+    "source": "/ui/npc/npc-prof-arkamon.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-programmatore-gavino.webp",
+    "name": "npc programmatore gavino",
+    "source": "/ui/npc/npc-programmatore-gavino.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-ranger-flavio.webp",
+    "name": "npc ranger flavio",
+    "source": "/ui/npc/npc-ranger-flavio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-ricercatore.webp",
+    "name": "npc ricercatore",
+    "source": "/ui/npc/npc-ricercatore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-ricercatrice-irene.webp",
+    "name": "npc ricercatrice irene",
+    "source": "/ui/npc/npc-ricercatrice-irene.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-rob-mcquack.webp",
+    "name": "npc rob mcquack",
+    "source": "/ui/npc/npc-rob-mcquack.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-rosa-fioraia.webp",
+    "name": "npc rosa fioraia",
+    "source": "/ui/npc/npc-rosa-fioraia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-salvatore-turista.webp",
+    "name": "npc salvatore turista",
+    "source": "/ui/npc/npc-salvatore-turista.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-sfidante-alessio.webp",
+    "name": "npc sfidante alessio",
+    "source": "/ui/npc/npc-sfidante-alessio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-sfidante-giacomo.webp",
+    "name": "npc sfidante giacomo",
+    "source": "/ui/npc/npc-sfidante-giacomo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-sfiduciato-manuel.webp",
+    "name": "npc sfiduciato manuel",
+    "source": "/ui/npc/npc-sfiduciato-manuel.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-six.webp",
+    "name": "npc six",
+    "source": "/ui/npc/npc-six.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-sofia-tirchia.webp",
+    "name": "npc sofia tirchia",
+    "source": "/ui/npc/npc-sofia-tirchia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-sommobuta.webp",
+    "name": "npc sommobuta",
+    "source": "/ui/npc/npc-sommobuta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-stratega-claudia.webp",
+    "name": "npc stratega claudia",
+    "source": "/ui/npc/npc-stratega-claudia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-studiosa-lavinia.webp",
+    "name": "npc studiosa lavinia",
+    "source": "/ui/npc/npc-studiosa-lavinia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-studiosa-minca.webp",
+    "name": "npc studiosa minca",
+    "source": "/ui/npc/npc-studiosa-minca.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-tattico-gregorio.webp",
+    "name": "npc tattico gregorio",
+    "source": "/ui/npc/npc-tattico-gregorio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-the-man.webp",
+    "name": "npc the man",
+    "source": "/ui/npc/npc-the-man.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-tifoso-gennaro.webp",
+    "name": "npc tifoso gennaro",
+    "source": "/ui/npc/npc-tifoso-gennaro.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-tifoso-lazio.webp",
+    "name": "npc tifoso lazio",
+    "source": "/ui/npc/npc-tifoso-lazio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-tifoso-pio.webp",
+    "name": "npc tifoso pio",
+    "source": "/ui/npc/npc-tifoso-pio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-tommaso.webp",
+    "name": "npc tommaso",
+    "source": "/ui/npc/npc-tommaso.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-trono.webp",
+    "name": "npc trono",
+    "source": "/ui/npc/npc-trono.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-uomo-in-divisa-da-forestale.webp",
+    "name": "npc uomo in divisa da forestale",
+    "source": "/ui/npc/npc-uomo-in-divisa-da-forestale.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-valeria-guida.webp",
+    "name": "npc valeria guida",
+    "source": "/ui/npc/npc-valeria-guida.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-vedetta-losca.webp",
+    "name": "npc vedetta losca",
+    "source": "/ui/npc/npc-vedetta-losca.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-venditore-ambulante.webp",
+    "name": "npc venditore ambulante",
+    "source": "/ui/npc/npc-venditore-ambulante.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-veronica-seguace.webp",
+    "name": "npc veronica seguace",
+    "source": "/ui/npc/npc-veronica-seguace.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-veronica.webp",
+    "name": "npc veronica",
+    "source": "/ui/npc/npc-veronica.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-veterana-azzurra.webp",
+    "name": "npc veterana azzurra",
+    "source": "/ui/npc/npc-veterana-azzurra.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-veterano-ruggero.webp",
+    "name": "npc veterano ruggero",
+    "source": "/ui/npc/npc-veterano-ruggero.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-viaggiatore-davide.webp",
+    "name": "npc viaggiatore davide",
+    "source": "/ui/npc/npc-viaggiatore-davide.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-vigno.webp",
+    "name": "npc vigno",
+    "source": "/ui/npc/npc-vigno.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-vincent.webp",
+    "name": "npc vincent",
+    "source": "/ui/npc/npc-vincent.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-violinista-stefania.webp",
+    "name": "npc violinista stefania",
+    "source": "/ui/npc/npc-violinista-stefania.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-volontaria-maddalena.webp",
+    "name": "npc volontaria maddalena",
+    "source": "/ui/npc/npc-volontaria-maddalena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-vulcanologa-elisa.webp",
+    "name": "npc vulcanologa elisa",
+    "source": "/ui/npc/npc-vulcanologa-elisa.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/npc-zeccarossa.webp",
+    "name": "npc zeccarossa",
+    "source": "/ui/npc/npc-zeccarossa.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-andrea.webp",
+    "name": "trainer andrea",
+    "source": "/ui/npc/trainer-andrea.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-anime-e-topi.webp",
+    "name": "trainer anime e topi",
+    "source": "/ui/npc/trainer-anime-e-topi.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-asso.webp",
+    "name": "trainer asso",
+    "source": "/ui/npc/trainer-asso.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-bluedryze.webp",
+    "name": "trainer bluedryze",
+    "source": "/ui/npc/trainer-bluedryze.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-bradipop.webp",
+    "name": "trainer bradipop",
+    "source": "/ui/npc/trainer-bradipop.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-ceccio.webp",
+    "name": "trainer ceccio",
+    "source": "/ui/npc/trainer-ceccio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-concetto.webp",
+    "name": "trainer concetto",
+    "source": "/ui/npc/trainer-concetto.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-damiano.webp",
+    "name": "trainer damiano",
+    "source": "/ui/npc/trainer-damiano.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-daniele.webp",
+    "name": "trainer daniele",
+    "source": "/ui/npc/trainer-daniele.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-dimitri.webp",
+    "name": "trainer dimitri",
+    "source": "/ui/npc/trainer-dimitri.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-elena.webp",
+    "name": "trainer elena",
+    "source": "/ui/npc/trainer-elena.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-ettore.webp",
+    "name": "trainer ettore",
+    "source": "/ui/npc/trainer-ettore.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-falsh.webp",
+    "name": "trainer falsh",
+    "source": "/ui/npc/trainer-falsh.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-fedeasc.webp",
+    "name": "trainer fedeasc",
+    "source": "/ui/npc/trainer-fedeasc.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-giorgia-falci.webp",
+    "name": "trainer giorgia falci",
+    "source": "/ui/npc/trainer-giorgia-falci.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-ingiustamente.webp",
+    "name": "trainer ingiustamente",
+    "source": "/ui/npc/trainer-ingiustamente.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-luca.webp",
+    "name": "trainer luca",
+    "source": "/ui/npc/trainer-luca.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-marco-cugia.webp",
+    "name": "trainer marco cugia",
+    "source": "/ui/npc/trainer-marco-cugia.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-marta.webp",
+    "name": "trainer marta",
+    "source": "/ui/npc/trainer-marta.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-massmediologo.webp",
+    "name": "trainer massmediologo",
+    "source": "/ui/npc/trainer-massmediologo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-matteo.webp",
+    "name": "trainer matteo",
+    "source": "/ui/npc/trainer-matteo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-med.webp",
+    "name": "trainer med",
+    "source": "/ui/npc/trainer-med.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-paradox.webp",
+    "name": "trainer paradox",
+    "source": "/ui/npc/trainer-paradox.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-pelle.webp",
+    "name": "trainer pelle",
+    "source": "/ui/npc/trainer-pelle.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-poggio.webp",
+    "name": "trainer poggio",
+    "source": "/ui/npc/trainer-poggio.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-sara-capopalestra.webp",
+    "name": "trainer sara capopalestra",
+    "source": "/ui/npc/trainer-sara-capopalestra.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-sara.webp",
+    "name": "trainer sara",
+    "source": "/ui/npc/trainer-sara.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-tabernacolo.webp",
+    "name": "trainer tabernacolo",
+    "source": "/ui/npc/trainer-tabernacolo.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/npc/trainer-vik.webp",
+    "name": "trainer vik",
+    "source": "/ui/npc/trainer-vik.webp",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2590,720 +4459,6 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "id": "builtin:ui/player-kit/type-water.svg",
     "name": "type water",
     "source": "/ui/player-kit/type-water.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/player1_avatar.png",
-    "name": "player1_avatar",
-    "source": "/ui/player1_avatar.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/player1.png",
-    "name": "player1",
-    "source": "/ui/player1.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/player2_avatar.png",
-    "name": "player2_avatar",
-    "source": "/ui/player2_avatar.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/player2.png",
-    "name": "player2",
-    "source": "/ui/player2.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/pokemon_avatar_deposit.png",
-    "name": "pokemon_avatar_deposit",
-    "source": "/ui/pokemon_avatar_deposit.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/psico.png",
-    "name": "psico",
-    "source": "/ui/psico.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/arkamon-logo.webp",
-    "name": "arkamon logo",
-    "source": "/ui/reference-assets/arkamon-logo.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/arrow-down.webp",
-    "name": "arrow down",
-    "source": "/ui/reference-assets/arrow-down.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/arrow-left.webp",
-    "name": "arrow left",
-    "source": "/ui/reference-assets/arrow-left.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/arrow-right.webp",
-    "name": "arrow right",
-    "source": "/ui/reference-assets/arrow-right.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/button-disabled.webp",
-    "name": "button disabled",
-    "source": "/ui/reference-assets/button-disabled.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/button-hover.webp",
-    "name": "button hover",
-    "source": "/ui/reference-assets/button-hover.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/button-normal.webp",
-    "name": "button normal",
-    "source": "/ui/reference-assets/button-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/button-selected.webp",
-    "name": "button selected",
-    "source": "/ui/reference-assets/button-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/card-normal.webp",
-    "name": "card normal",
-    "source": "/ui/reference-assets/card-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/card-selected.webp",
-    "name": "card selected",
-    "source": "/ui/reference-assets/card-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/category-capture.webp",
-    "name": "category capture",
-    "source": "/ui/reference-assets/category-capture.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/category-heal.webp",
-    "name": "category heal",
-    "source": "/ui/reference-assets/category-heal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/category-tools.webp",
-    "name": "category tools",
-    "source": "/ui/reference-assets/category-tools.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/close-control.webp",
-    "name": "close control",
-    "source": "/ui/reference-assets/close-control.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/coin.webp",
-    "name": "coin",
-    "source": "/ui/reference-assets/coin.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/corner-gold.webp",
-    "name": "corner gold",
-    "source": "/ui/reference-assets/corner-gold.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/corner-rune.webp",
-    "name": "corner rune",
-    "source": "/ui/reference-assets/corner-rune.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-row-disabled.webp",
-    "name": "creature row disabled",
-    "source": "/ui/reference-assets/creature-row-disabled.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-row-hover.webp",
-    "name": "creature row hover",
-    "source": "/ui/reference-assets/creature-row-hover.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-row-normal.webp",
-    "name": "creature row normal",
-    "source": "/ui/reference-assets/creature-row-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-row-selected.webp",
-    "name": "creature row selected",
-    "source": "/ui/reference-assets/creature-row-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-tile-normal.webp",
-    "name": "creature tile normal",
-    "source": "/ui/reference-assets/creature-tile-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/creature-tile-selected.webp",
-    "name": "creature tile selected",
-    "source": "/ui/reference-assets/creature-tile-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/divider-gem.webp",
-    "name": "divider gem",
-    "source": "/ui/reference-assets/divider-gem.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/divider-gold.webp",
-    "name": "divider gold",
-    "source": "/ui/reference-assets/divider-gold.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/divider-thin.webp",
-    "name": "divider thin",
-    "source": "/ui/reference-assets/divider-thin.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/evolution-empty.webp",
-    "name": "evolution empty",
-    "source": "/ui/reference-assets/evolution-empty.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/evolution-locked.webp",
-    "name": "evolution locked",
-    "source": "/ui/reference-assets/evolution-locked.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/filter-field-focus.webp",
-    "name": "filter field focus",
-    "source": "/ui/reference-assets/filter-field-focus.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/filter-field.webp",
-    "name": "filter field",
-    "source": "/ui/reference-assets/filter-field.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/gem-cyan.webp",
-    "name": "gem cyan",
-    "source": "/ui/reference-assets/gem-cyan.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/habitat-frame.webp",
-    "name": "habitat frame",
-    "source": "/ui/reference-assets/habitat-frame.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/header-empty.webp",
-    "name": "header empty",
-    "source": "/ui/reference-assets/header-empty.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-book.webp",
-    "name": "icon book",
-    "source": "/ui/reference-assets/icon-book.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-capture.webp",
-    "name": "icon capture",
-    "source": "/ui/reference-assets/icon-capture.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-filter.webp",
-    "name": "icon filter",
-    "source": "/ui/reference-assets/icon-filter.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-height.webp",
-    "name": "icon height",
-    "source": "/ui/reference-assets/icon-height.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-lock.webp",
-    "name": "icon lock",
-    "source": "/ui/reference-assets/icon-lock.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-search.webp",
-    "name": "icon search",
-    "source": "/ui/reference-assets/icon-search.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-seen.webp",
-    "name": "icon seen",
-    "source": "/ui/reference-assets/icon-seen.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-talent.webp",
-    "name": "icon talent",
-    "source": "/ui/reference-assets/icon-talent.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/icon-weight.webp",
-    "name": "icon weight",
-    "source": "/ui/reference-assets/icon-weight.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/item-antidote.webp",
-    "name": "item antidote",
-    "source": "/ui/reference-assets/item-antidote.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/item-awakening.webp",
-    "name": "item awakening",
-    "source": "/ui/reference-assets/item-awakening.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/item-potion.webp",
-    "name": "item potion",
-    "source": "/ui/reference-assets/item-potion.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/item-revive.webp",
-    "name": "item revive",
-    "source": "/ui/reference-assets/item-revive.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/item-superpotion.webp",
-    "name": "item superpotion",
-    "source": "/ui/reference-assets/item-superpotion.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/map-pin.webp",
-    "name": "map pin",
-    "source": "/ui/reference-assets/map-pin.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-1.webp",
-    "name": "medal 1",
-    "source": "/ui/reference-assets/medal-1.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-2.webp",
-    "name": "medal 2",
-    "source": "/ui/reference-assets/medal-2.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-3.webp",
-    "name": "medal 3",
-    "source": "/ui/reference-assets/medal-3.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-4.webp",
-    "name": "medal 4",
-    "source": "/ui/reference-assets/medal-4.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-5.webp",
-    "name": "medal 5",
-    "source": "/ui/reference-assets/medal-5.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-6.webp",
-    "name": "medal 6",
-    "source": "/ui/reference-assets/medal-6.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-7.webp",
-    "name": "medal 7",
-    "source": "/ui/reference-assets/medal-7.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-8.webp",
-    "name": "medal 8",
-    "source": "/ui/reference-assets/medal-8.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/medal-empty.webp",
-    "name": "medal empty",
-    "source": "/ui/reference-assets/medal-empty.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-arkadex-art.webp",
-    "name": "menu arkadex art",
-    "source": "/ui/reference-assets/menu-arkadex-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-bag-art.webp",
-    "name": "menu bag art",
-    "source": "/ui/reference-assets/menu-bag-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-card-normal.webp",
-    "name": "menu card normal",
-    "source": "/ui/reference-assets/menu-card-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-card-selected.webp",
-    "name": "menu card selected",
-    "source": "/ui/reference-assets/menu-card-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-deposit-art.webp",
-    "name": "menu deposit art",
-    "source": "/ui/reference-assets/menu-deposit-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-diary-art.webp",
-    "name": "menu diary art",
-    "source": "/ui/reference-assets/menu-diary-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-map-art.webp",
-    "name": "menu map art",
-    "source": "/ui/reference-assets/menu-map-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-register-art.webp",
-    "name": "menu register art",
-    "source": "/ui/reference-assets/menu-register-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-save-art.webp",
-    "name": "menu save art",
-    "source": "/ui/reference-assets/menu-save-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-settings-art.webp",
-    "name": "menu settings art",
-    "source": "/ui/reference-assets/menu-settings-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/menu-team-art.webp",
-    "name": "menu team art",
-    "source": "/ui/reference-assets/menu-team-art.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/parchment-compact.webp",
-    "name": "parchment compact",
-    "source": "/ui/reference-assets/parchment-compact.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/purchase-button-active.webp",
-    "name": "purchase button active",
-    "source": "/ui/reference-assets/purchase-button-active.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/purchase-button.webp",
-    "name": "purchase button",
-    "source": "/ui/reference-assets/purchase-button.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/quantity-field.webp",
-    "name": "quantity field",
-    "source": "/ui/reference-assets/quantity-field.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/quantity-minus.webp",
-    "name": "quantity minus",
-    "source": "/ui/reference-assets/quantity-minus.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/quantity-plus.webp",
-    "name": "quantity plus",
-    "source": "/ui/reference-assets/quantity-plus.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/search-field-focus.webp",
-    "name": "search field focus",
-    "source": "/ui/reference-assets/search-field-focus.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/search-field.webp",
-    "name": "search field",
-    "source": "/ui/reference-assets/search-field.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/sign-alchemy.webp",
-    "name": "sign alchemy",
-    "source": "/ui/reference-assets/sign-alchemy.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/sign-battle.webp",
-    "name": "sign battle",
-    "source": "/ui/reference-assets/sign-battle.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/sign-heal.webp",
-    "name": "sign heal",
-    "source": "/ui/reference-assets/sign-heal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/sign-inventory.webp",
-    "name": "sign inventory",
-    "source": "/ui/reference-assets/sign-inventory.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/summoning-ring.webp",
-    "name": "summoning ring",
-    "source": "/ui/reference-assets/summoning-ring.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/tab-active.webp",
-    "name": "tab active",
-    "source": "/ui/reference-assets/tab-active.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/tab-end.webp",
-    "name": "tab end",
-    "source": "/ui/reference-assets/tab-end.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/tab-middle.webp",
-    "name": "tab middle",
-    "source": "/ui/reference-assets/tab-middle.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/team-row-disabled.webp",
-    "name": "team row disabled",
-    "source": "/ui/reference-assets/team-row-disabled.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/team-row-hover.webp",
-    "name": "team row hover",
-    "source": "/ui/reference-assets/team-row-hover.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/team-row-normal.webp",
-    "name": "team row normal",
-    "source": "/ui/reference-assets/team-row-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/team-row-selected.webp",
-    "name": "team row selected",
-    "source": "/ui/reference-assets/team-row-selected.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-dark.webp",
-    "name": "type dark",
-    "source": "/ui/reference-assets/type-dark.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-earth.webp",
-    "name": "type earth",
-    "source": "/ui/reference-assets/type-earth.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-electric.webp",
-    "name": "type electric",
-    "source": "/ui/reference-assets/type-electric.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-fire.webp",
-    "name": "type fire",
-    "source": "/ui/reference-assets/type-fire.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-grass.webp",
-    "name": "type grass",
-    "source": "/ui/reference-assets/type-grass.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-normal.webp",
-    "name": "type normal",
-    "source": "/ui/reference-assets/type-normal.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-psychic.webp",
-    "name": "type psychic",
-    "source": "/ui/reference-assets/type-psychic.webp",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/reference-assets/type-water.webp",
-    "name": "type water",
-    "source": "/ui/reference-assets/type-water.webp",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -4572,2120 +5727,6 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "name": "warning",
     "source": "/ui/reference-png/warning.webp",
     "category": "UI PNG fornita",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/route.png",
-    "name": "route",
-    "source": "/ui/route.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/banner-azioni.svg",
-    "name": "banner azioni",
-    "source": "/ui/scuro/banner-azioni.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/banner-qr.svg",
-    "name": "banner qr",
-    "source": "/ui/scuro/banner-qr.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/banner.svg",
-    "name": "banner",
-    "source": "/ui/scuro/banner.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/barra-bianca.svg",
-    "name": "barra bianca",
-    "source": "/ui/scuro/barra-bianca.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/barra-scura.svg",
-    "name": "barra scura",
-    "source": "/ui/scuro/barra-scura.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/bottone-bianco.svg",
-    "name": "bottone bianco",
-    "source": "/ui/scuro/bottone-bianco.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/bottone-selezionato.svg",
-    "name": "bottone selezionato",
-    "source": "/ui/scuro/bottone-selezionato.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/bottone.svg",
-    "name": "bottone",
-    "source": "/ui/scuro/bottone.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/box-1.svg",
-    "name": "box 1",
-    "source": "/ui/scuro/box-1.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/box-2.svg",
-    "name": "box 2",
-    "source": "/ui/scuro/box-2.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/box-inventario.svg",
-    "name": "box inventario",
-    "source": "/ui/scuro/box-inventario.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/button-chiusura-rosso.svg",
-    "name": "button chiusura rosso",
-    "source": "/ui/scuro/button-chiusura-rosso.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/button-chiusura.svg",
-    "name": "button chiusura",
-    "source": "/ui/scuro/button-chiusura.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/button-circolare-check.svg",
-    "name": "button circolare check",
-    "source": "/ui/scuro/button-circolare-check.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/button-circolare-off.svg",
-    "name": "button circolare off",
-    "source": "/ui/scuro/button-circolare-off.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/button-circolare-on.svg",
-    "name": "button circolare on",
-    "source": "/ui/scuro/button-circolare-on.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/checkbox.svg",
-    "name": "checkbox",
-    "source": "/ui/scuro/checkbox.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/checker-off.svg",
-    "name": "checker off",
-    "source": "/ui/scuro/checker-off.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/chiusura.svg",
-    "name": "chiusura",
-    "source": "/ui/scuro/chiusura.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/cornice-arkamon.svg",
-    "name": "cornice arkamon",
-    "source": "/ui/scuro/cornice-arkamon.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/cornice-piccola-selezionata.svg",
-    "name": "cornice piccola selezionata",
-    "source": "/ui/scuro/cornice-piccola-selezionata.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/cornice-piccola.svg",
-    "name": "cornice piccola",
-    "source": "/ui/scuro/cornice-piccola.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/cornice-ritratto.svg",
-    "name": "cornice ritratto",
-    "source": "/ui/scuro/cornice-ritratto.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/cornice-selezione.svg",
-    "name": "cornice selezione",
-    "source": "/ui/scuro/cornice-selezione.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/cornice.svg",
-    "name": "cornice",
-    "source": "/ui/scuro/cornice.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/dialogo-bianco.svg",
-    "name": "dialogo bianco",
-    "source": "/ui/scuro/dialogo-bianco.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/dialogo-scuro.svg",
-    "name": "dialogo scuro",
-    "source": "/ui/scuro/dialogo-scuro.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/divisore-orizzontale.svg",
-    "name": "divisore orizzontale",
-    "source": "/ui/scuro/divisore-orizzontale.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/divisori-orizzontali.svg",
-    "name": "divisori orizzontali",
-    "source": "/ui/scuro/divisori-orizzontali.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/gemma.svg",
-    "name": "gemma",
-    "source": "/ui/scuro/gemma.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icona-generica-accesa.svg",
-    "name": "icona generica accesa",
-    "source": "/ui/scuro/icona-generica-accesa.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icona-generica.svg",
-    "name": "icona generica",
-    "source": "/ui/scuro/icona-generica.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icona-home.svg",
-    "name": "icona home",
-    "source": "/ui/scuro/icona-home.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icona-movimenti.svg",
-    "name": "icona movimenti",
-    "source": "/ui/scuro/icona-movimenti.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icona-zaino.svg",
-    "name": "icona zaino",
-    "source": "/ui/scuro/icona-zaino.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icone-menu.svg",
-    "name": "icone menu",
-    "source": "/ui/scuro/icone-menu.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icone-mosse.svg",
-    "name": "icone mosse",
-    "source": "/ui/scuro/icone-mosse.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icone-stati.svg",
-    "name": "icone stati",
-    "source": "/ui/scuro/icone-stati.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icone-tipi-mosse.svg",
-    "name": "icone tipi mosse",
-    "source": "/ui/scuro/icone-tipi-mosse.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/icone.svg",
-    "name": "icone",
-    "source": "/ui/scuro/icone.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/indicatore-circolare-acceso.svg",
-    "name": "indicatore circolare acceso",
-    "source": "/ui/scuro/indicatore-circolare-acceso.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/indicatore-circolare-spento.svg",
-    "name": "indicatore circolare spento",
-    "source": "/ui/scuro/indicatore-circolare-spento.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/monete.svg",
-    "name": "monete",
-    "source": "/ui/scuro/monete.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/pulsante-checkbox.svg",
-    "name": "pulsante checkbox",
-    "source": "/ui/scuro/pulsante-checkbox.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/pulsante-freccia-destra.svg",
-    "name": "pulsante freccia destra",
-    "source": "/ui/scuro/pulsante-freccia-destra.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/pulsante-freccia-sinistra.svg",
-    "name": "pulsante freccia sinistra",
-    "source": "/ui/scuro/pulsante-freccia-sinistra.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/pulsante-fuga.svg",
-    "name": "pulsante fuga",
-    "source": "/ui/scuro/pulsante-fuga.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/pulsante-negozio.svg",
-    "name": "pulsante negozio",
-    "source": "/ui/scuro/pulsante-negozio.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/pulsanti-connessione.svg",
-    "name": "pulsanti connessione",
-    "source": "/ui/scuro/pulsanti-connessione.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/pulsanti-sistema.svg",
-    "name": "pulsanti sistema",
-    "source": "/ui/scuro/pulsanti-sistema.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/selettore-numerico.svg",
-    "name": "selettore numerico",
-    "source": "/ui/scuro/selettore-numerico.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/slider-orizzontale.svg",
-    "name": "slider orizzontale",
-    "source": "/ui/scuro/slider-orizzontale.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/slider-verticale.svg",
-    "name": "slider verticale",
-    "source": "/ui/scuro/slider-verticale.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/squadra.svg",
-    "name": "squadra",
-    "source": "/ui/scuro/squadra.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/toggle-off.svg",
-    "name": "toggle off",
-    "source": "/ui/scuro/toggle-off.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/scuro/toggle-on.svg",
-    "name": "toggle on",
-    "source": "/ui/scuro/toggle-on.svg",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/start_button.png",
-    "name": "start_button",
-    "source": "/ui/start_button.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/start_location.png",
-    "name": "start_location",
-    "source": "/ui/start_location.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/banner-azioni.svg",
-    "name": "banner azioni",
-    "source": "/ui/studio/Blu/banner-azioni.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/banner-qr.svg",
-    "name": "banner qr",
-    "source": "/ui/studio/Blu/banner-qr.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/banner.svg",
-    "name": "banner",
-    "source": "/ui/studio/Blu/banner.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/barra-bianca.svg",
-    "name": "barra bianca",
-    "source": "/ui/studio/Blu/barra-bianca.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/barra-scura.svg",
-    "name": "barra scura",
-    "source": "/ui/studio/Blu/barra-scura.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/bottone-bianco.svg",
-    "name": "bottone bianco",
-    "source": "/ui/studio/Blu/bottone-bianco.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/bottone-selezionato.svg",
-    "name": "bottone selezionato",
-    "source": "/ui/studio/Blu/bottone-selezionato.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/bottone.svg",
-    "name": "bottone",
-    "source": "/ui/studio/Blu/bottone.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/box-1.svg",
-    "name": "box 1",
-    "source": "/ui/studio/Blu/box-1.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/box-2.svg",
-    "name": "box 2",
-    "source": "/ui/studio/Blu/box-2.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/box-inventario.svg",
-    "name": "box inventario",
-    "source": "/ui/studio/Blu/box-inventario.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/button-chiusura-rosso.svg",
-    "name": "button chiusura rosso",
-    "source": "/ui/studio/Blu/button-chiusura-rosso.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/button-chiusura.svg",
-    "name": "button chiusura",
-    "source": "/ui/studio/Blu/button-chiusura.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/button-circolare-check.svg",
-    "name": "button circolare check",
-    "source": "/ui/studio/Blu/button-circolare-check.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/button-circolare-off.svg",
-    "name": "button circolare off",
-    "source": "/ui/studio/Blu/button-circolare-off.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/button-circolare-on.svg",
-    "name": "button circolare on",
-    "source": "/ui/studio/Blu/button-circolare-on.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/checkbox.svg",
-    "name": "checkbox",
-    "source": "/ui/studio/Blu/checkbox.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/checker-off.svg",
-    "name": "checker off",
-    "source": "/ui/studio/Blu/checker-off.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/chiusura.svg",
-    "name": "chiusura",
-    "source": "/ui/studio/Blu/chiusura.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/cornice-arkamon.svg",
-    "name": "cornice arkamon",
-    "source": "/ui/studio/Blu/cornice-arkamon.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/cornice-piccola-selezionata.svg",
-    "name": "cornice piccola selezionata",
-    "source": "/ui/studio/Blu/cornice-piccola-selezionata.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/cornice-piccola.svg",
-    "name": "cornice piccola",
-    "source": "/ui/studio/Blu/cornice-piccola.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/cornice-ritratto.svg",
-    "name": "cornice ritratto",
-    "source": "/ui/studio/Blu/cornice-ritratto.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/cornice-selezione.svg",
-    "name": "cornice selezione",
-    "source": "/ui/studio/Blu/cornice-selezione.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/cornice.svg",
-    "name": "cornice",
-    "source": "/ui/studio/Blu/cornice.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/dialogo-bianco.svg",
-    "name": "dialogo bianco",
-    "source": "/ui/studio/Blu/dialogo-bianco.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/dialogo-scuro.svg",
-    "name": "dialogo scuro",
-    "source": "/ui/studio/Blu/dialogo-scuro.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/divisore-orizzontale.svg",
-    "name": "divisore orizzontale",
-    "source": "/ui/studio/Blu/divisore-orizzontale.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/divisori-orizzontali.svg",
-    "name": "divisori orizzontali",
-    "source": "/ui/studio/Blu/divisori-orizzontali.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/gemma.svg",
-    "name": "gemma",
-    "source": "/ui/studio/Blu/gemma.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icona-generica-accesa.svg",
-    "name": "icona generica accesa",
-    "source": "/ui/studio/Blu/icona-generica-accesa.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icona-generica.svg",
-    "name": "icona generica",
-    "source": "/ui/studio/Blu/icona-generica.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icona-home.svg",
-    "name": "icona home",
-    "source": "/ui/studio/Blu/icona-home.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icona-movimenti.svg",
-    "name": "icona movimenti",
-    "source": "/ui/studio/Blu/icona-movimenti.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icona-zaino.svg",
-    "name": "icona zaino",
-    "source": "/ui/studio/Blu/icona-zaino.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icone-menu.svg",
-    "name": "icone menu",
-    "source": "/ui/studio/Blu/icone-menu.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icone-mosse.svg",
-    "name": "icone mosse",
-    "source": "/ui/studio/Blu/icone-mosse.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icone-stati.svg",
-    "name": "icone stati",
-    "source": "/ui/studio/Blu/icone-stati.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icone-tipi-mosse.svg",
-    "name": "icone tipi mosse",
-    "source": "/ui/studio/Blu/icone-tipi-mosse.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/icone.svg",
-    "name": "icone",
-    "source": "/ui/studio/Blu/icone.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/indicatore-circolare-acceso.svg",
-    "name": "indicatore circolare acceso",
-    "source": "/ui/studio/Blu/indicatore-circolare-acceso.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/indicatore-circolare-spento.svg",
-    "name": "indicatore circolare spento",
-    "source": "/ui/studio/Blu/indicatore-circolare-spento.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/monete.svg",
-    "name": "monete",
-    "source": "/ui/studio/Blu/monete.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/pulsante-checkbox.svg",
-    "name": "pulsante checkbox",
-    "source": "/ui/studio/Blu/pulsante-checkbox.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/pulsante-freccia-destra.svg",
-    "name": "pulsante freccia destra",
-    "source": "/ui/studio/Blu/pulsante-freccia-destra.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/pulsante-freccia-sinistra.svg",
-    "name": "pulsante freccia sinistra",
-    "source": "/ui/studio/Blu/pulsante-freccia-sinistra.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/pulsante-fuga.svg",
-    "name": "pulsante fuga",
-    "source": "/ui/studio/Blu/pulsante-fuga.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/pulsante-negozio.svg",
-    "name": "pulsante negozio",
-    "source": "/ui/studio/Blu/pulsante-negozio.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/pulsanti-connessione.svg",
-    "name": "pulsanti connessione",
-    "source": "/ui/studio/Blu/pulsanti-connessione.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/pulsanti-sistema.svg",
-    "name": "pulsanti sistema",
-    "source": "/ui/studio/Blu/pulsanti-sistema.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/selettore-numerico.svg",
-    "name": "selettore numerico",
-    "source": "/ui/studio/Blu/selettore-numerico.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/slider-orizzontale.svg",
-    "name": "slider orizzontale",
-    "source": "/ui/studio/Blu/slider-orizzontale.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/slider-verticale.svg",
-    "name": "slider verticale",
-    "source": "/ui/studio/Blu/slider-verticale.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/squadra.svg",
-    "name": "squadra",
-    "source": "/ui/studio/Blu/squadra.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/toggle-off.svg",
-    "name": "toggle off",
-    "source": "/ui/studio/Blu/toggle-off.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Blu/toggle-on.svg",
-    "name": "toggle on",
-    "source": "/ui/studio/Blu/toggle-on.svg",
-    "category": "Blu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/barra-giocatore.svg",
-    "name": "barra giocatore",
-    "source": "/ui/studio/Comuni/barra-giocatore.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/bottone-bronzo.svg",
-    "name": "bottone bronzo",
-    "source": "/ui/studio/Comuni/bottone-bronzo.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/bottone-grigio.svg",
-    "name": "bottone grigio",
-    "source": "/ui/studio/Comuni/bottone-grigio.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/capsula-lab-blu.svg",
-    "name": "capsula lab blu",
-    "source": "/ui/studio/Comuni/capsula-lab-blu.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/capsula-lab-nera.svg",
-    "name": "capsula lab nera",
-    "source": "/ui/studio/Comuni/capsula-lab-nera.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/capsula-lab-viola.svg",
-    "name": "capsula lab viola",
-    "source": "/ui/studio/Comuni/capsula-lab-viola.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/dialogo-lab.svg",
-    "name": "dialogo lab",
-    "source": "/ui/studio/Comuni/dialogo-lab.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/giocatore1.svg",
-    "name": "giocatore1",
-    "source": "/ui/studio/Comuni/giocatore1.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/giocatore2.svg",
-    "name": "giocatore2",
-    "source": "/ui/studio/Comuni/giocatore2.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/hp-bar-enemy.svg",
-    "name": "hp bar enemy",
-    "source": "/ui/studio/Comuni/hp-bar-enemy.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/hp-bar.svg",
-    "name": "hp bar",
-    "source": "/ui/studio/Comuni/hp-bar.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/infobox.svg",
-    "name": "infobox",
-    "source": "/ui/studio/Comuni/infobox.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/nuova-partita.svg",
-    "name": "nuova partita",
-    "source": "/ui/studio/Comuni/nuova-partita.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Comuni/percorso.svg",
-    "name": "percorso",
-    "source": "/ui/studio/Comuni/percorso.svg",
-    "category": "Comuni",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/bloccato.svg",
-    "name": "bloccato",
-    "source": "/ui/studio/individuali/Blu/connessione/bloccato.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/connesso.svg",
-    "name": "connesso",
-    "source": "/ui/studio/individuali/Blu/connessione/connesso.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/disconnesso.svg",
-    "name": "disconnesso",
-    "source": "/ui/studio/individuali/Blu/connessione/disconnesso.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/errore.svg",
-    "name": "errore",
-    "source": "/ui/studio/individuali/Blu/connessione/errore.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/in-attesa.svg",
-    "name": "in attesa",
-    "source": "/ui/studio/individuali/Blu/connessione/in-attesa.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/in-connessione.svg",
-    "name": "in connessione",
-    "source": "/ui/studio/individuali/Blu/connessione/in-connessione.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/link.svg",
-    "name": "link",
-    "source": "/ui/studio/individuali/Blu/connessione/link.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/connessione/riconnetti.svg",
-    "name": "riconnetti",
-    "source": "/ui/studio/individuali/Blu/connessione/riconnetti.svg",
-    "category": "individuali · Blu · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/analisi.svg",
-    "name": "analisi",
-    "source": "/ui/studio/individuali/Blu/menu/analisi.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/arkadex.svg",
-    "name": "arkadex",
-    "source": "/ui/studio/individuali/Blu/menu/arkadex.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/cronache.svg",
-    "name": "cronache",
-    "source": "/ui/studio/individuali/Blu/menu/cronache.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/deposito.svg",
-    "name": "deposito",
-    "source": "/ui/studio/individuali/Blu/menu/deposito.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/diario.svg",
-    "name": "diario",
-    "source": "/ui/studio/individuali/Blu/menu/diario.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/impostazioni.svg",
-    "name": "impostazioni",
-    "source": "/ui/studio/individuali/Blu/menu/impostazioni.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/negozio.svg",
-    "name": "negozio",
-    "source": "/ui/studio/individuali/Blu/menu/negozio.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/salvataggio.svg",
-    "name": "salvataggio",
-    "source": "/ui/studio/individuali/Blu/menu/salvataggio.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/menu/sfide.svg",
-    "name": "sfide",
-    "source": "/ui/studio/individuali/Blu/menu/sfide.svg",
-    "category": "individuali · Blu · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/motivo-mossa/acqua.svg",
-    "name": "acqua",
-    "source": "/ui/studio/individuali/Blu/motivo-mossa/acqua.svg",
-    "category": "individuali · Blu · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/motivo-mossa/aria.svg",
-    "name": "aria",
-    "source": "/ui/studio/individuali/Blu/motivo-mossa/aria.svg",
-    "category": "individuali · Blu · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/motivo-mossa/erba.svg",
-    "name": "erba",
-    "source": "/ui/studio/individuali/Blu/motivo-mossa/erba.svg",
-    "category": "individuali · Blu · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/motivo-mossa/fuoco.svg",
-    "name": "fuoco",
-    "source": "/ui/studio/individuali/Blu/motivo-mossa/fuoco.svg",
-    "category": "individuali · Blu · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/motivo-mossa/neutro.svg",
-    "name": "neutro",
-    "source": "/ui/studio/individuali/Blu/motivo-mossa/neutro.svg",
-    "category": "individuali · Blu · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/motivo-mossa/oscurita.svg",
-    "name": "oscurita",
-    "source": "/ui/studio/individuali/Blu/motivo-mossa/oscurita.svg",
-    "category": "individuali · Blu · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/motivo-mossa/terra.svg",
-    "name": "terra",
-    "source": "/ui/studio/individuali/Blu/motivo-mossa/terra.svg",
-    "category": "individuali · Blu · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/quantita/display.svg",
-    "name": "display",
-    "source": "/ui/studio/individuali/Blu/quantita/display.svg",
-    "category": "individuali · Blu · quantita",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/quantita/meno.svg",
-    "name": "meno",
-    "source": "/ui/studio/individuali/Blu/quantita/meno.svg",
-    "category": "individuali · Blu · quantita",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/quantita/piu.svg",
-    "name": "piu",
-    "source": "/ui/studio/individuali/Blu/quantita/piu.svg",
-    "category": "individuali · Blu · quantita",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/audio-off.svg",
-    "name": "audio off",
-    "source": "/ui/studio/individuali/Blu/sistema/audio-off.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/audio-on.svg",
-    "name": "audio on",
-    "source": "/ui/studio/individuali/Blu/sistema/audio-on.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/cartella.svg",
-    "name": "cartella",
-    "source": "/ui/studio/individuali/Blu/sistema/cartella.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/musica.svg",
-    "name": "musica",
-    "source": "/ui/studio/individuali/Blu/sistema/musica.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/pausa.svg",
-    "name": "pausa",
-    "source": "/ui/studio/individuali/Blu/sistema/pausa.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/play.svg",
-    "name": "play",
-    "source": "/ui/studio/individuali/Blu/sistema/play.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/ricarica.svg",
-    "name": "ricarica",
-    "source": "/ui/studio/individuali/Blu/sistema/ricarica.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/salva.svg",
-    "name": "salva",
-    "source": "/ui/studio/individuali/Blu/sistema/salva.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/sistema/schermo-intero.svg",
-    "name": "schermo intero",
-    "source": "/ui/studio/individuali/Blu/sistema/schermo-intero.svg",
-    "category": "individuali · Blu · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/stato/addormentato.svg",
-    "name": "addormentato",
-    "source": "/ui/studio/individuali/Blu/stato/addormentato.svg",
-    "category": "individuali · Blu · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/stato/avvelenato.svg",
-    "name": "avvelenato",
-    "source": "/ui/studio/individuali/Blu/stato/avvelenato.svg",
-    "category": "individuali · Blu · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/stato/confuso.svg",
-    "name": "confuso",
-    "source": "/ui/studio/individuali/Blu/stato/confuso.svg",
-    "category": "individuali · Blu · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/stato/ko.svg",
-    "name": "ko",
-    "source": "/ui/studio/individuali/Blu/stato/ko.svg",
-    "category": "individuali · Blu · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/stato/paralizzato.svg",
-    "name": "paralizzato",
-    "source": "/ui/studio/individuali/Blu/stato/paralizzato.svg",
-    "category": "individuali · Blu · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/acqua.svg",
-    "name": "acqua",
-    "source": "/ui/studio/individuali/Blu/tipo/acqua.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/elettro.svg",
-    "name": "elettro",
-    "source": "/ui/studio/individuali/Blu/tipo/elettro.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/erba.svg",
-    "name": "erba",
-    "source": "/ui/studio/individuali/Blu/tipo/erba.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/fuoco.svg",
-    "name": "fuoco",
-    "source": "/ui/studio/individuali/Blu/tipo/fuoco.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/normale.svg",
-    "name": "normale",
-    "source": "/ui/studio/individuali/Blu/tipo/normale.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/oscurita.svg",
-    "name": "oscurita",
-    "source": "/ui/studio/individuali/Blu/tipo/oscurita.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/psico.svg",
-    "name": "psico",
-    "source": "/ui/studio/individuali/Blu/tipo/psico.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Blu/tipo/terra.svg",
-    "name": "terra",
-    "source": "/ui/studio/individuali/Blu/tipo/terra.svg",
-    "category": "individuali · Blu · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/bloccato.svg",
-    "name": "bloccato",
-    "source": "/ui/studio/individuali/Scuro/connessione/bloccato.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/connesso.svg",
-    "name": "connesso",
-    "source": "/ui/studio/individuali/Scuro/connessione/connesso.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/disconnesso.svg",
-    "name": "disconnesso",
-    "source": "/ui/studio/individuali/Scuro/connessione/disconnesso.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/errore.svg",
-    "name": "errore",
-    "source": "/ui/studio/individuali/Scuro/connessione/errore.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/in-attesa.svg",
-    "name": "in attesa",
-    "source": "/ui/studio/individuali/Scuro/connessione/in-attesa.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/in-connessione.svg",
-    "name": "in connessione",
-    "source": "/ui/studio/individuali/Scuro/connessione/in-connessione.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/link.svg",
-    "name": "link",
-    "source": "/ui/studio/individuali/Scuro/connessione/link.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/connessione/riconnetti.svg",
-    "name": "riconnetti",
-    "source": "/ui/studio/individuali/Scuro/connessione/riconnetti.svg",
-    "category": "individuali · Scuro · connessione",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/analisi.svg",
-    "name": "analisi",
-    "source": "/ui/studio/individuali/Scuro/menu/analisi.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/arkadex.svg",
-    "name": "arkadex",
-    "source": "/ui/studio/individuali/Scuro/menu/arkadex.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/cronache.svg",
-    "name": "cronache",
-    "source": "/ui/studio/individuali/Scuro/menu/cronache.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/deposito.svg",
-    "name": "deposito",
-    "source": "/ui/studio/individuali/Scuro/menu/deposito.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/diario.svg",
-    "name": "diario",
-    "source": "/ui/studio/individuali/Scuro/menu/diario.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/impostazioni.svg",
-    "name": "impostazioni",
-    "source": "/ui/studio/individuali/Scuro/menu/impostazioni.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/negozio.svg",
-    "name": "negozio",
-    "source": "/ui/studio/individuali/Scuro/menu/negozio.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/salvataggio.svg",
-    "name": "salvataggio",
-    "source": "/ui/studio/individuali/Scuro/menu/salvataggio.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/menu/sfide.svg",
-    "name": "sfide",
-    "source": "/ui/studio/individuali/Scuro/menu/sfide.svg",
-    "category": "individuali · Scuro · menu",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/motivo-mossa/acqua.svg",
-    "name": "acqua",
-    "source": "/ui/studio/individuali/Scuro/motivo-mossa/acqua.svg",
-    "category": "individuali · Scuro · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/motivo-mossa/aria.svg",
-    "name": "aria",
-    "source": "/ui/studio/individuali/Scuro/motivo-mossa/aria.svg",
-    "category": "individuali · Scuro · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/motivo-mossa/erba.svg",
-    "name": "erba",
-    "source": "/ui/studio/individuali/Scuro/motivo-mossa/erba.svg",
-    "category": "individuali · Scuro · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/motivo-mossa/fuoco.svg",
-    "name": "fuoco",
-    "source": "/ui/studio/individuali/Scuro/motivo-mossa/fuoco.svg",
-    "category": "individuali · Scuro · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/motivo-mossa/neutro.svg",
-    "name": "neutro",
-    "source": "/ui/studio/individuali/Scuro/motivo-mossa/neutro.svg",
-    "category": "individuali · Scuro · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/motivo-mossa/oscurita.svg",
-    "name": "oscurita",
-    "source": "/ui/studio/individuali/Scuro/motivo-mossa/oscurita.svg",
-    "category": "individuali · Scuro · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/motivo-mossa/terra.svg",
-    "name": "terra",
-    "source": "/ui/studio/individuali/Scuro/motivo-mossa/terra.svg",
-    "category": "individuali · Scuro · motivo-mossa",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/quantita/display.svg",
-    "name": "display",
-    "source": "/ui/studio/individuali/Scuro/quantita/display.svg",
-    "category": "individuali · Scuro · quantita",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/quantita/meno.svg",
-    "name": "meno",
-    "source": "/ui/studio/individuali/Scuro/quantita/meno.svg",
-    "category": "individuali · Scuro · quantita",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/quantita/piu.svg",
-    "name": "piu",
-    "source": "/ui/studio/individuali/Scuro/quantita/piu.svg",
-    "category": "individuali · Scuro · quantita",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/audio-off.svg",
-    "name": "audio off",
-    "source": "/ui/studio/individuali/Scuro/sistema/audio-off.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/audio-on.svg",
-    "name": "audio on",
-    "source": "/ui/studio/individuali/Scuro/sistema/audio-on.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/cartella.svg",
-    "name": "cartella",
-    "source": "/ui/studio/individuali/Scuro/sistema/cartella.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/musica.svg",
-    "name": "musica",
-    "source": "/ui/studio/individuali/Scuro/sistema/musica.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/pausa.svg",
-    "name": "pausa",
-    "source": "/ui/studio/individuali/Scuro/sistema/pausa.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/play.svg",
-    "name": "play",
-    "source": "/ui/studio/individuali/Scuro/sistema/play.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/ricarica.svg",
-    "name": "ricarica",
-    "source": "/ui/studio/individuali/Scuro/sistema/ricarica.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/salva.svg",
-    "name": "salva",
-    "source": "/ui/studio/individuali/Scuro/sistema/salva.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/sistema/schermo-intero.svg",
-    "name": "schermo intero",
-    "source": "/ui/studio/individuali/Scuro/sistema/schermo-intero.svg",
-    "category": "individuali · Scuro · sistema",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/stato/addormentato.svg",
-    "name": "addormentato",
-    "source": "/ui/studio/individuali/Scuro/stato/addormentato.svg",
-    "category": "individuali · Scuro · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/stato/avvelenato.svg",
-    "name": "avvelenato",
-    "source": "/ui/studio/individuali/Scuro/stato/avvelenato.svg",
-    "category": "individuali · Scuro · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/stato/confuso.svg",
-    "name": "confuso",
-    "source": "/ui/studio/individuali/Scuro/stato/confuso.svg",
-    "category": "individuali · Scuro · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/stato/ko.svg",
-    "name": "ko",
-    "source": "/ui/studio/individuali/Scuro/stato/ko.svg",
-    "category": "individuali · Scuro · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/stato/paralizzato.svg",
-    "name": "paralizzato",
-    "source": "/ui/studio/individuali/Scuro/stato/paralizzato.svg",
-    "category": "individuali · Scuro · stato",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/acqua.svg",
-    "name": "acqua",
-    "source": "/ui/studio/individuali/Scuro/tipo/acqua.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/elettro.svg",
-    "name": "elettro",
-    "source": "/ui/studio/individuali/Scuro/tipo/elettro.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/erba.svg",
-    "name": "erba",
-    "source": "/ui/studio/individuali/Scuro/tipo/erba.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/fuoco.svg",
-    "name": "fuoco",
-    "source": "/ui/studio/individuali/Scuro/tipo/fuoco.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/normale.svg",
-    "name": "normale",
-    "source": "/ui/studio/individuali/Scuro/tipo/normale.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/oscurita.svg",
-    "name": "oscurita",
-    "source": "/ui/studio/individuali/Scuro/tipo/oscurita.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/psico.svg",
-    "name": "psico",
-    "source": "/ui/studio/individuali/Scuro/tipo/psico.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/individuali/Scuro/tipo/terra.svg",
-    "name": "terra",
-    "source": "/ui/studio/individuali/Scuro/tipo/terra.svg",
-    "category": "individuali · Scuro · tipo",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-1.svg",
-    "name": "gym 1",
-    "source": "/ui/studio/progression/gym-1.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-2.svg",
-    "name": "gym 2",
-    "source": "/ui/studio/progression/gym-2.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-3.svg",
-    "name": "gym 3",
-    "source": "/ui/studio/progression/gym-3.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-4.svg",
-    "name": "gym 4",
-    "source": "/ui/studio/progression/gym-4.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-5.svg",
-    "name": "gym 5",
-    "source": "/ui/studio/progression/gym-5.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-6.svg",
-    "name": "gym 6",
-    "source": "/ui/studio/progression/gym-6.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-7.svg",
-    "name": "gym 7",
-    "source": "/ui/studio/progression/gym-7.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/gym-8.svg",
-    "name": "gym 8",
-    "source": "/ui/studio/progression/gym-8.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/league-1.svg",
-    "name": "league 1",
-    "source": "/ui/studio/progression/league-1.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/league-2.svg",
-    "name": "league 2",
-    "source": "/ui/studio/progression/league-2.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/league-3.svg",
-    "name": "league 3",
-    "source": "/ui/studio/progression/league-3.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/league-4.svg",
-    "name": "league 4",
-    "source": "/ui/studio/progression/league-4.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/progression/league-5.svg",
-    "name": "league 5",
-    "source": "/ui/studio/progression/league-5.svg",
-    "category": "progression",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/runtime/command.svg",
-    "name": "command",
-    "source": "/ui/studio/runtime/command.svg",
-    "category": "runtime",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/runtime/selected.svg",
-    "name": "selected",
-    "source": "/ui/studio/runtime/selected.svg",
-    "category": "runtime",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/runtime/window.svg",
-    "name": "window",
-    "source": "/ui/studio/runtime/window.svg",
-    "category": "runtime",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/banner-azioni.svg",
-    "name": "banner azioni",
-    "source": "/ui/studio/Scuro/banner-azioni.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/banner-qr.svg",
-    "name": "banner qr",
-    "source": "/ui/studio/Scuro/banner-qr.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/banner.svg",
-    "name": "banner",
-    "source": "/ui/studio/Scuro/banner.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/barra-bianca.svg",
-    "name": "barra bianca",
-    "source": "/ui/studio/Scuro/barra-bianca.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/barra-scura.svg",
-    "name": "barra scura",
-    "source": "/ui/studio/Scuro/barra-scura.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/bottone-bianco.svg",
-    "name": "bottone bianco",
-    "source": "/ui/studio/Scuro/bottone-bianco.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/bottone-selezionato.svg",
-    "name": "bottone selezionato",
-    "source": "/ui/studio/Scuro/bottone-selezionato.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/bottone.svg",
-    "name": "bottone",
-    "source": "/ui/studio/Scuro/bottone.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/box-1.svg",
-    "name": "box 1",
-    "source": "/ui/studio/Scuro/box-1.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/box-2.svg",
-    "name": "box 2",
-    "source": "/ui/studio/Scuro/box-2.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/box-inventario.svg",
-    "name": "box inventario",
-    "source": "/ui/studio/Scuro/box-inventario.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/button-chiusura-rosso.svg",
-    "name": "button chiusura rosso",
-    "source": "/ui/studio/Scuro/button-chiusura-rosso.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/button-chiusura.svg",
-    "name": "button chiusura",
-    "source": "/ui/studio/Scuro/button-chiusura.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/button-circolare-check.svg",
-    "name": "button circolare check",
-    "source": "/ui/studio/Scuro/button-circolare-check.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/button-circolare-off.svg",
-    "name": "button circolare off",
-    "source": "/ui/studio/Scuro/button-circolare-off.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/button-circolare-on.svg",
-    "name": "button circolare on",
-    "source": "/ui/studio/Scuro/button-circolare-on.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/checkbox.svg",
-    "name": "checkbox",
-    "source": "/ui/studio/Scuro/checkbox.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/checker-off.svg",
-    "name": "checker off",
-    "source": "/ui/studio/Scuro/checker-off.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/chiusura.svg",
-    "name": "chiusura",
-    "source": "/ui/studio/Scuro/chiusura.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/cornice-arkamon.svg",
-    "name": "cornice arkamon",
-    "source": "/ui/studio/Scuro/cornice-arkamon.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/cornice-piccola-selezionata.svg",
-    "name": "cornice piccola selezionata",
-    "source": "/ui/studio/Scuro/cornice-piccola-selezionata.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/cornice-piccola.svg",
-    "name": "cornice piccola",
-    "source": "/ui/studio/Scuro/cornice-piccola.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/cornice-ritratto.svg",
-    "name": "cornice ritratto",
-    "source": "/ui/studio/Scuro/cornice-ritratto.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/cornice-selezione.svg",
-    "name": "cornice selezione",
-    "source": "/ui/studio/Scuro/cornice-selezione.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/cornice.svg",
-    "name": "cornice",
-    "source": "/ui/studio/Scuro/cornice.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/dialogo-bianco.svg",
-    "name": "dialogo bianco",
-    "source": "/ui/studio/Scuro/dialogo-bianco.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/dialogo-scuro.svg",
-    "name": "dialogo scuro",
-    "source": "/ui/studio/Scuro/dialogo-scuro.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/divisore-orizzontale.svg",
-    "name": "divisore orizzontale",
-    "source": "/ui/studio/Scuro/divisore-orizzontale.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/divisori-orizzontali.svg",
-    "name": "divisori orizzontali",
-    "source": "/ui/studio/Scuro/divisori-orizzontali.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/gemma.svg",
-    "name": "gemma",
-    "source": "/ui/studio/Scuro/gemma.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icona-generica-accesa.svg",
-    "name": "icona generica accesa",
-    "source": "/ui/studio/Scuro/icona-generica-accesa.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icona-generica.svg",
-    "name": "icona generica",
-    "source": "/ui/studio/Scuro/icona-generica.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icona-home.svg",
-    "name": "icona home",
-    "source": "/ui/studio/Scuro/icona-home.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icona-movimenti.svg",
-    "name": "icona movimenti",
-    "source": "/ui/studio/Scuro/icona-movimenti.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icona-zaino.svg",
-    "name": "icona zaino",
-    "source": "/ui/studio/Scuro/icona-zaino.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icone-menu.svg",
-    "name": "icone menu",
-    "source": "/ui/studio/Scuro/icone-menu.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icone-mosse.svg",
-    "name": "icone mosse",
-    "source": "/ui/studio/Scuro/icone-mosse.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icone-stati.svg",
-    "name": "icone stati",
-    "source": "/ui/studio/Scuro/icone-stati.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icone-tipi-mosse.svg",
-    "name": "icone tipi mosse",
-    "source": "/ui/studio/Scuro/icone-tipi-mosse.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/icone.svg",
-    "name": "icone",
-    "source": "/ui/studio/Scuro/icone.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/indicatore-circolare-acceso.svg",
-    "name": "indicatore circolare acceso",
-    "source": "/ui/studio/Scuro/indicatore-circolare-acceso.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/indicatore-circolare-spento.svg",
-    "name": "indicatore circolare spento",
-    "source": "/ui/studio/Scuro/indicatore-circolare-spento.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/monete.svg",
-    "name": "monete",
-    "source": "/ui/studio/Scuro/monete.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/pulsante-checkbox.svg",
-    "name": "pulsante checkbox",
-    "source": "/ui/studio/Scuro/pulsante-checkbox.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/pulsante-freccia-destra.svg",
-    "name": "pulsante freccia destra",
-    "source": "/ui/studio/Scuro/pulsante-freccia-destra.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/pulsante-freccia-sinistra.svg",
-    "name": "pulsante freccia sinistra",
-    "source": "/ui/studio/Scuro/pulsante-freccia-sinistra.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/pulsante-fuga.svg",
-    "name": "pulsante fuga",
-    "source": "/ui/studio/Scuro/pulsante-fuga.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/pulsante-negozio.svg",
-    "name": "pulsante negozio",
-    "source": "/ui/studio/Scuro/pulsante-negozio.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/pulsanti-connessione.svg",
-    "name": "pulsanti connessione",
-    "source": "/ui/studio/Scuro/pulsanti-connessione.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/pulsanti-sistema.svg",
-    "name": "pulsanti sistema",
-    "source": "/ui/studio/Scuro/pulsanti-sistema.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/selettore-numerico.svg",
-    "name": "selettore numerico",
-    "source": "/ui/studio/Scuro/selettore-numerico.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/slider-orizzontale.svg",
-    "name": "slider orizzontale",
-    "source": "/ui/studio/Scuro/slider-orizzontale.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/slider-verticale.svg",
-    "name": "slider verticale",
-    "source": "/ui/studio/Scuro/slider-verticale.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/squadra.svg",
-    "name": "squadra",
-    "source": "/ui/studio/Scuro/squadra.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/toggle-off.svg",
-    "name": "toggle off",
-    "source": "/ui/studio/Scuro/toggle-off.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/studio/Scuro/toggle-on.svg",
-    "name": "toggle on",
-    "source": "/ui/studio/Scuro/toggle-on.svg",
-    "category": "Scuro",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/switch_box.png",
-    "name": "switch_box",
-    "source": "/ui/switch_box.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/team_box.png",
-    "name": "team_box",
-    "source": "/ui/team_box.png",
-    "category": "Asset originali",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:ui/terra.png",
-    "name": "terra",
-    "source": "/ui/terra.png",
-    "category": "Asset originali",
     "kind": "image"
   },
   {
