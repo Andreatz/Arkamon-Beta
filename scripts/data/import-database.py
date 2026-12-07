@@ -39,8 +39,8 @@ CORREZIONI = {
     # il gioco tiene i suoi ID (effetti Suprema, VFX e suoni sono legati a quelli), quindi
     # la mossa di gioco 107 è la riga 109 del foglio e le specie vengono rimappate allo stesso modo.
     'mossa_per_proprietario': {107: 109, 108: 110, 109: 107, 110: 108},
-    # Axolux (130) non ha tipo nel foglio: Acqua, come le sue mosse di danno.
-    'tipo': {130: 'Acqua'},
+    # Axolux (130) non ha tipo nel foglio: Normale (decisione dell'utente del 7 dicembre 2026, prima era Acqua).
+    'tipo': {130: 'Normale'},
 }
 
 # Testo della colonna Status → regola in src/data/statusMoveRules.json.

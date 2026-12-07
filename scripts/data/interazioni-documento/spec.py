@@ -180,7 +180,14 @@ R['Piacenza'] = [
       text=('«Hai visto i portici e le statue di Piazza Cavalli? Te li consiglio molto!» Un’anziana guida turistica racconta che i due '
             'cavalieri di bronzo vegliano sulla città da secoli.')),
     *bike_shop(35, 'Piacenza'),
-    E(p=43, k='riddle', slug='gildbird', title='Torre sigillata · Gildbird', npc='Giovi (guardiano di Gildbird)', scope='shared',
+    # 7 dicembre 2026 (sera): dopo la telefonata del Prof. si sveglia Fausto, che porta alla torre di Giovi (documento: «svegliano Fausto
+    # a Piacenza»). Battuta mia, dal riassunto del documento.
+    E(p=9, k='npc', slug='fausto-sveglio', title='Fausto si sveglia', npc='Fausto il vecchietto', scope='shared',
+      req=['Nascondiglio_Team_Towers:chiamata-sigilli'],
+      text='Fausto sonnecchia sulla solita panchina. Lo scuotete piano finché apre un occhio.',
+      outcome=('Fausto: «Eh? La terra ha tremato fin qui, stanotte… Allora è vero: il sigillo della vecchia torre ferroviaria si è svegliato. '
+               'Andate da Giovi, alla torre in fondo alla piazza: vi sta aspettando da anni, quel testardo.»')),
+    E(p=43, k='riddle', slug='gildbird', title='Torre sigillata · Gildbird', npc='Giovi (guardiano di Gildbird)', scope='shared', req=['fausto-sveglio'],
       locked='La vecchia torre ferroviaria è chiusa da un lucchetto dorato ossidato su cui nessuno riesce a intervenire.',
       text=('«Io sono Giovi, il guardiano designato di Gildbird, e custodisco il primo dei tre frammenti di Triniton. Le antiche scritture '
             'parlano di quattro Leggendari: due Draghi figli della terra e delle tempeste, e due Alieni giunti da oltre le stelle. Quando i '
@@ -207,7 +214,8 @@ R['Piacenza'] = [
 ]
 NOTES['Piacenza'] = ['Antonino, Giustina, Fausto ed Eleonora vanno ai pallini 19, 56, 9 e 30 della foto nell’ordine del documento: da confermare.',
                      'L’Antidoto «tra le colonne di Piazza Cavalli» è uno dei quattro oggetti della foto (23).',
-                     'Buono del 500° cliente: «1 oggetto base a scelta», nel gioco un Sacchettino.']
+                     'Buono del 500° cliente: «1 oggetto base a scelta», nel gioco un Sacchettino.',
+                     '7 dicembre 2026 (sera): dopo la telefonata del Prof. (uscita dell’Etna) si sveglia Fausto (9), che apre la torre di Giovi (43). Battuta di Fausto mia.']
 
 # PERCORSO 2
 R['Percorso_2'] = [
@@ -276,8 +284,17 @@ NOTES['Milano'] = ['Salvatore «ruba il doppio dei soldi» se perdi: alla sconfi
                    'Negozio di vestiti (30): Maglia della Lazio e Libro di Chrollo sono oggetti della borsa, 500 monete ciascuno (prezzo provvisorio). I passanti insultano ancora: il complimento resta al Master.',
                    'Le battute 6, 14, 40 e 46 sono distribuite sui pallini d’interazione della foto nell’ordine del documento.']
 
-# PERCORSO 3 / LEGGENDARI: chiusi, nessun contenuto nuovo.
-NOTES['Percorso_3'] = ['Chiuso fino a dopo Pescara secondo il documento; la porta del leggendario resta chiusa fino alla Lega. Alpinista e leggendario (18 della mappa leggendaria) restano da definire: nessuna battuta né livello nel documento.']
+# PERCORSO 3: chiuso fino all'arresto del Team Towers sull'Etna (giornale di Pescara). 7 dicembre 2026 (sera): l'Alpinista racconta la
+# storia del luogo (battuta mia, dal documento e dal giornale); Voider resta da definire.
+R['Percorso_3'] = [
+    E(p=2, k='npc', slug='alpinista', title='Vecchio alpinista', npc='Vecchio alpinista', repeatable=True,
+      text=('Un vecchio alpinista si scalda le mani lungo il sentiero: «Lo sapete cosa successe quassù, tanto tempo fa? Un allenatore folle salì '
+            'da Milano con un esercito di Arkamon per passare le Alpi e conquistare la Francia. Sulla vetta lo fermarono i leggendari, e uno di loro '
+            'veniva dalle stelle: Voider. Da quando hanno riaperto i sentieri le bussole impazziscono e in cima c’è un bagliore viola… ve lo dico io: '
+            'il guardiano venuto dalle stelle si è ridestato.»')),
+]
+NOTES['Percorso_3'] = ['Chiuso dalla mappa principale fino all’arresto del Team Towers sull’Etna (giornale di Pescara: «riaperto il Percorso 3»). La porta del leggendario resta chiusa fino alla Lega.',
+                       'Alpinista al pallino 2: battuta mia, ricavata dal documento e dal giornale. Voider (18 della mappa leggendaria) resta da definire: nessun livello nel documento.']
 
 # PERCORSO 4
 R['Percorso_4'] = [
@@ -390,11 +407,11 @@ R['Percorso_5'] = [
     E(p=43, k='trainer', tid=239, slug='massimiliano', title='Massimiliano, esperto ippico', npc='Massimiliano Esperto Ippico',
       text='Massimiliano ti sfida.', outcome='«L’Arkamon più forte di Sara è Goliash.»'),
     *bushes([(6, 'A'), (25, 'B'), (39, 'C'), (30, 'D')]),
-    item(23, 'Profumo speciale', {'special-scent': 1}), item(13, 'Cura totale', {'full-heal': 1}),
+    item(23, 'Profumo speciale', {'special-scent': 1}), item(23, 'Superpozione', {'super-potion': 1}), item(13, 'Cura totale', {'full-heal': 1}),
     item(32, 'Boost velocità', {'boost-speed': 1}), item(8, 'Antiparalisi', {'paralysis-heal': 1}),
     item(41, 'Antidoto', {'antidote': 1}),
 ]
-NOTES['Percorso_5'] = ['Il documento mette al 23 sia un Profumo sia una Superpozione: c’è solo il Profumo. Il 51 non esiste sulla mappa (44 pallini): Superpozione non inserita.',
+NOTES['Percorso_5'] = ['Il documento mette al 23 sia un Profumo sia una Superpozione: dal 7 dicembre 2026 ci sono entrambi. Il 51 non esiste sulla mappa (44 pallini): quella Superpozione non è inserita.',
                        'Gli oggetti agli 8 e 41 sono anche uscite (verso Grosseto e il Percorso 4): inseriti comunque.',
                        'Mauro e Sofia «non danno soldi se sconfitti»: la vittoria non paga le 200 monete.',
                        'Six al 27: nessuna battuta nel documento; la battuta dell’ubriacone è mia (4 dicembre 2026).']
@@ -698,10 +715,19 @@ R['Nascondiglio_Team_Towers'] = [
             'per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»'),
       outcome=('Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto '
                '(un movimento).')),
+    # 7 dicembre 2026 (sera): «Subito dopo aver ricevuto il Teletrasporto, il Prof. Arkamon li chiama segnalando i 3 sigilli risvegliati
+    # dalle scosse dei Draghi» (ponte con la quest di Triniton). Battuta mia, dal riassunto del documento.
+    E(p=1, k='npc', slug='chiamata-sigilli', title='Telefonata del Prof. Arkamon', npc='Prof. Arkamon', scope='shared', req=['abbonamento'],
+      text='Il telefono squilla appena AnimeeTopi se ne va: è il Prof. Arkamon.',
+      outcome=('Prof. Arkamon: «Melia, Maggi! Le scosse dei Draghi hanno risvegliato i tre sigilli di Triniton: la vecchia torre ferroviaria di '
+               'Piacenza, l’altare rosso di Civitavecchia e l’osservatorio sullo Stretto di Reggio Calabria. Usate l’Abbonamento: a Piacenza '
+               'svegliate Fausto, vi porterà dal primo guardiano. Quando tutti e tre i sigilli saranno caduti, raggiungetemi al laboratorio di '
+               'Pordenone per il rito di fusione!»')),
 ]
 NOTES['Nascondiglio_Team_Towers'] = ['Ogni coppia di luogotenenti: due battaglie (una per giocatore), una volta per la partita. La postazione del codice (111) richiede le quattro coppie.',
                                      '7 dicembre 2026 (richiesta dell’utente): dopo Luca e Matteo (72) il risveglio apre i teletrasporti 73 (giocatore 1 → Mulinello, Percorso 8) e 71 (giocatore 2 → Vesuvio, luogo leggendario del Percorso 12).',
-                                     'Battuti i due Draghi si torna all’uscita (1): epilogo con Sara, Vik e Ben; AnimeeTopi consegna l’Abbonamento (Teletrasporto) a ciascun giocatore.']
+                                     'Battuti i due Draghi si torna all’uscita (1): epilogo con Sara, Vik e Ben; AnimeeTopi consegna l’Abbonamento (Teletrasporto) a ciascun giocatore.',
+                                     'Dopo l’Abbonamento la telefonata del Prof. (1) apre la quest di Triniton: Fausto a Piacenza, poi i tre sigilli, poi il rito a Pordenone. Battuta mia.']
 
 # PERCORSO 10
 R['Percorso_10'] = [
@@ -874,7 +900,9 @@ R['Pescara'] = [
     item(20, 'Iperpozione', {'hyper-potion': 1}), item(33, 'Iperpozione', {'hyper-potion': 1}),
     market(3),
     *bike_shop(8, 'Pescara'),
-    E(p=17, k='duel', slug='arena', title='Arena di Pescara', npc='Annunciatore dell’Arena', scope='shared',
+    # 7 dicembre 2026 (sera): servono 5 medaglie a entrambi (Acrobata Greta); chi perde riceve l'appuntamento con Poggio sul Percorso 15.
+    E(p=17, k='duel', slug='arena', title='Arena di Pescara', npc='Annunciatore dell’Arena', scope='shared', min_gyms=5,
+      rewards={'loser': {'sfida-poggio': 1}},
       text=('«I migliori sfidanti si sfideranno nell’Arena!» Non c’è un capopalestra: Melia e Maggi si affrontano 1 contro 1. Il vincitore entra nel '
             'Percorso 15 dalla corsia prioritaria, il perdente dall’uscita secondaria… dove lo aspetta Poggio.'),
       outcome='La sfida dell’Arena è conclusa: il Safari della città è aperto.'),
@@ -916,13 +944,13 @@ R['Pescara'] = [
             'chi non possiede almeno sei medaglie.')),
 ]
 NOTES['Pescara'] = ['Stadio (26): oltre al concerto, i personaggi davanti ai tornelli (I Fan, The Man, W4kk0, il Bagarino sospetto) e l’ascolto gratis fuori ai cancelli. La battuta del Bagarino è mia: il documento lo nomina soltanto. Il premio è il Boost velocità (il documento dice anche «oppure 1 Ultra Sacchettino»).',
-                    'Arena (17): sfida 1 contro 1 fra i giocatori, una volta per la partita, con entrambi sul pallino. Conclusa la sfida (comunque finisca) il Safari è aperto. L’ingresso al Percorso 15 (vincitore al 9, perdente al 1) resta al Master.',
+                    'Arena (17): sfida 1 contro 1 fra i giocatori, una volta per la partita, con entrambi sul pallino e almeno 5 medaglie ciascuno. Conclusa la sfida (comunque finisca) il Safari è aperto. Chi perde riceve l’«Appuntamento con Poggio»: solo lui può sfidare Poggio al pallino 1 del Percorso 15. L’ingresso del vincitore al pallino 9 resta al Master.',
                     'Concerto e giornale: il documento dice «casella a scelta del Master». Ho scelto i pallini 26 (concerto) e 44 (giornale): spostali dall’Admin se preferisci.',
                     'Chi resta fuori dallo stadio ascolta gratis: non serve un’interazione.']
 
 # PERCORSO 15 · Parte 1 (pittura «Percorso_15-1.png»)
 R['Percorso_15'] = [
-    E(p=1, k='trainer', tid=313, slug='poggio', title='Poggio', npc='Poggio (rivale)',
+    E(p=1, k='trainer', tid=313, slug='poggio', title='Poggio', npc='Poggio (rivale)', req_items={'sfida-poggio': 1},
       text=('Poggio ti aspetta con le braccia conserte: «Guarda un po’ chi si rivede… e pure da solo, perché hai perso all’arena, vero? Sempre il '
             'solito poraccio. Vuoi davvero andare alla Lega? Prima vediamo se riesci a reggere!» (sfida per chi ha perso all’Arena)'),
       outcome='Comunque vada, Poggio richiama Triniton e sparisce nel nulla, lasciando libero il passaggio.'),
@@ -941,7 +969,7 @@ R['Percorso_15'] = [
     E(p=36, k='place', slug='verso-parte-2-b', title='Verso la seconda parte', repeatable=True,
       text='Da qui si prosegue verso la seconda parte del Percorso 15 (passaggio dalla mappa principale).'),
 ]
-NOTES['Percorso_15'] = ['Poggio al pallino 1: il documento lo fa affrontare a chi perde all’Arena; nel gioco può sfidarlo chiunque passi dal 1 (una volta a testa).',
+NOTES['Percorso_15'] = ['Poggio al pallino 1: lo sfida solo chi ha perso all’Arena (oggetto «Appuntamento con Poggio», 7 dicembre 2026).',
                         'Ingresso della Parte 1 portato al pallino 1. Il vincitore dell’Arena che entra al 9 lo sposta il Master.']
 
 # PERCORSO 15 · Parte 2 (pittura «Percorso_15-2.png»)
@@ -1019,7 +1047,17 @@ R['Pordenone'] = [
             'Tenete: mille monete a testa. E fatevi sentire ogni tanto!»'),
       outcome='La mamma vi mette in mano 1.000 monete a testa.',
       coins=1000, scope='shared', both_reward=True),
+    # 7 dicembre 2026 (sera): «al rito di fusione a Pordenone Poggio ruba Triniton» (ponte con la quest di Triniton). Battute mie, dal
+    # riassunto del documento e dal finale della Lega (il bracciale del vincitore degli Arkagames).
+    E(p=5, k='npc', slug='rito-triniton', title='Il rito di fusione', npc='Prof. Arkamon', scope='shared',
+      req=['Piacenza:gildbird', 'Civitavecchia:redkorg', 'ReggioCalabria:bluewing'],
+      text=('Al laboratorio il Prof. Arkamon ha preparato tutto: Gildbird, Redkorg e Bluewing volteggiano sopra il cerchio del rito. «Ci siamo, '
+            'ragazzi. Quando i tre frammenti si toccheranno, Triniton tornerà il Custode dell’Equilibrio.»'),
+      outcome=('I tre frammenti si fondono in una luce accecante e prende forma Triniton… ma prima che il Professore possa avvicinarsi, dalla porta '
+               'entra Poggio. Alza il polso con il bracciale del vincitore degli Arkagames e Triniton gli si lega in un lampo. «Grazie del lavoro, '
+               'poracci. Ci vediamo alla Lega.» Poggio sparisce con Triniton, lasciando il Professore a bocca aperta.')),
 ]
 NOTES['Pordenone'] = ['Apertura del gioco: case 1 e 2 e laboratorio 5 già nel gioco. La casa chiusa di Poggio non ha un pallino indicato. Non inserita.',
-                      'La mamma (6 dicembre 2026, richiesta dell’utente) al pallino 9: 1.000 monete a ciascun giocatore, una volta sola.']
+                      'La mamma (6 dicembre 2026, richiesta dell’utente) al pallino 9: 1.000 monete a ciascun giocatore, una volta sola.',
+                      'Rito di fusione (5, 7 dicembre 2026): dopo i tre sigilli Poggio ruba Triniton. Battute mie, dal riassunto del documento.']
 NOTES['Lega'] = ['La Lega resta la sequenza di battaglie da Roma: Superquattro dal Database (lato sinistro: Damiano, Ceccio, Anime e Topi, Giorgia Falci; lato destro: FedeAsc, Paradox, Daniele, Massmediologo). Testa o croce sul lato e scontro finale fra i due giocatori o contro Poggio restano al Master.']

@@ -17,6 +17,7 @@ import { useSceneInputBlocked } from '@/components/transitions/SceneNavigationCo
 import { makeDialogBackgroundInert } from '@/components/battle/modalFocus'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { InteractionPopup } from '@/interactions/InteractionPopup'
+import { usePointerSwap } from '@/components/usePointerSwap'
 import { TurnSummary } from '@/journal/TurnSummary'
 import { useAdminStore } from '@/store/adminStore'
 import './localMapScene.css'
@@ -153,8 +154,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const undoMove = useGameStore((s) => s.annullaUltimoMovimento)
   const canUndo = useGameStore((s) => { const entry = undoableMove(s); return !!entry && entry.playerId === s.giocatoreAttivo })
   const [interactionOpen, setInteractionOpen] = useState(false)
-  const [dragFrom, setDragFrom] = useState<number | null>(null)
-  const [dragOver, setDragOver] = useState<number | null>(null)
   const closeInteraction = useCallback(() => setInteractionOpen(false), [])
   // Sfida libera 1 contro 1 (1° dicembre 2026): solo con l'altro giocatore sullo stesso pallino.
   const [duelOpen, setDuelOpen] = useState(false)
@@ -347,12 +346,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const interact = pointInteractions.length > 0 && <GameButton tone={stage ? 'primary' : undefined} disabled={blocked} onClick={() => setInteractionOpen(true)}>Interagisci sul punto</GameButton>
   // Riordino trascinando l'immagine (7 dicembre 2026, richiesta dell'utente): lo stesso scambio di posti della schermata Squadra.
   const canReorder = !blocked && !battle && canManagePlayerTeam(useGameStore.getState(), actor) && player.squadra.length > 1
-  const reorderSquad = (target: number) => {
-    const source = dragFrom
-    setDragFrom(null); setDragOver(null)
-    if (source === null || source === target || !canReorder) return
+  const squadSwap = usePointerSwap(canReorder, (source, target) => {
     useGameStore.getState().scambiaSlot(actor, { tipo: 'squadra', indice: source }, { tipo: 'squadra', indice: target })
-  }
+  })
   // Audit fase 2: sei posti fissi (come la fila della squadra nel Deposito), ritratto grande, KO e status visibili.
   const lead = player.squadra.find((pokemon) => pokemon.hp > 0) ?? player.squadra[0]
   const squad = squadCollapsed ? <button type="button" className="ref-local-squad-icon" aria-expanded="false" aria-label={`Mostra la squadra di ${player.nome}`}
@@ -361,12 +357,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   </button> : <div className="ref-local-squad" aria-label={`Squadra di ${player.nome}`} data-squad-slots="6">
     <button type="button" className="ref-local-squad-minimize arka-panel-minimize" data-edge="top" aria-expanded="true" aria-label="Riduci a icona la squadra" title="Riduci a icona"
       onClick={() => setSquadCollapsed(true)}><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 6.5 6 2l4.5 4.5" /></svg></button>{player.squadra.map((pokemon, index)=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined}
-      draggable={canReorder} data-squad-index={index} data-drop-target={dragOver === index || undefined}
-      onDragStart={(event) => { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)); setDragFrom(index) }}
-      onDragOver={(event) => { if (dragFrom === null || dragFrom === index) return; event.preventDefault(); event.dataTransfer.dropEffect = 'move'; setDragOver(index) }}
-      onDragLeave={() => setDragOver((value) => value === index ? null : value)}
-      onDragEnd={() => { setDragFrom(null); setDragOver(null) }}
-      onDrop={(event) => { event.preventDefault(); reorderSquad(index) }}
+      data-squad-index={index} data-reorderable={canReorder || undefined} {...squadSwap.handlers(index)}
       title={canReorder ? 'Trascina su un altro compagno per scambiarne il posto' : undefined}
       onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
     {Array.from({ length: Math.max(0, 6 - player.squadra.length) }, (_, index) => <span key={`empty-${index}`} className="ref-local-squad-empty" aria-hidden="true" />)}</div>

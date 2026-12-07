@@ -35,12 +35,13 @@ export function genericPointName(map: LocalMapDefinition): string {
 export function pointName(context: PointNameContext, nodeId: string): string {
   const override = context.overrides?.[nodeId]?.trim()
   if (override) return override
+  // I luoghi fissi (case e laboratorio di Pordenone) tengono il loro nome anche quando ospitano un'interazione (rito di fusione).
+  const special = context.special?.[nodeId]
+  if (special) return special
   const title = context.interactionTitles?.[nodeId]?.trim()
   if (title) return title
   const exit = context.exits?.[nodeId]
   if (exit) return exitName(exit)
-  const special = context.special?.[nodeId]
-  if (special) return special
   const kind = context.kinds?.[nodeId]
   if (kind) return LOCAL_NODE_KIND_LABELS[kind]
   if (nodeId === context.map.startNode) return 'Ingresso'

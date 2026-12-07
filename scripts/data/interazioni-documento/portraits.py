@@ -176,5 +176,5 @@ TRAINERS = {
 
 # NPC del gioco ancora senza immagine (nomi come in spec.py), per l'elenco consegnato all'utente.
 WITHOUT_IMAGE_OK = {
-    'Passante del Safari', 'Mamma', 'Passante dell’edicola', 'Passante', 'Passante milanese snob', 'Cittadino interessato al volantino',
+    'Passante del Safari', 'Mamma', 'Vecchio alpinista', 'Passante dell’edicola', 'Passante', 'Passante milanese snob', 'Cittadino interessato al volantino',
 }

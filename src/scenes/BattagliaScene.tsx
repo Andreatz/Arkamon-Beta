@@ -29,8 +29,9 @@ import { UiPreviewViewContext } from '@/ui-studio/UiPreviewViewContext'
 import { BattleLayoutProvider, useResolvedBattleLayout } from '@/ui-studio/battleLayout'
 import { useRegiaStore } from '@/regia/regiaStore'
 import { usePublicPresentation } from '@/regia/publicPresentation'
-import { teamProgressionLimit } from '@/engine/teamLevelCap'
-import { condividiEsperienza, registraAttaccante, ultimiAttaccanti } from '@/engine/sharedExperience'
+import { canJoinTeam, teamProgressionLimit } from '@/engine/teamLevelCap'
+import { tiroObbedienza } from '@/engine/fusion'
+import { condividiEsperienza, esperienzaDaCattura, registraAttaccante, ultimiAttaccanti } from '@/engine/sharedExperience'
 import { nextSeededRandom } from '@/challenges/seededRandom'
 import { exitChallenge } from '@/challenges/challengeRuntime'
 import { BattleItemDialog } from '@/shop/BattleItemDialog'
@@ -166,8 +167,13 @@ export function BattagliaScene() {
   const aggiornaBattaglia = useGameStore((s) => s.aggiornaBattaglia)
   /** Usi delle mosse limitate in questa lotta; si salvano con il checkpoint del turno concluso. */
   const moveUses = useRef(battaglia?.usiMosse)
+  /** Per ogni avversario, i tuoi Arkamon che lo hanno attaccato (dal meno al più recente): si salvano con il checkpoint. */
+  const attaccantiPerAvversario = useRef<Record<string, string[]>>({ ...(battaglia?.attaccanti ?? {}) })
+  /** Livello guadagnato con la cattura, mostrato quando la scena della cattura finisce. */
+  const catturaGuadagno = useRef<ReturnType<typeof esperienzaDaCattura>['guadagno']>(null)
   const saveSettled = useCallback((patch: Partial<NonNullable<typeof battaglia>>) => {
-    aggiornaBattaglia({ ...patch, ...(moveUses.current ? { usiMosse: moveUses.current } : {}), ...(randomState.current ? { seeded: { ...randomState.current }, challengeActionCount: challengeActions.current } : {}) })
+    aggiornaBattaglia({ ...patch, ...(moveUses.current ? { usiMosse: moveUses.current } : {}),
+      ...(Object.keys(attaccantiPerAvversario.current).length ? { attaccanti: { ...attaccantiPerAvversario.current } } : {}), ...(randomState.current ? { seeded: { ...randomState.current }, challengeActionCount: challengeActions.current } : {}) })
   }, [aggiornaBattaglia])
   const concludiCattura = useGameStore((s) => s.concludiCattura)
   const giocatoreAttivo = useGameStore((s) => s.giocatoreAttivo)
@@ -356,7 +362,6 @@ export function BattagliaScene() {
   const [evoluzioniInScena, setEvoluzioniInScena] = useState<BattleEvolution[]>([])
   // 7 dicembre 2026: chi ha attaccato ciascun avversario (id avversario → id dei tuoi Arkamon), per l'EXP condivisa.
   // Attaccanti di ogni avversario, dal meno al più recente: l'EXP del KO va agli ultimi due (7 dicembre 2026).
-  const attaccantiPerAvversario = useRef(new Map<string, string[]>())
   const annunciaEvoluzione = (prima: PokemonIstanza, dopo: PokemonIstanza) => {
     if (prima.specieId === dopo.specieId) return
     setEvoluzioniInScena((coda) => [...coda, { key: `${dopo.istanzaId}:${dopo.specieId}`, oldSpecieId: prima.specieId, newSpecieId: dopo.specieId, nome: prima.nome, nuovoNome: dopo.nome, livello: dopo.livello }])
@@ -991,6 +996,8 @@ export function BattagliaScene() {
     setMostraMoseB(false)
     const messaggiIniziali = messaggiTurnoBRef.current
     messaggiTurnoBRef.current = []
+    // Nella sfida fra i giocatori anche l'altro giocatore comanda: la forma «(luce)» può non obbedire.
+    if (isDuel && !disobbedisce(pkmnB, 'B', messaggiIniziali)) return
     eseguiMossaB(pkmnB, calcolaHPMax(pkmnB), numeroMossa, messaggiIniziali, suprema)
   }
 
@@ -1111,6 +1118,40 @@ export function BattagliaScene() {
     return xpRes.istanza
   }
 
+  /**
+   * EXP condivisa (7 dicembre 2026): al KO di `sconfitto` l'EXP va agli ultimi due tuoi Arkamon che lo hanno
+   * attaccato, anche se nel frattempo sono andati KO. `giaPremiato` l'ha già ricevuta dal colpo o dal KO.
+   */
+  const condividiAlKO = (squadra: PokemonIstanza[], sconfitto: PokemonIstanza, giaPremiato: string): PokemonIstanza[] => {
+    if (isDuel) return squadra
+    const condivisa = condividiEsperienza(squadra, ultimiAttaccanti(attaccantiPerAvversario.current[sconfitto.istanzaId] ?? []), giaPremiato, sconfitto)
+    if (!condivisa.guadagni.length) return squadra
+    playSfx('jingle.levelup', { delayMs: 500 })
+    mostraMessaggi(condivisa.guadagni.flatMap((gain) => [`${gain.prima.nome} riceve l’EXP condivisa e sale al livello ${gain.dopo.livello}!`,
+      ...(gain.evoluta ? [messaggioEvoluzione(gain.prima.nome, gain.dopo.nome)] : [])]))
+    condivisa.guadagni.filter((gain) => gain.evoluta).forEach((gain) => annunciaEvoluzione(gain.prima, gain.dopo))
+    return condivisa.squadra
+  }
+
+  /**
+   * Obbedienza delle forme «(luce)» (7 dicembre 2026, sera): prima della mossa si tira un d6, con 5–6 l'Arkamon
+   * esegue il comando, altrimenti il turno passa. Restituisce vero se la mossa può partire.
+   */
+  const disobbedisce = (pokemon: PokemonIstanza, side: Lato, messaggi: string[]): boolean => {
+    const obbedienza = tiroObbedienza(pokemon.specieId, battleRng)
+    if (obbedienza.obbedisce) {
+      if (obbedienza.tiro !== null) mostraMessaggi([`d6: ${obbedienza.tiro}. ${pokemon.nome} ascolta il comando!`])
+      return true
+    }
+    const testo = `d6: ${obbedienza.tiro}. ${pokemon.nome} ignora il comando!`
+    appendChronicle([{ id: `${beginAction()}:obedience`, kind: 'status', side, title: `${pokemon.nome} non obbedisce`, messages: [testo],
+      actor: logPokemon(pokemon), dice: [obbedienza.tiro!], diceSum: obbedienza.tiro! }])
+    mostraMessaggi([...messaggi, testo])
+    if (side === 'A') passaTurnoAaB(latestPokemon.current.B ?? pkmnB!, 1200)
+    else passaTurnoBaA()
+    return false
+  }
+
   const premiaRivaleConXP = (
     rivale: PokemonIstanza,
     sconfittoPrima: PokemonIstanza,
@@ -1199,6 +1240,8 @@ export function BattagliaScene() {
       : null
     if (mossaScelta && èMossaEsaurita(mossaScelta, moveUses.current, pkmnA.istanzaId)) return
     preparaTurnoGiocatore((pkmnAEffettivo, statusMessages) => {
+    // Le forme «(luce)» rispondono al comando una volta su tre (d6: 5–6).
+    if (!disobbedisce(pkmnAEffettivo, 'A', statusMessages)) return
     if (mossaScelta && !suprema) moveUses.current = registraUsoMossa(moveUses.current, pkmnAEffettivo.istanzaId, mossaScelta)
     if (mossaScelta && èMossaCura(mossaScelta)) {
       if (suprema) return
@@ -1222,8 +1265,8 @@ export function BattagliaScene() {
     if (!ris) return
 
     const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge, !isDuel)
-    const attaccanti = registraAttaccante(attaccantiPerAvversario.current.get(pkmnB.istanzaId) ?? [], pkmnAEffettivo.istanzaId)
-    attaccantiPerAvversario.current.set(pkmnB.istanzaId, attaccanti)
+    attaccantiPerAvversario.current = { ...attaccantiPerAvversario.current,
+      [pkmnB.istanzaId]: registraAttaccante(attaccantiPerAvversario.current[pkmnB.istanzaId] ?? [], pkmnAEffettivo.istanzaId) }
     let nuovoB = settlement.defenderAfterImpact
     let nuovaSquadraB = updateInSquadra(squadraB, nuovoB)
     eseguiSequenzaOffensiva(
@@ -1237,19 +1280,12 @@ export function BattagliaScene() {
       (actionId) => {
       const risoluzione = settlement.attackerProgression
       const aggiornatoA = settlement.attacker
-      // EXP condivisa: anche gli altri tuoi Arkamon che hanno attaccato questo avversario salgono di livello.
-      const condivisa = !isDuel && pkmnB.hp > 0 && settlement.defenderAfterImpact.hp <= 0
-        ? condividiEsperienza(settlement.squadA, ultimiAttaccanti(attaccanti), pkmnAEffettivo.istanzaId, pkmnB) : null
-      const nuovaSquadraA = condivisa?.squadra ?? settlement.squadA
       appendChronicle(settledAttackEvents(ris, settlement, 'A', actionId))
       mostraMessaggi([...statusMessages, ...risoluzione.messaggi])
       if (risoluzione.xpAssegnata) presentaPremioXP(pkmnAEffettivo, risoluzione, false)
-      if (condivisa?.guadagni.length) {
-        playSfx('jingle.levelup', { delayMs: 500 })
-        mostraMessaggi(condivisa.guadagni.flatMap((gain) => [`${gain.prima.nome} riceve l’EXP condivisa e sale al livello ${gain.dopo.livello}!`,
-          ...(gain.evoluta ? [messaggioEvoluzione(gain.prima.nome, gain.dopo.nome)] : [])]))
-        condivisa.guadagni.filter((gain) => gain.evoluta).forEach((gain) => annunciaEvoluzione(gain.prima, gain.dopo))
-      }
+      // EXP condivisa: anche l'altro dei due ultimi attaccanti di questo avversario sale di livello.
+      const nuovaSquadraA = pkmnB.hp > 0 && settlement.defenderAfterImpact.hp <= 0
+        ? condividiAlKO(settlement.squadA, pkmnB, pkmnAEffettivo.istanzaId) : settlement.squadA
       setPkmnA(aggiornatoA)
       setSquadraA(nuovaSquadraA)
       if (nuovoB.hp <= 0 || aggiornatoA.hp <= 0) playSfx('battle.ko', { pan: panForSide(nuovoB.hp <= 0 ? 'B' : 'A') })
@@ -1297,7 +1333,10 @@ export function BattagliaScene() {
 
   // Porting di: EseguiAzioneCattura da old_files/Mod_Battle_Engine.txt
   const salvaCatturaConclusa = (itemId: CaptureItemId) => {
-    const currentA = latestPokemon.current.A ?? pkmnA
+    const inCampo = latestPokemon.current.A ?? pkmnA
+    // 7 dicembre 2026 (sera): l'Arkamon in campo sale di un livello con la cattura.
+    const livello = esperienzaDaCattura(updateInSquadra(squadraA, inCampo), inCampo.istanzaId, pkmnB, canJoinTeam(giocatore.squadra, pkmnB))
+    const currentA = livello.guadagno?.dopo ?? inCampo
     const checkpoint = settledBattleCheckpoint({
       initialPriority: battlePriority(),
       actedThisRound: actedThisRound.current,
@@ -1309,10 +1348,10 @@ export function BattagliaScene() {
       evolutions: evoluzioniInAttesa,
       rivalMessages: [],
     })
-    return concludiCattura(giocatoreAttivo, pkmnB, {
+    const salvata = concludiCattura(giocatoreAttivo, pkmnB, {
       pokemonA: currentA,
       pokemonB: pkmnB,
-      squadraA: updateInSquadra(squadraA, currentA),
+      squadraA: livello.squadra,
       squadraB,
       hpMaxA: calcolaHPMax(currentA),
       hpMaxB,
@@ -1320,6 +1359,11 @@ export function BattagliaScene() {
       checkpoint,
       cronaca: chronicleRef.current,
     }, itemId)
+    if (salvata) {
+      catturaGuadagno.current = livello.guadagno
+      if (livello.guadagno) { setPkmnA(currentA); setSquadraA(livello.squadra) }
+    }
+    return salvata
   }
 
   const segnalaCatturaNonSalvata = (itemId: CaptureItemId) => {
@@ -1332,6 +1376,14 @@ export function BattagliaScene() {
   const mostraCatturaConclusa = () => {
     setPendingCaptureSave(null)
     setAzioneInCorso(false)
+    const guadagno = catturaGuadagno.current
+    catturaGuadagno.current = null
+    if (guadagno) {
+      playSfx('jingle.levelup', { delayMs: 600 })
+      mostraMessaggi([`${guadagno.prima.nome} sale al livello ${guadagno.dopo.livello} con la cattura!`,
+        ...(guadagno.evoluta ? [messaggioEvoluzione(guadagno.prima.nome, guadagno.dopo.nome)] : [])])
+      if (guadagno.evoluta) annunciaEvoluzione(guadagno.prima, guadagno.dopo)
+    }
     // La fanfara della cattura l'ha già suonata la regia: niente fanfara di vittoria sopra.
     outcomeSoundRef.current = 'capture'
     setEsito('vittoria')
@@ -1492,7 +1544,7 @@ export function BattagliaScene() {
         const aggiornatoA = premiaConXP(pkmnA, statoBcorrente, bEffettivo)
         appendChronicle([{ id: `${beginAction()}:winner`, kind: 'winner', side: 'A', winnerSide: 'A', title: `${aggiornatoA.nome} vince lo scontro`, messages: [], actor: logPokemon(aggiornatoA) }])
         setPkmnA(aggiornatoA)
-        setSquadraA((sq) => updateInSquadra(sq, aggiornatoA))
+        setSquadraA(condividiAlKO(updateInSquadra(squadraA, aggiornatoA), statoBcorrente, aggiornatoA.istanzaId))
         const nextB = squadraB.find(
           (p) => p.istanzaId !== bEffettivo.istanzaId && p.hp > 0
         )
@@ -1629,7 +1681,8 @@ export function BattagliaScene() {
       const aggiornatoA = settlement.defender
       if (settlement.defenderProgression?.xpAssegnata) presentaPremioXP(nuovoA, settlement.defenderProgression)
       setPkmnA(aggiornatoA)
-      setSquadraA(settlement.squadA)
+      setSquadraA(settlement.defenderProgression?.xpAssegnata && bDopoAutodanno.hp <= 0
+        ? condividiAlKO(settlement.squadA, bEffettivo, aggiornatoA.istanzaId) : settlement.squadA)
       const esitoDopoMossa = settlement.outcome
       if (esitoDopoMossa) {
         const vittoria = esitoDopoMossa === 'vittoria'

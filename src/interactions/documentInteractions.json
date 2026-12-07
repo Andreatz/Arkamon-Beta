@@ -1279,6 +1279,37 @@
   }
  },
  {
+  "id": "doc-piacenza-fausto-sveglio",
+  "mapId": "Piacenza",
+  "nodeId": "n15",
+  "title": "Fausto si sveglia",
+  "dialogue": "Fausto sonnecchia sulla solita panchina. Lo scuotete piano finché apre un occhio.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-chiamata-sigilli"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Fausto: «Eh? La terra ha tremato fin qui, stanotte… Allora è vero: il sigillo della vecchia torre ferroviaria si è svegliato. Andate da Giovi, alla torre in fondo alla piazza: vi sta aspettando da anni, quel testardo.»"
+ },
+ {
   "id": "doc-piacenza-gildbird",
   "mapId": "Piacenza",
   "nodeId": "n52",
@@ -1293,7 +1324,8 @@
    "minCoins": 0,
    "items": {},
    "completedInteractions": [
-    "doc-nascondiglio-team-towers-risveglio"
+    "doc-piacenza-fausto-sveglio",
+    "doc-nascondiglio-team-towers-chiamata-sigilli"
    ]
   },
   "cost": {
@@ -2691,6 +2723,34 @@
    "kind": "dialogue"
   },
   "outcome": "Raccogli: Sacchettino."
+ },
+ {
+  "id": "doc-percorso-3-alpinista",
+  "mapId": "Percorso_3",
+  "nodeId": "n2",
+  "title": "Vecchio alpinista",
+  "dialogue": "Un vecchio alpinista si scalda le mani lungo il sentiero: «Lo sapete cosa successe quassù, tanto tempo fa? Un allenatore folle salì da Milano con un esercito di Arkamon per passare le Alpi e conquistare la Francia. Sulla vetta lo fermarono i leggendari, e uno di loro veniva dalle stelle: Voider. Da quando hanno riaperto i sentieri le bussole impazziscono e in cima c’è un bagliore viola… ve lo dico io: il guardiano venuto dalle stelle si è ridestato.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": true,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  }
  },
  {
   "id": "doc-percorso-4-enrico",
@@ -4416,6 +4476,37 @@
   "outcome": "Raccogli: Profumo speciale."
  },
  {
+  "id": "doc-percorso-5-oggetto-23",
+  "mapId": "Percorso_5",
+  "nodeId": "n23",
+  "title": "Oggetto a terra: Superpozione",
+  "dialogue": "Qualcosa luccica a terra: lo prende chi arriva per primo.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "super-potion": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Raccogli: Superpozione."
+ },
+ {
   "id": "doc-percorso-5-oggetto-13",
   "mapId": "Percorso_5",
   "nodeId": "n13",
@@ -5252,7 +5343,7 @@
    "minCoins": 0,
    "items": {},
    "completedInteractions": [
-    "doc-nascondiglio-team-towers-risveglio"
+    "doc-nascondiglio-team-towers-chiamata-sigilli"
    ]
   },
   "cost": {
@@ -7833,7 +7924,7 @@
    "minCoins": 0,
    "items": {},
    "completedInteractions": [
-    "doc-nascondiglio-team-towers-risveglio"
+    "doc-nascondiglio-team-towers-chiamata-sigilli"
    ]
   },
   "cost": {
@@ -8425,6 +8516,37 @@
    "kind": "dialogue"
   },
   "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
+ },
+ {
+  "id": "doc-nascondiglio-team-towers-chiamata-sigilli",
+  "mapId": "Nascondiglio_Team_Towers",
+  "nodeId": "n1",
+  "title": "Telefonata del Prof. Arkamon",
+  "dialogue": "Il telefono squilla appena AnimeeTopi se ne va: è il Prof. Arkamon.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-abbonamento"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Prof. Arkamon: «Melia, Maggi! Le scosse dei Draghi hanno risvegliato i tre sigilli di Triniton: la vecchia torre ferroviaria di Piacenza, l’altare rosso di Civitavecchia e l’osservatorio sullo Stretto di Reggio Calabria. Usate l’Abbonamento: a Piacenza svegliate Fausto, vi porterà dal primo guardiano. Quando tutti e tre i sigilli saranno caduti, raggiungetemi al laboratorio di Pordenone per il rito di fusione!»"
  },
  {
   "id": "doc-percorso-10-telefonata-prof",
@@ -11580,7 +11702,8 @@
    "minLevel": 0,
    "minCoins": 0,
    "items": {},
-   "completedInteractions": []
+   "completedInteractions": [],
+   "minGyms": 5
   },
   "cost": {
    "coins": 0,
@@ -11599,7 +11722,9 @@
     },
     "loser": {
      "coins": 0,
-     "items": {}
+     "items": {
+      "sfida-poggio": 1
+     }
     },
     "challenger": {
      "coins": 0,
@@ -12124,7 +12249,9 @@
    "gymIds": [],
    "minLevel": 0,
    "minCoins": 0,
-   "items": {},
+   "items": {
+    "sfida-poggio": 1
+   },
    "completedInteractions": []
   },
   "cost": {
@@ -13709,5 +13836,38 @@
   },
   "outcome": "La mamma vi mette in mano 1.000 monete a testa.",
   "rewardBothPlayers": true
+ },
+ {
+  "id": "doc-pordenone-rito-triniton",
+  "mapId": "Pordenone",
+  "nodeId": "n5",
+  "title": "Il rito di fusione",
+  "dialogue": "Al laboratorio il Prof. Arkamon ha preparato tutto: Gildbird, Redkorg e Bluewing volteggiano sopra il cerchio del rito. «Ci siamo, ragazzi. Quando i tre frammenti si toccheranno, Triniton tornerà il Custode dell’Equilibrio.»",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-piacenza-gildbird",
+    "doc-civitavecchia-redkorg",
+    "doc-reggiocalabria-bluewing"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "I tre frammenti si fondono in una luce accecante e prende forma Triniton… ma prima che il Professore possa avvicinarsi, dalla porta entra Poggio. Alza il polso con il bracciale del vincitore degli Arkagames e Triniton gli si lega in un lampo. «Grazie del lavoro, poracci. Ci vediamo alla Lega.» Poggio sparisce con Triniton, lasciando il Professore a bocca aperta."
  }
 ]

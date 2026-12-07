@@ -62,6 +62,11 @@ export function interactionRequirementMessage(
   const r = definition.requirements
   const missingGyms = r.gymIds.filter((id) => !player.allenatoriSconfitti.has(id))
   if (missingGyms.length) return `Richiede le medaglie di: ${missingGyms.map((id) => getAllenatore(id)?.luogo ?? id).join(', ')}.`
+  if (r.minGyms) {
+    const other = state[playerId === 1 ? 'giocatore2' : 'giocatore1']
+    if (countGymBadges(player) < r.minGyms) return `Servono almeno ${r.minGyms} medaglie.`
+    if (definition.action.kind === 'duel' && countGymBadges(other) < r.minGyms) return `Anche ${other.nome || 'l’altro giocatore'} deve avere almeno ${r.minGyms} medaglie.`
+  }
   if (r.minLevel && !player.squadra.some((pokemon) => pokemon.livello >= r.minLevel)) return `Serve almeno un Arkamon in squadra di livello ${r.minLevel}.`
   const ticketHeld = definition.action.kind === 'travel' && !!definition.action.ticket && (player.inventario[definition.action.ticket] ?? 0) > 0
   const coinsNeeded = Math.max(r.minCoins, ticketHeld ? 0 : definition.cost.coins)
@@ -79,6 +84,10 @@ export function interactionRequirementMessage(
   }
   if ((r.withOtherPlayer || definition.action.kind === 'duel') && !otherPlayerOnPoint(state, playerId, definition.mapId, definition.nodeId)) return 'Serve anche l’altro giocatore su questo pallino.'
   return null
+}
+/** Medaglie ottenute: capipalestra sconfitti. */
+function countGymBadges(player: StatoGiocatore): number {
+  return [...player.allenatoriSconfitti].filter((id) => getAllenatore(id)?.tipo === 'Capopalestra').length
 }
 function changeResources(player: StatoGiocatore, resources: InteractionResources, sign: 1 | -1): StatoGiocatore {
   const inventory = { ...player.inventario }

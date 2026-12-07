@@ -35,6 +35,8 @@ ORDER = ['Venezia', 'Percorso_1', 'Piacenza', 'Percorso_2', 'Milano', 'Percorso_
          'Civitavecchia', 'Percorso_7', 'Cagliari', 'Percorso_8', 'Leggendario_Percorso_12', 'Palermo', 'Percorso_9', 'ReggioCalabria', 'Nascondiglio_Team_Towers', 'Percorso_10',
          'Foggia', 'Percorso_11', 'Percorso_12', 'Napoli', 'Percorso_13', 'Percorso_14', 'Pescara', 'Percorso_15', 'Via_Vittoria_3', 'Roma', 'Pordenone', 'Lega']
 RISVEGLIO = 'doc-nascondiglio-team-towers-risveglio'
+# 7 dicembre 2026 (sera): le prove dei tre sigilli di Triniton si aprono con la telefonata del Prof. dopo l'Abbonamento.
+CHIAMATA_SIGILLI = 'doc-nascondiglio-team-towers-chiamata-sigilli'
 
 def mslug(m): return m.lower().replace('_', '-')
 def iid(m, s): return f'doc-{mslug(m)}-{s}'
@@ -76,7 +78,7 @@ for m, entries in R.items():
              'requirements': {'gymIds': list(e.get('req_gyms', [])), 'minLevel': 0, 'minCoins': 0, 'items': {}, 'completedInteractions': []},
              'cost': {'coins': 0, 'items': {}}, 'reward': {'coins': 0, 'items': {}}, 'action': {'kind': 'dialogue'}}
         reqs = [req_id(m, r) for r in e.get('req', [])]
-        if k == 'riddle': reqs.append(RISVEGLIO)
+        if k == 'riddle': reqs.append(CHIAMATA_SIGILLI)
         d['requirements']['completedInteractions'] = reqs
         text, outcome = e.get('text', ''), e.get('outcome', '')
         if e.get('locked'):
@@ -87,6 +89,7 @@ for m, entries in R.items():
         if e.get('player'): d['requirements']['playerId'] = e['player']
         if e.get('both_reward'): d['rewardBothPlayers'] = True
         if e.get('req_items'): d['requirements']['items'] = dict(e['req_items'])
+        if e.get('min_gyms'): d['requirements']['minGyms'] = e['min_gyms']
         if k in ('trainer', 'gym'):
             d['action'] = {'kind': 'trainer', 'trainerId': e['tid']}
             if e.get('coins'): d['action']['coins'] = dict(e['coins'])
@@ -170,10 +173,10 @@ text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
 # Le voci cambiate rispetto a una revisione precedente si aggiornano nei cataloghi salvati soltanto se la regia
 # non le ha modificate; le voci tolte (REMOVED_IDS di spec.py) si tolgono alla stessa condizione. Il confronto
-# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json e revision-11.json.
+# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json, revision-11.json e revision-12.json.
 current = {d['id']: d for d in out}
 updates, removals = [], []
-for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json'):
+for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json', 'revision-12.json'):
     for before in json.loads((HERE / name).read_text()):
         if before['id'] in current:
             if before != current[before['id']] and all(u['before'] != before for u in updates):

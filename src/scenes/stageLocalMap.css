@@ -221,7 +221,8 @@ html .local-map-scene--stage[data-reference-ui="aurora"] > .local-map-footer > *
 }
 .local-map-scene--stage .ref-local-squad > button { position: relative; padding: 4px 3px; border-color: #3f6f86; }
 /* 7 dicembre 2026: i compagni si riordinano trascinandone l'immagine su un altro posto. */
-.local-map-scene--stage .ref-local-squad > button[draggable='true'] { cursor: grab; }
+.local-map-scene--stage .ref-local-squad > button[data-reorderable] { cursor: grab; touch-action: none; }
+.local-map-scene--stage .ref-local-squad > button[data-swap-source] { cursor: grabbing; opacity: .6; }
 .local-map-scene--stage .ref-local-squad > button[data-drop-target] { border-color: var(--stage-gold); box-shadow: 0 0 0 2px var(--stage-gold); }
 /* 4 dicembre 2026: il pannello si riduce a icona e si riapre con lo stesso gesto. */
 .local-map-scene--stage .ref-local-squad { position: relative; }

@@ -5,6 +5,7 @@
 import type { LocalMapDefinition } from '@data/localMaps'
 import type { RoadBlockDefinition } from '@/interactions/types'
 import { isHiddenLocation } from '@/data/secretLocation'
+import { getAdjacentMainMapNodes } from '@/data/mainMapRoads'
 
 export interface RoadBlockContext {
   gymIds: ReadonlySet<number>
@@ -33,7 +34,15 @@ export function isRoadBlockActive(block: RoadBlockDefinition, context: RoadBlock
 export function closedPlaceOf(block: RoadBlockDefinition): string | undefined {
   // 7 dicembre 2026 (sera): una porta verso un luogo nascosto (luoghi leggendari) chiude il luogo nascosto. Chi c'è
   // arrivato col teletrasporto dell'Etna ne esce; da fuori non si entra.
-  if (block.roads.length === 1) return block.roads[0].find((place) => isHiddenLocation(place))
+  const hidden = block.roads.length === 1 ? block.roads[0].find((place) => isHiddenLocation(place)) : undefined
+  if (hidden) return hidden
+  // 7 dicembre 2026 (notte): un luogo di cui il blocco chiude tutte le strade (il Percorso 3 sopra Milano) è chiuso; chi c'è già ne esce.
+  const closedKeys = new Set(block.roads.map(([a, b]) => roadKey(a, b)))
+  const deadEnd = [...new Set(block.roads.flat())].filter((place) => {
+    const adjacent = getAdjacentMainMapNodes(place)
+    return adjacent.length > 0 && adjacent.every((other) => closedKeys.has(roadKey(place, other)))
+  })
+  if (deadEnd.length === 1) return deadEnd[0]
   if (block.roads.length < 2) return undefined
   const common = block.roads.slice(1).reduce<string[]>((places, [a, b]) => places.filter((place) => place === a || place === b), [...block.roads[0]])
   return common.length === 1 ? common[0] : undefined

@@ -50,13 +50,14 @@ describe('esperienza condivisa', () => {
     const istanza: PokemonIstanza = { ...creaIstanza(1, livello)!, istanzaId: id }
     return hp === undefined ? istanza : { ...istanza, hp }
   }
-  it('dà l’EXP a ogni Arkamon che ha attaccato, tranne chi ha già ricevuto quella del KO e chi è KO', () => {
-    const squadra = [pokemon('a', 8), pokemon('b', 7), pokemon('c', 7, 0), pokemon('d', 7)]
-    const result = condividiEsperienza(squadra, ['a', 'b', 'c'], 'a', creaIstanza(13, 5)!)
-    expect(result.guadagni.map((gain) => gain.prima.istanzaId)).toEqual(['b'])
-    expect(result.squadra.find((p) => p.istanzaId === 'b')?.livello).toBe(8)
+  it('dà l’EXP anche a chi è andato KO dopo aver attaccato: sale di livello e resta KO', () => {
+    const squadra = [pokemon('a', 8), pokemon('c', 7, 0), pokemon('d', 7)]
+    const result = condividiEsperienza(squadra, ['a', 'c'], 'a', creaIstanza(13, 5)!)
+    expect(result.guadagni.map((gain) => gain.prima.istanzaId)).toEqual(['c'])
+    const caduto = result.squadra.find((p) => p.istanzaId === 'c')!
+    expect(caduto.livello).toBe(8)
+    expect(caduto.hp).toBe(0)
     expect(result.squadra.find((p) => p.istanzaId === 'a')?.livello).toBe(8)
-    expect(result.squadra.find((p) => p.istanzaId === 'c')?.livello).toBe(7)
     expect(result.squadra.find((p) => p.istanzaId === 'd')?.livello).toBe(7)
   })
   it('vale solo per gli ultimi due Arkamon che hanno attaccato (sera del 7 dicembre)', () => {
@@ -208,7 +209,9 @@ describe('strade del 7 dicembre', () => {
   it('fra Cagliari e Palermo si va in nave; il Percorso 8 si riapre dopo il risveglio dell’Etna', () => {
     expect(isMainMapSeaRoute('Palermo', 'Cagliari')).toBe(true)
     expect(getAdjacentMainMapNodes('Cagliari')).toContain('Palermo')
-    expect(mainRoadBlock(blocks, context(), 'Cagliari', 'Palermo', MAIN_MAP_BLOCK_ID)).toBeUndefined()
+    // Notte del 7 dicembre: la nave parte solo dopo Ettore e Marco Cugia.
+    expect(mainRoadBlock(blocks, context(), 'Cagliari', 'Palermo', MAIN_MAP_BLOCK_ID)?.id).toBe('doc-nave-palermo-dopo-ettore-e-marco')
+    expect(mainRoadBlock(blocks, context({ completed: ['doc-cagliari-ettore', 'doc-cagliari-marco-cugia'] }), 'Cagliari', 'Palermo', MAIN_MAP_BLOCK_ID)).toBeUndefined()
     expect(mainRoadBlock(blocks, context(), 'Cagliari', 'Percorso_8', MAIN_MAP_BLOCK_ID)?.id).toBe('doc-percorso-8-chiuso-fino-all-etna')
     expect(mainRoadBlock(blocks, context({ completed: ['doc-nascondiglio-team-towers-risveglio'] }), 'Palermo', 'Percorso_8', MAIN_MAP_BLOCK_ID)).toBeUndefined()
     const cagliari = getLocalMap('Cagliari')!, palermo = getLocalMap('Palermo')!

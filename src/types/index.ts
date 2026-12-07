@@ -160,6 +160,8 @@ export type OggettoId = 'potion' | 'super-potion' | 'hyper-potion' | 'max-potion
   /** Meccanismi del documento INTERAZIONI (1° dicembre 2026). */
   | 'abbonamento-spostamenti' | 'verbale-bicicletta' | 'verbale-monopattino' | 'cornetto-capobranco' | 'maglia-lazio' | 'libro-chrollo'
   | 'biglietto-traghetto'
+  /** 7 dicembre 2026 (sera): chi perde all'Arena di Pescara sfida Poggio sul Percorso 15. */
+  | 'sfida-poggio'
 
 /** Stato di un singolo giocatore */
 export interface StatoGiocatore {
@@ -223,6 +225,8 @@ export interface StatoBattaglia {
   catturaVietata?: boolean
   /** Usi delle mosse limitate in questa lotta: istanzaId → id mossa → usi già fatti. */
   usiMosse?: UsiMosse
+  /** EXP condivisa: id dell'avversario → tuoi Arkamon che lo hanno attaccato, dal meno al più recente. */
+  attaccanti?: Record<string, string[]>
 }
 
 /** Contatore degli usi delle mosse con limite per lotta (es. 3 per «Ripristina tanti HP»). */

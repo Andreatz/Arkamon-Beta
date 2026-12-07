@@ -54,7 +54,8 @@ export function validateInteraction(value: unknown): string | null {
     || !r.gymIds.every((id) => integer(id) && ALLENATORI.some((trainer) => trainer.id === id && trainer.tipo === 'Capopalestra'))
     || !Array.isArray(r.completedInteractions) || !r.completedInteractions.every(validId)
     || r.completedInteractions.includes(value.id) || !validResources({ coins: 0, items: r.items })
-    || (r.withOtherPlayer !== undefined && typeof r.withOtherPlayer !== 'boolean') || (r.playerId !== undefined && r.playerId !== 1 && r.playerId !== 2)) return 'Requisiti non validi: controlla livelli, medaglie, oggetti e tappe precedenti.'
+    || (r.withOtherPlayer !== undefined && typeof r.withOtherPlayer !== 'boolean') || (r.playerId !== undefined && r.playerId !== 1 && r.playerId !== 2)
+    || (r.minGyms !== undefined && !integer(r.minGyms, 8))) return 'Requisiti non validi: controlla livelli, medaglie, oggetti e tappe precedenti.'
   if (!validResources(value.cost) || !validResources(value.reward)) return 'Costi o ricompense non validi.'
   const a = value.action
   if (!object(a) || !ACTION_KINDS.includes(String(a.kind))) return 'Scegli un’attività valida.'
