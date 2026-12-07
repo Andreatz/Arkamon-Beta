@@ -45,7 +45,7 @@ export function compactRuntimeGameData({ moves, species, trainers, encounters })
   const compactTrainers = trainers.map(entry => optional([
     entry.id, entry.nome, places.index(entry.luogo), trainerKinds.index(entry.tipo),
     entry.squadra.map(member => [member.pokemonId, member.livello]),
-  ], [entry.rivale, entry.guadagno, entry.perdita]))
+  ], [entry.rivale]))
   const compactEncounters = encounters.map(entry => [
     places.index(entry.luogo), entry.cespuglio, entry.pokemonId, rarities.index(entry.probabilita), entry.livelloMin, entry.livelloMax,
   ])

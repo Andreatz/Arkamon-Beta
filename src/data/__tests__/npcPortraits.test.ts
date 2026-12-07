@@ -11,10 +11,6 @@ describe('ritratti degli NPC (4 dicembre 2026)', () => {
     expect(interactionPortrait(byId('doc-percorso-2-aut'))).toBe('npc-aut')
     expect(interactionPortrait(byId('doc-venezia-palestra'))).toBe('trainer-pelle')
     expect(trainerPortrait(203)).toBe('trainer-pelle')
-    expect(interactionPortrait(byId('doc-torino-eddy'))).toBe('trainer-bradipop')
-    expect(interactionPortrait(byId('doc-torino-paz'))).toBe('trainer-tabernacolo')
-    expect(trainerPortrait(231)).toBe('trainer-bradipop')
-    expect(trainerPortrait(232)).toBe('trainer-tabernacolo')
     // Un'interazione della regia con un allenatore del Database ne usa il ritratto.
     expect(interactionPortrait({ id: 'regia-prova', action: { kind: 'trainer', trainerId: 203 } })).toBe('trainer-pelle')
   })

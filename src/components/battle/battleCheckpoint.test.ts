@@ -39,11 +39,6 @@ describe('settled battle checkpoints', () => {
     expect(restored.phase).toBe('switch')
     expect(restored.switchRequest?.prossimoPasso).toBe('passaAB')
   })
-  it('retains the attack participants and discards duplicate or foreign instance IDs', () => {
-    const attack = { side: 'A' as const, attackerId: 'a', targetId: 'b' }
-    const restored = reload(settledBattleCheckpoint({ ...options, attackParticipation: [attack, attack, { ...attack, attackerId: 'reserve-not-in-battle' }] }))
-    expect(restored.attackParticipation).toEqual([attack])
-  })
   it('preserves finished outcome and pending evolution, preventing a new attack/reward cycle', () => {
     const restored = reload(settledBattleCheckpoint({
       ...options, outcome: 'vittoria',

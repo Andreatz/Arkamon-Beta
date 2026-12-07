@@ -22,7 +22,7 @@ import { recordMove, undoableMove, type MoveUndoEntry } from './game/moveUndo'
 import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
 import { gymAttemptsExhausted } from '@/engine/gymAttempts'
 import { useInteractionStore } from '@/interactions/interactionStore'
-import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, freeDuelUnavailable, freeInstanceId, type InteractionNotice } from '@/interactions/runtime'
+import { applyHeldTurnStart, finalizeConfiguredBattle, resolveArrivalInteractions, resolveAutomaticInteractions, resolveConfiguredInteraction, freeInstanceId, type InteractionNotice } from '@/interactions/runtime'
 import { emptyArkadexProgress } from '@/arkadex/arkadexModel'
 import { appendMatchEvent, emptyMatchLog } from '@/match/matchLog'
 import { trackGameChange } from '@/match/trackGameChange'
@@ -75,7 +75,7 @@ import {
   isSecretLocationConnection,
 } from '@data/secretLocation'
 import { canMoveOnLocalMap, getLocalMapNode } from '@engine/localMapMovement'
-import { applyLocalRoadBlocks, localRoadBlocks, mainRoadBlock, routeFiveEntryBlock } from '@engine/roadBlocks'
+import { applyLocalRoadBlocks, localRoadBlocks, mainRoadBlock } from '@engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
 import { MAIN_MAP_BLOCK_ID } from '@/interactions/types'
 import { consumaAzione, nuovoTurno, puoInteragire, turnoDopoInterazione } from '@engine/turnoOverworld'
@@ -865,19 +865,12 @@ export const useGameStore = create<GameState>()(
       },
 
       eseguiInterazioneConfigurata: (giocatoreId, interactionId) => {
-        const state = get()
-        const denied = commandWriteBlock() ?? campaignActivityBlock(state)
+        const denied = commandWriteBlock() ?? campaignActivityBlock(get())
         if (denied) return denied
         const definition = useInteractionStore.getState().interactions.find((entry) => entry.id === interactionId)
-        const result = resolveConfiguredInteraction(state, definition, giocatoreId)
+        const result = resolveConfiguredInteraction(get(), definition, giocatoreId)
         if (result.patch?.battaglia && !isTeamWithinLevelCap(result.patch.battaglia.squadraA ?? [])) return { ok: false, message: teamCapMessage(result.patch.battaglia.squadraA ?? []) }
-        if (result.ok && result.patch) {
-          const nextPlayer = result.patch.turnoOverworld?.giocatoreAttivo
-          const notice = definition?.action.kind === 'check' && nextPlayer && nextPlayer !== giocatoreId
-            ? [{ playerId: giocatoreId, title: definition.title, message: result.message }] : []
-          const patch = notice.length ? { ...result.patch, avvisoInterazione: [...(state.avvisoInterazione ?? []), ...notice] } : result.patch
-          if (!set(patch)) return { ok: false, message: 'Interazione non salvata. Costi, ricompense e azioni restano intatti.' }
-        }
+        if (result.ok && result.patch && !set(result.patch)) return { ok: false, message: 'Interazione non salvata. Costi, ricompense e azioni restano intatti.' }
         return { ok: result.ok, message: result.message }
       },
 
@@ -888,8 +881,6 @@ export const useGameStore = create<GameState>()(
         const world = state[giocatoreId === 1 ? 'posizione1' : 'posizione2']
         const map = world.mappaId === 'mappa-principale' && world.luogo ? getLocalMap(world.luogo) : undefined
         if (!map) return { ok: false, message: 'Sfida non disponibile qui.' }
-        const unavailable = freeDuelUnavailable(state.interactionProgress, map.id, useInteractionStore.getState().interactions)
-        if (unavailable) return { ok: false, message: unavailable }
         const nodeId = getLocalMapNode(map, state[giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'][map.id]).id
         const result = resolveConfiguredInteraction(state, freeDuelDefinition(map.id, nodeId), giocatoreId)
         if (result.patch?.battaglia && !isTeamWithinLevelCap(result.patch.battaglia.squadraA ?? [])) return { ok: false, message: teamCapMessage(result.patch.battaglia.squadraA ?? []) }
@@ -945,7 +936,7 @@ export const useGameStore = create<GameState>()(
 
       teletrasporta: (giocatoreId, luogo) => {
         const state = get()
-        if (campaignActivityBlock(state) || routeFiveEntryBlock(state, luogo)) return false
+        if (campaignActivityBlock(state) || state.battaglia) return false
         if (state.giocatoreAttivo !== giocatoreId || state.turnoOverworld.giocatoreAttivo !== giocatoreId || state.turnoOverworld.azioniRimaste <= 0) return false
         const chiavePos = giocatoreId === 1 ? 'posizione1' : 'posizione2'
         if (!canTeleport(state[giocatoreId === 1 ? 'giocatore1' : 'giocatore2'], state[chiavePos], state[giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'], luogo)) return false

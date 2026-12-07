@@ -43,6 +43,6 @@ export function useSettledBattleCheckpoint(input: SettledCheckpointInput) {
   }, [input.available, input.busy, input.pokemonA, input.pokemonB, input.squadA, input.squadB,
     input.messages, input.chronicle, input.onSettled, control.initialPriority, control.turnA,
     control.pvp, control.chooseRivalMove, control.passDirection, switchReason, switchNext,
-    control.outcome, control.openingComplete, control.evolutions, control.rivalMessages, control.attackParticipation,
+    control.outcome, control.openingComplete, control.evolutions, control.rivalMessages,
     control.audienceBattleId, control.opponentTurnNumber, pendingRequest?.sessionId, pendingRequest?.request])
 }

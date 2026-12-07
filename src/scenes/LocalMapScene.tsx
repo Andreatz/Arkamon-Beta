@@ -1,7 +1,7 @@
 import { puoInteragire } from '@/engine/turnoOverworld'
 import { GameButton } from '@/components/ui/GameButton'
 import { isRouteLocation } from '@/data/routeLocation'
-import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { LocalMapBoard, type LocalMapPlayer } from '@/components/map/LocalMapBoard'
 import { getLocalMap, type LocalMapDefinition } from '@/data/localMaps'
 import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, hiddenLocationFrom } from '@/data/secretLocation'
@@ -34,17 +34,16 @@ import { compassDirection, pointNames as buildPointNames } from '@/components/ma
 import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints'
 import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
 import { interactionPublicTitle, interactionTrigger, interactionVisibleTo } from '@/interactions/types'
-import { freeDuelUnavailable, interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
+import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
 import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
-import { entryNodeFor, localExitDestination, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
-import { campaignActivityBlock, canManagePlayerTeam } from '@/store/game/commandPolicy'
+import { entryNodeFor, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
+import { campaignActivityBlock } from '@/store/game/commandPolicy'
 import { useLocalMapView, usePanelCollapse } from '@/settings/localMapView'
 import { MinimizeButton, PanelIcon } from '@/components/map/PanelCollapse'
 import { undoableMove } from '@/store/game/moveUndo'
 
 const gymLeaders = new Set(ALLENATORI.filter(trainer => trainer.tipo === 'Capopalestra').map(trainer => trainer.id))
 const isGymLeader = (trainerId: number) => gymLeaders.has(trainerId)
-const SQUAD_DRAG_TYPE = 'application/x-arkamon-squad-member'
 /** Uscite di una mappa con le modifiche della regia (letto al momento del clic). */
 const exitsOf: ExitsOf = (target) => mapPointOverrides(usePointNameStore.getState(), target.id, builtInExits(target)).exits
 
@@ -145,11 +144,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   // Pannello della squadra ridotto a icona (4 dicembre 2026), ricordato su questo schermo.
   const squadCollapsed = useLocalMapView((s) => s.squadCollapsed)
   const setSquadCollapsed = useLocalMapView((s) => s.setSquadCollapsed)
-  const mayManageSquad = useGameStore((s) => canManagePlayerTeam(s, actor))
-  const [squadDropTarget, setSquadDropTarget] = useState<string | null>(null)
-  const [squadMessage, setSquadMessage] = useState('')
-  const squadTouch = useRef<{ pointerId: number; x: number; y: number; dragging: boolean } | null>(null)
-  const suppressSquadClick = useRef(false)
   // 5 dicembre 2026: anche cartiglio, fascia del turno, giocatori e scheda del pallino si riducono a icona.
   const [placeCollapsed, setPlaceCollapsed] = usePanelCollapse('local-place')
   const [turnCollapsed, setTurnCollapsed] = usePanelCollapse('local-turn')
@@ -175,10 +169,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     setActivitiesOpen(false)
     setInteractionOpen(false)
     setDuelOpen(false)
-    setSquadDropTarget(null)
-    setSquadMessage('')
-    squadTouch.current = null
-    suppressSquadClick.current = false
   }, [map.id, world1.luogo, world1.mappaId, world2.luogo, world2.mappaId, initialize, actor])
 
   const players: LocalMapPlayer[] = []
@@ -206,7 +196,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const pointOverrides = usePointNameStore((s) => s.names)
   const exitOverrides = usePointNameStore((s) => s.exits)
   const pointSettings = mapPointOverrides({ names: pointOverrides, exits: exitOverrides }, map.id, builtInExits(map))
-  const exits = Object.fromEntries(Object.entries(pointSettings.exits).map(([id, destination]) => [id, localExitDestination(map.id, destination, blockContext.routeFiveLocked)]))
   const interactionTitles: Record<string, string> = {}
   for (const entry of definitions) {
     if (entry.enabled && entry.mapId === map.id && interactionTrigger(entry) === 'interact' && !interactionTitles[entry.nodeId]) interactionTitles[entry.nodeId] = interactionPublicTitle(entry.title)
@@ -216,22 +205,20 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     [OPENING_HOME_NODES[2]]: `Casa di ${player2.nome || 'Giocatore 2'}`,
     [OPENING_LABORATORY_NODE]: 'Laboratorio del Professore',
   } : {}
-  const names = buildPointNames({ map, overrides: pointSettings.names, interactionTitles, exits, special, kinds: interactionKinds })
+  const names = buildPointNames({ map, overrides: pointSettings.names, interactionTitles, exits: pointSettings.exits, special, kinds: interactionKinds })
   const consumed = consumedPoints(definitions, map.id, actor === 1 ? player1 : player2, progress, actor, actor === 1 ? player2 : player1)
   // Pupazzetti degli NPC (5 dicembre 2026): al posto della pietra compare il personaggio di un'interazione col
   // ritratto. Prima quella che il giocatore di turno può già incontrare (o ha già incontrato); dal 6 dicembre
   // (richiesta dell'utente: Giovi e Luca del Team Towers non avevano il pupazzetto) anche le altre, con i requisiti
   // ancora da soddisfare: il personaggio c'è, il riquadro dice che cosa manca.
   const figures: Record<string, { src: string; name: string; portrait: string }> = {}
-  const requirementState = { giocatore1: player1, giocatore2: player2, interactionProgress: progress,
-    posizione1: world1, posizione2: world2, posizioniLocali1: positions1, posizioniLocali2: positions2 }
   for (const metOnly of [true, false]) {
     for (const entry of definitions) {
       if (!entry.enabled || entry.mapId !== map.id || figures[entry.nodeId] || interactionTrigger(entry) !== 'interact') continue
       const portrait = interactionPortrait(entry)
       if (!portrait) continue
       const met = isInteractionComplete(progress, entry, actor)
-        || !interactionRequirementMessage(requirementState, entry, actor)
+        || !interactionRequirementMessage({ giocatore1: player1, giocatore2: player2, interactionProgress: progress }, entry, actor)
       if (met || !metOnly) figures[entry.nodeId] = { src: figureUrl(portrait), portrait: portraitUrl(portrait), name: interactionPublicTitle(entry.title) }
     }
   }
@@ -282,7 +269,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     {hiddenHere ? `Torna a ${placeLabel(hiddenHere.origin)} · 1 movimento` : passageBlock ? passageBlock.title : `Verso ${placeLabel(hiddenFromHere?.id ?? '')} · 1 movimento`}
   </GameButton>
   // Uscite percorribili (4 dicembre 2026): dal pallino d'uscita si va nel luogo scritto, con un movimento.
-  const exitHere = currentNode ? exits[currentNode.id] : undefined
+  const exitHere = currentNode ? pointSettings.exits[currentNode.id] : undefined
   const exitCheck = exitHere && canMove && !opening
     ? resolveLocalExit(useGameStore.getState(), actor, exitsOf, roadBlocks, definitions) : undefined
   const leave = () => {
@@ -328,7 +315,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const rival = players.find((p) => p.id !== actor)
   const rivalPlayer = actor === 1 ? player2 : player1
   const canDuel = !!current && !!rival && rival.nodeId === current.nodeId && puoInteragire(turn, actor) && !blocked && !battle
-    && !freeDuelUnavailable(progress, map.id, allDefinitions)
   const startDuel = () => {
     const result = useGameStore.getState().sfidaGiocatore(actor)
     if (result.ok) closeDuel()
@@ -337,90 +323,14 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const duel = canDuel && <GameButton data-free-duel onClick={() => { setDuelMessage(null); setDuelOpen(true) }}>Sfida {rivalPlayer.nome || `Giocatore ${rivalPlayer.id}`}</GameButton>
   const interact = pointInteractions.length > 0 && <GameButton tone={stage ? 'primary' : undefined} disabled={blocked} onClick={() => setInteractionOpen(true)}>Interagisci sul punto</GameButton>
   // Audit fase 2: sei posti fissi (come la fila della squadra nel Deposito), ritratto grande, KO e status visibili.
-  const canReorderSquad = !!current && mayManageSquad && !blocked && player.squadra.length > 1
-  const swapSquadMembers = (sourceId: string, targetId: string) => {
-    if (!canReorderSquad) return
-    const state = useGameStore.getState()
-    const liveSquad = (actor === 1 ? state.giocatore1 : state.giocatore2).squadra
-    const source = liveSquad.findIndex((pokemon) => pokemon.istanzaId === sourceId)
-    const target = liveSquad.findIndex((pokemon) => pokemon.istanzaId === targetId)
-    if (source < 0 || target < 0 || source === target) return
-    const result = state.scambiaSlot(actor, { tipo: 'squadra', indice: source }, { tipo: 'squadra', indice: target })
-    setSquadMessage(result.ok ? 'Ordine della squadra aggiornato.' : result.message)
-  }
-  const dropSquadMember = (event: DragEvent<HTMLButtonElement>, targetId: string) => {
-    setSquadDropTarget(null)
-    if (!event.dataTransfer.types.includes(SQUAD_DRAG_TYPE)) return
-    event.preventDefault()
-    swapSquadMembers(event.dataTransfer.getData(SQUAD_DRAG_TYPE), targetId)
-  }
-  const touchTarget = (event: PointerEvent<HTMLSpanElement>) => {
-    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-squad-member]')
-    return target && event.currentTarget.closest('.ref-local-squad')?.contains(target) ? target.dataset.squadMember : undefined
-  }
   const lead = player.squadra.find((pokemon) => pokemon.hp > 0) ?? player.squadra[0]
   const squad = squadCollapsed ? <button type="button" className="ref-local-squad-icon" aria-expanded="false" aria-label={`Mostra la squadra di ${player.nome}`}
     onClick={() => setSquadCollapsed(false)}>
     {lead && <CreaturePortrait pokemon={lead} />}<strong>Squadra</strong><span>{player.squadra.filter((pokemon) => pokemon.hp > 0).length}/{player.squadra.length}</span>
   </button> : <div className="ref-local-squad" aria-label={`Squadra di ${player.nome}`} data-squad-slots="6">
     <button type="button" className="ref-local-squad-minimize arka-panel-minimize" data-edge="top" aria-expanded="true" aria-label="Riduci a icona la squadra" title="Riduci a icona"
-      onClick={() => setSquadCollapsed(true)}><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 6.5 6 2l4.5 4.5" /></svg></button>
-    {player.squadra.map((pokemon) => <button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined}
-      data-squad-member={pokemon.istanzaId} data-drop-target={squadDropTarget === pokemon.istanzaId || undefined}
-      onPointerDown={() => { suppressSquadClick.current = false }}
-      onClick={(event) => {
-        const fromDrag = suppressSquadClick.current && event.detail > 0
-        suppressSquadClick.current = false
-        if (!fromDrag) openPlayerUi('squadra', { playerId: actor, instanceId: pokemon.istanzaId })
-      }}
-      onDragOver={(event) => {
-        if (!canReorderSquad || !event.dataTransfer.types.includes(SQUAD_DRAG_TYPE)) return
-        event.preventDefault()
-        event.dataTransfer.dropEffect = 'move'
-        setSquadDropTarget(pokemon.istanzaId)
-      }}
-      onDragLeave={(event) => { if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) setSquadDropTarget(null) }}
-      onDrop={(event) => dropSquadMember(event, pokemon.istanzaId)}
-      aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}>
-      <span className="ref-local-squad-portrait" draggable={canReorderSquad} title={canReorderSquad ? 'Trascina per riordinare la squadra' : undefined}
-        onPointerDown={(event) => {
-          if (!canReorderSquad || event.pointerType !== 'touch' || !event.isPrimary) return
-          squadTouch.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, dragging: false }
-          event.currentTarget.setPointerCapture(event.pointerId)
-        }} onPointerMove={(event) => {
-          const touch = squadTouch.current
-          if (!touch || touch.pointerId !== event.pointerId) return
-          if (!touch.dragging && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) < 8) return
-          touch.dragging = true
-          setSquadDropTarget(touchTarget(event) ?? null)
-        }} onPointerUp={(event) => {
-          const touch = squadTouch.current
-          if (touch?.pointerId !== event.pointerId) return
-          squadTouch.current = null
-          setSquadDropTarget(null)
-          if (!touch.dragging) return
-          suppressSquadClick.current = true
-          const target = touchTarget(event)
-          if (target) swapSquadMembers(pokemon.istanzaId, target)
-        }} onPointerCancel={(event) => {
-          if (squadTouch.current?.pointerId !== event.pointerId) return
-          squadTouch.current = null
-          setSquadDropTarget(null)
-        }}
-        onDragStart={(event) => {
-          if (!canReorderSquad) { event.preventDefault(); return }
-          setSquadMessage('')
-          event.dataTransfer.effectAllowed = 'move'
-          event.dataTransfer.setData(SQUAD_DRAG_TYPE, pokemon.istanzaId)
-        }} onDragEnd={() => setSquadDropTarget(null)}>
-        <CreaturePortrait pokemon={pokemon} />
-      </span>
-      {pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}
-      <strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon} />
-    </button>)}
-    {Array.from({ length: Math.max(0, 6 - player.squadra.length) }, (_, index) => <span key={`empty-${index}`} className="ref-local-squad-empty" aria-hidden="true" />)}
-    <span className="sr-only" role="status">{squadMessage}</span>
-  </div>
+      onClick={() => setSquadCollapsed(true)}><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 6.5 6 2l4.5 4.5" /></svg></button>{player.squadra.map(pokemon=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined} onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
+    {Array.from({ length: Math.max(0, 6 - player.squadra.length) }, (_, index) => <span key={`empty-${index}`} className="ref-local-squad-empty" aria-hidden="true" />)}</div>
   const menu = <button type="button" className="ref-local-menu" aria-label="Partita" onClick={()=>openPlayerUi('partita',{playerId:actor})}><KitIcon id="icon-home"/>Partita</button>
 
   return <section className={`local-map-scene${stage ? ' local-map-scene--stage' : ''}`} data-reference-ui="aurora" aria-label={`Esplorazione ${placeName}`}>
@@ -463,7 +373,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     <div className="local-map-play-area">
       <LocalMapBoard map={map} walkableMap={walkable} closures={closures} players={players} activePlayerId={actor} remainingActions={remaining} canMove={canMove} stage={stage} overview={overview}
         inputBlocked={blocked || activitiesOpen || interactionOpen} interactionKinds={interactionKinds} moveRange={moveRange} onMove={moveTo}
-        pointNames={names} consumed={consumed} exits={exits} figures={figures} onSelectNode={(id) => {
+        pointNames={names} consumed={consumed} exits={pointSettings.exits} figures={figures} onSelectNode={(id) => {
           setSelected(id)
           if (definitions.some((entry) => entry.enabled && entry.mapId === map.id && entry.nodeId === id)) setInteractionOpen(true)
         }} />

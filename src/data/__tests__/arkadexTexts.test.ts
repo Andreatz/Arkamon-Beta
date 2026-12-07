@@ -8,9 +8,9 @@ describe('testi dell’Arkadex', () => {
     expect(arkadexTexts.specie.map((entry) => [entry.id, entry.nome])).toEqual(POKEMON_BASE.map((specie) => [specie.id, specie.nome]))
   })
 
-  it('mostra le descrizioni del Database per tutte le specie conosciute', () => {
-    expect(POKEMON_BASE.every((specie) => !!getArkadexText(specie.id))).toBe(true)
-    expect(getArkadexText(1)).toContain('Piccolo e pieno di energie')
+  it('un testo vuoto o di soli spazi non viene mostrato', () => {
+    const empty = arkadexTexts.specie.find((entry) => entry.testo.trim() === '')
+    if (empty) expect(getArkadexText(empty.id)).toBeUndefined()
     expect(getArkadexText(9999)).toBeUndefined()
   })
 })

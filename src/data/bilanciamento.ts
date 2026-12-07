@@ -113,6 +113,13 @@ export const PROBABILITA_INCONTRI_STANDARD: Probabilita[] = [
   'Medio',
 ]
 
+export const ECONOMIA_BILANCIAMENTO = {
+  premioNpc: 200,
+  premioCapopalestra: 1000,
+  penalitaSconfittaTrainer: -200,
+  rapportoCapopalestraNpc: 5,
+} as const
+
 export const SOGLIE_EFFETTI_SPECIALI = {
   curaPctMin: 25,
   curaPctMax: 50,

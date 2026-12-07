@@ -1,6 +1,6 @@
 import type { GameState } from '../gameStore'
 import { getPokemon } from '@/data'
-import { calcolaHPMax, calcolaMoneteBattaglia, clearStoredExperience } from '@/engine/battleEngine'
+import { calcolaHPMax, clearStoredExperience } from '@/engine/battleEngine'
 import { nuovoTurno } from '@/engine/turnoOverworld'
 import { isTeamWithinLevelCap, teamCapMessage } from '@/engine/teamLevelCap'
 import { resolveItemEffect } from '@/shop/itemEffects'
@@ -84,8 +84,7 @@ export function createLeagueActions(get: () => GameState, set: (patch: Partial<G
           return { ...clean, hp: calcolaHPMax(clean) }
         })
         const winner = completed ? { playerId, name: player.nome, team: team.map((p) => ({ ...p })), runId: reference.runId, completedAt: new Date().toISOString() } : null
-        const monete = Math.max(0, player.monete + calcolaMoneteBattaglia(esito, battle))
-        const written = set({ battaglia: null, [key]: { ...player, squadra: team, monete },
+        const written = set({ battaglia: null, [key]: { ...player, squadra: team },
           league: { ...state.league, players: { ...state.league.players, [playerId]: next }, winner },
           turnoOverworld: esito === 'sconfitta' ? nuovoTurno(playerId) : { giocatoreAttivo: playerId, azioniRimaste: 0 },
           ...(esito === 'sconfitta' ? { giocatoreAttivo: playerId === 1 ? 2 : 1 } : {}),

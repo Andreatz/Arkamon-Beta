@@ -5,17 +5,14 @@ import { readFile } from 'node:fs/promises'
 // Use the actual animation and dice reveal clock so an early KO is observable.
 test.use({ reducedMotion: 'no-preference' })
 
-async function openBattleFixture(page: Page, sharedXp = false) {
-  await page.addInitScript((sharedXp) => {
+async function openBattleFixture(page: Page) {
+  await page.addInitScript(() => {
     // A persisted fixture uses the normal application recovery path. A reload
     // must retain the resulting save rather than silently re-seed the match.
     if (localStorage.getItem('e2e-chronicle-fixture')) return
-    const attacker = { istanzaId: 'chronicle-a', specieId: 1, nome: 'Vyrath Audit', livello: sharedXp ? 10 : 14, hp: 1, xp: 0 }
+    const attacker = { istanzaId: 'chronicle-a', specieId: 1, nome: 'Vyrath Audit', livello: 14, hp: 1, xp: 0 }
     const defender = { istanzaId: 'chronicle-b', specieId: 13, nome: 'Wormaren Audit', livello: 5, hp: 1, xp: 0 }
-    const contributor = { istanzaId: 'chronicle-contributor', specieId: 5, nome: 'Darklaw compagno', livello: 10, hp: 0, xp: 0 }
-    const reserve = { istanzaId: 'chronicle-reserve', specieId: 9, nome: 'Felyss riserva', livello: 10, hp: 12, xp: 0 }
-    const team = sharedXp ? [attacker, contributor, reserve] : [attacker]
-    const player = (id: 1 | 2) => ({ id, nome: `Cronaca ${id}`, squadra: id === 1 ? team : [], deposito: {}, cespugliVisitati: [], allenatoriSconfitti: [], monete: 0, inventario: {} })
+    const player = (id: 1 | 2) => ({ id, nome: `Cronaca ${id}`, squadra: id === 1 ? [attacker] : [], deposito: {}, cespugliVisitati: [], allenatoriSconfitti: [], monete: 0, inventario: {} })
     const position = { mappaId: 'mappa-principale', x: 0, y: 0, direzione: 'S', luogo: 'Venezia' }
     localStorage.setItem('arkamon-save', JSON.stringify({ version: 0, state: { dataVersion: 3,
       giocatore1: player(1), giocatore2: player(2), giocatoreAttivo: 1, rivaleStarterId: 9,
@@ -23,29 +20,15 @@ async function openBattleFixture(page: Page, sharedXp = false) {
       posizioniLocali1: {}, posizioniLocali2: {}, audioMuted: true,
       scenaCorrente: { scena: 'battaglia' }, scenaPrecedente: { scena: 'mappa-principale' },
       interactionProgress: { completed1: [], completed2: [], completedShared: [], log1: [], log2: [], pendingBattle: null },
-      battaglia: { tipo: 'Selvatico', pokemonA: attacker, pokemonB: defender, squadraA: team, squadraB: [defender], hpMaxA: sharedXp ? 19 : 25, hpMaxB: 12,
-        turnoCorrente: 'A', luogoRitorno: 'mappa-principale', log: ['Incontro di verifica della cronaca.'], evoluzioneInAttesa: null,
-        ...(sharedXp ? { checkpoint: { version: 1, initialPriority: 'A', actedThisRound: [], phase: 'player', openingComplete: true, outcome: null,
-          evolutions: [], rivalMessages: [], attackParticipation: [{ side: 'A', attackerId: contributor.istanzaId, targetId: defender.istanzaId }] } } : {}),
-      },
+      battaglia: { tipo: 'Selvatico', pokemonA: attacker, pokemonB: defender, squadraA: [attacker], squadraB: [defender], hpMaxA: 25, hpMaxB: 12, turnoCorrente: 'A', luogoRitorno: 'mappa-principale', log: ['Incontro di verifica della cronaca.'], evoluzioneInAttesa: null },
     } }))
     localStorage.setItem('arkamon-preferences-v1', JSON.stringify({ version: 1, state: { musicVolume: 0, effectsVolume: 0, animationSpeed: 'normal', reducedMotion: 'off' } }))
     localStorage.setItem('e2e-chronicle-fixture', 'seeded')
-  }, sharedXp)
+  })
   await page.goto('/')
   await expect(page.locator('[data-presented-scene="battaglia"]')).toHaveAttribute('aria-busy', 'false')
   await expect(page.locator('[data-battle-hp-side="enemy"]')).toHaveAttribute('data-battle-hp', '1')
 }
-
-test('shared battle XP rewards the fainted contributor after restoring a battle', async ({ page }) => {
-  await openBattleFixture(page, true)
-  await page.getByRole('button', { name: /^Soffio/ }).click()
-  const savedBattle = () => page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.battaglia)
-  await expect.poll(async () => (await savedBattle()).checkpoint?.outcome).toBe('vittoria')
-  const saved = await savedBattle()
-  expect(saved.squadraA).toMatchObject([{ livello: 11 }, { livello: 11, hp: 0 }, { livello: 10 }])
-  expect(saved.cronaca.events.filter((event: { kind: string }) => event.kind === 'xp')).toHaveLength(2)
-})
 
 test('Suprema reveals KO after dice, preserves XP/recoil order on reload and archives its recorded replay', async ({ page }) => {
   const errors: string[] = []

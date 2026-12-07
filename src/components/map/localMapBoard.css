@@ -252,11 +252,11 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
-    radial-gradient(ellipse at 50% 38%, #ff8472 0 24%, #d93b36 58%, #8e201e 100%);
+    radial-gradient(ellipse at 50% 38%, #f6e2b0 0 30%, #d8b878 58%, #9c7a45 100%);
   box-shadow:
-    0 0 0 max(1.5px, 0.12cqw) #5c1f1b,
-    0 0 0 max(2.5px, 0.2cqw) #eea89b,
-    0 max(2px, 0.22cqw) 0 max(2px, 0.18cqw) #431617,
+    0 0 0 max(1.5px, 0.12cqw) #5b3f1d,
+    0 0 0 max(2.5px, 0.2cqw) #f3dca2,
+    0 max(2px, 0.22cqw) 0 max(2px, 0.18cqw) #3f2a12,
     0 max(4px, 0.4cqw) max(6px, 0.5cqw) #0008;
   transition: transform calc(var(--motion-scale, 1) * 160ms) ease, box-shadow calc(var(--motion-scale, 1) * 160ms) ease;
   pointer-events: none;

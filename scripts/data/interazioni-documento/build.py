@@ -26,7 +26,7 @@ trainers = {}
 for r in wb['Allenatori_NPC'].iter_rows(min_row=2, values_only=True):
     if r[0] is None: continue
     team = [f'{species.get(int(r[i]), "?") if r[i] else "starter scartato"} Lv {int(r[i+1])}' for i in range(4, 16, 2) if r[i+1]] if any(r[4:16]) else []
-    trainers[int(r[0])] = {'nome': r[1], 'tipo': r[2], 'luogo': r[3], 'team': team, 'win': int(r[16] or 0)}
+    trainers[int(r[0])] = {'nome': r[1], 'tipo': r[2], 'luogo': r[3], 'team': team}
 
 PLACE = {'Percorso_13': 'Percorso 13', 'Percorso_14': 'Percorso 14', 'Percorso_15': 'Percorso 15 · Parte 1',
          'Via_Vittoria_3': 'Percorso 15 · Parte 2', 'ReggioCalabria': 'Reggio Calabria', 'Nascondiglio_Team_Towers': 'Etna · Nascondiglio del Team Towers'}
@@ -85,7 +85,6 @@ for m, entries in R.items():
         if k in ('trainer', 'gym'):
             d['action'] = {'kind': 'trainer', 'trainerId': e['tid']}
             if e.get('coins'): d['action']['coins'] = dict(e['coins'])
-            if e.get('waive_win'): d['action']['coins'] = {'win': -trainers[e['tid']]['win'], 'loss': 0}
         elif k == 'item':
             d['scope'] = 'shared'; d['reward']['items'] = dict(e['items'])
             d['dialogue'] = 'Qualcosa luccica a terra: lo prende chi arriva per primo.'
@@ -112,12 +111,7 @@ for m, entries in R.items():
         elif k == 'concert':
             d['action'] = {'kind': 'hold', 'turns': e['turns']}; d['reward']['items'] = dict(e['reward'])
         elif k == 'flyer':
-            d['action'] = {'kind': 'check', 'die': 6, 'target': 4,
-                           'successText': 'Il cittadino prende il volantino e ti lascia una ricevuta del negozio.',
-                           'failureText': 'Il cittadino rifiuta. Tieni il volantino e potrai riprovare.',
-                           'failure': {'coins': 0, 'coinsPercent': 0, 'items': {}}, 'failureHoldTurns': 0,
-                           'successHoldTurns': 2, 'retryOnFailure': True}
-            d['cost']['items'] = {'volantino': 1}; d['reward']['items'] = {'volantino-consegnato': 1}
+            d['action'] = {'kind': 'hold', 'turns': 2}; d['cost']['items'] = {'volantino': 1}; d['reward']['items'] = {'volantino-consegnato': 1}
         elif k == 'flyer_start':
             d['reward']['items'] = {'volantino': 5}
         elif k == 'bike_reward':
@@ -148,8 +142,7 @@ for m, entries in R.items():
             d['repeatable'] = True
         out.append(d)
         npc = e.get('npc')
-        if e.get('portrait'): portrait_of[_id] = e['portrait']
-        elif npc in P.NPC: portrait_of[_id] = P.NPC[npc]
+        if npc in P.NPC: portrait_of[_id] = P.NPC[npc]
         elif npc and npc not in P.WITHOUT_IMAGE_OK: npc_without_image.setdefault(npc, []).append(f'{place(m)} {e["p"]}')
 
 for d in out:

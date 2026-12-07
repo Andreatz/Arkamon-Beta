@@ -1,32 +1,11 @@
 import { determinaIniziativa } from '@/engine/battleEngine'
-import { trackBattleAttack } from '@/engine/battleResolution'
 import { validateAudienceRoundRequest } from '@/audience/audienceApi'
 import { audienceChannelForBattle } from './audienceBattle'
-import type { BattleAttackParticipation, BattleCheckpoint, Lato, StatoBattaglia } from '@/types'
+import type { BattleCheckpoint, Lato, StatoBattaglia } from '@/types'
 
 const phases = new Set<BattleCheckpoint['phase']>([
   'player', 'opponent', 'rival-move', 'audience', 'pass-player', 'pass-rival', 'switch', 'ended',
 ])
-
-function restoreAttackParticipation(battle: StatoBattaglia): BattleAttackParticipation[] {
-  const memberIds = {
-    A: new Set([battle.pokemonA, ...(battle.squadraA ?? [])].map((pokemon) => pokemon.istanzaId)),
-    B: new Set([battle.pokemonB, ...(battle.squadraB ?? [])].map((pokemon) => pokemon.istanzaId)),
-  }
-  const persisted = battle.checkpoint?.attackParticipation
-  // Le battaglie in corso nei salvataggi precedenti conservano gli attacchi nella cronaca.
-  const participation = Array.isArray(persisted) ? persisted : (battle.cronaca?.events ?? [])
-    .filter((event) => event.kind === 'attack')
-    .map((event) => ({ side: event.side, attackerId: event.actor?.instanceId, targetId: event.target?.instanceId }))
-  let restored: BattleAttackParticipation[] = []
-  for (const attack of participation) {
-    if (!attack || (attack.side !== 'A' && attack.side !== 'B') || typeof attack.attackerId !== 'string' || typeof attack.targetId !== 'string') continue
-    const opposite = attack.side === 'A' ? 'B' : 'A'
-    if (memberIds[attack.side].has(attack.attackerId) && memberIds[opposite].has(attack.targetId))
-      restored = trackBattleAttack(restored, attack.side, attack.attackerId, attack.targetId)
-  }
-  return restored
-}
 
 /** Old saves retain their opening side; new checkpoints keep that separate from the current turn. */
 export function restoreBattleCheckpoint(battle: StatoBattaglia): BattleCheckpoint {
@@ -35,7 +14,6 @@ export function restoreBattleCheckpoint(battle: StatoBattaglia): BattleCheckpoin
     battle.pokemonA.livello, battle.pokemonB.livello,
     () => battle.turnoCorrente === 'B' ? 1 : 0,
   )
-  const attackParticipation = restoreAttackParticipation(battle)
   const fallback: BattleCheckpoint = {
     version: 1,
     initialPriority: baseline,
@@ -45,7 +23,6 @@ export function restoreBattleCheckpoint(battle: StatoBattaglia): BattleCheckpoin
     outcome: null,
     evolutions: [],
     rivalMessages: [],
-    ...(attackParticipation.length ? { attackParticipation } : {}),
   }
   if (!saved || saved.version !== 1 || !phases.has(saved.phase)
     || !['A', 'B'].includes(saved.initialPriority)
@@ -108,7 +85,6 @@ export function settledBattleCheckpoint(options: {
   openingComplete: boolean
   evolutions: BattleCheckpoint['evolutions']
   rivalMessages: string[]
-  attackParticipation?: BattleAttackParticipation[]
   audienceBattleId?: string
   opponentTurnNumber?: number
   audiencePending?: BattleCheckpoint['audiencePending']
@@ -130,7 +106,6 @@ export function settledBattleCheckpoint(options: {
     switchRequest: options.switchRequest,
     evolutions: options.evolutions,
     rivalMessages: options.rivalMessages,
-    ...(options.attackParticipation?.length ? { attackParticipation: options.attackParticipation } : {}),
     ...(options.audienceBattleId ? { audienceBattleId: options.audienceBattleId } : {}),
     ...(options.opponentTurnNumber !== undefined ? { opponentTurnNumber: options.opponentTurnNumber } : {}),
     ...(phase === 'audience' && options.audiencePending ? { audiencePending: options.audiencePending } : {}),

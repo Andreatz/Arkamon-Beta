@@ -4,7 +4,7 @@ import type { AllenatoreDef, CategoriaHP, IncontroSelvatico, MossaDef, PokemonSp
 type PackedMove = [number, string, number, number, number | null, number, number,
   (boolean | null)?, (string | null)?, (number | null)?]
 type PackedSpecies = [number, string, number, number, number, PokemonSpecie['mosse'], number | null, number | null, number]
-type PackedTrainer = [number, string, number, number, [number, number][], (boolean | null)?, (number | null)?, (number | null)?]
+type PackedTrainer = [number, string, number, number, [number, number][], (boolean | null)?]
 type PackedEncounter = [number, string, number, number, number, number]
 
 // JSON tuple lengths are widened by TypeScript; the generator fixes their schema.
@@ -46,12 +46,10 @@ export const RUNTIME_SPECIES: PokemonSpecie[] = data.species.map(([id, nome, cat
   id, nome, categoria: data.categories[category], tipo: data.elements[element], hpBase, mosse, livelloEvoluzione, evoluzioneId, tassoCattura,
 }))
 
-export const RUNTIME_TRAINERS: AllenatoreDef[] = data.trainers.map(([id, nome, place, kind, team, rivale, guadagno, perdita]) => ({
+export const RUNTIME_TRAINERS: AllenatoreDef[] = data.trainers.map(([id, nome, place, kind, team, rivale]) => ({
   id, nome, luogo: data.places[place], tipo: data.trainerKinds[kind],
   squadra: team.map(([pokemonId, livello]) => ({ pokemonId, livello })),
   ...(rivale == null ? {} : { rivale }),
-  ...(guadagno == null ? {} : { guadagno }),
-  ...(perdita == null ? {} : { perdita }),
 }))
 
 export const RUNTIME_ENCOUNTERS: IncontroSelvatico[] = data.encounters.map(([place, cespuglio, pokemonId, rarity, livelloMin, livelloMax]) => ({

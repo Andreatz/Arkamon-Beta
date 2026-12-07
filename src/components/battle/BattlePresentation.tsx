@@ -35,7 +35,6 @@ export function typeEmblemUrl(tipo: TipoPokemon): string | undefined {
   const id = `type-${tipo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('it-IT')}`
   return hasGameArt(id) ? gameArtUrl(id) : undefined
 }
-const battleTypeIconUrl = (tipo: TipoPokemon) => typeEmblemUrl(tipo) ?? assetUrl(`/ui/${tipo.toLocaleLowerCase('it-IT')}.png`)
 import type { AdminBattleLayoutKey, AdminLayoutRect, AdminBattleLayout } from '@/theme/adminThemeTypes'
 import type { PokemonIstanza, MossaDef, Stato, TipoPokemon } from '@/types'
 import { backSpriteBustStyle } from './backSpriteFraming'
@@ -491,8 +490,6 @@ export function HpBar({
   hp,
   hpMax,
   stato,
-  tipo,
-  giaCatturato,
   side,
   className = '',
   frameSource,
@@ -504,8 +501,6 @@ export function HpBar({
   hp: number
   hpMax: number
   stato?: Stato
-  tipo?: TipoPokemon
-  giaCatturato?: boolean
   side: 'player' | 'enemy'
   className?: string
   frameSource?: string
@@ -551,19 +546,15 @@ export function HpBar({
         <span className="battle-hp-medallion" data-ui-asset-decoration="" aria-hidden="true"><GameArt id="battle-hp-medallion" /></span>
       </>}
       {stato && <span className="absolute bottom-full left-0 z-30 -translate-x-1/4 sm:mb-1"><StatusToken stato={stato} compact /></span>}
-      <div data-ui-hp-labels="" className="absolute left-[13.5%] right-[6.5%] top-[15%] flex items-center justify-between gap-1 sm:gap-2">
-        {tipo && <img src={battleTypeIconUrl(tipo)} alt={`Tipo ${tipo}`} title={tipo} className="battle-hp-badge" data-type={tipo} draggable={false} />}
+      <div data-ui-hp-labels="" className="absolute left-[13.5%] right-[6.5%] top-[15%] flex items-center justify-between gap-3">
         <span
           data-admin-layout-text-key="pokemon-name"
           title={nome}
-          className="arka-layout-content min-w-0 flex-1 truncate text-[clamp(13px,1.35vw,23px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
+          className="arka-layout-content min-w-0 truncate text-[clamp(13px,1.35vw,23px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
         >
           {nome}
 
         </span>
-        {giaCatturato && <span className="battle-hp-badge" role="img" title="Già catturato" aria-label="Già catturato" data-battle-caught>
-          <GameArt id="item-sacchettino" />
-        </span>}
         <span
           data-admin-layout-text-key="pokemon-level"
           className="arka-layout-content shrink-0 text-[clamp(11px,1.1vw,19px)] text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
@@ -699,7 +690,7 @@ export function MoveButton({
   const { dadi, incremento } = getMossaAlLivello(mossa, livello)
   const facts = battleMoveFacts(mossa, livello, defenderType)
   const frameSrc = assetUrl(AURORA_FRAMES.move)
-  const typeSrc = battleTypeIconUrl(mossa.tipo)
+  const typeSrc = typeEmblemUrl(mossa.tipo) ?? assetUrl(`/ui/${mossa.tipo.toLocaleLowerCase('it-IT')}.png`)
   const painted = hasBattleFrame('move')
 
   return (

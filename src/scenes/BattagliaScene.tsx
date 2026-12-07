@@ -12,7 +12,7 @@ import { BattleResultCard } from '@/components/battle/BattleResultCard'
 import { useBattleChronicle } from '@/components/battle/useBattleChronicle'
 import { useBattleArchiveStore } from '@/components/battle/battleArchiveStore'
 import { appendBattleEvents, logPokemon, revealedAttackEvents, settledAttackEvents, statusEvents, xpEvent } from '@/components/battle/battleChronicle'
-import { awardBattleKO, resolveBattleAttack, updateBattleSquad, type BattleExperienceAward } from '@/engine/battleResolution'
+import { resolveBattleAttack, updateBattleSquad } from '@/engine/battleResolution'
 import { getAnimationDuration, useGameMotionPreferences } from '@/settings/gamePreferences'
 import { nextBattleSide } from '@/components/battle/battleRoundOrder'
 import { restoreBattleCheckpoint, settledBattleCheckpoint } from '@/components/battle/battleCheckpoint'
@@ -23,7 +23,6 @@ import { audienceChannelForBattle, createAudienceBattleId, makeAudienceRoundRequ
 import { useAudienceStore } from '@/audience/useAudienceStore'
 import { useAudienceTurn } from '@/audience/useAudienceTurn'
 import { useGameStore, creaIstanza, haSpazioPokemon } from '@store/gameStore'
-import { matchesInteractionBattle } from '@/interactions/runtime'
 import { useAdminStore } from '@store/adminStore'
 import { useState, useEffect, useRef, useCallback, useContext, useMemo } from 'react'
 import { UiPreviewViewContext } from '@/ui-studio/UiPreviewViewContext'
@@ -43,10 +42,10 @@ import {
   calcolaAzioneSuprema,
   costoSuprema,
   calcolaHPMax,
-  calcolaMoneteBattaglia,
   scegliMossaIA,
   tentaCatturaSacchettino,
   applicaXP,
+  applicaXPDopoKO,
   messaggioEvoluzione,
   risolviStatoInizioTurno,
   èMossaCura,
@@ -60,6 +59,7 @@ import {
   usiMossa,
 } from '@engine/battleEngine'
 import { getPokemon, getMossa, getAllenatore } from '@data/index'
+import { calcolaVariazioneMonete, type TipoAvversario } from '@engine/battleEngine'
 import type {
   PokemonIstanza,
   MossaDef,
@@ -123,6 +123,12 @@ import { BattleEvolutionCutscene, type BattleEvolution } from '@/components/batt
 
 
 
+/** Audit fase 6: tipo di avversario per la variazione di monete mostrata nella scheda finale. */
+function tipoAvversarioMonete(allenatoreId: number | undefined): TipoAvversario {
+  const allenatore = allenatoreId !== undefined ? getAllenatore(allenatoreId) : null
+  return allenatore?.tipo === 'Capopalestra' ? 'Capopalestra' : allenatore?.tipo === 'PVP' ? 'PVP' : 'NPC'
+}
+
 type PendingSwitch = {
   motivo: string
   prossimoPasso: 'passaAdA' | 'passaAB'
@@ -135,7 +141,7 @@ type PendingSwitch = {
  * Supporta:
  * - Battaglie selvatiche (1 vs 1) con cattura
  * - Battaglie NPC/PVP multi-pokemon (scambio manuale su KO del giocatore)
- * - XP per ogni compagno che ha attaccato il nemico sconfitto
+ * - XP per nemico sconfitto (1 KO = 1 livello, cap 100)
  * - Evoluzioni inline al raggiungimento della soglia
  *
  * HP, livello, status e cronaca vengono salvati insieme a ogni turno concluso.
@@ -145,7 +151,6 @@ export function BattagliaScene() {
   const previewView = useContext(UiPreviewViewContext)
   const sceneTransitioning = useContext(SceneInputContext)
   const battaglia = useGameStore((s) => s.battaglia)
-  const pendingBattle = useGameStore((s) => s.interactionProgress.pendingBattle)
   const challengeContext = useGameStore((s) => s.challengeContext)
   const isChallenge = !!challengeContext
   const isDuel = useGameStore((s) => !!s.battaglia?.duello)
@@ -173,11 +178,6 @@ export function BattagliaScene() {
   const updateBattleLayout = useAdminStore((s) => s.updateBattleLayout)
   const inventarioAttivo = useGameStore((s) => (s.giocatoreAttivo === 1 ? s.giocatore1 : s.giocatore2).inventario)
   const [initialCheckpoint] = useState(() => battaglia ? restoreBattleCheckpoint(battaglia) : null)
-  const attackParticipation = useRef(initialCheckpoint?.attackParticipation ?? [])
-  const [giaCatturato] = useState(() => {
-    const { arkadex, giocatoreAttivo: playerId } = useGameStore.getState()
-    return battaglia?.tipo === 'Selvatico' && arkadex[playerId === 1 ? 'caught1' : 'caught2'].includes(battaglia.pokemonB.specieId)
-  })
   /** Con il Boost velocità i tuoi Arkamon aprono ogni round (la paralisi resta più forte). */
   const battlePriority = (): Lato => useGameStore.getState().battaglia?.boost?.velocita ? 'A' : initialCheckpoint?.initialPriority ?? 'A'
   const publicAudienceEnabled = useAudienceStore((s) => s.enabled)
@@ -465,7 +465,6 @@ export function BattagliaScene() {
       switchRequest: scambioRichiesto ? { motivo: scambioRichiesto.motivo, prossimoPasso: scambioRichiesto.prossimoPasso } : undefined,
       outcome: terminata ? esito : null, openingComplete: true, evolutions: evoluzioniInAttesa,
       rivalMessages: audienceChoice?.messages ?? messaggiTurnoBRef.current,
-      attackParticipation: attackParticipation.current,
       audienceBattleId: audienceBattleId.current, opponentTurnNumber: opponentTurnNumber.current,
       audiencePending: audienceChoice ? { sessionId: audienceChoice.sessionId, request: audienceChoice.request } : undefined,
     },
@@ -576,13 +575,6 @@ export function BattagliaScene() {
   const isNPC = !!battaglia && battaglia.tipo !== 'Selvatico' && battaglia.allenatoreId !== undefined
   const isSelvatico = !battaglia || battaglia.tipo === 'Selvatico'
   const isPvP = !!battaglia && battaglia.tipo === 'PVP'
-  let coinDelta = 0
-  if (terminata && esito && battaglia && !isChallenge) {
-    const base = calcolaMoneteBattaglia(esito, battaglia)
-    const extra = pendingBattle?.coins && matchesInteractionBattle(pendingBattle, battaglia, giocatoreAttivo)
-      ? esito === 'vittoria' ? pendingBattle.coins.win : pendingBattle.coins.loss : 0
-    coinDelta = Math.max(0, Math.max(0, giocatore.monete + base) + extra) - giocatore.monete
-  }
 
   const updateInSquadra = updateBattleSquad
 
@@ -1100,21 +1092,36 @@ export function BattagliaScene() {
     mostraMessaggi(messaggi)
   }
 
-  const presentaPremiCondivisi = (awards: BattleExperienceAward[] = []) => {
-    for (const { pokemon, progression } of awards) presentaPremioXP(pokemon, progression)
+  const premiaConXP = (
+    attivo: PokemonIstanza,
+    sconfittoPrima: PokemonIstanza,
+    sconfittoDopo: PokemonIstanza
+  ): PokemonIstanza => {
+    // Sfida fra i giocatori: nessuno guadagna EXP.
+    if (isDuel) return attivo
+    const xpRes = applicaXPDopoKO(attivo, sconfittoPrima, sconfittoDopo, teamProgressionLimit(squadraA, attivo.istanzaId))
+    appendChronicle(xpEvent(attivo, xpRes, 'A', `${beginAction()}:xp`))
+    if (xpRes.xpAssegnata) presentaPremioXP(attivo, xpRes)
+    return xpRes.istanza
   }
 
-  const premiaKODaStato = (side: Lato, before: PokemonIstanza, after: PokemonIstanza): PokemonIstanza => {
-    const active = side === 'A' ? pkmnA : pkmnB
-    if (isDuel || (side === 'B' && !isChallenge)) return active
-    const { squad, awards } = awardBattleKO(side === 'A' ? squadraA : squadraB, attackParticipation.current, side, before, after)
-    if (!awards.length) return active
-    const actionId = beginAction()
-    appendChronicle(awards.flatMap(({ pokemon, progression }, index) => xpEvent(pokemon, progression, side, `${actionId}:xp-${index}`)))
-    presentaPremiCondivisi(awards)
-    if (side === 'A') setSquadraA(squad)
-    else setSquadraB(squad)
-    return squad.find((pokemon) => pokemon.istanzaId === active.istanzaId) ?? active
+  const premiaRivaleConXP = (
+    rivale: PokemonIstanza,
+    sconfittoPrima: PokemonIstanza,
+    sconfittoDopo: PokemonIstanza
+  ): PokemonIstanza => {
+    // Gli Arkamon degli NPC non salgono di livello: niente EXP né voce in cronaca.
+    if (!isChallenge) return rivale
+    const xpRes = applicaXPDopoKO(rivale, sconfittoPrima, sconfittoDopo, teamProgressionLimit(squadraB, rivale.istanzaId))
+    appendChronicle(xpEvent(rivale, xpRes, 'B', `${beginAction()}:xp`))
+    annunciaEvoluzione(rivale, xpRes.istanza)
+    if (xpRes.livelliGuadagnati > 0) {
+      playSfx('jingle.levelup', { delayMs: 350 })
+      mostraMessaggi([`${rivale.nome} è salito al livello ${xpRes.istanza.livello}!`,
+        ...(xpRes.istanza.specieId !== rivale.specieId ? [messaggioEvoluzione(rivale.nome, xpRes.istanza.nome)] : [])])
+    }
+    // B è una squadra temporanea: le sue evoluzioni non appartengono al giocatore A.
+    return xpRes.istanza
   }
 
   const preparaTurnoGiocatore = (
@@ -1142,9 +1149,10 @@ export function BattagliaScene() {
         setAzioneInCorso(false)
         mostraMessaggi([...statoRes.messaggi, `${pkmnAEffettivo.nome} è caduto!`])
         playSfx('battle.ko', { pan: panForSide('A') })
-        const aggiornatoB = premiaKODaStato('B', pkmnA, pkmnAEffettivo)
+        const aggiornatoB = premiaRivaleConXP(pkmnB, pkmnA, pkmnAEffettivo)
         appendChronicle([{ id: `${beginAction()}:winner`, kind: 'winner', side: 'B', winnerSide: 'B', title: `${aggiornatoB.nome} vince lo scontro`, messages: [], actor: logPokemon(aggiornatoB) }])
         setPkmnB(aggiornatoB)
+        setSquadraB((sq) => updateInSquadra(sq, aggiornatoB))
         const nextA = squadraA.find(
           (p) => p.istanzaId !== pkmnAEffettivo.istanzaId && p.hp > 0
         )
@@ -1207,7 +1215,7 @@ export function BattagliaScene() {
     const ris = risultatoBase && useGameStore.getState().battaglia?.boost?.danno ? applyDamageBoost(risultatoBase) : risultatoBase
     if (!ris) return
 
-    const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge, !isDuel, isDuel ? undefined : attackParticipation.current)
+    const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge, !isDuel)
     let nuovoB = settlement.defenderAfterImpact
     let nuovaSquadraB = updateInSquadra(squadraB, nuovoB)
     eseguiSequenzaOffensiva(
@@ -1222,11 +1230,9 @@ export function BattagliaScene() {
       const risoluzione = settlement.attackerProgression
       const aggiornatoA = settlement.attacker
       const nuovaSquadraA = settlement.squadA
-      attackParticipation.current = settlement.participation ?? attackParticipation.current
       appendChronicle(settledAttackEvents(ris, settlement, 'A', actionId))
       mostraMessaggi([...statusMessages, ...risoluzione.messaggi])
       if (risoluzione.xpAssegnata) presentaPremioXP(pkmnAEffettivo, risoluzione, false)
-      presentaPremiCondivisi(settlement.sharedProgression?.awards)
       setPkmnA(aggiornatoA)
       setSquadraA(nuovaSquadraA)
       if (nuovoB.hp <= 0 || aggiornatoA.hp <= 0) playSfx('battle.ko', { pan: panForSide(nuovoB.hp <= 0 ? 'B' : 'A') })
@@ -1285,7 +1291,6 @@ export function BattagliaScene() {
       openingComplete: true,
       evolutions: evoluzioniInAttesa,
       rivalMessages: [],
-      attackParticipation: attackParticipation.current,
     })
     return concludiCattura(giocatoreAttivo, pkmnB, {
       pokemonA: currentA,
@@ -1394,8 +1399,7 @@ export function BattagliaScene() {
       const side = nextBattleSide(acted, 'A', priority, active.stato?.tipo, pkmnB.stato?.tipo)
       const checkpoint = settledBattleCheckpoint({ initialPriority: priority, actedThisRound: acted,
         turnA: side === 'A', pvp: isPvP, chooseRivalMove: false, passDirection: side === 'B' && isPvP ? 'A→B' : undefined,
-        outcome: null, openingComplete: true, evolutions: evoluzioniInAttesa, rivalMessages: [], attackParticipation: attackParticipation.current,
-        audienceBattleId: audienceBattleId.current, opponentTurnNumber: opponentTurnNumber.current })
+        outcome: null, openingComplete: true, evolutions: evoluzioniInAttesa, rivalMessages: [], audienceBattleId: audienceBattleId.current, opponentTurnNumber: opponentTurnNumber.current })
       const text = boost === 'velocita' ? 'Per il resto della sfida i tuoi Arkamon agiscono per primi.' : 'Per il resto della sfida i tuoi Arkamon fanno il 25% di danni in più.'
       const event = { id: `${chronicleRef.current.battleId}:${chronicleRef.current.nextSequence}:item`, kind: 'heal' as const, side: 'A' as const,
         title: name, messages: [text], actor: logPokemon(active), hpBefore: active.hp, hpAfter: active.hp }
@@ -1430,8 +1434,7 @@ export function BattagliaScene() {
       const side = nextBattleSide(acted, 'A', battlePriority(), nextA.stato?.tipo, pkmnB.stato?.tipo)
       const checkpoint = settledBattleCheckpoint({ initialPriority: battlePriority(), actedThisRound: acted,
         turnA: side === 'A', pvp: isPvP, chooseRivalMove: false, passDirection: side === 'B' && isPvP ? 'A→B' : undefined,
-        outcome: null, openingComplete: true, evolutions: evoluzioniInAttesa, rivalMessages: [], attackParticipation: attackParticipation.current,
-        audienceBattleId: audienceBattleId.current, opponentTurnNumber: opponentTurnNumber.current })
+        outcome: null, openingComplete: true, evolutions: evoluzioniInAttesa, rivalMessages: [], audienceBattleId: audienceBattleId.current, opponentTurnNumber: opponentTurnNumber.current })
       const event = { id: `${chronicleRef.current.battleId}:${chronicleRef.current.nextSequence}:item`, kind: 'heal' as const, side: 'A' as const,
         title: `${getShopItem(itemId)!.name} su ${effect.pokemon.nome}`, messages: [effect.message], actor: logPokemon(effect.pokemon), hpBefore: currentTarget.hp, hpAfter: effect.pokemon.hp }
       const candidate = appendBattleEvents({ ...chronicleRef.current, nextSequence: chronicleRef.current.nextSequence + 1 }, [event])
@@ -1468,9 +1471,10 @@ export function BattagliaScene() {
         mostraMessaggi(statoRes.messaggi)
         mostraMessaggi([`${bEffettivo.nome} è caduto!`])
         playSfx('battle.ko', { pan: panForSide('B') })
-        const aggiornatoA = premiaKODaStato('A', statoBcorrente, bEffettivo)
+        const aggiornatoA = premiaConXP(pkmnA, statoBcorrente, bEffettivo)
         appendChronicle([{ id: `${beginAction()}:winner`, kind: 'winner', side: 'A', winnerSide: 'A', title: `${aggiornatoA.nome} vince lo scontro`, messages: [], actor: logPokemon(aggiornatoA) }])
         setPkmnA(aggiornatoA)
+        setSquadraA((sq) => updateInSquadra(sq, aggiornatoA))
         const nextB = squadraB.find(
           (p) => p.istanzaId !== bEffettivo.istanzaId && p.hp > 0
         )
@@ -1578,7 +1582,7 @@ export function BattagliaScene() {
       passaTurnoBaA()
       return
     }
-    const settlement = resolveBattleAttack(ris, 'B', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnA.istanzaId), isChallenge ? teamProgressionLimit(squadraB, bEffettivo.istanzaId) : 100, isChallenge, !isDuel, isDuel ? undefined : attackParticipation.current)
+    const settlement = resolveBattleAttack(ris, 'B', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnA.istanzaId), isChallenge ? teamProgressionLimit(squadraB, bEffettivo.istanzaId) : 100, isChallenge, !isDuel)
     const nuovoA = settlement.defenderAfterImpact
     const nuovaSquadraA = updateInSquadra(squadraA, nuovoA)
     eseguiSequenzaOffensiva(
@@ -1592,7 +1596,6 @@ export function BattagliaScene() {
       (actionId) => {
       const risoluzione = settlement.attackerProgression
       const bDopoAutodanno = settlement.attacker
-      attackParticipation.current = settlement.participation ?? attackParticipation.current
       appendChronicle(settledAttackEvents(ris, settlement, 'B', actionId))
       mostraMessaggi([...messaggiIniziali, ...risoluzione.messaggi])
       if (risoluzione.livelliGuadagnati > 0) playSfx('jingle.levelup', { delayMs: 350 })
@@ -1607,7 +1610,6 @@ export function BattagliaScene() {
       // Nel doppio KO il premio è già stato assegnato al solo attaccante B.
       const aggiornatoA = settlement.defender
       if (settlement.defenderProgression?.xpAssegnata) presentaPremioXP(nuovoA, settlement.defenderProgression)
-      presentaPremiCondivisi(settlement.sharedProgression?.awards)
       setPkmnA(aggiornatoA)
       setSquadraA(settlement.squadA)
       const esitoDopoMossa = settlement.outcome
@@ -1880,8 +1882,6 @@ export function BattagliaScene() {
           hp={pendingHealth?.side === 'B' && pendingHealth.instanceId === pkmnB.istanzaId ? pendingHealth.hp : pkmnB.hp}
           hpMax={hpMaxB}
           stato={pkmnB.stato}
-          tipo={getPokemon(pkmnB.specieId)?.tipo}
-          giaCatturato={giaCatturato}
           side="enemy"
         />
       </BattleLayoutItem>
@@ -1899,7 +1899,6 @@ export function BattagliaScene() {
           hp={pendingHealth?.side === 'A' && pendingHealth.instanceId === pkmnA.istanzaId ? pendingHealth.hp : pkmnA.hp}
           hpMax={hpMaxA}
           stato={pkmnA.stato}
-          tipo={specieA.tipo}
           side="player"
         />
       </BattleLayoutItem>
@@ -2077,7 +2076,7 @@ export function BattagliaScene() {
 
       {terminata && <BattleResultCard chronicle={chronicle} outcome={isSelvatico && esito === 'vittoria' && pkmnB.hp > 0 ? 'cattura' : esito}
         messages={infoBoxMessaggi}
-        coinDelta={coinDelta}
+        coinDelta={terminata && isNPC && !battaglia?.leagueBattle && esito ? calcolaVariazioneMonete(esito, tipoAvversarioMonete(battaglia?.allenatoreId)) : 0}
         gymVictory={esito === 'vittoria' && battaglia?.allenatoreId !== undefined && getAllenatore(battaglia.allenatoreId)?.tipo === 'Capopalestra'} />}
 
       {terminata && (

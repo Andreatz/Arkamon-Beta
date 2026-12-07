@@ -1,7 +1,7 @@
 import { getLocalMap } from '@/data/localMaps'
 import { getAllenatore, getIncontri, getPokemon, ALLENATORI } from '@/data'
 import type { InteractionAction, InteractionCatalog, InteractionDefinition, InteractionLoss, InteractionProgress, InteractionResources, RoadBlockDefinition } from './types'
-import { ARRIVAL_ACTION_KINDS, ASSO_HOME_INTERACTION_ID, emptyInteractionProgress, FREE_DUEL_ID, MAIN_MAP_BLOCK_ID } from './types'
+import { ARRIVAL_ACTION_KINDS, emptyInteractionProgress, FREE_DUEL_ID, MAIN_MAP_BLOCK_ID } from './types'
 import { OPENING_DUEL_ID } from './openingDuel'
 import { getHiddenLocation } from '@/data/secretLocation'
 import { OPENING_TOWN_ID } from '@/data/openingTown'
@@ -74,9 +74,7 @@ export function validateInteraction(value: unknown): string | null {
   if (a.kind === 'check') {
     if ((a.die !== 6 && a.die !== 20) || !integer(a.target, a.die) || a.target < 1) return 'La prova usa un d6 o un d20 e un valore da raggiungere compreso nel dado.'
     if (!text(a.successText, 1000) || !text(a.failureText, 1000)) return 'I testi della prova possono contenere al massimo 1.000 caratteri.'
-    if (!validLoss(a.failure) || !integer(a.failureHoldTurns, 5)
-      || (a.successHoldTurns !== undefined && !integer(a.successHoldTurns, 5))
-      || (a.retryOnFailure !== undefined && typeof a.retryOnFailure !== 'boolean')) return 'Conseguenze della prova non valide.'
+    if (!validLoss(a.failure) || !integer(a.failureHoldTurns, 5)) return 'Perdita o fermo in caso di fallimento non validi.'
   }
   if (value.trigger !== undefined && !['interact', 'arrival', 'victory', 'capture'].includes(String(value.trigger))) return 'Scegli quando parte l’interazione.'
   if (value.captureSpecies !== undefined && (!Array.isArray(value.captureSpecies) || value.captureSpecies.length > 300
@@ -197,8 +195,6 @@ export function normalizeInteractionProgress(value: unknown): InteractionProgres
   for (const key of ['completed1', 'completed2', 'completedShared'] as const) {
     if (Array.isArray(value[key])) result[key] = [...new Set(value[key].filter(validId))].slice(-2000)
   }
-  if ([...result.completed1, ...result.completed2].includes(ASSO_HOME_INTERACTION_ID)
-    && !result.completedShared.includes(ASSO_HOME_INTERACTION_ID)) result.completedShared.push(ASSO_HOME_INTERACTION_ID)
   for (const key of ['log1', 'log2'] as const) {
     if (Array.isArray(value[key])) result[key] = value[key].filter((entry) => {
       if (!object(entry) || !validId(entry.interactionId) || !text(entry.title, 120) || !text(entry.message, 4000)) return false
@@ -206,15 +202,6 @@ export function normalizeInteractionProgress(value: unknown): InteractionProgres
       return !!map?.nodes.some((node) => node.id === entry.nodeId)
     }).slice(-100) as InteractionProgress[typeof key]
   }
-  const duelMaps = new Set(Array.isArray(value.duelMaps)
-    ? value.duelMaps.filter((id): id is string => typeof id === 'string' && !!getLocalMap(id)) : [])
-  for (const entry of [...result.log1, ...result.log2]) {
-    // I vecchi duelli liberi in questi luoghi lasciavano disponibile la sfida della storia.
-    if (entry.interactionId === FREE_DUEL_ID && [OPENING_TOWN_ID, 'Civitavecchia', 'Pescara'].includes(entry.mapId)) continue
-    if (entry.interactionId === FREE_DUEL_ID || entry.message.endsWith(' vince la sfida.')) duelMaps.add(entry.mapId)
-  }
-  if (result.completedShared.includes(OPENING_DUEL_ID)) duelMaps.add(OPENING_TOWN_ID)
-  if (duelMaps.size) result.duelMaps = [...duelMaps]
   for (const key of ['heldTurns1', 'heldTurns2'] as const) if (integer(value[key], 5) && value[key] > 0) result[key] = value[key]
   const pending = value.pendingBattle
   if (object(pending) && validId(pending.interactionId) && (pending.playerId === 1 || pending.playerId === 2)

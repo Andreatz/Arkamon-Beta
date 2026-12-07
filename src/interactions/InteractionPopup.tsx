@@ -47,10 +47,6 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const playerId = useGameStore((s) => s.giocatoreAttivo)
   const player1 = useGameStore((s) => s.giocatore1)
   const player2 = useGameStore((s) => s.giocatore2)
-  const posizione1 = useGameStore((s) => s.posizione1)
-  const posizione2 = useGameStore((s) => s.posizione2)
-  const posizioniLocali1 = useGameStore((s) => s.posizioniLocali1)
-  const posizioniLocali2 = useGameStore((s) => s.posizioniLocali2)
   const progress = useGameStore((s) => s.interactionProgress)
   const turn = useGameStore((s) => s.turnoOverworld)
   const battle = useGameStore((s) => s.battaglia)
@@ -87,7 +83,7 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const portrait = entry ? interactionPortrait(entry) : undefined
   const reply = entry ? replies[entry.id] : undefined
 
-  const state = { giocatore1: player1, giocatore2: player2, interactionProgress: progress, posizione1, posizione2, posizioniLocali1, posizioniLocali2 }
+  const state = { giocatore1: player1, giocatore2: player2, interactionProgress: progress }
   const owner = playerId === 1 ? player1 : player2
   const explored = entry?.action.kind === 'bush' && (owner.cespugliVisitati.has(`${entry.mapId}:${entry.action.bush}`) || isInteractionComplete(progress, entry, playerId))
   const scent = !!explored && (owner.inventario['special-scent'] ?? 0) > 0
@@ -99,7 +95,6 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const reward = entry ? resources(entry.reward) : ''
   const cost = entry ? resources(entry.cost) : ''
   const encounter = !!entry && ['trainer', 'bush', 'encounter'].includes(entry.action.kind)
-  const flyer = entry?.action.kind === 'check' && !!entry.cost.items.volantino && !!entry.reward.items['volantino-consegnato']
   const label = !entry ? '' : done ? 'Completata' : scent ? 'Usa Profumo speciale' : entry.action.kind === 'shop' ? 'Apri Arkastore'
     : entry.action.kind === 'heal' ? 'Cura la squadra' : encounter ? 'Avvia incontro' : entry.action.kind === 'travel' ? 'Parti'
       : entry.action.kind === 'check' ? 'Tenta la prova' : 'Interagisci'
@@ -131,7 +126,7 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
         <header className="interaction-popup-head">
           {entry && !portrait && <span className="interaction-popup-medal" aria-hidden="true"><LineIcon id={INTERACTION_ICONS[entry.action.kind] ?? 'icon-activity'} /></span>}
           <div className="interaction-popup-heading">
-            {!flyer && <span className="interaction-popup-place">{placeName}</span>}
+            <span className="interaction-popup-place">{placeName}</span>
             <h2 id={titleId}>{entry?.title ?? 'Nessuna interazione'}</h2>
           </div>
           {available.length > 1 && <span className="interaction-popup-count">{index + 1} / {available.length}</span>}
@@ -142,8 +137,8 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
         </nav>}
         <div className="interaction-popup-body">
           {entry ? <>
-            {text && <p key={`${entry.id}:${reply ? 'reply' : 'line'}`} className="interaction-popup-text" data-reply={reply ? 'true' : undefined} aria-live="polite">{text}</p>}
-            {!readOnly && !flyer && <div className="configured-interaction-meta">
+            <p key={`${entry.id}:${reply ? 'reply' : 'line'}`} className="interaction-popup-text" data-reply={reply ? 'true' : undefined} aria-live="polite">{text}</p>
+            {!readOnly && <div className="configured-interaction-meta">
               <span>{entry.scope === 'shared' ? 'Una volta per la partita: il premio va a chi la completa' : 'Ogni giocatore la completa per conto suo'}</span>
               {entry.repeatable && <span>Ripetibile</span>}
               {cost && <span data-kind="cost">Costo: {cost}</span>}

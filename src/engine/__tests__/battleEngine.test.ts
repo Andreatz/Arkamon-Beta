@@ -61,8 +61,8 @@ describe('calcolaHPMax', () => {
 })
 
 describe('efficaciaTipo (matrice tipi)', () => {
-  it('Acqua → Fuoco === 2 (superefficace)', () => {
-    expect(efficaciaTipo('Acqua', 'Fuoco')).toBe(2)
+  it('Acqua → Fuoco === 1.5 (superefficace)', () => {
+    expect(efficaciaTipo('Acqua', 'Fuoco')).toBe(1.5)
   })
   it('Fuoco → Acqua === 0.5', () => {
     expect(efficaciaTipo('Fuoco', 'Acqua')).toBe(0.5)
@@ -101,8 +101,8 @@ describe('calcolaDanno messaggi', () => {
     const risultato = calcolaDanno(attaccante, difensoreAcqua, 1, () => 0)
 
     expect(risultato?.stab).toBe(true)
-    expect(risultato?.moltiplicatoreTipo).toBe(2)
-    expect(risultato?.dannoFinale).toBe(4)
+    expect(risultato?.moltiplicatoreTipo).toBe(1.5)
+    expect(risultato?.dannoFinale).toBe(3)
     expect(risultato?.messaggi).toContain('È superefficace!')
   })
 })

@@ -15,7 +15,7 @@ import { useAdminStore } from '@store/adminStore'
 import { MAPPE } from '@data/index'
 import { getLocalMap } from '@/data/localMaps'
 import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, hasUnlockedSecretLocation, hiddenLocationFrom, isHiddenLocation, isSecretLocationPosition } from '@/data/secretLocation'
-import { mainRoadBlock, routeFiveEntryBlock } from '@/engine/roadBlocks'
+import { mainRoadBlock } from '@/engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { entryNodeFor } from '@/interactions/localExit'
@@ -246,8 +246,7 @@ export function MappaPrincipaleScene() {
   const [teleportOpen, setTeleportOpen] = useState(false)
   const teleportTargets = useGameStore((s) => {
     const id = s.turnoOverworld.giocatoreAttivo
-    return teleportDestinations(s[id === 1 ? 'giocatore1' : 'giocatore2'], s[id === 1 ? 'posizione1' : 'posizione2'], s[id === 1 ? 'posizioniLocali1' : 'posizioniLocali2'])
-      .filter((name) => !routeFiveEntryBlock(s, name)).join('|')
+    return teleportDestinations(s[id === 1 ? 'giocatore1' : 'giocatore2'], s[id === 1 ? 'posizione1' : 'posizione2'], s[id === 1 ? 'posizioniLocali1' : 'posizioniLocali2']).join('|')
   })
   const interagisciLuogoMappaPrincipale = useGameStore(
     (s) => s.interagisciLuogoMappaPrincipale
@@ -540,8 +539,7 @@ export function MappaPrincipaleScene() {
     )
     const points = orthogonalizeRoadPoints(controlPoints)
 
-    const gate = routeFiveEntryBlock({ giocatore1: blockPlayer1, giocatore2: blockPlayer2 }, fromName)
-    return [{ key, points, controlPoints, d: roadPath(points), closed: gate ?? closedRoad(fromName, toName) }]
+    return [{ key, points, controlPoints, d: roadPath(points), closed: closedRoad(fromName, toName) }]
   })
 
   const hiddenHere = isSecretLocationPosition(activePosition) ? getHiddenLocation(activePosition.luogo) : undefined

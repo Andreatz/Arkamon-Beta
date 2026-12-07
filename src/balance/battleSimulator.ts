@@ -1,6 +1,7 @@
 import { getMossa, getPokemon } from '@/data'
 import {
   applicaMossaCura,
+  applicaXPDopoKO,
   calcolaDanno,
   calcolaHPMax,
   determinaIniziativa,
@@ -11,10 +12,10 @@ import {
   risolviStatoInizioTurno,
   scegliMossaIA,
 } from '@/engine/battleEngine'
-import { awardBattleKO, resolveBattleAttack } from '@/engine/battleResolution'
+import { resolveBattleAttack } from '@/engine/battleResolution'
 import { teamProgressionLimit } from '@/engine/teamLevelCap'
 import { nextBattleSide } from '@/components/battle/battleRoundOrder'
-import type { BattleAttackParticipation, Lato, PokemonIstanza, UsiMosse } from '@/types'
+import type { Lato, PokemonIstanza, UsiMosse } from '@/types'
 
 /**
  * Banco di prova headless: una lotta a squadre giocata con le stesse regole del motore
@@ -70,7 +71,6 @@ export function simulateBattle(teamA: readonly PokemonIstanza[], teamB: readonly
   let squadA = teamA.map((member) => ({ ...member }))
   let squadB = teamB.map((member) => ({ ...member }))
   let uses: UsiMosse | undefined
-  let participation: BattleAttackParticipation[] = []
   let knockoutsByA = 0
   const startLevels = squadA.reduce((sum, member) => sum + member.livello, 0)
 
@@ -113,9 +113,9 @@ export function simulateBattle(teamA: readonly PokemonIstanza[], teamB: readonly
     if (current.hp <= 0) {
       // KO da veleno o confusione: il giocatore avversario prende comunque il premio.
       if (who === 'B') {
-        const reward = awardBattleKO(squadA, participation, 'A', attacker, current)
-        if (reward.awards.length) knockoutsByA += 1
-        squadA = reward.squad
+        const reward = applicaXPDopoKO(defender, attacker, current, teamProgressionLimit(squadA, defender.istanzaId))
+        if (reward.xpAssegnata) knockoutsByA += 1
+        squadA = replace(squadA, reward.istanza)
       }
       if (!firstAlive(squadA)) return 'B'
       if (!firstAlive(squadB)) return 'A'
@@ -141,12 +141,9 @@ export function simulateBattle(teamA: readonly PokemonIstanza[], teamB: readonly
       teamProgressionLimit(squadA, who === 'A' ? current.istanzaId : defender.istanzaId),
       100,
       false,
-      true,
-      participation,
     )
-    participation = settlement.participation ?? participation
     if (who === 'A' && settlement.attackerProgression.xpAssegnata) knockoutsByA += 1
-    if (who === 'B' && (settlement.defenderProgression?.xpAssegnata || settlement.sharedProgression?.awards.length)) knockoutsByA += 1
+    if (who === 'B' && settlement.defenderProgression?.xpAssegnata) knockoutsByA += 1
     squadA = settlement.squadA
     squadB = settlement.squadB
     return settlement.outcome ? (settlement.outcome === 'vittoria' ? 'A' : 'B') : null

@@ -5,8 +5,7 @@ import { useGameStore, creaIstanza } from '@/store/gameStore'
 import { BUILT_IN_INTERACTIONS, BUILT_IN_REVISION, BUILT_IN_ROAD_BLOCKS, mergeDocumentContent } from '../builtInCatalog'
 import { DOCUMENT_CONTENT, DOCUMENT_REVISION } from '../documentCatalog'
 import { useInteractionStore } from '../interactionStore'
-import { MAX_CATALOG_INTERACTIONS, normalizeInteractionProgress, validateCatalog } from '../schema'
-import { resolveConfiguredInteraction } from '../runtime'
+import { MAX_CATALOG_INTERACTIONS, validateCatalog } from '../schema'
 import { emptyInteractionProgress, type InteractionDefinition, type RoadBlockDefinition } from '../types'
 
 vi.hoisted(() => {
@@ -133,42 +132,5 @@ describe('esito privato e luoghi alias in partita', () => {
     const result = store().eseguiInterazioneConfigurata(1, gregorio.id)
     expect(result.ok).toBe(true)
     expect(store().battaglia?.allenatoreId).toBe(318)
-  })
-
-  it('la visita a casa di Asso abilita gli incontri del Mercato Nero anche all’altro giocatore', () => {
-    const home = byId('doc-torino-casa-asso')
-    standOn(home)
-    expect(store().eseguiInterazioneConfigurata(1, home.id).ok).toBe(true)
-    expect(store().interactionProgress.completedShared).toContain(home.id)
-    expect(normalizeInteractionProgress({ completed1: [home.id] }).completedShared).toContain(home.id)
-    const eddy = byId('doc-torino-eddy'), paz = byId('doc-torino-paz')
-    useGameStore.setState((state) => ({
-      giocatore2: { ...state.giocatore2, squadra: [creaIstanza(5, 24)!] }, posizione2: state.posizione1,
-      posizioniLocali2: { Torino: eddy.nodeId }, giocatoreAttivo: 2, turnoOverworld: { giocatoreAttivo: 2, azioniRimaste: 2 },
-    }))
-    expect(resolveConfiguredInteraction(store(), eddy, 2).message).toContain('l’altro giocatore')
-    useGameStore.setState({ posizioniLocali1: { Torino: eddy.nodeId } })
-    expect(resolveConfiguredInteraction(store(), eddy, 2).patch?.battaglia?.allenatoreId).toBe(231)
-    expect(resolveConfiguredInteraction(store(), paz, 2).patch?.battaglia?.allenatoreId).toBe(232)
-  })
-
-  it('Affare o Fuffa dà la ricevuta soltanto con un successo e permette di ritentare', () => {
-    const flyer = byId('doc-milano-volantino-1')
-    standOn(flyer)
-    useGameStore.setState((state) => ({ giocatore1: { ...state.giocatore1, inventario: { volantino: 1 } } }))
-    expect(flyer).toMatchObject({ title: 'Affare o Fuffa?', dialogue: '' })
-    const failure = resolveConfiguredInteraction(store(), flyer, 1, () => .49)
-    expect(failure.message).toContain('fallita')
-    expect(failure.patch?.giocatore1?.inventario).toEqual({ volantino: 1 })
-    expect(failure.patch?.interactionProgress?.completed1).toEqual([])
-    const success = resolveConfiguredInteraction(store(), flyer, 1, () => .5)
-    expect(success.message).toContain('riuscita')
-    expect(success.patch?.giocatore1?.inventario).toEqual({ volantino: 0, 'volantino-consegnato': 1 })
-    expect(success.patch?.interactionProgress).toMatchObject({ completed1: [flyer.id], heldTurns1: 2 })
-    const dice = vi.spyOn(Math, 'random').mockReturnValueOnce(.5)
-    try {
-      expect(store().eseguiInterazioneConfigurata(1, flyer.id).ok).toBe(true)
-      expect(store().avvisoInterazione).toContainEqual({ playerId: 1, title: 'Affare o Fuffa?', message: expect.stringContaining('riuscita') })
-    } finally { dice.mockRestore() }
   })
 })

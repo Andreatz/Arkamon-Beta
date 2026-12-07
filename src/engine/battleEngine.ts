@@ -12,10 +12,9 @@ import type {
   Lato,
   StatoAlterato,
   Stato,
-  StatoBattaglia,
   UsiMosse,
 } from '@/types'
-import { getPokemon, getMossa, getAllenatore, efficaciaTipo, CRESCITA_HP } from '@data/index'
+import { getPokemon, getMossa, efficaciaTipo, CRESCITA_HP } from '@data/index'
 
 // =============================================================
 // STATI ALTERATI (Fase B della roadmap)
@@ -770,17 +769,16 @@ export function evolviIstanza(istanza: PokemonIstanza, nuovaSpecieId: number): P
 
 /**
  * Premia un KO appena avvenuto, anche quando è causato da status o contraccolpo.
- * Il bersaglio genera un premio quando passa in KO. Gli Arkamon che hanno
- * contribuito possono ricevere il premio anche se sono già KO.
+ * Il lato sopravvissuto conserva gli HP residui. Un Pokémon già KO non può
+ * essere premiato né generare un secondo premio quando si riprende il turno.
  */
 export function applicaXPDopoKO(
   vincitore: PokemonIstanza,
   sconfittoPrima: PokemonIstanza,
   sconfittoDopo: PokemonIstanza,
-  levelLimit = LIVELLO_MAX,
-  premiaAncheKO = false,
+  levelLimit = LIVELLO_MAX
 ): ReturnType<typeof applicaXP> & { xpAssegnata: number } {
-  const xpAssegnata = (vincitore.hp > 0 || premiaAncheKO) && sconfittoPrima.hp > 0 && sconfittoDopo.hp <= 0
+  const xpAssegnata = vincitore.hp > 0 && sconfittoPrima.hp > 0 && sconfittoDopo.hp <= 0
     && sconfittoPrima.istanzaId === sconfittoDopo.istanzaId
     ? xpGuadagnato(sconfittoPrima) : 0
   const progressione = applicaXP(vincitore, xpAssegnata, levelLimit)
@@ -897,11 +895,8 @@ export type TipoAvversario = 'NPC' | 'Capopalestra' | 'Selvatico' | 'PVP'
 // Porting di: CalcolaVariazioneMonete da old_files/Mod_Battle_Engine.txt
 export function calcolaVariazioneMonete(
   esito: EsitoBattaglia,
-  tipoAvversario: TipoAvversario,
-  allenatore?: { guadagno?: number; perdita?: number },
+  tipoAvversario: TipoAvversario
 ): number {
-  const importo = esito === 'vittoria' ? allenatore?.guadagno : allenatore?.perdita
-  if (importo !== undefined) return importo
   if (esito === 'vittoria') {
     if (tipoAvversario === 'NPC') return 200
     if (tipoAvversario === 'Capopalestra') return 1000
@@ -909,13 +904,4 @@ export function calcolaVariazioneMonete(
   }
   if (tipoAvversario === 'NPC' || tipoAvversario === 'Capopalestra') return -200
   return 0
-}
-
-/** PVP nel Database può indicare un personaggio della campagna controllato dalla regia. */
-export function calcolaMoneteBattaglia(esito: EsitoBattaglia, battle: StatoBattaglia): number {
-  if (battle.ricompenseApplicate || battle.tipo === 'Selvatico' || battle.duello || battle.allenatoreId === undefined) return 0
-  if (battle.leagueBattle) return (esito === 'vittoria' ? battle.leagueOpponent?.guadagno : battle.leagueOpponent?.perdita) ?? 0
-  const trainer = getAllenatore(battle.allenatoreId)
-  const type = trainer?.tipo === 'Capopalestra' ? 'Capopalestra' : trainer?.tipo === 'PVP' ? 'PVP' : 'NPC'
-  return calcolaVariazioneMonete(esito, type, trainer)
 }

@@ -111,14 +111,10 @@ export function xpEvent(before: PokemonIstanza, progression: ReturnType<typeof a
 /** The order is target KO (already revealed), attacker XP, recoil, survivor XP, winner. */
 export function settledAttackEvents(result: RisultatoMossa, resolution: BattleAttackResolution, side: Lato, actionId: string): BattleLogEvent[] {
   const events = xpEvent(result.attaccante, { ...resolution.attackerProgression, istanza: resolution.attackerProgression.istanzaPrimaDelContraccolpo }, side, `${actionId}:attacker-xp`)
-  const shared = resolution.sharedProgression
-  const sharedEvents = shared?.awards.flatMap(({ pokemon, progression }, index) => xpEvent(pokemon, progression, shared.side, `${actionId}:shared-xp-${index}`)) ?? []
-  if (shared?.side === side) events.push(...sharedEvents)
   const { autodanno, istanzaPrimaDelContraccolpo } = resolution.attackerProgression
   if (autodanno > 0) events.push({ id: `${actionId}:recoil`, kind: 'recoil', side, title: `${result.attaccante.nome}: contraccolpo`, actor: logPokemon(resolution.attacker), damage: autodanno, hpBefore: istanzaPrimaDelContraccolpo.hp, hpAfter: resolution.attacker.hp, messages: [`−${autodanno} HP: metà degli HP massimi dopo l'eventuale avanzamento di livello.`] })
   if (resolution.attacker.hp <= 0) events.push({ id: `${actionId}:attacker-ko`, kind: 'ko', side, title: `${result.attaccante.nome} è KO`, actor: logPokemon(resolution.attacker), messages: [] })
   if (resolution.defenderProgression) events.push(...xpEvent({ ...result.difensore, hp: Math.max(0, result.difensore.hp - result.dannoFinale) }, resolution.defenderProgression, side === 'A' ? 'B' : 'A', `${actionId}:defender-xp`))
-  if (shared?.side !== side) events.push(...sharedEvents)
   if (resolution.winnerSide) {
     const winner = resolution.winnerSide === side ? resolution.attacker : resolution.defender
     events.push({ id: `${actionId}:winner`, kind: 'winner', side: resolution.winnerSide, winnerSide: resolution.winnerSide, title: `${winner.nome} vince lo scontro`, actor: logPokemon(winner), messages: [resolution.attacker.hp <= 0 && resolution.defender.hp <= 0 ? 'Doppio KO da Suprema: vince l’attaccante che ha abbattuto prima l’avversario.' : 'Vincitore dello scontro fra le creature attive.'] })

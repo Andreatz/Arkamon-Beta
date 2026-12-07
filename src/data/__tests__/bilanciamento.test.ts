@@ -10,6 +10,7 @@ import {
   MOSSE,
 } from '@data/index'
 import {
+  ECONOMIA_BILANCIAMENTO,
   PROGRESSIONE_MAPPE,
   SOGLIE_EFFETTI_SPECIALI,
 } from '@data/bilanciamento'
@@ -64,20 +65,41 @@ describe('bilanciamento incontri selvatici (Database)', () => {
 })
 
 describe('bilanciamento economia', () => {
-  it('ogni allenatore ha il guadagno e la perdita del proprio incontro', () => {
-    for (const trainer of ALLENATORI) {
-      expect(trainer.guadagno).toBeGreaterThanOrEqual(0)
-      expect(trainer.perdita).toBeLessThanOrEqual(0)
-    }
+  it('mantiene il rapporto premio capopalestra / NPC a 5x', () => {
+    expect(calcolaVariazioneMonete('vittoria', 'NPC')).toBe(
+      ECONOMIA_BILANCIAMENTO.premioNpc
+    )
+    expect(calcolaVariazioneMonete('vittoria', 'Capopalestra')).toBe(
+      ECONOMIA_BILANCIAMENTO.premioCapopalestra
+    )
+    expect(
+      calcolaVariazioneMonete('vittoria', 'Capopalestra') /
+        calcolaVariazioneMonete('vittoria', 'NPC')
+    ).toBe(ECONOMIA_BILANCIAMENTO.rapportoCapopalestraNpc)
   })
 
-  it.each([[201, 'NPC', 50, -25], [231, 'PVP', 1380, -690], [233, 'Capopalestra', 1520, -760]] as const)(
-    'usa i valori del Database per l’allenatore %i', (id, type, win, loss) => {
-      const trainer = ALLENATORI.find((a) => a.id === id)!
-      expect(calcolaVariazioneMonete('vittoria', type, trainer)).toBe(win)
-      expect(calcolaVariazioneMonete('sconfitta', type, trainer)).toBe(loss)
-    },
-  )
+  it('la penalita sconfitta resta uguale per NPC e capopalestra', () => {
+    expect(calcolaVariazioneMonete('sconfitta', 'NPC')).toBe(
+      ECONOMIA_BILANCIAMENTO.penalitaSconfittaTrainer
+    )
+    expect(calcolaVariazioneMonete('sconfitta', 'Capopalestra')).toBe(
+      ECONOMIA_BILANCIAMENTO.penalitaSconfittaTrainer
+    )
+  })
+
+  it('una run completa ha una ricompensa totale positiva ma non esplosiva', () => {
+    const totale = ALLENATORI.reduce((somma, a) => {
+      if (a.tipo === 'NPC') return somma + calcolaVariazioneMonete('vittoria', 'NPC')
+      if (a.tipo === 'Capopalestra') {
+        return somma + calcolaVariazioneMonete('vittoria', 'Capopalestra')
+      }
+      return somma
+    }, 0)
+
+    // 102 NPC e 8 capipalestra del Database.
+    expect(totale).toBeGreaterThan(0)
+    expect(totale).toBeLessThanOrEqual(30000)
+  })
 })
 
 describe('bilanciamento stati, cure e Supreme', () => {

@@ -1,4 +1,4 @@
-import { ALLENATORI, getPokemon } from '@/data'
+import { getPokemon } from '@/data'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
 import type { AllenatoreDef, PokemonIstanza, StatoBattaglia } from '@/types'
 
@@ -105,10 +105,7 @@ export function leagueOpponents(config: LeagueConfiguration, playerId: 1 | 2 = 1
 export function leagueTrainer(config: LeagueConfiguration, index: number, playerId: 1 | 2 = 1): AllenatoreDef | null {
   const opponent = leagueOpponents(config, playerId)[index]
   if (!opponent || !validateLeagueOpponent(opponent)) return null
-  const trainer = ALLENATORI.find((entry) => entry.luogo === 'Lega' && entry.nome === opponent.name && entry.squadra.length === opponent.team.length
-    && entry.squadra.every((slot, i) => slot.livello === opponent.team[i].livello && (slot.pokemonId === opponent.team[i].pokemonId || (entry.rivale && slot.pokemonId === 0))))
-  return { id: 1_000_001 + index, nome: opponent.name, luogo: 'Roma', tipo: index === 4 ? 'Campione' : 'Superquattro', squadra: opponent.team,
-    ...(trainer ? { guadagno: trainer.guadagno, perdita: trainer.perdita } : {}) }
+  return { id: 1_000_001 + index, nome: opponent.name, luogo: 'Roma', tipo: index === 4 ? 'Campione' : 'Superquattro', squadra: opponent.team }
 }
 
 export function normalizeLeagueState(value: unknown, restorePokemon: (v: unknown) => PokemonIstanza | null, warn: (message: string) => void): LeagueState {

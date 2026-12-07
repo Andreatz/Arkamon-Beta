@@ -32,9 +32,9 @@ export const LOCAL_MAP_ACCESS: Readonly<Record<string, readonly LocalMapAccess[]
   Percorso_1: [a('Venezia', [1, 50], true), a('Piacenza', [37, 46]), a('Percorso_15', [15], undefined, ['Via_Vittoria_3'])],
   Piacenza: [a('Percorso_1', [1, 40], true), a('Percorso_2', [14, 53])],
   Percorso_2: [a('Piacenza', [1, 5], true), a('Milano', [35]), a('Percorso_4', [33])],
-  Percorso_4: [a('Percorso_2', [1, 8], true), a('Percorso_5', [39, 41], undefined, ['Percorso_6'])],
+  Percorso_4: [a('Percorso_2', [1, 8], true), a('Percorso_5', [39, 41])],
   Percorso_5: [a('Percorso_4', [41, 3], true), a('Grosseto', [8, 1]), a('Percorso_6', [44, 37])],
-  Percorso_6: [a('Percorso_5', [1, 12], true, ['Percorso_4']), a('Torino', [28, 36])],
+  Percorso_6: [a('Percorso_5', [1, 12], true), a('Torino', [28, 36])],
   Torino: [a('Percorso_6', [1], true), a('Percorso_6', [4])],
   // 35: «BLOCCO 35 (Roma)», la linea rossa verso il Percorso 15, chiusa fino alla Lega.
   Grosseto: [a('Percorso_5', [1, 11], true), a('Civitavecchia', [28]), a('Roma', [35], undefined, ['Percorso_15', 'Via_Vittoria_3'])],

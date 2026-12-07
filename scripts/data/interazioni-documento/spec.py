@@ -41,8 +41,12 @@ VOLANTINO_BICI = ("VOLANTINO NEGOZIO BICI & MONOPATTINO — «Stanco di consumar
     "sparsi per il Paese e potrai scegliere il tuo mezzo di trasporto gratuito: BICICLETTA, movimento ×2 nei percorsi; "
     "MONOPATTINO, movimento ×2 in città!»")
 
-def flyer_npc(punto, slug):
-    return E(p=punto, k='flyer', slug=slug, title='Affare o Fuffa?', npc='Cittadino interessato al volantino')
+def flyer_npc(punto, slug, minigame=False):
+    text = ("Un cittadino milanese fa il difficile: prima di prendere il volantino ti propone il gioco «Affare o Fuffa» per capire se "
+            "lo stai truffando. Reggi il gioco per due turni e lo accetta.") if minigame else \
+           "Un cittadino si mostra interessato al negozio di bici e monopattini: fermati a chiacchierare per due turni e prenderà un volantino."
+    return E(p=punto, k='flyer', slug=slug, title='Volantino del negozio', npc='Cittadino interessato al volantino', text=text,
+             outcome='Il cittadino prende il volantino e ti lascia una ricevuta del negozio.')
 
 def bike_shop(punto, city):
     return [
@@ -264,7 +268,7 @@ R['Milano'] = [
       text='«Sai che il capopalestra sa tutto sul power scaling? Ti sa dire subito chi vincerà lo scontro!»'),
     E(p=46, k='npc', slug='dimi-professore', title='Ex studente', npc='Passante', repeatable=True,
       text='«Prima di diventare capopalestra era un professore all’università di mitologia, e i suoi test erano veramente impossibili!»'),
-    flyer_npc(9, 'volantino-1'), flyer_npc(53, 'volantino-2'),
+    flyer_npc(9, 'volantino-1', minigame=True), flyer_npc(53, 'volantino-2'),
     item(1, 'Superpozione', {'super-potion': 1}), item(16, 'Sacchettino', {'sacchettino': 1}),
     item(51, 'Superpozione', {'super-potion': 1}), item(56, 'Sacchettino', {'sacchettino': 1}),
 ]
@@ -325,7 +329,7 @@ R['Percorso_6'] = [
 
 # TORINO
 R['Torino'] = [
-    E(p=49, k='npc', slug='casa-asso', title='Casa di Asso', npc='Asso (Capopalestra)', scope='shared',
+    E(p=49, k='npc', slug='casa-asso', title='Casa di Asso', npc='Asso (Capopalestra)',
       text=('Asso è nel panico davanti al garage vuoto: «Maledizione, me le hanno portate via tutte e due! Sto cercando un ragazzo con i capelli '
             'lunghi e il pizzetto e un suo complice pelato con la barba lunga! Se li trovate e mi aiutate a fermarli, vi aspetto subito in palestra!»')),
     edicola(24, ('TORINO — Furto nella proprietà del capopalestra Asso. Nella notte i famigerati criminali Eddy e Paz avrebbero fatto irruzione '
@@ -340,10 +344,10 @@ R['Torino'] = [
       text='Michela ti sfida.', outcome='«L’Arkamon più forte di Asso è Boomrock.»'),
     E(p=42, k='trainer', tid=230, slug='martina', title='Martina', npc='Martina',
       text='Martina ti sfida.', outcome='«L’Arkamon più forte di Eddy è Frostpaw.»'),
-    E(p=38, k='trainer', tid=231, slug='eddy', title='Eddy al Mercato Nero', npc='Tabernacolo (Eddy)', portrait='trainer-bradipop', scope='shared', req=['casa-asso'], with_other=True,
+    E(p=38, k='trainer', tid=231, slug='eddy', title='Eddy al Mercato Nero', npc='Tabernacolo (Eddy)', scope='shared', req=['casa-asso'], with_other=True,
       text=('Le due auto di lusso sono nascoste sotto dei teloni. Eddy si passa una mano sul pizzetto: «Relax, Paz. Sono solo due turisti che hanno '
             'sbagliato vicolo. Ehi, voi due: queste bellezze sono “merce d’importazione”. Girate i tacchi prima che vi rovini la giornata.»')),
-    E(p=38, k='trainer', tid=232, slug='paz', title='Paz al Mercato Nero', npc='Bradipop (Paz)', portrait='trainer-tabernacolo', scope='shared', req=['casa-asso'], with_other=True,
+    E(p=38, k='trainer', tid=232, slug='paz', title='Paz al Mercato Nero', npc='Bradipop (Paz)', scope='shared', req=['casa-asso'], with_other=True,
       text='«Te l’avevo detto, Eddy, che nascondere qui le auto non sarebbe servito a niente! Dai, sbrighiamoci a sistemarli prima che quel capopalestra fissato coi motori capisca dove siamo!»'),
     E(p=38, k='npc', slug='arrivo-asso', title='Arriva Asso', npc='Asso (Capopalestra)', scope='shared', req=['eddy', 'paz'],
       text=('Asso arriva di corsa: aveva letto l’edizione del mattino. Recupera le sue due macchine, consegna Eddy e Paz alle guardie che li '
@@ -370,10 +374,10 @@ NOTES['Torino'] = ['Mercato Nero (38): Eddy e Paz si sfidano solo quando entramb
 # PERCORSO 5
 R['Percorso_5'] = [
     wanderer(27, 'Six', 'Six barcolla verso di te con un boccale di birra in mano, borbotta qualcosa di incomprensibile, singhiozza e riprende il suo zig-zag.'),
-    E(p=10, k='trainer', tid=234, slug='mauro', title='Mauro il Tirchio', npc='Mauro il Tirchio', waive_win=True,
+    E(p=10, k='trainer', tid=234, slug='mauro', title='Mauro il Tirchio', npc='Mauro il Tirchio', coins={'win': -200, 'loss': 0},
       text='Mauro ti indica come attraversare il ponte e ti sfida.',
       outcome='Se lo batti si tocca le tasche: «Ottima lotta! Purtroppo oggi ho solo carte di credito bloccate, niente contanti… ciao!»'),
-    E(p=14, k='trainer', tid=235, slug='sofia', title='Sofia la Tirchia', npc='Sofia la Tirchia', waive_win=True,
+    E(p=14, k='trainer', tid=235, slug='sofia', title='Sofia la Tirchia', npc='Sofia la Tirchia', coins={'win': -200, 'loss': 0},
       text='«Attraverso quel ponte si possono visitare tantissime città diverse!»',
       outcome='«…Come? La ricompensa per la lotta? Mi dispiace, ho investito tutto in criptovalute Arkamon, sono al verde!»'),
     E(p=21, k='trainer', tid=238, slug='leonardo', title='Leonardo, inventore', npc='Leonardo Inventore',

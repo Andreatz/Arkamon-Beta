@@ -22,8 +22,8 @@ interface CampaignSnapshot {
 }
 
 /** A valid portable campaign starts the test; every mutation then uses the production UI. */
-async function seedCampaign(page: Page, location: 'map' | 'city' | 'route' | 'deposit' | 'torino' = 'map') {
-  if (location !== 'torino') await seedConfiguredShop(page)
+async function seedCampaign(page: Page, location: 'map' | 'city' | 'route' | 'deposit' = 'map') {
+  await seedConfiguredShop(page)
   await page.addInitScript(({ key, location }) => {
     // Reloads must read the result of the real persisted action, rather than reseeding it.
     if (localStorage.getItem(key)) return
@@ -37,18 +37,15 @@ async function seedCampaign(page: Page, location: 'map' | 'city' | 'route' | 'de
       monete: id === 1 ? 700 : 125, inventario: id === 1 ? { potion: 2, 'paralysis-heal': 1 } : { potion: 1 },
     })
     const position = (luogo: string) => ({ mappaId: 'mappa-principale', luogo, x: 0, y: 0, direzione: 'S' })
-    const torino = location === 'torino'
-    const actor = torino ? 2 : 1
-    const place = location === 'city' || location === 'deposit' ? 'Venezia' : torino ? 'Torino' : location === 'route' ? 'Percorso_1' : 'Milano'
+    const place = location === 'city' || location === 'deposit' ? 'Venezia' : location === 'route' ? 'Percorso_1' : 'Milano'
     localStorage.setItem(key, JSON.stringify({ version: 0, state: { dataVersion: 3,
-      giocatore1: player(1), giocatore2: player(2), giocatoreAttivo: actor, rivaleStarterId: 9, battaglia: null,
-      posizione1: position(place), posizione2: position('Torino'), turnoOverworld: { giocatoreAttivo: actor, azioniRimaste: 2 },
-      posizioniLocali1: torino ? { Torino: 'n4' } : location === 'city' || location === 'deposit' ? { Venezia: 'n56' } : {},
-      posizioniLocali2: torino ? { Torino: 'n4' } : {},
-      scenaCorrente: location === 'deposit' ? { scena: 'deposito' } : location === 'city' || torino ? { scena: 'citta', payload: { luogo: place } } : { scena: 'mappa-principale' },
+      giocatore1: player(1), giocatore2: player(2), giocatoreAttivo: 1, rivaleStarterId: 9, battaglia: null,
+      posizione1: position(place), posizione2: position('Torino'), turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 },
+      posizioniLocali1: location === 'city' || location === 'deposit' ? { Venezia: 'n56' } : {}, posizioniLocali2: {},
+      scenaCorrente: location === 'deposit' ? { scena: 'deposito' } : location === 'city' ? { scena: 'citta', payload: { luogo: 'Venezia' } } : { scena: 'mappa-principale' },
       scenaPrecedente: location === 'deposit' ? { scena: 'citta', payload: { luogo: 'Venezia' } } : location === 'city' ? { scena: 'mappa-principale' } : null, audioMuted: true,
       arkadex: { seen1: [1, 5, 9, 13], caught1: [1, 5, 9, 13], seen2: [5], caught2: [5] },
-      interactionProgress: { completed1: torino ? ['doc-torino-casa-asso'] : [], completed2: [], completedShared: [], log1: [], log2: [], pendingBattle: null },
+      interactionProgress: { completed1: [], completed2: [], completedShared: [], log1: [], log2: [], pendingBattle: null },
     } }))
     localStorage.setItem('arkamon-preferences-v1', JSON.stringify({ version: 1, state: {
       musicVolume: 0, effectsVolume: 0, animationSpeed: 'fast', reducedMotion: 'on',
@@ -94,32 +91,6 @@ async function expectProvidedArtwork(root: Locator) {
 
 test.beforeEach(async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1440, height: 1000 })
-})
-
-test('the local map squad swaps portraits and saves the new leader', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'Verifica del trascinamento nativo con il mouse.')
-  await seedCampaign(page, 'city')
-  const slots = page.locator('.ref-local-squad [data-squad-member]')
-  await expect(slots.first()).toHaveAttribute('data-squad-member', 'integration-g1-first')
-  await slots.nth(1).locator('.ref-local-squad-portrait').dragTo(slots.first())
-  await expect(slots.first()).toHaveAttribute('data-squad-member', 'integration-g1-second')
-  await page.reload()
-  await expect(slots.first()).toHaveAttribute('data-squad-member', 'integration-g1-second')
-  expect((await campaign(page)).turnoOverworld.azioniRimaste).toBe(2)
-})
-
-test('Paz and Eddy are available when both players reach the Mercato Nero after the shared visit', async ({ page }) => {
-  await seedCampaign(page, 'torino')
-  await page.getByRole('button', { name: 'Interagisci sul punto', exact: true }).click()
-  const popup = page.getByRole('dialog', { name: 'Interazioni del punto', exact: true })
-  await expect(popup.getByRole('heading', { name: 'Eddy al Mercato Nero' })).toBeVisible()
-  await expect(popup.getByRole('button', { name: 'Avvia incontro' })).toBeEnabled()
-  await expect(popup.locator('.interaction-popup-portrait')).toHaveAttribute('src', /trainer-bradipop\.webp$/)
-  await popup.getByRole('button', { name: 'Paz al Mercato Nero' }).click()
-  await expect(popup.locator('.interaction-popup-portrait')).toHaveAttribute('src', /trainer-tabernacolo\.webp$/)
-  await popup.getByRole('button', { name: 'Avvia incontro' }).click()
-  await expect(page.locator('[data-presented-scene="battaglia"]')).toBeVisible()
-  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).state.battaglia?.allenatoreId, SAVE_KEY)).toBe(232)
 })
 
 test('all six Aurora menu screens fit the viewport with supplied PNG controls, compact icons and official full-body artwork', async ({ page }) => {

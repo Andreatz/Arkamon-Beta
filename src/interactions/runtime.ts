@@ -1,9 +1,5 @@
 import { ALLENATORI, getAllenatore, getIncontri, getPokemon, squadraAllenatore } from '@/data'
 import { getLocalMap } from '@/data/localMaps'
-import { getLocalMapNode } from '@/engine/localMapMovement'
-import { routeFiveEntryBlock } from '@/engine/roadBlocks'
-import { OPENING_TOWN_ID } from '@/data/openingTown'
-import { isOpeningDuelDone } from './openingDuel'
 import { SECRET_LOCATION_ID, canAccessSecretLocation } from '@/data/secretLocation'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
 import { nuovoTurno, puntoInterazione, puoInteragire, turnoDopoInterazione } from '@/engine/turnoOverworld'
@@ -55,21 +51,8 @@ export function otherPlayerOnPoint(state: Partial<Pick<InteractionRuntimeState, 
   const world = state[otherId === 1 ? 'posizione1' : 'posizione2']
   const map = getLocalMap(mapId)
   if (!world || !map || world.mappaId !== 'mappa-principale' || world.luogo !== mapId) return false
-  return getLocalMapNode(map, state[otherId === 1 ? 'posizioniLocali1' : 'posizioniLocali2']?.[mapId]).id === nodeId
+  return ((state[otherId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'] ?? {})[mapId] ?? map.startNode) === nodeId
 }
-
-export function freeDuelUnavailable(progress: InteractionProgress, mapId: string, interactions: readonly InteractionDefinition[]): string | null {
-  if (progress.duelMaps?.includes(mapId)) return 'La sfida tra giocatori di questa mappa è già stata disputata.'
-  if ((mapId === OPENING_TOWN_ID && !isOpeningDuelDone(progress))
-    || interactions.some((entry) => entry.enabled && entry.mapId === mapId && entry.action.kind === 'duel'))
-    return 'La sfida tra giocatori si svolge nel punto previsto dalla mappa.'
-  return null
-}
-
-function registerDuel(progress: InteractionProgress, mapId: string): InteractionProgress {
-  return progress.duelMaps?.includes(mapId) ? progress : { ...progress, duelMaps: [...(progress.duelMaps ?? []), mapId] }
-}
-
 export function interactionRequirementMessage(
   state: Pick<InteractionRuntimeState, 'giocatore1' | 'giocatore2' | 'interactionProgress'> & Partial<Pick<InteractionRuntimeState, 'posizione1' | 'posizione2' | 'posizioniLocali1' | 'posizioniLocali2'>>,
   definition: InteractionDefinition, playerId: 1 | 2,
@@ -85,11 +68,6 @@ export function interactionRequirementMessage(
   for (const [id, quantity] of Object.entries(definition.cost.items)) if ((player.inventario[id as OggettoId] ?? 0) < Number(quantity)) return `Il costo è ${quantity} × ${getShopItem(id)?.name ?? id}.`
   if (r.completedInteractions.some((id) => !isInteractionComplete(state.interactionProgress, { id, scope: 'player' }, playerId))) return 'Completa prima le tappe precedenti indicate nel diario.'
   if (!interactionVisibleTo(definition, playerId)) return 'Questa interazione è per l’altro giocatore.'
-  if (definition.action.kind === 'duel' && state.interactionProgress.duelMaps?.includes(definition.mapId)) return 'La sfida tra giocatori di questa mappa è già stata disputata.'
-  if (definition.action.kind === 'travel') {
-    const block = routeFiveEntryBlock(state, definition.action.mapId)
-    if (block) return block.message
-  }
   // 5 dicembre 2026: un allenatore normale battuto da un giocatore non si può più sfidare dall'altro; se nessuno l'ha battuto, entrambi possono riprovare.
   if (definition.action.kind === 'trainer' && !player.allenatoriSconfitti.has(definition.action.trainerId)) {
     const other = state[playerId === 1 ? 'giocatore2' : 'giocatore1']
@@ -229,10 +207,7 @@ function resolveSpecialAction(definition: InteractionDefinition, player: StatoGi
     const roll = 1 + Math.floor(Math.min(.99999999, Math.max(0, rng())) * a.die)
     const success = roll >= a.target
     const head = `Tiro d${a.die}: ${roll} (serve ${a.target} o più) · ${success ? 'riuscita' : 'fallita'}.`
-    if (success) {
-      const turns = a.successHoldTurns ?? 0
-      return { player, progress: hold(progress, playerId, turns), message: join(lead, head, a.successText, turns ? `Resti fermo per ${turnsLabel(turns)}.` : ''), endsTurn: turns > 0, rewarded: true }
-    }
+    if (success) return { player, progress, message: join(lead, head, a.successText), endsTurn: false, rewarded: true }
     const loss = applyLoss(player, a.failure)
     const lossText = resourcesLost(a.failure) ? loss.text : ''
     const holdText = a.failureHoldTurns ? `Resti fermo per ${turnsLabel(a.failureHoldTurns)}.` : ''
@@ -295,15 +270,14 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   const startsBattle = a.kind === 'trainer' || a.kind === 'encounter' || a.kind === 'bush' || a.kind === 'duel'
   const battle = startsBattle ? makeBattle(state, definition, player, rng) : null
   if (startsBattle && !battle) return failure(a.kind === 'duel' ? 'Servono Arkamon vivi in entrambe le squadre per la sfida.' : 'Serve un Arkamon vivo in squadra per affrontare questo incontro.')
-  const costOnSuccess = a.kind === 'check' && a.retryOnFailure
-  let updatedPlayer = costOnSuccess ? player : changeResources(player, definition.cost, -1)
+  let updatedPlayer = changeResources(player, definition.cost, -1)
   if (useScent) updatedPlayer = { ...updatedPlayer, inventario: { ...updatedPlayer.inventario, 'special-scent': (updatedPlayer.inventario['special-scent'] ?? 1) - 1 } }
   let progress = state.interactionProgress
   const special = resolveSpecialAction(definition, updatedPlayer, progress, playerId, rng)
   if (special) {
-    updatedPlayer = special.rewarded ? changeResources(costOnSuccess ? changeResources(special.player, definition.cost, -1) : special.player, definition.reward, 1) : special.player
+    updatedPlayer = special.rewarded ? changeResources(special.player, definition.reward, 1) : special.player
     progress = special.progress
-    if (!definition.repeatable && (special.rewarded || !costOnSuccess)) progress = complete(progress, { interactionId: definition.id, playerId, scope: definition.scope })
+    if (!definition.repeatable) progress = complete(progress, { interactionId: definition.id, playerId, scope: definition.scope })
     progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId: map.id, nodeId: definition.nodeId, message: special.message.slice(0, 4000) })
     return {
       ok: true, message: special.message,
@@ -322,7 +296,6 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   let bothPatch: InteractionPatch = {}
   if (battle) {
     progress = { ...progress, pendingBattle: pending }
-    if (a.kind === 'duel') progress = registerDuel(progress, map.id)
     if (a.kind === 'bush') updatedPlayer = { ...updatedPlayer, cespugliVisitati: new Set([...updatedPlayer.cespugliVisitati, `${map.id}:${a.bush}`]) }
   } else {
     if (a.kind === 'heal') updatedPlayer = { ...updatedPlayer, squadra: updatedPlayer.squadra.map((p) => {
@@ -348,18 +321,14 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
  * 1° dicembre 2026: monete in più o in meno degli allenatori del documento, premi delle sfide fra i
  * giocatori ed eventi «dopo una vittoria» sullo stesso pallino.
  */
-export function matchesInteractionBattle(pending: PendingInteractionBattle, battle: StatoBattaglia | null, playerId: 1 | 2): boolean {
-  return playerId === pending.playerId && battle?.luogoRitorno === pending.mapId
-    && battle.pokemonB.istanzaId.startsWith(`interaction-${pending.interactionId}-${pending.playerId}`)
-}
-
 export function finalizeConfiguredBattle(state: InteractionRuntimeState, interactions: readonly InteractionDefinition[] = []): InteractionPatch & { notices?: InteractionNotice[] } {
   const pending = state.interactionProgress.pendingBattle
   if (!pending) return {}
   const outcome = state.battaglia?.checkpoint?.outcome
   let progress: InteractionProgress = { ...state.interactionProgress, pendingBattle: null }
   const completed = isInteractionComplete(progress, { id: pending.interactionId, scope: pending.scope }, pending.playerId)
-  const belongsToBattle = matchesInteractionBattle(pending, state.battaglia, state.giocatoreAttivo)
+  const belongsToBattle = state.giocatoreAttivo === pending.playerId && state.battaglia?.luogoRitorno === pending.mapId
+    && state.battaglia.pokemonB.istanzaId.startsWith(`interaction-${pending.interactionId}-${pending.playerId}`)
   const success = belongsToBattle && outcome === 'vittoria'
   const playerKey = pending.playerId === 1 ? 'giocatore1' : 'giocatore2'
   let player = state[playerKey]
@@ -377,7 +346,6 @@ export function finalizeConfiguredBattle(state: InteractionRuntimeState, interac
   }
   let patch: InteractionPatch = {}
   if (belongsToBattle && outcome && pending.duel) {
-    progress = registerDuel(progress, pending.mapId)
     // Le sfide fra i giocatori si completano comunque finiscano: premi per esito e per ruolo.
     const opponentKey = pending.duel.opponentId === 1 ? 'giocatore1' : 'giocatore2'
     let opponent = state[opponentKey]
@@ -478,8 +446,7 @@ export function resolveAutomaticInteractions(
       if (definition.rewardBothPlayers) otherPlayer = changeResources(otherPlayer, definition.reward, 1)
       message = interactionMessage(definition, definition.action.kind === 'heal' ? 'La squadra è stata curata.' : definition.title)
     }
-    if (!definition.repeatable && !(definition.action.kind === 'check' && definition.action.retryOnFailure && !special?.rewarded))
-      progress = complete(progress, { interactionId: definition.id, playerId, scope: definition.scope })
+    if (!definition.repeatable) progress = complete(progress, { interactionId: definition.id, playerId, scope: definition.scope })
     progress = appendLog(progress, playerId, { interactionId: definition.id, title: definition.title, mapId: definition.mapId, nodeId: definition.nodeId, message: message.slice(0, 4000) })
     notices.push({ playerId, title: definition.title, message })
   }
