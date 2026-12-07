@@ -40,6 +40,12 @@ const MAP_BG: Record<string, string> = {
   Percorso_15: '/backgrounds/route_14.jpg',
 }
 
+/** Luogo d'origine dei luoghi nascosti (come in `secretLocation.ts`). */
+const HIDDEN_ORIGINS: Record<string, string> = {
+  Lega_Roma: 'Roma', Leggendario_Percorso_3: 'Percorso_3', Nascondiglio_Team_Towers: 'Percorso_9',
+  Leggendario_Percorso_11: 'Percorso_11', Leggendario_Percorso_12: 'Percorso_12', Via_Vittoria_3: 'Percorso_15',
+}
+
 /** Background di battaglia di default (foresta). */
 export const BATTLE_BG_DEFAULT = assetUrl('/backgrounds/battle_forest.jpg')
 
@@ -54,6 +60,8 @@ export const EVOLUTION_BG = assetUrl('/backgrounds/evolution.png')
 
 /** Restituisce il background per il luogo, o null se non mappato. */
 export function getBackground(nomeLuogo: string): string | null {
-  const raw = MAP_BG[nomeLuogo]
+  // 7 dicembre 2026: i luoghi nascosti senza sfondo proprio usano quello del luogo da cui si entra (Nascondiglio →
+  // Percorso 9), non la foresta generica.
+  const raw = MAP_BG[nomeLuogo] ?? MAP_BG[HIDDEN_ORIGINS[nomeLuogo] ?? '']
   return raw ? assetUrl(raw) : null
 }
