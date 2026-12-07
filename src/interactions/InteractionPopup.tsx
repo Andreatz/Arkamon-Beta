@@ -48,6 +48,12 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const player1 = useGameStore((s) => s.giocatore1)
   const player2 = useGameStore((s) => s.giocatore2)
   const progress = useGameStore((s) => s.interactionProgress)
+  // 7 dicembre 2026: le posizioni servono ai requisiti «con l'altro giocatore» (Eddy e Paz, il comizio di Trono):
+  // senza, il riquadro credeva l'altro giocatore assente e lasciava il comando spento.
+  const posizione1 = useGameStore((s) => s.posizione1)
+  const posizione2 = useGameStore((s) => s.posizione2)
+  const posizioniLocali1 = useGameStore((s) => s.posizioniLocali1)
+  const posizioniLocali2 = useGameStore((s) => s.posizioniLocali2)
   const turn = useGameStore((s) => s.turnoOverworld)
   const battle = useGameStore((s) => s.battaglia)
   const execute = useGameStore((s) => s.eseguiInterazioneConfigurata)
@@ -83,13 +89,14 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const portrait = entry ? interactionPortrait(entry) : undefined
   const reply = entry ? replies[entry.id] : undefined
 
-  const state = { giocatore1: player1, giocatore2: player2, interactionProgress: progress }
+  const state = { giocatore1: player1, giocatore2: player2, interactionProgress: progress, posizione1, posizione2, posizioniLocali1, posizioniLocali2 }
   const owner = playerId === 1 ? player1 : player2
   const explored = entry?.action.kind === 'bush' && (owner.cespugliVisitati.has(`${entry.mapId}:${entry.action.bush}`) || isInteractionComplete(progress, entry, playerId))
   const scent = !!explored && (owner.inventario['special-scent'] ?? 0) > 0
   const done = !!entry && !scent && !entry.repeatable && (explored || isInteractionComplete(progress, entry, playerId))
   const requirement = entry ? interactionRequirementMessage(state, entry, playerId) : null
-  const disabled = !entry || inputBlocked || !!battle || !!progress.pendingBattle || done || !!requirement || !puoInteragire(turn, playerId, entry && puntoInterazione(entry.mapId, entry.nodeId))
+  const disabled = !entry || inputBlocked || !!battle || !!progress.pendingBattle || done || !!requirement || !(puoInteragire(turn, playerId, entry && puntoInterazione(entry.mapId, entry.nodeId))
+    || (entry?.action.kind === 'shop' && turn.giocatoreAttivo === playerId && turn.negozioPagato === puntoInterazione(entry.mapId, entry.nodeId)))
   const resources = (value: InteractionDefinition['reward']) => [value.coins ? `${value.coins} monete` : '',
     ...Object.entries(value.items).filter(([, quantity]) => (quantity ?? 0) > 0).map(([id, quantity]) => `${quantity} ${getShopItem(id)?.name ?? id}`)].filter(Boolean).join(' e ')
   const reward = entry ? resources(entry.reward) : ''
@@ -106,9 +113,9 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const teaser = entry ? (portrait ? `${interactionPublicTitle(entry.title)} è qui. Interagisci per ascoltare che cosa ha da dirti.`
     : 'Interagisci per guardare da vicino.') : ''
   const text = reply ?? (readOnly && !heard ? teaser : entry?.dialogue?.trim() ?? '')
-  const run = () => {
+  const run = (esito?: 'success' | 'failure') => {
     if (!entry) return
-    const result = execute(playerId, entry.id)
+    const result = execute(playerId, entry.id, esito)
     setReplies((current) => ({ ...current, [entry.id]: result.message }))
     if (result.ok && entry.action.kind === 'shop') {
       onShopOpened?.()
@@ -151,7 +158,12 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
           </> : <p className="interaction-popup-text">{onPoint.length ? 'Su questo pallino ci sono solo eventi che partono da soli.' : 'Non ci sono interazioni definite su questo pallino.'}</p>}
         </div>
         <footer className="interaction-popup-actions">
-          {entry && !heard && <GameButton tone="primary" disabled={disabled} onClick={run}>{label}</GameButton>}
+          {/* 7 dicembre 2026: la prova dal vivo (volantini «Affare o Fuffa?») ha solo l'esito, deciso al tavolo. */}
+          {entry && !heard && entry.action.kind === 'manual' && !done && <>
+            <GameButton tone="primary" disabled={disabled} onClick={() => run('success')}>Successo</GameButton>
+            <GameButton disabled={disabled} onClick={() => run('failure')}>Fallimento</GameButton>
+          </>}
+          {entry && !heard && (entry.action.kind !== 'manual' || done) && <GameButton tone="primary" disabled={disabled} onClick={() => run()}>{label}</GameButton>}
           <GameButton ref={close} onClick={onClose}>Chiudi</GameButton>
         </footer>
       </section>

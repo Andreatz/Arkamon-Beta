@@ -21,10 +21,14 @@ export function battleMoveFacts(move: MossaDef, level: number, defenderType?: Ti
     const amount = move.valoreEffetto ?? 0
     return { label: `${amount} danni fissi`, detail: `Infligge sempre ${amount} danni, senza dadi né efficacia di tipo; non può diventare Suprema.`, kind: 'attack' as const }
   }
+  if (move.effetto === 'CURA_VELENO') {
+    const fraction = move.valoreEffetto ?? 6
+    return { label: `Cura veleno · 1/${fraction} HP`, detail: `Rimuove il veleno e recupera 1/${fraction} degli HP massimi. Nessun tiro offensivo.${move.usiMassimi ? ` Al massimo ${move.usiMassimi} usi per lotta.` : ''}`, kind: 'heal' as const }
+  }
   if (èMossaCura(move)) {
     const amount = move.valoreEffetto ?? 0
     const label = move.effetto === 'CURA_PCT' ? `Cura ${amount}% HP` : `Cura ${amount} HP`
-    return { label, detail: `${label}. Rimuove veleno e paralisi; conserva sonno e confusione. Nessun tiro offensivo.${move.usiMassimi ? ` Al massimo ${move.usiMassimi} usi per lotta.` : ''}`, kind: 'heal' as const }
+    return { label, detail: `${label}. Non cura gli stati. Nessun tiro offensivo.${move.usiMassimi ? ` Al massimo ${move.usiMassimi} usi per lotta.` : ''}`, kind: 'heal' as const }
   }
   if (èMossaSoloStato(move)) {
     const name = move.effetto ? STATUS_LABELS[move.effetto] ?? move.effetto : 'Status'

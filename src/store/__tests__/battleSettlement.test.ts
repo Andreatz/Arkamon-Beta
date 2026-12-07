@@ -134,10 +134,11 @@ describe('atomic capture and reward settlement', () => {
     useGameStore.setState((state) => ({ battaglia: { ...state.battaglia!, tipo: 'NPC', allenatoreId: npc.id, checkpoint } }))
     const before = useGameStore.getState().giocatore1.monete
     useGameStore.getState().risolviBattagliaNPC('vittoria')
-    expect(useGameStore.getState().giocatore1.monete).toBe(before + 200)
+    const gain = npc.guadagno ?? 200 // 7 dicembre 2026: dal Database
+    expect(useGameStore.getState().giocatore1.monete).toBe(before + gain)
     useGameStore.setState({ battaglia: JSON.parse(JSON.stringify(useGameStore.getState().battaglia)) })
     useGameStore.getState().risolviBattagliaNPC('vittoria')
-    expect(useGameStore.getState().giocatore1.monete).toBe(before + 200)
+    expect(useGameStore.getState().giocatore1.monete).toBe(before + gain)
   })
 })
 

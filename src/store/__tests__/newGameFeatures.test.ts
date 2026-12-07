@@ -40,6 +40,10 @@ function preparedCity() {
   useInteractionStore.setState({ interactions: [shop] })
   return useGameStore.getState()
 }
+/** 7 dicembre 2026: entrare nell'Arkastore consuma l'azione; poi si compra liberamente. */
+function enterShop() {
+  useGameStore.setState({ turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true, interazionePunto: 'Venezia:n56', negozioPagato: 'Venezia:n56' } })
+}
 function wildBattle(target: PokemonIstanza): StatoBattaglia {
   const state = useGameStore.getState()
   const attacker = state.giocatore1.squadra[0]
@@ -198,6 +202,7 @@ describe('cap di squadra applicato alle azioni della campagna', () => {
 describe('Arkastore, cura esplicita e registro persistente', () => {
   it('keeps wallet, inventory, turn and match history intact when checkout cannot be saved, then permits retry', () => {
     preparedCity()
+    enterShop()
     const before = useGameStore.getState(), persistedBefore = localStorage.getItem('arkamon-save')
     const writer = vi.spyOn(localStorage, 'setItem').mockImplementation((key, value) => {
       if (key === 'arkamon-save') throw new DOMException('Storage pieno', 'QuotaExceededError')
@@ -256,6 +261,7 @@ describe('Arkastore, cura esplicita e registro persistente', () => {
 
   it('purchases and uses the declared items once, preserving the other player and the unused HP', () => {
     preparedCity()
+    enterShop()
     useGameStore.setState((state) => ({ giocatore1: { ...state.giocatore1, squadra: [{ ...state.giocatore1.squadra[0], stato: { tipo: 'Paralizzato', turniRimanenti: -1 } }] } }))
     const before = useGameStore.getState(), other = before.giocatore2
     expect(before.acquistaOggetti(1, { potion: 1, sacchettino: 1 }, 'Venezia', 'test-shop').ok).toBe(true)

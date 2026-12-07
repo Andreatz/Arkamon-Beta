@@ -9,7 +9,7 @@ import { placeLabel } from '@/utils/placeLabel'
 import { getAdjacentLocalMapNodes, getReachableLocalMapNodes, getLocalMapNode } from '@/engine/localMapMovement'
 import { applyLocalRoadBlocks, localBlockFor, localRoadBlocks, mainRoadBlock } from '@/engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
-import { MAIN_MAP_BLOCK_ID } from '@/interactions/types'
+import { freeDuelId, MAIN_MAP_BLOCK_ID } from '@/interactions/types'
 import { localMoveRange } from '@/shop/catalog'
 import { useGameStore } from '@/store/gameStore'
 import { useSceneInputBlocked } from '@/components/transitions/SceneNavigationContext'
@@ -36,8 +36,8 @@ import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameSt
 import { interactionPublicTitle, interactionTrigger, interactionVisibleTo } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
 import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
-import { entryNodeFor, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
-import { campaignActivityBlock } from '@/store/game/commandPolicy'
+import { entryNodeFor, localExitDestination, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
+import { campaignActivityBlock, canManagePlayerTeam } from '@/store/game/commandPolicy'
 import { useLocalMapView, usePanelCollapse } from '@/settings/localMapView'
 import { MinimizeButton, PanelIcon } from '@/components/map/PanelCollapse'
 import { undoableMove } from '@/store/game/moveUndo'
@@ -152,6 +152,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const undoMove = useGameStore((s) => s.annullaUltimoMovimento)
   const canUndo = useGameStore((s) => { const entry = undoableMove(s); return !!entry && entry.playerId === s.giocatoreAttivo })
   const [interactionOpen, setInteractionOpen] = useState(false)
+  const [dragFrom, setDragFrom] = useState<number | null>(null)
+  const [dragOver, setDragOver] = useState<number | null>(null)
   const closeInteraction = useCallback(() => setInteractionOpen(false), [])
   // Sfida libera 1 contro 1 (1° dicembre 2026): solo con l'altro giocatore sullo stesso pallino.
   const [duelOpen, setDuelOpen] = useState(false)
@@ -246,6 +248,16 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     if (moved) setSelected(null)
     return moved
   }
+  // Apre la mappa del luogo in cui si trova il giocatore di turno (o la mappa principale).
+  const goToActor = () => useGameStore.getState().eseguiTransazione(read => {
+    const state = read()
+    const world = state.giocatoreAttivo === 1 ? state.posizione1 : state.posizione2
+    const target = world.mappaId === 'mappa-principale' ? getLocalMap(world.luogo ?? '') : undefined
+    if (target && state.apriMappaLocale(state.giocatoreAttivo, target.id, entryNodeFor(state, state.giocatoreAttivo, target.id, roadBlocks))) {
+      navigate(isRouteLocation(target.id) ? 'percorso' : 'citta', { luogo: target.id })
+    } else navigate('mappa-principale')
+  })
+  useEffect(() => { if (secret && !secretAccess && !blocked) goToActor() }, [secret, secretAccess, actor]) // eslint-disable-line react-hooks/exhaustive-deps
   const passTurn = () => {
     if (blocked) return
     useGameStore.getState().eseguiTransazione(read => {
@@ -261,6 +273,8 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
 
   if (secret && !secretAccess) return <section className="local-map-scene" aria-label="Luogo non disponibile">
     <p>Questo luogo non è disponibile per il giocatore attivo.</p>
+    {/* 7 dicembre 2026: quando il turno passa a chi è rimasto fuori dal luogo nascosto, lo si porta dov'è. */}
+    <GameButton tone="primary" onClick={goToActor}>Vai da {player.nome || `Giocatore ${actor}`}</GameButton>
     <GameButton onClick={() => navigate('mappa-principale')}>Mappa principale</GameButton>
   </section>
 
@@ -269,7 +283,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     {hiddenHere ? `Torna a ${placeLabel(hiddenHere.origin)} · 1 movimento` : passageBlock ? passageBlock.title : `Verso ${placeLabel(hiddenFromHere?.id ?? '')} · 1 movimento`}
   </GameButton>
   // Uscite percorribili (4 dicembre 2026): dal pallino d'uscita si va nel luogo scritto, con un movimento.
-  const exitHere = currentNode ? pointSettings.exits[currentNode.id] : undefined
+  const exitWritten = currentNode ? pointSettings.exits[currentNode.id] : undefined
+  // Con una deviazione attiva l'uscita mostra il luogo in cui porta davvero (Percorso 4 → Percorso 6).
+  const exitHere = exitWritten ? localExitDestination(useGameStore.getState(), actor, map.id, exitWritten, roadBlocks) : undefined
   const exitCheck = exitHere && canMove && !opening
     ? resolveLocalExit(useGameStore.getState(), actor, exitsOf, roadBlocks, definitions) : undefined
   const leave = () => {
@@ -314,7 +330,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   </nav>
   const rival = players.find((p) => p.id !== actor)
   const rivalPlayer = actor === 1 ? player2 : player1
-  const canDuel = !!current && !!rival && rival.nodeId === current.nodeId && puoInteragire(turn, actor) && !blocked && !battle
+  // Una sola sfida fra i giocatori per mappa locale (7 dicembre 2026).
+  const duelUsed = progress.completedShared.includes(freeDuelId(map.id))
+  const canDuel = !!current && !!rival && rival.nodeId === current.nodeId && puoInteragire(turn, actor) && !blocked && !battle && !duelUsed
   const startDuel = () => {
     const result = useGameStore.getState().sfidaGiocatore(actor)
     if (result.ok) closeDuel()
@@ -322,6 +340,14 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   }
   const duel = canDuel && <GameButton data-free-duel onClick={() => { setDuelMessage(null); setDuelOpen(true) }}>Sfida {rivalPlayer.nome || `Giocatore ${rivalPlayer.id}`}</GameButton>
   const interact = pointInteractions.length > 0 && <GameButton tone={stage ? 'primary' : undefined} disabled={blocked} onClick={() => setInteractionOpen(true)}>Interagisci sul punto</GameButton>
+  // Riordino trascinando l'immagine (7 dicembre 2026, richiesta dell'utente): lo stesso scambio di posti della schermata Squadra.
+  const canReorder = !blocked && !battle && canManagePlayerTeam(useGameStore.getState(), actor) && player.squadra.length > 1
+  const reorderSquad = (target: number) => {
+    const source = dragFrom
+    setDragFrom(null); setDragOver(null)
+    if (source === null || source === target || !canReorder) return
+    useGameStore.getState().scambiaSlot(actor, { tipo: 'squadra', indice: source }, { tipo: 'squadra', indice: target })
+  }
   // Audit fase 2: sei posti fissi (come la fila della squadra nel Deposito), ritratto grande, KO e status visibili.
   const lead = player.squadra.find((pokemon) => pokemon.hp > 0) ?? player.squadra[0]
   const squad = squadCollapsed ? <button type="button" className="ref-local-squad-icon" aria-expanded="false" aria-label={`Mostra la squadra di ${player.nome}`}
@@ -329,7 +355,15 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     {lead && <CreaturePortrait pokemon={lead} />}<strong>Squadra</strong><span>{player.squadra.filter((pokemon) => pokemon.hp > 0).length}/{player.squadra.length}</span>
   </button> : <div className="ref-local-squad" aria-label={`Squadra di ${player.nome}`} data-squad-slots="6">
     <button type="button" className="ref-local-squad-minimize arka-panel-minimize" data-edge="top" aria-expanded="true" aria-label="Riduci a icona la squadra" title="Riduci a icona"
-      onClick={() => setSquadCollapsed(true)}><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 6.5 6 2l4.5 4.5" /></svg></button>{player.squadra.map(pokemon=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined} onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
+      onClick={() => setSquadCollapsed(true)}><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 6.5 6 2l4.5 4.5" /></svg></button>{player.squadra.map((pokemon, index)=><button type="button" key={pokemon.istanzaId} data-ko={pokemon.hp <= 0 || undefined}
+      draggable={canReorder} data-squad-index={index} data-drop-target={dragOver === index || undefined}
+      onDragStart={(event) => { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)); setDragFrom(index) }}
+      onDragOver={(event) => { if (dragFrom === null || dragFrom === index) return; event.preventDefault(); event.dataTransfer.dropEffect = 'move'; setDragOver(index) }}
+      onDragLeave={() => setDragOver((value) => value === index ? null : value)}
+      onDragEnd={() => { setDragFrom(null); setDragOver(null) }}
+      onDrop={(event) => { event.preventDefault(); reorderSquad(index) }}
+      title={canReorder ? 'Trascina su un altro compagno per scambiarne il posto' : undefined}
+      onClick={()=>openPlayerUi('squadra',{playerId:actor,instanceId:pokemon.istanzaId})} aria-label={`Apri squadra: ${pokemon.nome}${pokemon.hp <= 0 ? ', KO' : ''}${pokemon.stato ? `, ${pokemon.stato.tipo}` : ''}`}><CreaturePortrait pokemon={pokemon}/>{pokemon.stato && STATUS_ART[pokemon.stato.tipo] && <span className="ref-local-squad-status" title={pokemon.stato.tipo}><GameArt id={STATUS_ART[pokemon.stato.tipo]} /></span>}<strong>{pokemon.nome}</strong><span>Lv. {pokemon.livello}</span><HealthBar pokemon={pokemon}/></button>)}
     {Array.from({ length: Math.max(0, 6 - player.squadra.length) }, (_, index) => <span key={`empty-${index}`} className="ref-local-squad-empty" aria-hidden="true" />)}</div>
   const menu = <button type="button" className="ref-local-menu" aria-label="Partita" onClick={()=>openPlayerUi('partita',{playerId:actor})}><KitIcon id="icon-home"/>Partita</button>
 

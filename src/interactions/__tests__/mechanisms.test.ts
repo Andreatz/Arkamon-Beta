@@ -5,7 +5,7 @@ import { useGameStore, creaIstanza } from '@/store/gameStore'
 import { canTeleport, teleportDestinations } from '@/engine/teleport'
 import { resolveItemEffect } from '@/shop/itemEffects'
 import { useInteractionStore } from '../interactionStore'
-import { emptyDuelRewards, emptyInteractionProgress, FREE_DUEL_ID, freeDuelDefinition, newInteractionDefinition, type InteractionDefinition } from '../types'
+import { emptyDuelRewards, emptyInteractionProgress, FREE_DUEL_ID, freeDuelDefinition, freeDuelId, newInteractionDefinition, type InteractionDefinition } from '../types'
 import { recapMessage } from '../runtime'
 import { validateCatalog, validateInteraction } from '../schema'
 import type { BattleCheckpoint } from '@/types'
@@ -65,6 +65,10 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(store().giocatore2.squadra[0].istanzaId).toBe(useGameStore.getState().giocatore2.squadra[0].istanzaId)
     expect(store().interactionProgress.completed1).toEqual([])
     expect(store().interactionProgress.log2.slice(-1)[0]?.message).toBe('Maggi vince la sfida.')
+    // 7 dicembre 2026: una sola sfida fra i giocatori per mappa locale, per tutta la partita.
+    expect(store().interactionProgress.completedShared).toContain(freeDuelId(map.id))
+    useGameStore.setState({ giocatoreAttivo: 2, turnoOverworld: { giocatoreAttivo: 2, azioniRimaste: 2 } })
+    expect(store().sfidaGiocatore(2)).toMatchObject({ ok: false, message: expect.stringContaining('una sola per mappa') })
   })
 
   it('l’id della sfida libera è riservato nel catalogo', () => {
@@ -98,7 +102,8 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     save({ ...entry('tirchio'), mapId: trainerMap.id, nodeId: trainerMap.startNode, action: { kind: 'trainer', trainerId: trainer.id, coins: { win: -200, loss: 0 } } })
     expect(store().eseguiInterazioneConfigurata(1, 'tirchio').ok).toBe(true)
     expect(finish('vittoria').ok).toBe(true)
-    expect(store().giocatore1.monete).toBe(300)
+    // 7 dicembre 2026: il guadagno ordinario viene dal Database.
+    expect(store().giocatore1.monete).toBe(Math.max(0, 300 + (trainer.guadagno ?? 200) - 200))
     expect(store().giocatore1.allenatoriSconfitti.has(trainer.id)).toBe(true)
   })
 

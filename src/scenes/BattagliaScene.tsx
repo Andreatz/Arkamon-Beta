@@ -30,6 +30,7 @@ import { BattleLayoutProvider, useResolvedBattleLayout } from '@/ui-studio/battl
 import { useRegiaStore } from '@/regia/regiaStore'
 import { usePublicPresentation } from '@/regia/publicPresentation'
 import { teamProgressionLimit } from '@/engine/teamLevelCap'
+import { condividiEsperienza } from '@/engine/sharedExperience'
 import { nextSeededRandom } from '@/challenges/seededRandom'
 import { exitChallenge } from '@/challenges/challengeRuntime'
 import { BattleItemDialog } from '@/shop/BattleItemDialog'
@@ -353,6 +354,8 @@ export function BattagliaScene() {
   >(initialCheckpoint?.evolutions ?? [])
   // 5 dicembre 2026 (richiesta dell'utente): l'evoluzione avvenuta in battaglia ha la sua animazione, sopra la battaglia.
   const [evoluzioniInScena, setEvoluzioniInScena] = useState<BattleEvolution[]>([])
+  // 7 dicembre 2026: chi ha attaccato ciascun avversario (id avversario → id dei tuoi Arkamon), per l'EXP condivisa.
+  const attaccantiPerAvversario = useRef(new Map<string, Set<string>>())
   const annunciaEvoluzione = (prima: PokemonIstanza, dopo: PokemonIstanza) => {
     if (prima.specieId === dopo.specieId) return
     setEvoluzioniInScena((coda) => [...coda, { key: `${dopo.istanzaId}:${dopo.specieId}`, oldSpecieId: prima.specieId, newSpecieId: dopo.specieId, nome: prima.nome, nuovoNome: dopo.nome, livello: dopo.livello }])
@@ -574,6 +577,8 @@ export function BattagliaScene() {
   const luogoRitorno = luogoRitornoRef.current
   const isNPC = !!battaglia && battaglia.tipo !== 'Selvatico' && battaglia.allenatoreId !== undefined
   const isSelvatico = !battaglia || battaglia.tipo === 'Selvatico'
+  // 7 dicembre 2026: segnalino del sacchettino sul selvatico di una specie che il giocatore ha già catturato.
+  const specieGiaCatturata = useGameStore((state) => !!pkmnB && state.arkadex[giocatoreAttivo === 1 ? 'caught1' : 'caught2'].includes(pkmnB.specieId))
   const isPvP = !!battaglia && battaglia.tipo === 'PVP'
 
   const updateInSquadra = updateBattleSquad
@@ -1216,6 +1221,9 @@ export function BattagliaScene() {
     if (!ris) return
 
     const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge, !isDuel)
+    const attaccanti = attaccantiPerAvversario.current.get(pkmnB.istanzaId) ?? new Set<string>()
+    attaccanti.add(pkmnAEffettivo.istanzaId)
+    attaccantiPerAvversario.current.set(pkmnB.istanzaId, attaccanti)
     let nuovoB = settlement.defenderAfterImpact
     let nuovaSquadraB = updateInSquadra(squadraB, nuovoB)
     eseguiSequenzaOffensiva(
@@ -1229,10 +1237,19 @@ export function BattagliaScene() {
       (actionId) => {
       const risoluzione = settlement.attackerProgression
       const aggiornatoA = settlement.attacker
-      const nuovaSquadraA = settlement.squadA
+      // EXP condivisa: anche gli altri tuoi Arkamon che hanno attaccato questo avversario salgono di livello.
+      const condivisa = !isDuel && pkmnB.hp > 0 && settlement.defenderAfterImpact.hp <= 0
+        ? condividiEsperienza(settlement.squadA, attaccanti, pkmnAEffettivo.istanzaId, pkmnB) : null
+      const nuovaSquadraA = condivisa?.squadra ?? settlement.squadA
       appendChronicle(settledAttackEvents(ris, settlement, 'A', actionId))
       mostraMessaggi([...statusMessages, ...risoluzione.messaggi])
       if (risoluzione.xpAssegnata) presentaPremioXP(pkmnAEffettivo, risoluzione, false)
+      if (condivisa?.guadagni.length) {
+        playSfx('jingle.levelup', { delayMs: 500 })
+        mostraMessaggi(condivisa.guadagni.flatMap((gain) => [`${gain.prima.nome} riceve l’EXP condivisa e sale al livello ${gain.dopo.livello}!`,
+          ...(gain.evoluta ? [messaggioEvoluzione(gain.prima.nome, gain.dopo.nome)] : [])]))
+        condivisa.guadagni.filter((gain) => gain.evoluta).forEach((gain) => annunciaEvoluzione(gain.prima, gain.dopo))
+      }
       setPkmnA(aggiornatoA)
       setSquadraA(nuovaSquadraA)
       if (nuovoB.hp <= 0 || aggiornatoA.hp <= 0) playSfx('battle.ko', { pan: panForSide(nuovoB.hp <= 0 ? 'B' : 'A') })
@@ -1883,6 +1900,8 @@ export function BattagliaScene() {
           hpMax={hpMaxB}
           stato={pkmnB.stato}
           side="enemy"
+          tipo={getPokemon(pkmnB.specieId)?.tipo}
+          giaCatturato={isSelvatico && specieGiaCatturata}
         />
       </BattleLayoutItem>
 
@@ -1900,6 +1919,7 @@ export function BattagliaScene() {
           hpMax={hpMaxA}
           stato={pkmnA.stato}
           side="player"
+          tipo={getPokemon(pkmnA.specieId)?.tipo}
         />
       </BattleLayoutItem>
 
@@ -2076,7 +2096,7 @@ export function BattagliaScene() {
 
       {terminata && <BattleResultCard chronicle={chronicle} outcome={isSelvatico && esito === 'vittoria' && pkmnB.hp > 0 ? 'cattura' : esito}
         messages={infoBoxMessaggi}
-        coinDelta={terminata && isNPC && !battaglia?.leagueBattle && esito ? calcolaVariazioneMonete(esito, tipoAvversarioMonete(battaglia?.allenatoreId)) : 0}
+        coinDelta={terminata && isNPC && !battaglia?.leagueBattle && esito ? calcolaVariazioneMonete(esito, tipoAvversarioMonete(battaglia?.allenatoreId), battaglia?.allenatoreId !== undefined ? getAllenatore(battaglia.allenatoreId) ?? undefined : undefined) : 0}
         gymVictory={esito === 'vittoria' && battaglia?.allenatoreId !== undefined && getAllenatore(battaglia.allenatoreId)?.tipo === 'Capopalestra'} />}
 
       {terminata && (

@@ -140,7 +140,7 @@ describe('store overworld — mappa principale', () => {
     expect(new Set(getAdjacentMainMapNodes('Percorso_14'))).toEqual(new Set(['Percorso_13', 'Pescara']))
     expect(getAdjacentMainMapNodes('Molisnt')).toEqual([])
     expect(new Set(getAdjacentMainMapNodes('Percorso_4'))).toEqual(
-      new Set(['Percorso_2', 'Percorso_5'])
+      new Set(['Percorso_2', 'Percorso_5', 'Percorso_6'])
     )
     expect(new Set(getAdjacentMainMapNodes('Percorso_12'))).toEqual(
       new Set(['Foggia', 'Napoli', 'Percorso_13'])

@@ -32,4 +32,3 @@
 /* Posizione sulla mappa principale: a sinistra, sopra la legenda, sul mare. */
 .world-map-race { position: absolute; left: 1.6%; bottom: 23%; z-index: 34; }
 @media (max-height: 760px) { .world-map-race { bottom: 25%; transform: scale(0.88); transform-origin: left bottom; } }
-@media (max-width: 760px) { .world-map-race { display: none; } }

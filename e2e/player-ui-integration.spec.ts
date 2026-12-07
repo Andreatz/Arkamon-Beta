@@ -179,7 +179,9 @@ test('the city shop opens the integrated window and the direct deposit respects 
   const after = await campaign(page)
   expect(after.giocatore1).toEqual(before.giocatore1)
   expect(after.giocatore2).toEqual(before.giocatore2)
-  expect(after.turnoOverworld).toEqual(before.turnoOverworld)
+  // 7 dicembre 2026: entrare nell'Arkastore consuma l'azione del turno; il resto della partita non cambia.
+  expect(after.turnoOverworld).toMatchObject({ giocatoreAttivo: before.turnoOverworld.giocatoreAttivo, azioniRimaste: before.turnoOverworld.azioniRimaste - 1 })
+  expect(after.turnoOverworld.negozioPagato).toBeTruthy()
 })
 
 test('Escape closes an archived replay above the direct deposit without closing the scene or altering saved data', async ({ page }) => {

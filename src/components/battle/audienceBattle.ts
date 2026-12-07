@@ -25,7 +25,7 @@ export function makeAudienceRoundRequest(
     const move = moveId ? getMossa(moveId) : undefined
     if (!move) return []
     const { dadi, incremento } = getMossaAlLivello(move, pokemon.livello)
-    const description = èMossaCura(move) ? `Cura ${move.valoreEffetto ?? 0}${move.effetto === 'CURA_PCT' ? '% degli HP' : ' HP'} e rimuove veleno e paralisi`
+    const description = èMossaCura(move) ? (move.effetto === 'CURA_VELENO' ? `Cura il veleno e 1/${move.valoreEffetto ?? 6} degli HP` : `Cura ${move.valoreEffetto ?? 0}${move.effetto === 'CURA_PCT' ? '% degli HP' : ' HP'}`)
       : èMossaSoloStato(move) ? 'Applica uno status senza danni diretti'
       : `${dadi}d6${incremento ? ` + ${incremento}` : ''}`
     return [{ index: index as 0 | 1 | 2, moveId, name: move.nome, type: move.tipo, description }]

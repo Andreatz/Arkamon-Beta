@@ -26,9 +26,25 @@ export function consumaAzione(
   punto?: string,
 ): StatoTurnoOverworld {
   const azioniRimaste = Math.max(0, stato.azioniRimaste - 1)
-  const { interazionePunto: _punto, ...resto } = stato
+  const { interazionePunto: _punto, negozioPagato: _negozio, ...resto } = stato
   if (tipo === 'movimento') return { ...resto, azioniRimaste }
   return { ...resto, azioniRimaste, interazioneUsata: true, ...(punto ? { interazionePunto: punto } : {}) }
+}
+
+/**
+ * Ingresso nell'Arkastore (7 dicembre 2026, richiesta dell'utente): entrare consuma l'azione dell'interazione, poi
+ * dentro si compra senza spendere altro. Anche con l'ultima azione il turno resta aperto finché non si esce.
+ */
+export function apriNegozio(stato: StatoTurnoOverworld, giocatoreId: 1 | 2, punto: string): StatoTurnoOverworld {
+  if (stato.giocatoreAttivo === giocatoreId && stato.negozioPagato === punto) return stato
+  return { ...consumaAzione({ ...stato, giocatoreAttivo: giocatoreId }, 'interazione', punto), negozioPagato: punto }
+}
+
+/** Uscita dall'Arkastore: senza azioni rimaste il turno passa all'altro giocatore. */
+export function chiudiNegozio(stato: StatoTurnoOverworld, giocatoreId: 1 | 2): StatoTurnoOverworld {
+  if (stato.giocatoreAttivo !== giocatoreId || !stato.negozioPagato) return stato
+  const { negozioPagato: _negozio, ...resto } = stato
+  return resto.azioniRimaste > 0 ? resto : nuovoTurno(giocatoreId)
 }
 
 /**

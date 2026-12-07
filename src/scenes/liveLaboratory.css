@@ -42,22 +42,6 @@
 @media(max-width:900px){
   .arka-stage:has(.live-laboratory-scene){width:100vw;height:100dvh;aspect-ratio:auto}
 }
-@media(max-width:600px){
-  .live-laboratory-content{padding:24px 12px}
-  .live-laboratory-heading>span{font-size:11px;letter-spacing:.1em}
-  .live-laboratory-heading h2{font-size:28px}
-  .live-laboratory-prompt{margin-top:18px;font-size:19px}
-  .live-laboratory-capsules{gap:7px;margin-top:22px}
-  .live-laboratory-capsule-name{font-size:clamp(12px,3.6vw,20px)}
-  .live-laboratory-capsule-type{font-size:clamp(10px,2.8vw,15px)}
-  .live-laboratory-dialog{display:none}
-  .live-laboratory-professor{width:min(100%,400px);margin:20px auto 0}
-  .live-laboratory-professor strong{font-size:13px}
-  .live-laboratory-professor p{font-size:15px}
-  .live-laboratory-form{gap:12px;margin-top:20px}
-  .live-laboratory-form>p{font-size:21px}
-  .live-laboratory-form>label{font-size:18px}
-}
 
 /* Audit fase 6: riquadro del Professore con battute vive. */
 .live-laboratory-professor{display:block;position:relative;width:min(100%,640px);margin:22px auto 0}

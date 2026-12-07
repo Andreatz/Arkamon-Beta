@@ -40,11 +40,12 @@ const EFFETTO_TO_STATO: Record<string, StatoAlterato> = {
   VELENO: 'Avvelenato',
 }
 
-/** Percentuale del prossimo tick di veleno, condivisa con la sua descrizione nella UI. */
-export function percentualeProssimoTickVeleno(stato: Stato): number {
-  const turniTrascorsi = typeof stato.turniTrascorsi === 'number' && Number.isFinite(stato.turniTrascorsi)
-    ? Math.max(0, Math.floor(stato.turniTrascorsi)) : 0
-  return (turniTrascorsi + 1) * 10
+/**
+ * Percentuale del prossimo tick di veleno, condivisa con la sua descrizione nella UI. Dal 7 dicembre 2026
+ * (decisione dell'utente) il veleno non peggiora: ogni turno toglie un quinto degli HP massimi.
+ */
+export function percentualeProssimoTickVeleno(_stato: Stato): number {
+  return 20
 }
 
 export const percentualeVelenoProssimoTurno = percentualeProssimoTickVeleno
@@ -92,8 +93,8 @@ export function tentaApplicaStato(
 /**
  * Risolve lo stato all'inizio del turno del pokemon.
  *
- * - Avvelenato: subisce 10%, 20%, 30%... degli HP massimi ai tick successivi.
- *   Il contatore rimane nello stato della creatura, anche tra cambi e salvataggi.
+ * - Avvelenato: subisce un quinto degli HP massimi a ogni tick (7 dicembre 2026; prima 10%, 20%, 30%…).
+ *   Il contatore dei turni rimane nello stato della creatura, anche tra cambi e salvataggi.
  * - Addormentato: primo turno sempre saltato senza dado. Dal secondo,
  *   4-6 su D6 sveglia e permette di agire. Si saltano al massimo tre turni.
  *   Nei vecchi salvataggi turniRimanenti=3 indica il primo turno obbligatorio.
@@ -143,12 +144,11 @@ export function risolviStatoInizioTurno(
         : `${istanza.nome}: dado ${tiroStato}, la paralisi impedisce l'attacco e perde il turno.`)
     }
   } else if (stato.tipo === 'Avvelenato') {
-    const percentuale = percentualeProssimoTickVeleno(stato)
-    const turniTrascorsi = percentuale / 10
-    dannoSubito = Math.max(1, Math.floor(hpMax * turniTrascorsi / 10))
+    const turniTrascorsi = (typeof stato.turniTrascorsi === 'number' && Number.isFinite(stato.turniTrascorsi) ? Math.max(0, Math.floor(stato.turniTrascorsi)) : 0) + 1
+    dannoSubito = Math.max(1, Math.floor(hpMax / 5))
     hp = Math.max(0, hp - dannoSubito)
     stato = { ...stato, turniTrascorsi }
-    messaggi.push(`${istanza.nome} subisce ${dannoSubito} danni dal veleno (${percentuale}% degli HP massimi).`)
+    messaggi.push(`${istanza.nome} subisce ${dannoSubito} danni dal veleno (un quinto degli HP massimi).`)
     // Veleno indefinito: nessun decremento
   } else if (stato.tipo === 'Addormentato') {
     if (stato.turniRimanenti >= DURATA_STATO.Addormentato) {
@@ -414,7 +414,7 @@ export function calcolaAzioneSuprema(
 //
 // Le cure HP rimuovono anche veleno o paralisi, persino a HP già pieni.
 
-export const EFFETTI_CURA = new Set(['CURA', 'CURA_PCT', 'CURA_PARALISI', 'IMMUNITA'])
+export const EFFETTI_CURA = new Set(['CURA', 'CURA_PCT', 'CURA_VELENO', 'CURA_PARALISI', 'IMMUNITA'])
 
 /** True se la mossa è una mossa curativa (non infligge danno). */
 export function èMossaCura(mossa: MossaDef): boolean {
@@ -424,7 +424,8 @@ export function èMossaCura(mossa: MossaDef): boolean {
 /**
  * Applica una mossa di cura sull'attaccante stesso.
  *
- * Rimuove anche Avvelenato o Paralizzato, pure se gli HP sono al massimo.
+ * Dal 7 dicembre 2026 (decisione dell'utente) ogni stato si cura con la sua mossa: CURA_VELENO toglie il
+ * veleno e ridà un sesto degli HP massimi, CURA_PARALISI toglie la paralisi, CURA_PCT e CURA ridanno solo HP.
  * Sonno e confusione non vengono curati da queste mosse.
  */
 export function applicaMossaCura(
@@ -461,6 +462,8 @@ export function applicaMossaCura(
   let amount = 0
   if (mossa.effetto === 'CURA_PCT') {
     amount = Math.max(1, Math.floor((hpMax * mossa.valoreEffetto) / 100))
+  } else if (mossa.effetto === 'CURA_VELENO') {
+    amount = Math.max(1, Math.floor(hpMax / Math.max(1, mossa.valoreEffetto)))
   } else {
     amount = Math.max(1, Math.floor(mossa.valoreEffetto))
   }
@@ -468,16 +471,16 @@ export function applicaMossaCura(
   const nuovoHp = Math.min(hpMax, attaccante.hp + amount)
   const recuperato = nuovoHp - attaccante.hp
 
-  // La paralisi permanente può essere rimossa solo da una cura esplicita.
-  const haVeleno = attaccante.stato?.tipo === 'Avvelenato'
-  const haParalisi = attaccante.stato?.tipo === 'Paralizzato'
+  // Solo la cura del veleno toglie il veleno; la paralisi ha la sua mossa (CURA_PARALISI).
+  const haVeleno = mossa.effetto === 'CURA_VELENO' && attaccante.stato?.tipo === 'Avvelenato'
   let istanzaFinale: PokemonIstanza = { ...attaccante, hp: nuovoHp }
-  if (haVeleno || haParalisi) {
-    istanzaFinale = { ...istanzaFinale, stato: undefined }
+  if (haVeleno) {
+    const { stato: _veleno, ...guarito } = istanzaFinale
+    istanzaFinale = guarito
   }
 
   // Nessun effetto solo se non c'è né recupero HP né uno stato curabile.
-  if (recuperato <= 0 && !haVeleno && !haParalisi) {
+  if (recuperato <= 0 && !haVeleno) {
     messaggi.push(`${attaccante.nome} è già al massimo dell'energia.`)
     return { istanza: attaccante, hpRecuperato: 0, messaggi }
   }
@@ -489,9 +492,6 @@ export function applicaMossaCura(
   }
   if (haVeleno) {
     messaggi.push(`${attaccante.nome} è guarito dal veleno!`)
-  }
-  if (haParalisi) {
-    messaggi.push(`${attaccante.nome} è guarito dalla paralisi!`)
   }
 
   return {
@@ -652,7 +652,7 @@ export function scegliMossaIA(
         ? (attaccante.stato?.tipo === 'Paralizzato' ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY)
         : mossa.effetto === 'IMMUNITA'
           ? (attaccante.stato ? 90 : (attaccante.immunitaStati ?? 0) > 0 ? Number.NEGATIVE_INFINITY : -1)
-          : attaccante.stato?.tipo === 'Paralizzato' ? Number.POSITIVE_INFINITY : hpRatio <= 0.3 ? 100 : -1
+          : mossa.effetto === 'CURA_VELENO' && attaccante.stato?.tipo === 'Avvelenato' ? Number.POSITIVE_INFINITY : hpRatio <= 0.3 ? 100 : -1
     }
     if (èMossaSuprema(mossa)) {
       punteggio = hpRatio > RAPPORTO_AUTODANNO_SUPREMA + 0.05 ? punteggio * 2 : -1
@@ -895,8 +895,12 @@ export type TipoAvversario = 'NPC' | 'Capopalestra' | 'Selvatico' | 'PVP'
 // Porting di: CalcolaVariazioneMonete da old_files/Mod_Battle_Engine.txt
 export function calcolaVariazioneMonete(
   esito: EsitoBattaglia,
-  tipoAvversario: TipoAvversario
+  tipoAvversario: TipoAvversario,
+  /** 7 dicembre 2026 (richiesta dell'utente): guadagno e perdita dell'allenatore dal Database, se scritti. */
+  premi?: { guadagno?: number; perdita?: number },
 ): number {
+  if (esito === 'vittoria' && premi?.guadagno !== undefined) return premi.guadagno
+  if (esito === 'sconfitta' && premi?.perdita !== undefined) return -premi.perdita
   if (esito === 'vittoria') {
     if (tipoAvversario === 'NPC') return 200
     if (tipoAvversario === 'Capopalestra') return 1000

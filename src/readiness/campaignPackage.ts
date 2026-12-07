@@ -46,12 +46,13 @@ export function parseCampaignPackage(json: string): CampaignPackageResult {
       && exactKeys(block.unlock as unknown as Record<string, unknown>, ['league', 'gymIds', 'completedInteractions'])) || !catalog.catalog!.interactions.every(entry => {
     const row = entry as unknown as Record<string, unknown>
     const actionKeys = { dialogue: ['kind'], heal: ['kind'], shop: ['kind'], trainer: ['kind', 'trainerId', 'coins'], duel: ['kind', 'rewards'], recap: ['kind'], bush: ['kind', 'bush'], encounter: ['kind', 'speciesId', 'level'],
-      hold: ['kind', 'turns'], travel: ['kind', 'mapId', 'nodeId'], penalty: ['kind', 'loss'], check: ['kind', 'die', 'target', 'successText', 'failureText', 'failure', 'failureHoldTurns'] }
+      hold: ['kind', 'turns'], travel: ['kind', 'mapId', 'nodeId', 'ticket'], penalty: ['kind', 'loss'], check: ['kind', 'die', 'target', 'successText', 'failureText', 'failure', 'failureHoldTurns'],
+      manual: ['kind', 'successText', 'failureText'] }
     const action = entry.action
     const loss = action.kind === 'penalty' ? action.loss : action.kind === 'check' ? action.failure : null
-    return exactKeys(row, ['id', 'mapId', 'nodeId', 'title', 'dialogue', 'scope', 'enabled', 'repeatable', 'requirements', 'cost', 'reward', 'action', 'trigger', 'arrivalNeedsBothPlayers', 'outcome', 'captureSpecies'])
+    return exactKeys(row, ['id', 'mapId', 'nodeId', 'title', 'dialogue', 'scope', 'enabled', 'repeatable', 'requirements', 'cost', 'reward', 'action', 'trigger', 'arrivalNeedsBothPlayers', 'outcome', 'captureSpecies', 'rewardBothPlayers'])
       && (!loss || exactKeys(loss as unknown as Record<string, unknown>, ['coins', 'coinsPercent', 'items']))
-      && exactKeys(entry.requirements as unknown as Record<string, unknown>, ['gymIds', 'minLevel', 'minCoins', 'items', 'completedInteractions', 'withOtherPlayer'])
+      && exactKeys(entry.requirements as unknown as Record<string, unknown>, ['gymIds', 'minLevel', 'minCoins', 'items', 'completedInteractions', 'withOtherPlayer', 'playerId'])
       && exactKeys(entry.cost as unknown as Record<string, unknown>, ['coins', 'items']) && exactKeys(entry.reward as unknown as Record<string, unknown>, ['coins', 'items'])
       && exactKeys(entry.action as unknown as Record<string, unknown>, actionKeys[entry.action.kind])
   })) return { configuration: null, error: 'Il catalogo contiene proprietà estranee alla configurazione delle interazioni.' }

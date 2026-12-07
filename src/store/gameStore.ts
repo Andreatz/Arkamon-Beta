@@ -16,7 +16,7 @@ import { creaIstanza } from '@/engine/pokemonFactory'
 import { isUiStudioPreview, uiPreviewCampaignStorage } from '@/ui-studio/previewMode'
 import { normalizeChallengeContext, scopedGameStorage, ACTIVE_CHALLENGE_STORAGE_KEY, type ChallengeContext } from '@/challenges/challengePersistence'
 import { emptyPlayer as giocatoreVuoto, mainMapPosition, normalizeGameSave, serializeGameState, GAME_SAVE_STORAGE_KEY, type GameSaveState } from '@/save/gamePersistence'
-import { emptyInteractionProgress, freeDuelDefinition } from '@/interactions/types'
+import { emptyInteractionProgress, freeDuelDefinition, freeDuelId } from '@/interactions/types'
 import { isOpeningDuelDone, isOpeningDuelPending, openingDuelDefinition } from '@/interactions/openingDuel'
 import { recordMove, undoableMove, type MoveUndoEntry } from './game/moveUndo'
 import { takenByOtherPlayer } from '@/engine/trainerExclusivity'
@@ -78,7 +78,7 @@ import { canMoveOnLocalMap, getLocalMapNode } from '@engine/localMapMovement'
 import { applyLocalRoadBlocks, localRoadBlocks, mainRoadBlock } from '@engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
 import { MAIN_MAP_BLOCK_ID } from '@/interactions/types'
-import { consumaAzione, nuovoTurno, puoInteragire, turnoDopoInterazione } from '@engine/turnoOverworld'
+import { chiudiNegozio, consumaAzione, nuovoTurno, puoInteragire, turnoDopoInterazione } from '@engine/turnoOverworld'
 
 /** Una fusione di Axolux da annunciare: chi si è fuso e in cosa. */
 export interface AvvisoFusione { playerId: 1 | 2; axolux: PokemonIstanza; prima: PokemonIstanza; dopo: PokemonIstanza; messaggio: string }
@@ -109,7 +109,7 @@ export interface GameState extends GameSaveState {
   /** Recoveries from the last load; excluded from portable files. */
   saveRecoveryWarnings: string[]
   dismissSaveRecoveryWarnings: () => void
-  eseguiInterazioneConfigurata: (giocatoreId: 1 | 2, interactionId: string) => { ok: boolean; message: string }
+  eseguiInterazioneConfigurata: (giocatoreId: 1 | 2, interactionId: string, esito?: 'success' | 'failure') => { ok: boolean; message: string }
   /** Dialogo di sola battuta letto nel riquadro (6 dicembre 2026): completato senza consumare azioni. */
   /** Sfida libera 1 contro 1 (1° dicembre 2026): entrambi i giocatori sullo stesso pallino, nessun premio. */
   sfidaGiocatore: (giocatoreId: 1 | 2) => { ok: boolean; message: string }
@@ -264,6 +264,8 @@ export interface GameState extends GameSaveState {
 
   /** Attiva il prossimo turno, anche se già accodato da un'interazione nel luogo. */
   passaTurnoMappaLocale: () => boolean
+  /** Uscita dall'Arkastore (7 dicembre 2026): se l'ingresso ha usato l'ultima azione, il turno passa. */
+  chiudiArkastore: (giocatoreId: 1 | 2) => void
 
   /** Reset completo del gioco (Nuova Partita) */
   reset: () => void
@@ -864,11 +866,11 @@ export const useGameStore = create<GameState>()(
         return applyCommand(resolved.patch, resolved.result.message)
       },
 
-      eseguiInterazioneConfigurata: (giocatoreId, interactionId) => {
+      eseguiInterazioneConfigurata: (giocatoreId, interactionId, esito) => {
         const denied = commandWriteBlock() ?? campaignActivityBlock(get())
         if (denied) return denied
         const definition = useInteractionStore.getState().interactions.find((entry) => entry.id === interactionId)
-        const result = resolveConfiguredInteraction(get(), definition, giocatoreId)
+        const result = resolveConfiguredInteraction(get(), definition, giocatoreId, Math.random, { outcome: esito })
         if (result.patch?.battaglia && !isTeamWithinLevelCap(result.patch.battaglia.squadraA ?? [])) return { ok: false, message: teamCapMessage(result.patch.battaglia.squadraA ?? []) }
         if (result.ok && result.patch && !set(result.patch)) return { ok: false, message: 'Interazione non salvata. Costi, ricompense e azioni restano intatti.' }
         return { ok: result.ok, message: result.message }
@@ -882,6 +884,7 @@ export const useGameStore = create<GameState>()(
         const map = world.mappaId === 'mappa-principale' && world.luogo ? getLocalMap(world.luogo) : undefined
         if (!map) return { ok: false, message: 'Sfida non disponibile qui.' }
         const nodeId = getLocalMapNode(map, state[giocatoreId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'][map.id]).id
+        if (state.interactionProgress.completedShared.includes(freeDuelId(map.id))) return { ok: false, message: 'In questo luogo la sfida fra i giocatori c’è già stata: se ne fa una sola per mappa.' }
         const result = resolveConfiguredInteraction(state, freeDuelDefinition(map.id, nodeId), giocatoreId)
         if (result.patch?.battaglia && !isTeamWithinLevelCap(result.patch.battaglia.squadraA ?? [])) return { ok: false, message: teamCapMessage(result.patch.battaglia.squadraA ?? []) }
         if (result.ok && result.patch && !set(result.patch)) return { ok: false, message: 'Sfida non salvata.' }
@@ -1139,6 +1142,13 @@ export const useGameStore = create<GameState>()(
           turnoOverworld: staged.turnoOverworld,
         } as Partial<GameState>)
         return written ? commandApplied('La prima sfida ha inizio.') : commandFailure('invalid-battle', 'Sfida non salvata.')
+      },
+
+      chiudiArkastore: (giocatoreId) => {
+        const state = get()
+        if (!state.turnoOverworld.negozioPagato || state.turnoOverworld.giocatoreAttivo !== giocatoreId) return
+        const turnoOverworld = chiudiNegozio(state.turnoOverworld, giocatoreId)
+        set({ turnoOverworld, giocatoreAttivo: turnoOverworld.giocatoreAttivo })
       },
 
       passaTurnoMappaLocale: () => {

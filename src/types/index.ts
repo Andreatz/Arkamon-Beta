@@ -94,7 +94,7 @@ export interface MossaDef {
 /** Tabella di efficacia dei tipi */
 export interface TabellaTipi {
   tipi: TipoPokemon[]
-  /** efficacia[attaccante][difensore] = moltiplicatore (es. 1.5, 0.5, 1) */
+  /** efficacia[attaccante][difensore] = moltiplicatore (2, 1 o 0,5; superefficace ×2 dal 7 dicembre 2026) */
   efficacia: Record<TipoPokemon, Record<TipoPokemon, number>>
 }
 
@@ -124,6 +124,9 @@ export interface AllenatoreDef {
   squadra: { pokemonId: number; livello: number }[]
   /** Il rivale: lo slot 1 diventa la sua linea di starter. */
   rivale?: boolean
+  /** Monete vinte battendolo e perse perdendo (colonne Guadagno e Perdita del Database, 7 dicembre 2026). */
+  guadagno?: number
+  perdita?: number
 }
 
 // =============================================================
@@ -156,6 +159,7 @@ export type OggettoId = 'potion' | 'super-potion' | 'hyper-potion' | 'max-potion
   | 'volantino' | 'volantino-consegnato'
   /** Meccanismi del documento INTERAZIONI (1° dicembre 2026). */
   | 'abbonamento-spostamenti' | 'verbale-bicicletta' | 'verbale-monopattino' | 'cornetto-capobranco' | 'maglia-lazio' | 'libro-chrollo'
+  | 'biglietto-traghetto'
 
 /** Stato di un singolo giocatore */
 export interface StatoGiocatore {
@@ -333,6 +337,11 @@ export interface StatoTurnoOverworld {
   interazioneUsata?: true
   /** Pallino dell'interazione del turno (`luogo:pallino`): le altre interazioni dello stesso pallino restano possibili. */
   interazionePunto?: string
+  /**
+   * Arkastore aperto in questo turno (`luogo:pallino`, 7 dicembre 2026): entrare è l'interazione e consuma l'azione;
+   * dentro si compra liberamente. Con l'ultima azione il turno passa quando si esce dal negozio.
+   */
+  negozioPagato?: string
 }
 
 /** Un nodo locale per ogni città/percorso visitato, indipendente dal nodo della mappa principale. */

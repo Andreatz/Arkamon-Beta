@@ -16,4 +16,3 @@
 .match-events > li > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; }
 .match-events p { overflow-wrap: anywhere; }
 .match-notice { padding: .75rem; border: 1px solid var(--arka-border); border-radius: .6rem; }
-@media(max-width:600px) { .match-summary, .match-filters { grid-template-columns: minmax(0,1fr); }.match-search { grid-column: auto; } }

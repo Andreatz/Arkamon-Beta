@@ -47,14 +47,6 @@
   font-weight: 900;
 }
 
-@media (max-width: 640px) {
-  .battle-dice-grid {
-    grid-template-columns: repeat(var(--battle-dice-mobile-columns), minmax(0, 1fr));
-    max-width: calc(var(--battle-dice-mobile-columns) * var(--battle-dice-mobile-cell-width));
-    margin-top: 10px;
-    gap: 2px 0;
-  }
-}
 
 /* Risultato in grande: il totale è il punto d'arrivo del lancio. */
 .battle-dice-result { display: grid; justify-items: center; gap: 2px; }
@@ -151,14 +143,6 @@
 .battle-dice-panel[data-dice-tray] .battle-dice-result:empty::before { content: none; }
 .battle-dice-panel[data-dice-tray] .battle-dice-total { font-size: 50cqh; line-height: .95; }
 .battle-dice-panel[data-dice-tray] .battle-dice-result-tone { margin-top: 1cqh; font-size: 7cqh; }
-@media (max-width: 640px) {
-  .battle-dice-panel[data-dice-tray] .battle-dice-grid {
-    --tray-die: min(var(--battle-dice-mobile-cell-width), calc((100cqh - (var(--battle-dice-mobile-rows) - 1) * 4px) / var(--battle-dice-mobile-rows)), calc(100cqw / var(--battle-dice-mobile-columns)));
-    grid-template-columns: repeat(var(--battle-dice-mobile-columns), minmax(0, 1fr));
-    width: calc(var(--battle-dice-mobile-columns) * var(--tray-die));
-    gap: 4px 0;
-  }
-}
 .battle-dice-panel[data-dice-tray] > .battle-dice-tray {
   position: absolute;
   inset: 0;

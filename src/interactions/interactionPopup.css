@@ -143,12 +143,3 @@
   .interaction-popup-scrim, .interaction-popup-portrait, .interaction-popup-box, .interaction-popup-text { animation: none; }
 }
 
-/* Telefono e finestre strette: ritratto sopra la finestra, cornice più sottile. */
-@media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
-  .interaction-popup { --dialog-scale: 0.18; }
-  .interaction-popup-stage[data-portrait] { grid-template-columns: minmax(0, 1fr); }
-  .interaction-popup-portrait { justify-self: center; height: min(39vh, 410px); margin: 0 0 -28px; }
-  .interaction-popup-box { max-height: 58vh; min-height: 0; padding: 4px 2px 2px; }
-  .interaction-popup-medal { width: 42px; height: 42px; padding: 9px; }
-  .interaction-popup-actions > button, .interaction-popup-actions > button[data-game-button="primary"] { flex: 1 1 140px; min-width: 0; }
-}

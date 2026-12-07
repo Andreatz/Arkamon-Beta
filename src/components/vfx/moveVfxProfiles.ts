@@ -165,7 +165,7 @@ function buildProfile(
 }
 
 function inferMoveVfxProfile(move: MossaDef): MoveVfxProfile {
-  if (move.effetto === 'CURA' || move.effetto === 'CURA_PCT') {
+  if (move.effetto === 'CURA' || move.effetto === 'CURA_PCT' || move.effetto === 'CURA_VELENO') {
     return buildProfile('heal', 'effect', 'subtle')
   }
   if (move.soloStato === true || move.effetto === 'PARALISI' || move.effetto === 'PARALIZZATO') {

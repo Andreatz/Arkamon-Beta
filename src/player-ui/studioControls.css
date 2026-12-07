@@ -41,15 +41,3 @@
   .pu-shell[data-player-ui-screen=negozio] .pu-footer>.pu-resume-command{width:235px;height:48px;min-height:48px;aspect-ratio:auto;font-size:16px}
 }
 
-@media (max-width: 760px) {
-  .pu-shell .pu-player-switch {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .pu-shell .pu-player-switch > .pu-button {
-    flex: 1 1 0;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-}

@@ -24,6 +24,7 @@ import { isOpeningDuelDone } from '@/interactions/openingDuel'
 import {
   MAIN_MAP_START_NODE,
   MAIN_MAP_ROAD_CONNECTIONS,
+  isMainMapSeaRoute,
   getAdjacentMainMapNodes,
 } from '@data/mainMapRoads'
 import { motion } from 'framer-motion'
@@ -539,7 +540,7 @@ export function MappaPrincipaleScene() {
     )
     const points = orthogonalizeRoadPoints(controlPoints)
 
-    return [{ key, points, controlPoints, d: roadPath(points), closed: closedRoad(fromName, toName) }]
+    return [{ key, points, controlPoints, d: roadPath(points), closed: closedRoad(fromName, toName) ?? closedRoad(toName, fromName), sea: isMainMapSeaRoute(fromName, toName) }]
   })
 
   const hiddenHere = isSecretLocationPosition(activePosition) ? getHiddenLocation(activePosition.luogo) : undefined
@@ -648,6 +649,11 @@ export function MappaPrincipaleScene() {
             pointerEvents="none"
           />
         ))}
+
+        {roadRenderItems.map(({ key, d, sea }) => sea ? (
+          <path key={`${key}-sea`} className="world-map-road-sea" data-main-map-road-sea={key} d={d} fill="none"
+            vectorEffect="non-scaling-stroke" pointerEvents="none"><title>Nave</title></path>
+        ) : null)}
 
         {!layoutEditing && roadRenderItems.map(({ key, d, closed }) => closed ? (
           <path key={`${key}-closed`} className="world-map-road-closed" data-main-map-road-closed={key} d={d} fill="none"

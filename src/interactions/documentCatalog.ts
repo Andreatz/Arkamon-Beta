@@ -15,7 +15,7 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 10
+export const DOCUMENT_REVISION = 11
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
@@ -26,6 +26,9 @@ export const DOCUMENT_REVISION = 10
 // il passante snob di Milano ha una battuta per il giocatore 1 (Maggi) e una per il giocatore 2 (Melia) su entrambi i pallini.
 // Revisione 9 (5 dicembre 2026, decisione dell'utente): il capopalestra di Milano Dimi si chiama Dimitri.
 // Revisione 10 (6 dicembre 2026, richiesta dell'utente): a Pordenone, pallino 9, la mamma dà 1.000 monete a ciascun giocatore (una volta sola).
+// Revisione 11 (7 dicembre 2026, richieste dell'utente): volantini con la prova «Affare o Fuffa?» giocata fuori dal gioco (Successo o
+// Fallimento, il pallino va al primo che arriva); la Casa di Asso vale per entrambi; il biglietto del traghetto vale per sempre;
+// i ritratti di Eddy e Paz erano invertiti; Percorso 5 chiuso fino ad Asso, Percorso 8 chiuso fino al risveglio dell'Etna.
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 
@@ -33,7 +36,21 @@ const interactions = data as InteractionDefinition[]
 
 const BENIAMINO = 'doc-reggiocalabria-beniamino'
 
+const ASSO = 233
+const RISVEGLIO_ETNA = 'doc-nascondiglio-team-towers-risveglio'
+
 const roadBlocks: RoadBlockDefinition[] = [
+  // 7 dicembre 2026 (richiesta dell'utente): il Percorso 5 è chiuso finché il giocatore non batte Asso a Torino; dal Percorso 4
+  // si va direttamente al Percorso 6.
+  { id: 'doc-percorso-5-chiuso-fino-ad-asso', mapId: MAIN_MAP_BLOCK_ID, title: 'Percorso 5 chiuso', enabled: true,
+    message: 'Il Percorso 5 si apre dopo la vittoria contro Asso, il capopalestra di Torino.',
+    roads: [['Percorso_4', 'Percorso_5'], ['Percorso_5', 'Percorso_6'], ['Percorso_5', 'Grosseto']], nodes: [],
+    unlock: { league: false, gymIds: [ASSO], completedInteractions: [] } },
+  // 7 dicembre 2026: da Cagliari a Palermo si va in nave; il Percorso 8 si riapre dopo gli eventi dell'Etna.
+  { id: 'doc-percorso-8-chiuso-fino-all-etna', mapId: MAIN_MAP_BLOCK_ID, title: 'Percorso 8 chiuso', enabled: true,
+    message: 'Il Percorso 8 è chiuso: fra Cagliari e Palermo si viaggia in nave. Si riapre dopo gli eventi dell’Etna.',
+    roads: [['Cagliari', 'Percorso_8'], ['Percorso_8', 'Palermo']], nodes: [],
+    unlock: { league: false, gymIds: [], completedInteractions: [RISVEGLIO_ETNA] } },
   // «Le uscite 22–20 sono sbarrate» finché il sindaco non confessa: il Punto 22 è `n1`; il 20 è l'ingresso della mappa.
   { id: 'doc-reggio-uscita-sbarrata', mapId: 'ReggioCalabria', title: 'Uscita sbarrata', enabled: true,
     message: 'Le pattuglie hanno sigillato la città: nessuno esce fino a nuovo ordine.', roads: [], nodes: ['n1'],

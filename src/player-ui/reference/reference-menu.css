@@ -53,8 +53,3 @@ html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .ref-menu-tile>.ref-emble
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .ref-menu-tile h2 {font-size:18px}
   html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .ref-trainer-team>span {height:70px}
 }
-@media(max-width:600px) {
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .ref-menu-grid {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:160px}
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .ref-menu-grid>.ref-menu-tile,html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .ref-menu-grid>.ref-menu-tile:nth-child(7) {grid-column:auto}
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .ref-menu-tile h2 {font-size:20px;max-width:100%;overflow-wrap:anywhere}
-}

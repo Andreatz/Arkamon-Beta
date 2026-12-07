@@ -58,32 +58,6 @@
  .pu-shell .pu-bag-dedicated .pu-live-bag-illustration>.pu-kit-icon{height:95px;width:95px}
  .pu-shell .pu-bag-dedicated .pu-live-bag-category{font-size:14px}
 }
-@media(max-width:760px){
- .pu-shell .pu-bag-dedicated .pu-live-bag-heading{margin:8px 0 14px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-heading>div>span{font-size:10px;letter-spacing:1px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-heading h2{font-size:25px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-heading>strong{font-size:18px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-categories{gap:4px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-category{font-size:13px;min-height:44px;padding:0 8px}
- .pu-shell .pu-bag-dedicated .pu-bag-layout{display:flex;flex-direction:column;gap:20px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-inventory,.pu-shell .pu-bag-dedicated .pu-live-bag-detail{width:100%}
- .pu-shell .pu-bag-dedicated .pu-live-bag-inventory-art{aspect-ratio:auto!important;background:none}
- .pu-shell .pu-bag-dedicated .pu-live-bag-grid-title{display:none}
- .pu-shell .pu-bag-dedicated .pu-live-bag-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;padding:8px 0}
- .pu-shell .pu-bag-dedicated .pu-live-bag-cell{position:relative;left:auto;top:auto;transform:none;width:auto;height:auto;gap:4px;min-width:0}
- .pu-shell .pu-bag-dedicated .pu-live-bag-cell.is-empty{display:none}
- .pu-shell .pu-bag-dedicated .pu-live-bag-slot{position:relative;left:auto;top:auto;transform:none;width:110px;height:110px;max-width:100%;aspect-ratio:1}
- .pu-shell .pu-bag-dedicated .pu-live-bag-slot>.pu-kit-icon{width:56%;height:56%}
- .pu-shell .pu-bag-dedicated .pu-live-bag-quantity{bottom:13%;right:10%;font-size:12px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-item-name{position:static;width:100%;font-size:15px;margin:0}
- .pu-shell .pu-bag-dedicated .pu-live-bag-detail{display:grid;grid-template-columns:85px minmax(0,1fr);gap:8px 12px;border-top:1px solid #31495d;padding-top:16px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-illustration{grid-column:1;grid-row:1/4;height:100px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-illustration>.pu-kit-icon{width:85px;height:85px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-detail>.pu-kicker{grid-column:2;align-self:end;font-size:10px;letter-spacing:1px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-detail>h2{grid-column:2;font-size:25px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-detail>.pu-description{grid-column:2;font-size:13px}
- .pu-shell .pu-bag-dedicated .pu-live-bag-stock,.pu-shell .pu-bag-dedicated .pu-live-bag-detail>.pu-empty{grid-column:1/-1}
-}
 /* Desktop allocates three independent columns so the real effect/target flow
    fits beside the artwork rather than extending beneath its item details. */
 @media(min-width:901px){

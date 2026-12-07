@@ -111,7 +111,7 @@ NPC = {
     'Amedeo vinellista': 'npc-amedeo-vinellista', 'Pablo spazzino': 'npc-pablo-spazzino',
     'Camilla escursionista': 'npc-camilla-escursionista', 'Danilo culturista': 'npc-danilo-culturista',
     'Asso (Capopalestra)': 'trainer-asso', 'Vedetta losca': 'npc-vedetta-losca', 'Michela': 'npc-michela', 'Martina': 'npc-martina',
-    'Tabernacolo (Eddy)': 'trainer-tabernacolo', 'Bradipop (Paz)': 'trainer-bradipop',
+    'Tabernacolo (Eddy)': 'trainer-bradipop', 'Bradipop (Paz)': 'trainer-tabernacolo',  # 7 dicembre 2026: immagini invertite
     'Six': 'npc-six', 'Mauro il Tirchio': 'npc-mauro-tirchio', 'Sofia la Tirchia': 'npc-sofia-tirchia',
     'Leonardo Inventore': 'npc-leonardo-inventore', 'Dante Scrittore': 'npc-dante-scrittore', 'Beatrice Musa': 'npc-beatrice-musa',
     'Massimiliano Esperto Ippico': 'npc-massimiliano-ippico',

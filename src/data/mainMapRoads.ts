@@ -10,6 +10,8 @@ export const MAIN_MAP_ROAD_CONNECTIONS: [string, string][] = [
   ['Percorso_2', 'Percorso_4'],
   ['Milano', 'Percorso_3'],
   ['Percorso_4', 'Percorso_5'],
+  // 7 dicembre 2026 (richiesta dell'utente): finché Asso non è battuto il Percorso 5 è chiuso e dal Percorso 4 si va al 6.
+  ['Percorso_4', 'Percorso_6'],
   ['Percorso_5', 'Percorso_6'],
   ['Percorso_5', 'Grosseto'],
   ['Percorso_6', 'Torino'],
@@ -20,6 +22,8 @@ export const MAIN_MAP_ROAD_CONNECTIONS: [string, string][] = [
   ['Percorso_7', 'Cagliari'],
   ['Cagliari', 'Percorso_8'],
   ['Percorso_8', 'Palermo'],
+  // 7 dicembre 2026 (richiesta dell'utente): la nave gratuita fra Cagliari e Palermo, andata e ritorno.
+  ['Cagliari', 'Palermo'],
   ['Palermo', 'Percorso_9'],
   ['Percorso_9', 'ReggioCalabria'],
   ['ReggioCalabria', 'Percorso_10'],
@@ -33,6 +37,13 @@ export const MAIN_MAP_ROAD_CONNECTIONS: [string, string][] = [
   ['Pescara', 'Percorso_15'],
   ['Percorso_15', 'Roma'],
 ]
+
+/** Collegamenti via mare, disegnati tratteggiati sulla mappa principale. */
+export const MAIN_MAP_SEA_ROUTES: readonly [string, string][] = [['Cagliari', 'Palermo']]
+
+export function isMainMapSeaRoute(from: string, to: string): boolean {
+  return MAIN_MAP_SEA_ROUTES.some(([a, b]) => (a === from && b === to) || (a === to && b === from))
+}
 
 export function getAdjacentMainMapNodes(nodeName: string): string[] {
   return MAIN_MAP_ROAD_CONNECTIONS.flatMap(([from, to]) => {

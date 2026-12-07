@@ -10,7 +10,7 @@ import './labDialogue.css'
 
 const FRAME_STYLE = { '--dialog-frame': `url("${assetUrl('/ui/dialog/frame.webp')}")` } as CSSProperties
 
-/** Tabella dei tipi del ripasso del Professore: contro chi ogni tipo è superefficace (×1,5) e poco efficace (×0,5). */
+/** Tabella dei tipi del ripasso del Professore: contro chi ogni tipo è superefficace (×2) e poco efficace (×0,5). */
 function TypeChart() {
   const types = TABELLA_TIPI.tipi as TipoPokemon[]
   return <dl className="lab-type-chart" aria-label="Forze e debolezze dei tipi">

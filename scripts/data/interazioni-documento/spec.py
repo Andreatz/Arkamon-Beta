@@ -329,7 +329,8 @@ R['Percorso_6'] = [
 
 # TORINO
 R['Torino'] = [
-    E(p=49, k='npc', slug='casa-asso', title='Casa di Asso', npc='Asso (Capopalestra)',
+    # 7 dicembre 2026 (richiesta dell'utente): la visita vale per entrambi non appena uno dei due la fa.
+    E(p=49, k='npc', slug='casa-asso', title='Casa di Asso', npc='Asso (Capopalestra)', scope='shared',
       text=('Asso è nel panico davanti al garage vuoto: «Maledizione, me le hanno portate via tutte e due! Sto cercando un ragazzo con i capelli '
             'lunghi e il pizzetto e un suo complice pelato con la barba lunga! Se li trovate e mi aiutate a fermarli, vi aspetto subito in palestra!»')),
     edicola(24, ('TORINO — Furto nella proprietà del capopalestra Asso. Nella notte i famigerati criminali Eddy e Paz avrebbero fatto irruzione '
@@ -454,8 +455,9 @@ R['Civitavecchia'] = [
             '«E perché non ai monopattini?!» Scoppia il dibattito e il sindaco decreta: «Serve una dimostrazione! Un rappresentante per fazione!» Tutti fanno '
             'un passo indietro e restate soli al centro della piazza. Chi lancia la sfida rappresenta la Bicicletta, l’altro il Monopattino.'),
       outcome='Il sindaco consegna i mezzi: a ciascuno quello della propria fazione, comunque sia finita.'),
-    E(p=6, k='travel', slug='traghetto', title='Biglietteria del traghetto', price=500, to=('Percorso_7', 23),
-      text='Traghetto per la Sardegna: paghi il biglietto e sbarchi sul Percorso 7, verso Cagliari.'),
+    # 7 dicembre 2026 (richiesta dell'utente): il biglietto si compra una volta e vale per sempre.
+    E(p=6, k='travel', slug='traghetto', title='Biglietteria del traghetto', price=500, to=('Percorso_7', 23), ticket='biglietto-traghetto',
+      text='Traghetto per la Sardegna: il biglietto costa 500 monete e vale per sempre. Sbarchi sul Percorso 7, verso Cagliari.'),
 ]
 NOTES['Civitavecchia'] = ['Prezzo del traghetto «a scelta del Master»: provvisorio 500 monete.',
                           'Comizio alla Fontana (13, pallino scelto da me: spostalo dall’Admin se serve): sfida 1 contro 1, una volta per la partita, con entrambi i giocatori sul pallino. Chi sfida prende la Bicicletta, l’altro il Monopattino (ognuno il mezzo della propria fazione, come nel documento). Il rimborso al negozio 29 per chi aveva già il mezzo resta al Master.',

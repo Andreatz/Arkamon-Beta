@@ -74,12 +74,12 @@ export function outcomeShot(winner: BattleSide): CameraMove {
  * Larghezza in pixel della cella di un dado: pochi dadi diventano grandi e
  * leggibili da lontano, molti dadi tornano alla griglia compatta.
  */
-export function diceCellWidth(count: number): { desktop: number; mobile: number } {
-  if (count <= 1) return { desktop: 210, mobile: 150 }
-  if (count === 2) return { desktop: 190, mobile: 130 }
-  if (count === 3) return { desktop: 168, mobile: 104 }
-  if (count === 4) return { desktop: 146, mobile: 94 }
-  if (count <= 6) return { desktop: 124, mobile: 94 }
-  if (count <= 12) return { desktop: 106, mobile: 94 }
-  return { desktop: 80, mobile: 50 }
+export function diceCellWidth(count: number): number {
+  if (count <= 1) return 210
+  if (count === 2) return 190
+  if (count === 3) return 168
+  if (count === 4) return 146
+  if (count <= 6) return 124
+  if (count <= 12) return 106
+  return 80
 }

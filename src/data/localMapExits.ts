@@ -12,7 +12,7 @@ import type { LocalMapDefinition } from './localMaps/types'
  * Ogni accesso è anche un'uscita verso il suo luogo («Verso X · 1 movimento»), compreso l'ingresso, che
  * riporta da dove si è venuti; l'ingresso di Venezia da Pordenone fa eccezione: a Pordenone si torna dalla mappa
  * principale, e solo dopo la prima sfida.
- * Restano senza accessi le mappe di cui il documento non li indica (Milano, Percorsi 3, 8 e 11): lì si
+ * Restano senza accessi le mappe di cui il documento non li indica (Percorsi 3, 8 e 11): lì si
  * arriva al pallino d'ingresso della rete e le uscite si aggiungono dall'editor Admin.
  */
 export interface LocalMapAccess {
@@ -32,16 +32,22 @@ export const LOCAL_MAP_ACCESS: Readonly<Record<string, readonly LocalMapAccess[]
   Percorso_1: [a('Venezia', [1, 50], true), a('Piacenza', [37, 46]), a('Percorso_15', [15], undefined, ['Via_Vittoria_3'])],
   Piacenza: [a('Percorso_1', [1, 40], true), a('Percorso_2', [14, 53])],
   Percorso_2: [a('Piacenza', [1, 5], true), a('Milano', [35]), a('Percorso_4', [33])],
-  Percorso_4: [a('Percorso_2', [1, 8], true), a('Percorso_5', [39, 41])],
+  // 7 dicembre 2026 (richiesta dell'utente): Milano ha le uscite verso i percorsi, in basso verso il 2 e in alto verso il 3.
+  Milano: [a('Percorso_2', [1, 16], true), a('Percorso_3', [56, 51])],
+  // 7 dicembre 2026: finché Asso non è battuto il Percorso 5 è chiuso; le stesse uscite portano direttamente al Percorso 6.
+  Percorso_4: [a('Percorso_2', [1, 8], true), a('Percorso_5', [39, 41], undefined, ['Percorso_6'])],
   Percorso_5: [a('Percorso_4', [41, 3], true), a('Grosseto', [8, 1]), a('Percorso_6', [44, 37])],
-  Percorso_6: [a('Percorso_5', [1, 12], true), a('Torino', [28, 36])],
+  // Chi arriva dal Percorso 4 (Percorso 5 chiuso) entra dagli stessi pallini; le uscite tornano al Percorso 4 (EXIT_DETOURS).
+  Percorso_6: [a('Percorso_5', [1, 12], true, ['Percorso_4']), a('Torino', [28, 36])],
   Torino: [a('Percorso_6', [1], true), a('Percorso_6', [4])],
   // 35: «BLOCCO 35 (Roma)», la linea rossa verso il Percorso 15, chiusa fino alla Lega.
   Grosseto: [a('Percorso_5', [1, 11], true), a('Civitavecchia', [28]), a('Roma', [35], undefined, ['Percorso_15', 'Via_Vittoria_3'])],
   Civitavecchia: [a('Roma', [37, 45])],
   Percorso_7: [a('Civitavecchia', [23, 36], true), a('Cagliari', [5, 1])],
-  Cagliari: [a('Percorso_7', [18, 25], true), a('Percorso_8', [24])],
-  Palermo: [a('Percorso_8', [55], true), a('Percorso_9', [18, 30])],
+  // 7 dicembre 2026 (richiesta dell'utente): dal molo 24 di Cagliari la nave porta gratis a Palermo (pallino 46) e ritorno.
+  // Il Percorso 8 si raggiunge di nuovo dalla mappa principale dopo gli eventi dell'Etna.
+  Cagliari: [a('Percorso_7', [18, 25], true), a('Palermo', [24], undefined, ['Percorso_8'])],
+  Palermo: [a('Percorso_8', [55], true), a('Cagliari', [46]), a('Percorso_9', [18, 30])],
   Percorso_9: [a('Palermo', [1, 11], true), a('ReggioCalabria', [41, 36])],
   ReggioCalabria: [a('Percorso_9', [40, 38], true), a('Percorso_10', [22, 20])],
   Percorso_10: [a('ReggioCalabria', [1, 12], true), a('Foggia', [40, 33])],

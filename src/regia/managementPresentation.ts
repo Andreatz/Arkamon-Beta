@@ -61,7 +61,7 @@ export function buildPublicManagement(game: GameState, request: ManagementReques
       const move = getMossa(id)
       if (!move) return []
       const dice = getMossaAlLivello(move, specimen?.livello ?? 1)
-      return [{ name: move.nome, type: move.tipo, effect: èMossaCura(move) ? `Cura ${move.valoreEffetto ?? 0}${move.effetto === 'CURA_PCT' ? '%' : ' HP'}`
+      return [{ name: move.nome, type: move.tipo, effect: èMossaCura(move) ? (move.effetto === 'CURA_VELENO' ? `Cura veleno e 1/${move.valoreEffetto ?? 6} HP` : `Cura ${move.valoreEffetto ?? 0}${move.effetto === 'CURA_PCT' ? '%' : ' HP'}`)
         : èMossaSoloStato(move) ? 'Stato alterato' : request.screen === 'arkadex' ? 'Mossa offensiva' : `${dice.dadi} D6 ${dice.incremento >= 0 ? '+' : ''}${dice.incremento}` }]
     }) }
   return result

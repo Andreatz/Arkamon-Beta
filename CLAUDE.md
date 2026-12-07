@@ -14,7 +14,7 @@
 - Sfide seed/Fanta: contenitore separato dalla campagna, sei specie al livello 20, budget 100, RNG versionato/cursore salvato solo al checkpoint concluso. Nessun voto remoto; classifica locale solo della medesima configurazione.
 - Mossa Suprema: colpisce il bersaglio con danno doppio, assegna XP/livelli per il suo KO, poi applica all'attaccante metà degli HP massimi di contraccolpo. Nel doppio KO vince quello specifico scontro l'attaccante.
 - Paralisi: agisce per secondo; 1–2 sul d6 impedisce l'attacco, 3–6 lo permette. Il tiro non cura la paralisi: occorre una cura esplicita.
-- Sonno: fino a tre turni, primo obbligatorio senza dado, risveglio 4–6 dal secondo. Veleno: 10%, 20%, 30% e così via degli HP massimi.
+- Sonno: fino a tre turni, primo obbligatorio senza dado, risveglio 4–6 dal secondo. Veleno: dal 7 dicembre 2026 sempre un quinto degli HP massimi per turno, senza peggiorare.
 - Ogni turno sulla mappa consente due movimenti oppure un movimento e una interazione, condivisi fra mappa principale e mappa locale. Dal 5 dicembre 2026 (richiesta dell'utente) l'interazione consuma una sola azione in qualunque ordine: con due azioni ne resta una, per muoversi o (dal 6 dicembre) per un'altra interazione dello stesso pallino (`interazioneUsata` del turno, `puoInteragire` e `turnoDopoInterazione` di `src/engine/turnoOverworld.ts`); vale anche per acquisti e oggetti usati fuori dalla battaglia. Fermo e viaggio chiudono ancora il turno. Le posizioni dei due giocatori sono separate. I numeri dei pallini restano interni.
 - Luoghi rinominati il 18 novembre 2026 (`src/data/locationRename.ts`, salvataggi `dataVersion: 3`): Molisnt → Percorso 13, Percorso 13 → Percorso 14, Percorso 14 → Percorso 15 (Via Vittoria, Pescara–Roma, sempre aperto). I dati del Database «Percorso 13/14/15» vanno ai luoghi nuovi. Dal 1° dicembre 2026 (`dataVersion: 4`, decisione dell'utente) le pitture tornano ai loro percorsi: Percorso 13 = `Percorso_13.png`, Percorso 14 = `Percorso_14.png`, Percorso 15 = Parte 1 (`Percorso_15-1.png`); la Parte 2 (`Via_Vittoria_3`) è un luogo nascosto raggiunto dal Percorso 15. `Via_Vittoria_2` non esiste più.
 - Luoghi nascosti (`src/data/secretLocation.ts`), raggiunti con un movimento dal luogo d'origine. Roma porta alla Lega di Roma (`Lega_Roma`, ex luogo segreto) dopo le otto medaglie. I Percorsi 3, 11 e 12 portano ai luoghi leggendari e il Percorso 9 al Nascondiglio del Team Towers: per ora sono ad accesso libero e senza contenuti. Dal 23–24 novembre 2026 hanno le reti di pallini delle foto «Interazioni», come tutte le altre pitture: Civitavecchia, Grosseto, Pescara, i Percorsi 5–10 e 12 e la terza mappa di Via Vittoria (vedi `docs/local-maps.md`). Non aggiungere leggendari, allenatori, incontri, premi, reti di nodi o collegamenti senza definizione e riferimenti dell'utente. Le reti delle mappe locali sono nel formato compatto di `src/data/localMaps/codec.ts`.
@@ -62,6 +62,21 @@
   - Selvatici delle interazioni con identificatore libero (`freeInstanceId`): il cespuglio riesplorato col Profumo speciale dava al secondo catturato l'identificatore del primo e la battaglia non si chiudeva («La squadra del risultato non coincide…»). Un salvataggio già colpito si ripara ricaricando: la battaglia si chiude e il catturato resta con un nuovo identificatore.
   - Borsa in battaglia: le illustrazioni degli oggetti stanno nella loro scatola (`battleBag.css`).
   - Pupazzetti nuovi del lotto 2 (95 figure cambiate, consegnate dall'utente): sostituiti in `asset-inbox/lotto-2/pupazzetti` e rigenerati con `import-npc-figures.py`. Lo script ora toglie anche il magenta visto attraverso le lenti degli occhiali (`glass`), lasciando cristalli, aure e bagliori viola.
+- Richieste dell'utente del 7 dicembre 2026 (revisione 11 dei contenuti):
+  - Tipi: le superefficaci fanno ×2 (foglio `Tipi` del Database). In battaglia accanto al nome c'è l'icona del tipo; sul selvatico di una specie già catturata dal giocatore compare un Sacchettino.
+  - EXP condivisa: al KO di un avversario l'EXP va a tutti gli Arkamon della squadra che lo hanno attaccato e sono ancora in piedi (`src/engine/sharedExperience.ts`, applicata in `BattagliaScene`), con fascia di squadra ed evoluzione immediata; niente nei duelli fra giocatori.
+  - Monete: ogni allenatore vince e perde le monete delle colonne Guadagno/Perdita del Database (`guadagno`/`perdita` di `allenatori.json` e del catalogo compatto); senza valori restano 200/1000/−200.
+  - Veleno: un quinto degli HP massimi per turno, fisso. «Cura veleno e hp» (`CURA_VELENO`) toglie il veleno e ridà 1/6 degli HP massimi; le cure di soli HP (`CURA`, `CURA_PCT`) non tolgono più veleno né paralisi, che ha la sua mossa (`CURA_PARALISI`).
+  - Descrizioni dell'Arkadex dalla colonna «Descrizione Arkadex» del Database (`arkadexTexts.json`, `import-database.py`).
+  - Allenatori esclusivi: tutti tranne Capipalestra, Superquattro e il Rivale (`isExclusiveTrainer`).
+  - Arkastore: entrare consuma l'azione (`apriNegozio`, `negozioPagato` del turno); dentro si compra gratis e senza limiti; all'uscita, senza azioni, il turno passa (`chiudiNegozio`, `chiudiArkastore`).
+  - Volantini: il riquadro dice solo «Affare o Fuffa?»; la prova si gioca fuori dal gioco e il riquadro ha «Successo» e «Fallimento» (azione `manual`). Il successo dà la ricevuta, il fallimento restituisce il volantino; il pallino va al primo giocatore che arriva (`scope: shared`) e si chiude per entrambi in tutti e due i casi.
+  - Casa di Asso condivisa; ritratti di Eddy e Paz scambiati (`portraits.py`); traghetto di Civitavecchia con biglietto che vale per sempre (`ticket: 'biglietto-traghetto'` dell'azione `travel`).
+  - Requisito «con l'altro giocatore» (Eddy e Paz, Trono): il riquadro dell'interazione ora riceve le posizioni dei giocatori.
+  - Sfida fra i giocatori: una sola per mappa locale, per tutta la partita (`freeDuelId`, completata come condivisa).
+  - Strade: il Percorso 5 è chiuso fino alla vittoria contro Asso (233) e dal Percorso 4 si va al 6 (strada nuova, uscite deviate con `EXIT_DETOURS` di `localExit.ts`); chi è già in un luogo chiuso ne esce (`closedPlaceOf` di `roadBlocks.ts`). Fra Cagliari (molo 24) e Palermo (46) c'è la nave gratuita, andata e ritorno, tratteggiata sulla mappa principale (`MAIN_MAP_SEA_ROUTES`); il Percorso 8 è chiuso fino al risveglio dell'Etna. Milano esce verso il Percorso 2 (pallini 1/16) e il Percorso 3 (56/51).
+  - Mappa locale: tessere a terra rosse; i compagni della squadra si riordinano trascinandone l'immagine (stesso scambio della schermata Squadra). Il ritorno da una battaglia in un luogo nascosto apre la sua mappa (Ingiustamente); quando il turno passa a chi è fuori da un luogo nascosto, la scena lo raggiunge.
+  - Solo computer: niente più impaginazioni per telefono (blocchi CSS fino a 760 px tolti), progetto Playwright `mobile`/`phone` rimosso, budget delle animazioni deciso dalla memoria del dispositivo e non dallo schermo. Il voto pubblico col QR e l'invito del boss restano come prima.
 - Il pubblico vota soltanto le mosse dei normali NPC. Il canale QR `boss` è un invito privato per un singolo ospite che interpreta Capipalestra, rivale, Superquattro o Campione: non è una votazione pubblica. Rinnovo, revoca e scadenza invalidano il precedente controllore. Il fallback della regia è esplicito; non introdurre una Suprema votabile. Regola aggiornata il 14 ottobre 2026.
 - La Lega comprende quattro battaglie consecutive nello stesso turno dopo Roma e otto medaglie. Nomi, squadre, livelli, regola della sconfitta ed eventuale Campione finale restano nella configurazione Admin; una bozza incompleta non può iniziare. Il primo completamento salva il vincitore della campagna. Nessuna attività narrativa: Livio usa il teatro mentale. Vedi [miglioramenti live GDR](docs/live-rpg-improvements-2026-10-14.md).
 - Audio (26 novembre 2026): la musica è la colonna sonora dell'utente (`public/audio/music/<id>.mp3`, MP3 VBR `-V5` dal 5 dicembre per il limite di Pages; contesti in `src/data/audio-music.json`, analisi in `audio-music-analysis.json`; Pordenone, Nascondiglio e leggendari hanno un brano proprio); tutti gli altri suoni nascono da `scripts/audio/generate-sfx.py` (`public/audio/sfx`). Non reintrodurre campioni esterni né la vecchia libreria `public/sounds`. Un nuovo effetto si aggiunge al generatore e si rigenera. Vedi [audio](docs/audio.md).
@@ -180,17 +195,17 @@ Riga = tipo attaccante, colonna = tipo difensore.
 | ATK \ DEF  | Norm | Elet | Fuoc | Terr | Acqu | Erba | Oscu | Psic |
 | ---------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | Normale    | 1    | 1    | 1    | 1    | 1    | 1    | 1    | 1    |
-| Elettro    | 1    | 1    | 1    | 0.5  | **1.5**| 1    | 1    | 1    |
-| Fuoco      | 1    | 1    | 1    | 1    | 0.5  | **1.5**| 1    | 1    |
-| Terra      | 1    | **1.5**| 1    | 1    | 1    | 0.5  | 1    | 1    |
-| Acqua      | 1    | 0.5  | **1.5**| **1.5**| 1    | 1    | 1    | 1    |
-| Erba       | 1    | 1    | 0.5  | 1    | **1.5**| 1    | 1    | 1    |
-| Oscurità   | 1    | 1    | 1    | 1    | 1    | 1    | 1    | **1.5**|
-| Psico      | 1    | 1    | 1    | 1    | 1    | 1    | **1.5**| 1    |
+| Elettro    | 1    | 1    | 1    | 0.5  | **2**  | 1    | 1    | 1    |
+| Fuoco      | 1    | 1    | 1    | 1    | 0.5  | **2**  | 1    | 1    |
+| Terra      | 1    | **2**  | 1    | 1    | 1    | 0.5  | 1    | 1    |
+| Acqua      | 1    | 0.5  | **2**  | **2**  | 1    | 1    | 1    | 1    |
+| Erba       | 1    | 1    | 0.5  | 1    | **2**  | 1    | 1    | 1    |
+| Oscurità   | 1    | 1    | 1    | 1    | 1    | 1    | 1    | **2**  |
+| Psico      | 1    | 1    | 1    | 1    | 1    | 1    | **2**  | 1    |
 
-Nessun tipo ha immunità (0×); tutto è 0.5 / 1 / 1.5.
+Nessun tipo ha immunità (0×); tutto è 0.5 / 1 / 2.
 
-> **Nota di bilanciamento**: il prototipo VBA usa **1.5×** per le superefficaci (non il canonico ×2 dei Pokémon). Questo è intenzionale — con il sistema d6 i numeri sono piccoli e 2× sarebbe troppo determinante. Fonte: `old_files/Database.xlsx` foglio `Tipi`.
+> **Nota di bilanciamento**: il prototipo VBA usava **1.5×** per le superefficaci. Dal 7 dicembre 2026 (decisione dell'utente) le superefficaci fanno **2×**: la matrice viene dal foglio `Tipi` di `data-source/Database.xlsx` tramite `import-database.py` (`src/data/tipi.json`).
 
 ### Calcolo HP massimi
 ```

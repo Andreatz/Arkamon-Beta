@@ -11,7 +11,8 @@ const resolveShopPurchase = (state: ShopRuntimeState, id: 1 | 2, cart: unknown, 
 function campaign(playerId: 1 | 2 = 1): ShopRuntimeState {
   const save = initialGameSave()
   save.giocatoreAttivo = playerId
-  save.turnoOverworld = { giocatoreAttivo: playerId, azioniRimaste: 2 }
+  // 7 dicembre 2026: l'ingresso nell'Arkastore ha consumato l'azione; dentro si compra liberamente.
+  save.turnoOverworld = { giocatoreAttivo: playerId, azioniRimaste: 1, interazioneUsata: true, interazionePunto: 'Venezia:n56', negozioPagato: 'Venezia:n56' }
   save.posizioniLocali1 = save.posizioniLocali2 = { Venezia: 'n56' }
   save.scenaCorrente = { scena: 'citta', payload: { luogo: 'Venezia' } }
   save.posizione1.luogo = save.posizione2.luogo = 'Venezia'
@@ -41,9 +42,16 @@ describe('checkout Arkastore', () => {
     expect(resolvePurchaseAtPoint(state, 1, { potion: 1 }, 'Venezia', { ...point, interactions: [locked] }))
       .toMatchObject({ ok: false, message: expect.stringContaining('livello 20') })
     expect(state.giocatore1.monete).toBe(4000)
-    expect(state.turnoOverworld.azioniRimaste).toBe(2)
+    expect(state.turnoOverworld.azioniRimaste).toBe(1)
   })
-  it('commits a complete cart, charges catalog prices and closes the interaction turn once', () => {
+  it('requires entering the shop first in this turn', () => {
+    const state = campaign()
+    state.turnoOverworld = { giocatoreAttivo: 1, azioniRimaste: 2 }
+    expect(resolveShopPurchase(state, 1, { potion: 1 }, 'Venezia')).toMatchObject({ ok: false, message: expect.stringContaining('Entra nell’Arkastore') })
+    state.turnoOverworld = { giocatoreAttivo: 1, azioniRimaste: 1, negozioPagato: 'Venezia:altrove' }
+    expect(resolveShopPurchase(state, 1, { potion: 1 }, 'Venezia').ok).toBe(false)
+  })
+  it('commits a complete cart, charges catalog prices and keeps buying free inside the shop', () => {
     const state = campaign()
     const before = structuredClone(state)
     const result = resolveShopPurchase(state, 1, { potion: 2, revive: 1, sacchettino: 1 }, 'Venezia')
@@ -52,16 +60,12 @@ describe('checkout Arkastore', () => {
     expect(result.patch?.giocatore1?.inventario).toEqual({ potion: 2, revive: 1, sacchettino: 2 })
     expect(result.patch?.giocatore1?.squadra).toEqual(state.giocatore1.squadra)
     expect(result.patch?.giocatore2).toBeUndefined()
-    expect(result.patch?.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
+    // 7 dicembre 2026: comprare non cambia il turno; anche un secondo acquisto è gratis.
+    expect(result.patch?.turnoOverworld).toBeUndefined()
     expect(state).toEqual(before)
-    // 6 dicembre 2026: un secondo acquisto allo stesso pallino è un'altra interazione dello stesso pallino;
-    // usa l'ultima azione e il turno passa. Altrove resta solo il movimento.
     const replay = resolveShopPurchase({ ...state, ...result.patch }, 1, { potion: 2 }, 'Venezia')
     expect(replay.ok).toBe(true)
-    expect(replay.patch?.turnoOverworld).toEqual({ giocatoreAttivo: 2, azioniRimaste: 2 })
-    const elsewhere = { ...result.patch!.turnoOverworld!, interazionePunto: 'Venezia:altrove' }
-    expect(resolveShopPurchase({ ...state, ...result.patch, turnoOverworld: elsewhere }, 1, { potion: 2 }, 'Venezia'))
-      .toEqual({ ok: false, message: 'Hai già interagito in questo turno: resta un movimento.' })
+    expect(replay.patch?.turnoOverworld).toBeUndefined()
   })
 
   it('keeps inventories and wallets independent for player two', () => {
@@ -71,12 +75,12 @@ describe('checkout Arkastore', () => {
     expect(result.patch?.giocatore2?.monete).toBe(3850)
     expect(result.patch?.giocatore2?.inventario).toEqual({ sacchettino: 3, potion: 1 })
     expect(state.giocatore1.inventario).toEqual({ sacchettino: 1 })
-    expect(result.patch?.turnoOverworld).toMatchObject({ giocatoreAttivo: 2, azioniRimaste: 1, interazioneUsata: true })
+    expect(result.patch?.turnoOverworld).toBeUndefined()
   })
 
-  it('permits checkout after one movement with one action left', () => {
+  it('permits checkout inside the shop even when the entry used the last action', () => {
     const state = campaign()
-    state.turnoOverworld.azioniRimaste = 1
+    state.turnoOverworld.azioniRimaste = 0
     expect(resolveShopPurchase(state, 1, { potion: 1 }, 'Venezia').ok).toBe(true)
   })
 
@@ -127,7 +131,7 @@ describe('checkout Arkastore', () => {
     state.scenaCorrente.scena = 'mappa-principale'
     expect(resolveShopPurchase(state, 1, { potion: 1 }, 'Venezia').ok).toBe(false)
     state.scenaCorrente.scena = 'citta'
-    for (const actions of [0, -1, 3, .5, Number.NaN]) {
+    for (const actions of [-1, 3, .5, Number.NaN]) {
       state.turnoOverworld.azioniRimaste = actions
       expect(resolveShopPurchase(state, 1, { potion: 1 }, 'Venezia').ok).toBe(false)
     }
@@ -160,7 +164,7 @@ describe('catalogo e inventario Arkastore', () => {
     expect(new Set(SHOP_ITEMS.map((item) => item.id)).size).toBe(SHOP_ITEMS.length)
     expect(SHOP_ITEMS.every((item) => item.price === null || (Number.isInteger(item.price) && item.price > 0))).toBe(true)
     expect(SHOP_ITEMS.filter((item) => item.price === null).map((item) => item.id)).toEqual(['masterball', 'special-scent', 'volantino', 'volantino-consegnato',
-      'abbonamento-spostamenti', 'verbale-bicicletta', 'verbale-monopattino', 'cornetto-capobranco', 'maglia-lazio', 'libro-chrollo'])
+      'abbonamento-spostamenti', 'verbale-bicicletta', 'verbale-monopattino', 'cornetto-capobranco', 'maglia-lazio', 'libro-chrollo', 'biglietto-traghetto'])
     expect(shopCartTotal({ potion: 2, awakening: 3 })).toBe(250)
   })
 

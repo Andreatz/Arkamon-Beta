@@ -75,7 +75,7 @@ test('four real League battles use one map turn and the winner survives reload w
   expect(badRequests).toEqual([])
 })
 
-for (const viewport of [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }, { width: 360, height: 800 }]) {
+for (const viewport of [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }]) {
   test(`League winner with six official fronts fits ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await seedLeague(page, { complete: true, fullTeam: true })

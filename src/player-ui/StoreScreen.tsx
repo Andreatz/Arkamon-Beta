@@ -17,6 +17,8 @@ type StoreCategory = 'all' | 'heal' | 'status' | 'capture' | 'tools'
 const storeCategories = [['all', 'Tutti'], ['heal', 'Cure'], ['status', 'Status'], ['capture', 'Cattura'], ['tools', 'Strumenti']] as const
 
 /** Browsing is free; purchases use the existing atomic, persisted checkout action. */
+let openStoreScreens = 0
+
 export function StoreScreen({ playerId, inputBlocked = false, shopInteractionId }: StoreScreenProps) {
   const state = useGameStore()
   const interactions = useInteractionStore(s => s.interactions)
@@ -34,6 +36,15 @@ export function StoreScreen({ playerId, inputBlocked = false, shopInteractionId 
   const [cart, setCart] = useState<ShopCart>({})
   const [message, setMessage] = useState('')
   useEffect(() => { setCart({}); setMessage('') }, [playerId, location, shopInteractionId, state.campaignRevision])
+  // 7 dicembre 2026: uscendo dal negozio, se l'ingresso aveva usato l'ultima azione il turno passa.
+  // Il conteggio evita la chiusura finta del doppio montaggio di React in sviluppo.
+  useEffect(() => {
+    openStoreScreens += 1
+    return () => {
+      openStoreScreens -= 1
+      setTimeout(() => { if (!openStoreScreens) useGameStore.getState().chiudiArkastore(playerId) }, 0)
+    }
+  }, [playerId])
   // La battuta del negoziante è il dialogo dell'interazione configurata, se c'è.
   const greeting = interactions.find(entry => entry.id === shopInteractionId)?.dialogue?.trim() || `Benvenuto all'Arkastore di ${location}!`
   const unavailable = shopAvailabilityMessage(state, playerId, location, { interactionId: shopInteractionId, interactions })
