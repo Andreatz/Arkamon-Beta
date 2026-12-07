@@ -60,7 +60,7 @@ function sectionItem(items: Partial<Record<ShopItemId, number>>): ShopItemId {
 
 /** Destinazioni dei viaggi: luoghi dipinti della mappa principale, senza luoghi nascosti né l'apertura. */
 const travelMaps = maps.filter((entry) => entry.id in MAIN_MAP_COORDS && !getHiddenLocation(entry.id) && entry.id !== OPENING_TOWN_ID)
-const REPEATABLE_KINDS: readonly InteractionAction['kind'][] = ['dialogue', 'heal', 'shop', 'travel', 'hold', 'penalty', 'check', 'duel', 'recap']
+const REPEATABLE_KINDS: readonly InteractionAction['kind'][] = ['dialogue', 'heal', 'shop', 'travel', 'hold', 'penalty', 'check', 'duel', 'recap', 'manual']
 
 /** Monete, percentuale e un oggetto: ciò che il giocatore perde in un furto o in una prova fallita. */
 function LossFields({ legend, loss, onChange }: { legend: string; loss: InteractionLoss; onChange: (loss: InteractionLoss) => void }) {
@@ -123,7 +123,8 @@ export function AdminInteractionEditor() {
       : kind === 'penalty' ? { kind, loss: { ...emptyLoss(), coinsPercent: 50 } }
       : kind === 'check' ? { kind, die: 20, target: 11, successText: '', failureText: '', failure: emptyLoss(), failureHoldTurns: 0 }
       : kind === 'duel' ? { kind, rewards: emptyDuelRewards() }
-      : { kind }
+      : kind === 'manual' ? { kind, successText: '', failureText: '' }
+      : { kind } as InteractionAction
     change({ action, repeatable: kind === 'shop' || (REPEATABLE_KINDS.includes(kind) && draft.repeatable),
       ...(kind === 'shop' ? { cost: { coins: 0, items: {} }, reward: { coins: 0, items: {} } } : {}) })
   }
@@ -182,6 +183,7 @@ export function AdminInteractionEditor() {
         <option value="travel" disabled={isAutomaticTrigger(interactionTrigger(draft))}>Viaggio verso un altro luogo</option>
         <option value="penalty">Furto o multa</option>
         <option value="check">Prova col dado</option>
+        <option value="manual">Prova dal vivo (Successo o Fallimento)</option>
         <option value="duel" disabled={isAutomaticTrigger(interactionTrigger(draft))}>Sfida 1 contro 1 fra i giocatori</option>
         <option value="recap" disabled={isAutomaticTrigger(interactionTrigger(draft))}>Riepilogo della gara fra i giocatori</option>
       </select></label>
@@ -202,6 +204,10 @@ export function AdminInteractionEditor() {
         </>
       })()}
       {draft.action.kind === 'penalty' && <LossFields legend="Che cosa perde il giocatore" loss={draft.action.loss} onChange={(loss) => change({ action: { kind: 'penalty', loss } })} />}
+      {draft.action.kind === 'manual' && <>
+        <label>Testo della riuscita<textarea maxLength={1000} value={draft.action.successText} onChange={(e) => { if (draft.action.kind === 'manual') change({ action: { ...draft.action, successText: e.target.value } }) }} /></label>
+        <label>Testo del fallimento<textarea maxLength={1000} value={draft.action.failureText} onChange={(e) => { if (draft.action.kind === 'manual') change({ action: { ...draft.action, failureText: e.target.value } }) }} /></label>
+      </>}
       {draft.action.kind === 'check' && <>
         <label>Dado<select value={draft.action.die} onChange={(e) => { if (draft.action.kind === 'check') { const die = Number(e.target.value) as 6 | 20; change({ action: { ...draft.action, die, target: Math.min(draft.action.target, die) } }) } }}>
           <option value={6}>d6</option><option value={20}>d20</option></select></label>

@@ -97,54 +97,40 @@ describe('applicaMossaCura', () => {
     expect(r.hpRecuperato).toBeGreaterThanOrEqual(1)
   })
 
-  // BR.3 — cura + guarigione veleno
-  it('BR.3 Avvelenato + cura con recupero: rimuove stato, messaggio veleno', () => {
+  // 7 dicembre 2026 (decisione dell'utente): la cura del veleno toglie il veleno e ridà 1/6 degli HP massimi.
+  it('CURA_VELENO: toglie il veleno e recupera un sesto degli HP massimi', () => {
     const base = mkIstanza(1, 5, 4) // hp 4, hpMax 12
     const i: PokemonIstanza = { ...base, stato: { tipo: 'Avvelenato', turniRimanenti: -1 } }
-    const r = applicaMossaCura(i, mkMossa('CURA', 5), 12)
+    const r = applicaMossaCura(i, mkMossa('CURA_VELENO', 6), 12)
     expect(r.istanza.stato).toBeUndefined()
-    expect(r.hpRecuperato).toBe(5)
+    expect(r.hpRecuperato).toBe(2)
     expect(r.messaggi.some((m) => m.toLowerCase().includes('veleno'))).toBe(true)
   })
-  it('BR.3 Avvelenato + HP pieni: guarisce il veleno anche senza recupero HP', () => {
+  it('CURA_VELENO a HP pieni: guarisce il veleno anche senza recupero HP', () => {
     const base = mkIstanza(1, 5) // hp pieni (12)
     const i: PokemonIstanza = { ...base, stato: { tipo: 'Avvelenato', turniRimanenti: -1 } }
-    const r = applicaMossaCura(i, mkMossa('CURA_PCT', 50), 12)
+    const r = applicaMossaCura(i, mkMossa('CURA_VELENO', 6), 12)
     expect(r.hpRecuperato).toBe(0)
     expect(r.istanza.stato).toBeUndefined()
     expect(r.messaggi.some((m) => m.toLowerCase().includes('veleno'))).toBe(true)
   })
-  it('la cura elimina il contatore progressivo e un nuovo veleno riparte dal 10%', () => {
+  it('le cure HP (CURA, CURA_PCT) non tolgono il veleno', () => {
+    const avvelenato = applicaStato(mkIstanza(1, 5, 4), 'Avvelenato')
+    expect(applicaMossaCura(avvelenato, mkMossa('CURA', 5), 12).istanza.stato?.tipo).toBe('Avvelenato')
+    expect(applicaMossaCura(avvelenato, mkMossa('CURA_PCT', 50), 12).istanza.stato?.tipo).toBe('Avvelenato')
+  })
+  it('dopo la cura del veleno un nuovo veleno toglie di nuovo un quinto degli HP massimi', () => {
     const primo = risolviStatoInizioTurno(applicaStato(mkIstanza(1, 5), 'Avvelenato'), 12)
-    const secondo = risolviStatoInizioTurno(primo.istanza, 12)
-    expect(secondo.istanza.stato?.turniTrascorsi).toBe(2)
-    const cura = applicaMossaCura(secondo.istanza, mkMossa('CURA', 5), 12)
+    const cura = applicaMossaCura(primo.istanza, mkMossa('CURA_VELENO', 6), 12)
     expect(cura.istanza.stato).toBeUndefined()
-    const nuovoVeleno = applicaStato(cura.istanza, 'Avvelenato')
-    expect(nuovoVeleno.stato?.turniTrascorsi).toBe(0)
-    const nuovoTick = risolviStatoInizioTurno(nuovoVeleno, 12)
-    expect(nuovoTick.dannoSubito).toBe(1)
-    expect(nuovoTick.istanza.stato?.turniTrascorsi).toBe(1)
-    expect(secondo.istanza.stato?.turniTrascorsi).toBe(2)
+    const nuovoTick = risolviStatoInizioTurno(applicaStato(cura.istanza, 'Avvelenato'), 12)
+    expect(nuovoTick.dannoSubito).toBe(2)
   })
-  // 5 dicembre 2026: nessuna mossa del Database cura come effetto secondario; il motore resta provato con mosse finte.
-  it.each([25, 40, 30, 50])('una cura del %i%% rimuove la paralisi anche a HP pieni', (percentuale) => {
-    const iniziale = applicaStato(mkIstanza(1, 5), 'Paralizzato')
+  it.each([25, 50])('una cura del %i%% non toglie la paralisi', (percentuale) => {
+    const iniziale = applicaStato(mkIstanza(1, 5, 4), 'Paralizzato')
     const risultato = applicaMossaCura(iniziale, mkMossa('CURA_PCT', percentuale, 'Erba'), 12)
-    expect(risultato.istanza.stato).toBeUndefined()
-    expect(risultato.istanza.hp).toBe(12)
-    expect(risultato.hpRecuperato).toBe(0)
-    expect(risultato.messaggi).toContain('Test è guarito dalla paralisi!')
-    expect(iniziale.stato?.tipo).toBe('Paralizzato')
-  })
-  it('una cura a HP parziali ripristina gli HP e rimuove la paralisi', () => {
-    const iniziale = applicaStato(mkIstanza(95, 5, 4), 'Paralizzato')
-    const risultato = applicaMossaCura(iniziale, mkMossa('CURA_PCT', 25, 'Erba'), 12)
-    expect(risultato.istanza.hp).toBe(7)
-    expect(risultato.hpRecuperato).toBe(3)
-    expect(risultato.istanza.stato).toBeUndefined()
-    expect(iniziale.hp).toBe(4)
-    expect(iniziale.stato?.tipo).toBe('Paralizzato')
+    expect(risultato.istanza.stato?.tipo).toBe('Paralizzato')
+    expect(risultato.hpRecuperato).toBe(Math.min(8, Math.floor(12 * percentuale / 100)))
   })
   it.each(['Addormentato', 'Confuso'] as const)('le cure HP non eliminano %s', (tipo) => {
     const iniziale = applicaStato(mkIstanza(1, 5, 4), tipo)
@@ -152,13 +138,10 @@ describe('applicaMossaCura', () => {
     expect(risultato.istanza.stato).toEqual(iniziale.stato)
     expect(risultato.hpRecuperato).toBe(3)
   })
-  it('la cura di paralisi si esegue senza dado offensivo ed elimina la penalità sui turni successivi', () => {
+  it('la cura della paralisi si esegue senza dado offensivo ed elimina la penalità sui turni successivi', () => {
     const iniziale = applicaStato(mkIstanza(95, 5), 'Paralizzato')
-    const primaDellaCura = risolviStatoInizioTurno(iniziale, 12, () => {
-      throw new Error('La cura non deve tirare per la paralisi')
-    }, false)
-    expect(primaDellaCura.puoAgire).toBe(true)
-    const curato = applicaMossaCura(primaDellaCura.istanza, mkMossa('CURA_PCT', 25, 'Erba'), 12)
+    const curato = applicaMossaCura(iniziale, mkMossa('CURA_PARALISI', null, 'Erba'), 12)
+    expect(curato.messaggi).toContain('Test è guarito dalla paralisi!')
     const attaccoSuccessivo = risolviStatoInizioTurno(curato.istanza, 12, () => {
       throw new Error('La paralisi curata non tira nei turni successivi')
     })

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { calcolaHPMax } from '@/engine/battleEngine'
 import { getLocalMap } from '@/data/localMaps'
+import { getAllenatore } from '@/data/index'
 import { GAME_SAVE_STORAGE_KEY, initialGameSave, serializeGameState } from '@/save/gamePersistence'
 import { cancelPendingRecoveryCopy, useSaveWriteStatus } from '@/save/durableWrites'
 import { useBackupRestoreRecoveryStatus } from '@/save/restoreJournal'
@@ -63,7 +64,7 @@ describe('durable complete campaign battle conclusion', () => {
     unsubscribe()
     const state = useGameStore.getState()
     expect(state.giocatore1.squadra).toEqual(reverse ? [healed(finalB), healed(finalA)] : [healed(finalA), healed(finalB)])
-    expect(state.giocatore1.monete).toBe(550)
+    expect(state.giocatore1.monete).toBe(300 + (getAllenatore(202)?.guadagno ?? 200) + 50)
     expect(state.giocatore1.inventario).toEqual({ revive: 0, masterball: 5 })
     expect(state.giocatore1.allenatoriSconfitti.has(202)).toBe(true)
     expect(state.giocatore2).toEqual(before.giocatore2)
@@ -95,7 +96,7 @@ describe('durable complete campaign battle conclusion', () => {
     expect(retry()).toBe(true)
     const state = useGameStore.getState()
     expect(state.giocatore1.squadra.map(p => [p.livello, p.hp])).toEqual([[11, calcolaHPMax(pokemon('a', 11, 0))], [6, calcolaHPMax(pokemon('b', 6, 0))]])
-    expect(state.giocatore1.monete).toBe(550)
+    expect(state.giocatore1.monete).toBe(300 + (getAllenatore(202)?.guadagno ?? 200) + 50)
     expect(state.giocatore1.inventario.masterball).toBe(5)
     expect(state.battaglia).toBeNull()
     expect(writes()).toBe(1); expect(publications).toBe(1)

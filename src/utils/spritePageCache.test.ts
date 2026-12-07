@@ -77,10 +77,10 @@ describe('shared native page ownership and memory', () => {
   })
 
   it('uses automatic memory limits without changing source frame geometry or speed', () => {
-    expect(getNativeSpriteBudget('auto', 2, false)).toBe(32 * mib)
-    expect(getNativeSpriteBudget('auto', undefined, true)).toBe(32 * mib)
-    expect(getNativeSpriteBudget('auto', 8, false)).toBe(64 * mib)
-    expect(getNativeSpriteBudget('full', 2, true)).toBe(64 * mib)
-    expect(getNativeSpriteBudget('low', 8, false)).toBe(32 * mib)
+    expect(getNativeSpriteBudget('auto', 2)).toBe(32 * mib)
+    expect(getNativeSpriteBudget('auto', undefined)).toBe(64 * mib)
+    expect(getNativeSpriteBudget('auto', 8)).toBe(64 * mib)
+    expect(getNativeSpriteBudget('full', 2)).toBe(64 * mib)
+    expect(getNativeSpriteBudget('low', 8)).toBe(32 * mib)
   })
 })

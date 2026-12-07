@@ -24,10 +24,21 @@ export function isRoadBlockActive(block: RoadBlockDefinition, context: RoadBlock
   return !open
 }
 
+/**
+ * Luogo chiuso da un blocco (7 dicembre 2026): quando il blocco chiude due o più strade che hanno un solo luogo in
+ * comune (tutte le strade del Percorso 5), quel luogo è chiuso. Chi ci si trova già può uscirne; nessuno può entrarci.
+ */
+export function closedPlaceOf(block: RoadBlockDefinition): string | undefined {
+  if (block.roads.length < 2) return undefined
+  const common = block.roads.slice(1).reduce<string[]>((places, [a, b]) => places.filter((place) => place === a || place === b), [...block.roads[0]])
+  return common.length === 1 ? common[0] : undefined
+}
+
 /** Il primo blocco attivo che chiude la strada fra due luoghi della mappa principale. */
 export function mainRoadBlock(blocks: readonly RoadBlockDefinition[], context: RoadBlockContext, from: string, to: string, mainMapId: string): RoadBlockDefinition | undefined {
   const key = roadKey(from, to)
-  return blocks.find((block) => block.mapId === mainMapId && block.roads.some(([a, b]) => roadKey(a, b) === key) && isRoadBlockActive(block, context))
+  return blocks.find((block) => block.mapId === mainMapId && block.roads.some(([a, b]) => roadKey(a, b) === key)
+    && closedPlaceOf(block) !== from && isRoadBlockActive(block, context))
 }
 
 export interface LocalRoadBlocks {

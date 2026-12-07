@@ -1,3 +1,4 @@
+import { isRouteLocation } from '@/data/routeLocation'
 import { recordGymLoss } from '@/engine/gymAttempts'
 import { getAllenatore, getPokemon } from '@/data'
 import { calcolaHPMax, calcolaVariazioneMonete, clearStoredExperience, stessaLineaEvolutiva, type EsitoBattaglia, type TipoAvversario } from '@/engine/battleEngine'
@@ -59,7 +60,7 @@ export function npcBattleReward(player: StatoGiocatore, battle: StatoBattaglia, 
   if (outcome === 'vittoria') defeated.add(battle.allenatoreId)
   // 6 dicembre 2026: una sconfitta contro un capopalestra consuma uno dei due tentativi per la medaglia.
   const counted = outcome === 'sconfitta' ? recordGymLoss(player, battle.allenatoreId) : player
-  return { ...counted, monete: Math.max(0, player.monete + calcolaVariazioneMonete(outcome, type)), allenatoriSconfitti: defeated }
+  return { ...counted, monete: Math.max(0, player.monete + calcolaVariazioneMonete(outcome, type, trainer ?? undefined)), allenatoriSconfitti: defeated }
 }
 
 /** Only a durable ended checkpoint can settle a campaign battle. The complete
@@ -111,7 +112,9 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
   const location = battle.luogoRitorno || 'mappa-principale'
   const destination: NavigazioneScena = evolutions.length
     ? { scena: 'evoluzione', payload: { evoluzioni: evolutions, luogoRitorno: location, giocatoreId: playerId } }
-    : /^Percorso_/.test(location) ? { scena: 'percorso', payload: { luogo: location } }
+    // 7 dicembre 2026: anche i luoghi nascosti (Nascondiglio, Via Vittoria, Lega) tornano alla scena del percorso;
+    // con la scena della città il ritorno dopo Ingiustamente veniva rifiutato come «luogo non disponibile».
+    : isRouteLocation(location) ? { scena: 'percorso', payload: { luogo: location } }
     : location !== 'mappa-principale' ? { scena: 'citta', payload: { luogo: location } } : { scena: 'mappa-principale' }
   const players = {
     // 21 novembre 2026: a fine battaglia la squadra che ha combattuto torna a HP pieni e senza status.

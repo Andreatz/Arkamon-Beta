@@ -99,6 +99,3 @@
   -webkit-text-stroke: 0.14em var(--arka-bg);
 }
 
-@media (max-width: 640px) {
-  .battle-move-banner { width: 70%; margin-left: -35%; }
-}

@@ -136,7 +136,7 @@ export function ArkamonAttackPreview({ speciesId, stageStyle, background, onBusy
 
     try {
       // Release the comparison reader before warming the two battle readers.
-      // Three distinct pages cannot fit the 32 MiB mobile budget.
+      // Three distinct pages cannot fit the 32 MiB low-memory budget.
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
       if (!active()) return
       await Promise.all([

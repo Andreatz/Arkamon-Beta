@@ -23,4 +23,3 @@
 .arkadex-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
 .arkadex-stats dt { font-size: .7rem; color: var(--arka-text-muted); }.arkadex-stats dd { font-weight: bold; }
 .arkadex-moves { display: grid; gap: .5rem; }.arkadex-moves li { display: grid; gap: .15rem; }.arkadex-moves span { color: var(--arka-text-muted); }
-@media(max-width:600px) { .arkadex-filters { grid-template-columns: minmax(0,1fr); }.arkadex-layout { grid-template-columns: minmax(0,1fr); }.arkadex-grid { max-height: 32dvh; grid-template-columns: repeat(4,minmax(0,1fr)); }.arkadex-detail { order: -1; }.arkadex-art { height: 140px; } }

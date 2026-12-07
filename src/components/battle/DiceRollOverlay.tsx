@@ -92,18 +92,14 @@ function DiceRollPresentation({ roll, forceFallback = false, onVisible, staticPr
   const cell = diceCellWidth(roll.rolls.length)
   const columns = Math.max(1, Math.min(roll.rolls.length, 6))
   const trayColumns = roll.rolls.length > 12 ? 7 : columns
-  const mobileColumns = Math.max(1, Math.min(roll.rolls.length, roll.rolls.length > 9 ? 4 : 3))
   const gridStyle = {
     '--battle-dice-columns': columns,
-    '--battle-dice-mobile-columns': mobileColumns,
     // Righe della griglia: nel vassoio i dadi si rimpiccioliscono per starci tutti, senza allungarlo.
     '--battle-dice-rows': Math.max(1, Math.ceil(roll.rolls.length / columns)),
     // Nel vassoio, oltre i 12 dadi, sette per riga: tre righe più grandi invece di quattro.
     '--battle-dice-tray-columns': trayColumns,
     '--battle-dice-tray-rows': Math.max(1, Math.ceil(roll.rolls.length / trayColumns)),
-    '--battle-dice-mobile-rows': Math.max(1, Math.ceil(roll.rolls.length / mobileColumns)),
-    '--battle-dice-cell-width': `${cell.desktop}px`,
-    '--battle-dice-mobile-cell-width': `${cell.mobile}px`,
+    '--battle-dice-cell-width': `${cell}px`,
   } as CSSProperties
   const tone = roll.tone ?? 'normal'
   const toneLabel = EFFICACY_LABEL[tone]

@@ -367,6 +367,7 @@ export function normalizeGameSave(persisted: unknown, fallback: GameSaveState = 
     azioniRimaste: finite(turn.azioniRimaste) && Number.isInteger(turn.azioniRimaste) ? Math.min(2, Math.max(0, turn.azioniRimaste)) : 2,
     ...(turn.interazioneUsata === true ? { interazioneUsata: true as const } : {}),
     ...(turn.interazioneUsata === true && typeof turn.interazionePunto === 'string' && turn.interazionePunto.length <= 200 ? { interazionePunto: turn.interazionePunto } : {}),
+    ...(turn.interazioneUsata === true && typeof turn.negozioPagato === 'string' && turn.negozioPagato.length <= 200 ? { negozioPagato: turn.negozioPagato } : {}),
   }
   if (p.turnoOverworld !== undefined && (turn.giocatoreAttivo !== turnoOverworld.giocatoreAttivo || turn.azioniRimaste !== turnoOverworld.azioniRimaste)) warn('Recuperato il turno della mappa.')
   const state: GameSaveState = {

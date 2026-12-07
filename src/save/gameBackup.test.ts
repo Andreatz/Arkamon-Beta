@@ -269,10 +269,11 @@ describe('backup portabile e ripristino guidato della campagna', () => {
   ])('un backup con saldo %s avvisa e ripristina gli acquisti con saldo %s', (coins, expected) => {
     const saved = campaign()
     saved.giocatoreAttivo = 1
-    saved.turnoOverworld = { giocatoreAttivo: 1, azioniRimaste: 2 }
+    const shop = { ...definition('wallet-shop'), title: 'Arkastore', repeatable: true, action: { kind: 'shop' as const } }
+    // 7 dicembre 2026: il giocatore è già entrato nell'Arkastore in questo turno.
+    saved.turnoOverworld = { giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true, interazionePunto: `${shop.mapId}:${shop.nodeId}`, negozioPagato: `${shop.mapId}:${shop.nodeId}` }
     saved.posizione1 = { ...saved.posizione1, luogo: 'Venezia' }
     saved.scenaCorrente = { scena: 'citta', payload: { luogo: 'Venezia' } }
-    const shop = { ...definition('wallet-shop'), title: 'Arkastore', repeatable: true, action: { kind: 'shop' as const } }
     const data = JSON.parse(serializeGameBackup(saved, date, [shop]))
     data.campaign.giocatore1.monete = coins
     const preview = checked(JSON.stringify(data))

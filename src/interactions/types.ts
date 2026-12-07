@@ -38,7 +38,9 @@ export type InteractionAction =
   /** Fermo (carcere di Torino): il giocatore salta i prossimi `turns` turni. */
   | { kind: 'hold'; turns: number }
   /** Viaggio (traghetto, funivia): porta il giocatore su un pallino di un altro luogo dipinto. */
-  | { kind: 'travel'; mapId: string; nodeId: string }
+  | { kind: 'travel'; mapId: string; nodeId: string
+    /** Biglietto che vale per sempre (7 dicembre 2026): chi lo possiede viaggia gratis, gli altri pagano il costo e lo ricevono. */
+    ticket?: OggettoId }
   /** Furto o multa: toglie monete e oggetti senza richiederli prima. */
   | { kind: 'penalty'; loss: InteractionLoss }
   /** Prova col dado: riuscita con un tiro ≥ `target`; la ricompensa va alla riuscita, la perdita e il fermo al fallimento. */
@@ -48,6 +50,12 @@ export type InteractionAction =
   | { kind: 'duel'; rewards: DuelRewards }
   /** Riepilogo della gara fra i due giocatori (Mhanz a Palermo): medaglie, catture, allenatori, volantini. */
   | { kind: 'recap' }
+  /**
+   * Prova fuori dal gioco (7 dicembre 2026, volantini «Affare o Fuffa?»): i giocatori la fanno dal vivo e il riquadro
+   * ha soltanto «Successo» e «Fallimento». Alla riuscita si pagano i costi e arriva il premio; al fallimento nulla cambia
+   * di risorse. In entrambi i casi l'interazione è fatta (consuma l'azione e, se non è ripetibile, si chiude).
+   */
+  | { kind: 'manual'; successText: string; failureText: string }
 /**
  * Quando parte l'interazione: con il comando «Interagisci» (consuma l'azione) oppure da sola,
  * appena il giocatore arriva sul pallino (non consuma azioni, salvo il fermo che chiude il turno).
@@ -202,15 +210,18 @@ export function newRoadBlockDefinition(mapId: string, id: string): RoadBlockDefi
 
 /** Sfida libera fra i giocatori (1° dicembre 2026): id riservato, mai salvato nel catalogo. */
 export const FREE_DUEL_ID = 'duello-libero'
+/** Identificatore della sfida libera di una mappa locale (7 dicembre 2026). */
+export const freeDuelId = (mapId: string) => `${FREE_DUEL_ID}-${mapId}`
 /**
- * Definizione sintetica della sfida libera: su qualunque pallino dove si trovano entrambi i giocatori,
- * ripetibile, senza premi. Consuma il turno come ogni interazione.
+ * Definizione sintetica della sfida libera: su qualunque pallino dove si trovano entrambi i giocatori, senza premi.
+ * Dal 7 dicembre 2026 (richiesta dell'utente) una sola sfida per mappa locale, per tutta la partita e per entrambi
+ * i giocatori, comunque finisca. Consuma il turno come ogni interazione.
  */
 export function freeDuelDefinition(mapId: string, nodeId: string): InteractionDefinition {
   return {
-    id: FREE_DUEL_ID, mapId, nodeId, title: 'Sfida 1 contro 1',
+    id: freeDuelId(mapId), mapId, nodeId, title: 'Sfida 1 contro 1',
     dialogue: '',
-    scope: 'player', enabled: true, repeatable: true,
+    scope: 'shared', enabled: true, repeatable: false,
     requirements: { gymIds: [], minLevel: 0, minCoins: 0, items: {}, completedInteractions: [], withOtherPlayer: true },
     cost: { coins: 0, items: {} }, reward: { coins: 0, items: {} },
     action: { kind: 'duel', rewards: emptyDuelRewards() },

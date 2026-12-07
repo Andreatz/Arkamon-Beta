@@ -20,17 +20,9 @@ export interface BagScreenProps { playerId: 1 | 2; onPlayerChange?: (playerId: 1
 export function BagScreen({ playerId, onPlayerChange, showPlayerPicker = true }: BagScreenProps) {
   const state = useGameStore()
   const [viewPlayerId, setViewPlayerId] = useState<1 | 2>(playerId)
-  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches)
   const [category, setCategory] = usePlayerUiMemory<BagCategory>(viewPlayerId, 'bag.category', 'all')
   const [selectedId, setSelectedId] = usePlayerUiMemory<ShopItemId | null>(viewPlayerId, 'bag.item', null)
   useEffect(() => { setViewPlayerId(playerId) }, [playerId])
-  useEffect(() => {
-    const media = window.matchMedia('(max-width: 760px)')
-    const update = () => setMobile(media.matches)
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
   const player = state[viewPlayerId === 1 ? 'giocatore1' : 'giocatore2']
   const squad = currentRoster(player.squadra, state.battaglia)
   const owned = SHOP_ITEMS.filter((item) => (player.inventario[item.id] ?? 0) > 0)
@@ -65,7 +57,7 @@ export function BagScreen({ playerId, onPlayerChange, showPlayerPicker = true }:
       <div className="pu-live-bag-inventory">
         <StudioSurface source={studioAsset('box-inventario')} width={1060} height={650} className="pu-live-bag-inventory-art">
           <span className="pu-live-bag-grid-title">LE TUE SCORTE</span>
-          <SpatialNavigation columns={mobile ? 2 : 4} className="pu-live-bag-grid" aria-label="Scorte nella borsa">{Array.from({ length: 12 }, (_, index) => {
+          <SpatialNavigation columns={4} className="pu-live-bag-grid" aria-label="Scorte nella borsa">{Array.from({ length: 12 }, (_, index) => {
             const item = filtered[index]
             return <div className={`pu-live-bag-cell${item ? '' : ' is-empty'}`} key={index} data-item-id={item?.id} style={{ '--bag-x': `${inventoryCenters[index % 4] / 10.6}%`, '--bag-y': `${[195, 355, 515][Math.floor(index / 4)] / 6.5}%` } as CSSProperties}>
               {item ? <><button type="button" data-rpg-item className="pu-live-bag-slot" aria-pressed={selected?.id === item.id}

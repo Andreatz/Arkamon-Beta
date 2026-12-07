@@ -484,6 +484,15 @@ export function PokemonBattleSlot({
   )
 }
 
+/** Emblema dipinto del tipo nella targa degli HP; il nome del tipo resta per i lettori di schermo. */
+function BattleTypeEmblem({ tipo }: { tipo: TipoPokemon }) {
+  const id = `type-${tipo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('it-IT')}`
+  return <span className="battle-type-emblem" data-battle-type={tipo} title={`Tipo ${tipo}`}>
+    {hasGameArt(id) ? <GameArt id={id} /> : <span aria-hidden="true">{tipo.slice(0, 2)}</span>}
+    <span className="sr-only">Tipo {tipo}</span>
+  </span>
+}
+
 export function HpBar({
   nome,
   livello,
@@ -495,9 +504,15 @@ export function HpBar({
   frameSource,
   frameFit = 'fill',
   hpColorsOverride,
+  tipo,
+  giaCatturato = false,
 }: {
   nome: string
   livello: number
+  /** Selvatico di una specie che il giocatore ha già catturato: sacchettino accanto al nome (7 dicembre 2026). */
+  giaCatturato?: boolean
+  /** Tipo dell'Arkamon: emblema accanto al nome (7 dicembre 2026, richiesta dell'utente). */
+  tipo?: TipoPokemon
   hp: number
   hpMax: number
   stato?: Stato
@@ -547,13 +562,14 @@ export function HpBar({
       </>}
       {stato && <span className="absolute bottom-full left-0 z-30 -translate-x-1/4 sm:mb-1"><StatusToken stato={stato} compact /></span>}
       <div data-ui-hp-labels="" className="absolute left-[13.5%] right-[6.5%] top-[15%] flex items-center justify-between gap-3">
+        {tipo && <BattleTypeEmblem tipo={tipo} />}
         <span
           data-admin-layout-text-key="pokemon-name"
           title={nome}
           className="arka-layout-content min-w-0 truncate text-[clamp(13px,1.35vw,23px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
         >
           {nome}
-
+          {giaCatturato && <span className="battle-caught-mark" data-battle-caught="" title="Già catturato"><GameArt id="item-sacchettino" /><span className="sr-only">, già catturato</span></span>}
         </span>
         <span
           data-admin-layout-text-key="pokemon-level"

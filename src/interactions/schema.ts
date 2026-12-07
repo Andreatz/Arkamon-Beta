@@ -37,8 +37,8 @@ export function validLoss(value: unknown): value is InteractionLoss {
 const lossIsEmpty = (loss: InteractionLoss) => !loss.coins && !loss.coinsPercent && !Object.values(loss.items).some((q) => Number(q) > 0)
 const resourcesAreEmpty = (resources: InteractionResources) => !resources.coins && !Object.values(resources.items).some((q) => Number(q) > 0)
 /** Attività che possono ripetersi: nessuna assegna premi quando è ripetibile. */
-const REPEATABLE_KINDS = ['dialogue', 'heal', 'shop', 'travel', 'hold', 'penalty', 'check', 'duel', 'recap']
-const ACTION_KINDS = ['dialogue', 'heal', 'shop', 'trainer', 'bush', 'encounter', 'hold', 'travel', 'penalty', 'check', 'duel', 'recap']
+const REPEATABLE_KINDS = ['dialogue', 'heal', 'shop', 'travel', 'hold', 'penalty', 'check', 'duel', 'recap', 'manual']
+const ACTION_KINDS = ['dialogue', 'heal', 'shop', 'trainer', 'bush', 'encounter', 'hold', 'travel', 'penalty', 'check', 'duel', 'recap', 'manual']
 
 /** Strict import: invalid nodes and unknown game IDs never become executable content. */
 export function validateInteraction(value: unknown): string | null {
@@ -69,6 +69,7 @@ export function validateInteraction(value: unknown): string | null {
     const destination = typeof a.mapId === 'string' ? getLocalMap(a.mapId) : undefined
     if (!destination || destination.id === map.id || !destination.nodes.some((node) => node.id === a.nodeId)) return 'Scegli come destinazione del viaggio un pallino di un altro luogo.'
     if (getHiddenLocation(destination.id) || destination.id === OPENING_TOWN_ID || !MAIN_MAP_LOCATIONS.has(destination.id)) return 'Il viaggio porta solo a luoghi della mappa principale, non a luoghi nascosti o all’apertura.'
+    if (a.ticket !== undefined && !isShopItemId(String(a.ticket))) return 'Il biglietto del viaggio deve essere un oggetto del gioco.'
   }
   if (a.kind === 'penalty' && (!validLoss(a.loss) || lossIsEmpty(a.loss))) return 'Indica che cosa perde il giocatore: monete, una percentuale delle monete o oggetti.'
   if (a.kind === 'check') {
@@ -76,6 +77,7 @@ export function validateInteraction(value: unknown): string | null {
     if (!text(a.successText, 1000) || !text(a.failureText, 1000)) return 'I testi della prova possono contenere al massimo 1.000 caratteri.'
     if (!validLoss(a.failure) || !integer(a.failureHoldTurns, 5)) return 'Perdita o fermo in caso di fallimento non validi.'
   }
+  if (a.kind === 'manual' && (!text(a.successText, 1000) || !text(a.failureText, 1000))) return 'I testi di riuscita e fallimento possono contenere al massimo 1.000 caratteri.'
   if (value.trigger !== undefined && !['interact', 'arrival', 'victory', 'capture'].includes(String(value.trigger))) return 'Scegli quando parte l’interazione.'
   if (value.captureSpecies !== undefined && (!Array.isArray(value.captureSpecies) || value.captureSpecies.length > 300
     || !value.captureSpecies.every((id) => integer(id) && !!getPokemon(id)))) return 'Specie della cattura non valide.'
@@ -145,7 +147,7 @@ export function validateCatalog(value: unknown, options: { allowLegacyRepeatable
     if (error) return { error }
     const interaction = entry as InteractionDefinition
     if (ids.has(interaction.id)) return { error: 'Due interazioni hanno lo stesso identificatore.' }
-    if (interaction.id === FREE_DUEL_ID) return { error: `L’identificatore «${FREE_DUEL_ID}» è riservato alla sfida libera fra i giocatori.` }
+    if (interaction.id === FREE_DUEL_ID || interaction.id.startsWith(`${FREE_DUEL_ID}-`)) return { error: `L’identificatore «${FREE_DUEL_ID}» è riservato alla sfida libera fra i giocatori.` }
     if (interaction.id === OPENING_DUEL_ID) return { error: `L’identificatore «${OPENING_DUEL_ID}» è riservato alla prima sfida di Pordenone.` }
     ids.add(interaction.id)
   }

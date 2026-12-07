@@ -251,12 +251,13 @@
   min-height: 15px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
+  /* 7 dicembre 2026 (richiesta dell'utente): le tessere a terra sono rosse. */
   background:
-    radial-gradient(ellipse at 50% 38%, #f6e2b0 0 30%, #d8b878 58%, #9c7a45 100%);
+    radial-gradient(ellipse at 50% 38%, #ff8a7a 0 24%, #d4291f 58%, #7d0f0b 100%);
   box-shadow:
-    0 0 0 max(1.5px, 0.12cqw) #5b3f1d,
-    0 0 0 max(2.5px, 0.2cqw) #f3dca2,
-    0 max(2px, 0.22cqw) 0 max(2px, 0.18cqw) #3f2a12,
+    0 0 0 max(1.5px, 0.12cqw) #4a0806,
+    0 0 0 max(2.5px, 0.2cqw) #f6b3a6,
+    0 max(2px, 0.22cqw) 0 max(2px, 0.18cqw) #3a0604,
     0 max(4px, 0.4cqw) max(6px, 0.5cqw) #0008;
   transition: transform calc(var(--motion-scale, 1) * 160ms) ease, box-shadow calc(var(--motion-scale, 1) * 160ms) ease;
   pointer-events: none;

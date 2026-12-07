@@ -17,7 +17,8 @@ const statusLabels = { unknown: 'Da scoprire', seen: 'Visto', caught: 'Ottenuto'
 function moveEffectLabel(move: MossaDef): string {
   switch (move.effetto) {
     case 'CURA': return `Recupera ${move.valoreEffetto ?? 0} HP e cura veleno o paralisi`
-    case 'CURA_PCT': return `Recupera ${move.valoreEffetto ?? 0}% degli HP massimi e cura veleno o paralisi`
+    case 'CURA_PCT': return `Recupera ${move.valoreEffetto ?? 0}% degli HP massimi`
+    case 'CURA_VELENO': return `Cura il veleno e recupera 1/${move.valoreEffetto ?? 6} degli HP massimi`
     case 'PARALISI': return 'Può paralizzare il bersaglio'
     case 'SONNO': return 'Può addormentare il bersaglio'
     case 'VELENO': return 'Può avvelenare il bersaglio'
@@ -86,7 +87,7 @@ export function ArkadexPanel({ initialPlayerId }: { initialPlayerId?: 1 | 2 } = 
           if (!move) return null
           const stats = getMossaAlLivello(move, pokemon.livello)
           const effect = moveEffectLabel(move)
-          return <li key={id}><strong>{move.nome} · {move.tipo}</strong><span>{move.soloStato ? 'Mossa di status' : move.effetto === 'CURA' || move.effetto === 'CURA_PCT' ? 'Mossa di cura' : `${stats.dadi}d6 ${stats.incremento >= 0 ? '+' : '−'} ${Math.abs(stats.incremento)}`}{effect && ` · ${effect}`}</span></li>
+          return <li key={id}><strong>{move.nome} · {move.tipo}</strong><span>{move.soloStato ? 'Mossa di status' : move.effetto === 'CURA' || move.effetto === 'CURA_PCT' || move.effetto === 'CURA_VELENO' ? 'Mossa di cura' : `${stats.dadi}d6 ${stats.incremento >= 0 ? '+' : '−'} ${Math.abs(stats.incremento)}`}{effect && ` · ${effect}`}</span></li>
         })}</ul><p>{arkadexEvolutionLabel(species, progress, playerId)}</p>
       </article>}
     </div>

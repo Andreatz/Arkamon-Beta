@@ -11,6 +11,8 @@ export const SHOP_ITEM_IDS = [
   // 1° dicembre 2026: meccanismi del documento INTERAZIONI.
   'abbonamento-spostamenti', 'verbale-bicicletta', 'verbale-monopattino',
   'cornetto-capobranco', 'maglia-lazio', 'libro-chrollo',
+  // 7 dicembre 2026: il biglietto del traghetto di Civitavecchia vale per sempre.
+  'biglietto-traghetto',
 ] as const
 export type ShopItemId = typeof SHOP_ITEM_IDS[number]
 export type ShopInventory = Partial<Record<ShopItemId, number>>
@@ -74,6 +76,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'cornetto-capobranco', name: 'Cornetto del Capobranco', description: 'Pozione Max e Cura totale insieme.', price: null, sinceCity: null, icon: '🥐', effect: { kind: 'heal', fraction: 1, cureStatus: true } },
   { id: 'maglia-lazio', name: 'Maglia della Lazio', description: 'Pezzo unico di Moda e Meme.', price: null, sinceCity: null, icon: '👕', effect: { kind: 'quest' } },
   { id: 'libro-chrollo', name: 'Libro di Chrollo', description: 'Pezzo unico di Moda e Meme.', price: null, sinceCity: null, icon: '📕', effect: { kind: 'quest' } },
+  { id: 'biglietto-traghetto', name: 'Biglietto del traghetto', description: 'Abbonamento al traghetto di Civitavecchia: si viaggia gratis per sempre.', price: null, sinceCity: null, icon: '⛴️', effect: { kind: 'quest' } },
 ]
 
 /** Ordine dei comandi di cattura in battaglia. */

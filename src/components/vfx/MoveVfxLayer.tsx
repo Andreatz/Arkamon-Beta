@@ -23,7 +23,6 @@ export const VFX_Z_INDEX: Record<VfxLayer, number> = {
   'front-ui': 60,
 }
 
-const COMPACT_VFX_QUERY = '(max-width: 640px)'
 
 /**
  * Audit fase 5: un proiettile viaggia fino all'istante d'impatto e poi resta sul bersaglio,
@@ -105,9 +104,6 @@ export function MoveVfxLayer({
   const speed = playbackSpeed ?? preferenceSpeed
   const battleLayout = useResolvedBattleLayout()
   const [assetFailed, setAssetFailed] = useState(false)
-  const [compact, setCompact] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(COMPACT_VFX_QUERY).matches
-  )
   const duration = durationMs ?? asset.durationMs
   const anchor = target === 'self' ? 'self' : anchorOverride ?? asset.anchor
   const layer = layerOverride ?? asset.layer
@@ -130,14 +126,6 @@ export function MoveVfxLayer({
   }, [asset.id, effectId])
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(COMPACT_VFX_QUERY)
-    const updateCompact = () => setCompact(mediaQuery.matches)
-    updateCompact()
-    mediaQuery.addEventListener('change', updateCompact)
-    return () => mediaQuery.removeEventListener('change', updateCompact)
-  }, [])
-
-  useEffect(() => {
     if (assetFailed && import.meta.env.DEV) {
       console.warn(`[vfx] Missing or invalid asset "${asset.src}", using CSS fallback.`)
     }
@@ -150,7 +138,7 @@ export function MoveVfxLayer({
     // Blend the whole layer with the scene, outside the animated stacking context.
     mixBlendMode: 'normal',
     transform: [
-      `scale(${(asset.scale ?? 1) * scaleMultiplier * (compact ? 0.78 : 1)})`,
+      `scale(${(asset.scale ?? 1) * scaleMultiplier})`,
       side === 'B' && asset.mirrorForEnemy ? 'scaleX(-1)' : '',
       side === 'B' && asset.rotateDegForEnemy ? `rotate(${asset.rotateDegForEnemy}deg)` : '',
     ].filter(Boolean).join(' '),

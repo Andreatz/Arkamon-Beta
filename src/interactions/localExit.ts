@@ -49,6 +49,24 @@ export function entryNodeFor(state: LocalExitState, playerId: 1 | 2, luogo: stri
   return localMapArrivalGroup(map, [from, getHiddenLocation(from)?.origin], playerId, closed)
 }
 
+/**
+ * Deviazioni (7 dicembre 2026, richiesta dell'utente): finché la strada verso il luogo dell'uscita è chiusa,
+ * l'uscita porta al luogo indicato qui (dal Percorso 4, con il Percorso 5 chiuso fino ad Asso, al Percorso 6).
+ */
+export const EXIT_DETOURS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  Percorso_4: { Percorso_5: 'Percorso_6' },
+  Percorso_6: { Percorso_5: 'Percorso_4' },
+}
+
+/** Il luogo in cui porta davvero un'uscita, con le deviazioni delle strade chiuse. */
+export function localExitDestination(state: LocalExitState, playerId: 1 | 2, here: string, destination: string, roadBlocks: readonly RoadBlockDefinition[]): string {
+  const detour = EXIT_DETOURS[here]?.[destination]
+  if (!detour) return destination
+  const context = roadBlockContextFor(state, playerId)
+  if (!mainRoadBlock(roadBlocks, context, here, destination, MAIN_MAP_BLOCK_ID)) return destination
+  return mainRoadBlock(roadBlocks, context, here, detour, MAIN_MAP_BLOCK_ID) ? destination : detour
+}
+
 export function resolveLocalExit(
   state: LocalExitState, playerId: 1 | 2, exitsOf: ExitsOf,
   roadBlocks: readonly RoadBlockDefinition[], interactions: readonly InteractionDefinition[],
@@ -61,7 +79,8 @@ export function resolveLocalExit(
     return { ok: false, message: 'Non restano movimenti in questo turno.' }
   const positionKey = playerId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'
   const node = getLocalMapNode(map, state[positionKey][here]).id
-  const destination = exitsOf(map)[node]
+  const written = exitsOf(map)[node]
+  const destination = written ? localExitDestination(state, playerId, here, written, roadBlocks) : written
   if (!destination || destination === here) return { ok: false, message: 'Questo pallino non porta fuori dal luogo.' }
   const player = state[playerId === 1 ? 'giocatore1' : 'giocatore2']
   if (getHiddenLocation(destination) && !canEnterHiddenLocation(player, destination)) return { ok: false, message: `${placeLabel(destination)} non è ancora accessibile.` }

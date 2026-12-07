@@ -23,12 +23,7 @@ export function PagedAnimatedSprite(props: AnimatedSpriteProps & { pages: readon
   const [ready, setReady] = useState(false)
 
   useLayoutEffect(() => {
-    const update = () => nativeSpritePageCache.setBudget(getNativeSpriteBudget(memoryMode))
-    update()
-    const query = typeof window === 'undefined' ? undefined : window.matchMedia?.('(max-width: 768px)')
-    if (memoryMode !== 'auto' || !query) return
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
+    nativeSpritePageCache.setBudget(getNativeSpriteBudget(memoryMode))
   }, [memoryMode])
 
   useLayoutEffect(() => {

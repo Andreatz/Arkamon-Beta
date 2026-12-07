@@ -317,11 +317,47 @@ def main() -> int:
                 continue
             team.append({'pokemonId': pid, 'livello': level})
         entry = {'id': tid, 'nome': raw_name, 'luogo': luogo, 'tipo': kind, 'squadra': team}
+        # Guadagno e perdita in monete del foglio (7 dicembre 2026, richiesta dell'utente): la perdita è scritta
+        # negativa nel foglio e qui diventa una quantità positiva da togliere.
+        gain, loss = number(r.get('Guadagno')), number(r.get('Perdita'))
+        if gain is not None:
+            entry['guadagno'] = max(0, gain)
+        if loss is not None:
+            entry['perdita'] = abs(loss)
         if rival:
             entry['rivale'] = True
         trainers.append(entry)
 
+    # ---------------- Tipi (7 dicembre 2026: superefficace ×2 come nel foglio) ----------------
+    _, type_rows = rows(workbook, 'Tipi')
+    type_order = json.loads((DATA / 'tipi.json').read_text())['tipi']
+    efficacy: dict[str, dict[str, float]] = {}
+    for r in type_rows:
+        attacker = str(r.get('Attacco/Difesa') or '').strip()
+        if attacker not in TYPES:
+            continue
+        efficacy[attacker] = {}
+        for defender in type_order:
+            value = float(str(r.get(defender)).replace(',', '.'))
+            if value not in (0.5, 1.0, 2.0):
+                warnings.append(f'Tipi: {attacker} contro {defender} vale {value}.')
+            efficacy[attacker][defender] = int(value) if value.is_integer() else value
+    if set(efficacy) != set(TYPES):
+        warnings.append('Tipi: tabella incompleta, resta quella precedente.')
+        efficacy = json.loads((DATA / 'tipi.json').read_text())['efficacia']
+    efficacy = {attacker: efficacy[attacker] for attacker in type_order}
+
+    # ---------------- Descrizioni dell'Arkadex (7 dicembre 2026) ----------------
+    descriptions = {number(r.get('ID')): str(r.get('Descrizione Arkadex') or '').strip() for r in species_rows if number(r.get('ID')) is not None}
+    arkadex = json.loads((DATA / 'arkadexTexts.json').read_text())
+    for entry in arkadex['specie']:
+        text = descriptions.get(entry['id'])
+        if text:
+            entry['testo'] = re.sub(r'\s+', ' ', text)
+
     outputs = {
+        DATA / 'tipi.json': {'tipi': type_order, 'efficacia': efficacy},
+        DATA / 'arkadexTexts.json': arkadex,
         DATA / 'pokemon.json': species,
         DATA / 'mosse.json': moves,
         DATA / 'incontri.json': encounters,

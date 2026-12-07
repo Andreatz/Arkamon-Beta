@@ -111,7 +111,12 @@ for m, entries in R.items():
         elif k == 'concert':
             d['action'] = {'kind': 'hold', 'turns': e['turns']}; d['reward']['items'] = dict(e['reward'])
         elif k == 'flyer':
-            d['action'] = {'kind': 'hold', 'turns': 2}; d['cost']['items'] = {'volantino': 1}; d['reward']['items'] = {'volantino-consegnato': 1}
+            # 7 dicembre 2026 (richiesta dell'utente): la prova «Affare o Fuffa?» si gioca fuori dal gioco; il riquadro ha solo
+            # «Successo» e «Fallimento». La ricevuta va al primo giocatore che arriva: il pallino si chiude per entrambi.
+            d['action'] = {'kind': 'manual', 'successText': e['outcome'],
+                           'failureText': 'Il cittadino non si fida e rifiuta il volantino, che resta a te.'}
+            d['cost']['items'] = {'volantino': 1}; d['reward']['items'] = {'volantino-consegnato': 1}
+            d['scope'] = 'shared'; d['dialogue'] = 'Affare o Fuffa?'; d.pop('outcome', None)
         elif k == 'flyer_start':
             d['reward']['items'] = {'volantino': 5}
         elif k == 'bike_reward':
@@ -120,6 +125,7 @@ for m, entries in R.items():
         elif k == 'travel':
             to_map, to_p = e['to']
             d['action'] = {'kind': 'travel', 'mapId': to_map, 'nodeId': node(to_map, to_p)}; d['cost']['coins'] = e['price']
+            if e.get('ticket'): d['action']['ticket'] = e['ticket']
         elif k in ('npc', 'place', 'riddle'):
             if e.get('cost_items'): d['cost']['items'] = dict(e['cost_items'])
             if e.get('coins'): d['reward']['coins'] = e['coins']
@@ -156,10 +162,10 @@ text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
 # Le voci cambiate rispetto a una revisione precedente si aggiornano nei cataloghi salvati soltanto se la regia
 # non le ha modificate; le voci tolte (REMOVED_IDS di spec.py) si tolgono alla stessa condizione. Il confronto
-# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json e revision-6.json.
+# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json e revision-10.json.
 current = {d['id']: d for d in out}
 updates, removals = [], []
-for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json'):
+for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json'):
     for before in json.loads((HERE / name).read_text()):
         if before['id'] in current:
             if before != current[before['id']] and all(u['before'] != before for u in updates):

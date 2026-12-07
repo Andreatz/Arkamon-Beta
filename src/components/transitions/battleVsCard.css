@@ -107,15 +107,6 @@
   to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
 }
 
-@media (max-width: 640px) {
-  .battle-vs__side { width: 80%; }
-  .battle-vs__side.is-left { clip-path: polygon(0 0, 100% 0, 100% 50%, 0 62%); left: 0; width: 100%; }
-  .battle-vs__side.is-right { clip-path: polygon(0 62%, 100% 50%, 100% 100%, 0 100%); right: 0; width: 100%; }
-  .battle-vs__plate { bottom: auto; }
-  .is-left .battle-vs__plate { top: 10%; left: 6%; }
-  .is-right .battle-vs__plate { bottom: 8%; right: 6%; }
-  .battle-vs__seam { display: none; }
-}
 
 /* Ritratto dell'allenatore avversario (4 dicembre 2026): in piedi davanti al suo Arkamon. */
 .battle-vs__trainer {

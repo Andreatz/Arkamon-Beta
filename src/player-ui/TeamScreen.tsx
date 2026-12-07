@@ -4,7 +4,7 @@ import { statusArtId } from '@/components/battle/StatusToken'
 import { AnimatedNumber } from '@/motion/ui/AnimatedNumber'
 import { SpatialNavigation } from '@/components/rpg/SpatialNavigation'
 import { usePlayerUiMemory, usePublishPlayerUiSelection } from './playerUiSession'
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { getPokemon } from '@data/index'
 import { SQUADRA_MAX } from '@engine/deposito'
 import { isTeamWithinLevelCap, teamLevelRange, TEAM_LEVEL_GAP } from '@/engine/teamLevelCap'
@@ -41,7 +41,6 @@ function PlayerTeamScreen({ playerId, onAnalyse, onBag, onDeposit }: TeamScreenP
   const [selectedId, setSelectedId] = usePlayerUiMemory<string | null>(playerId, 'team.instance', null)
   const [movingId, setMovingId] = useState<string | null>(null)
   const [message, setMessage] = useState('')
-  const [navigationColumns, setNavigationColumns] = useState(6)
   const [referenceTab, setReferenceTab] = useState<'riepilogo' | 'mosse' | 'statistiche' | 'dettagli'>('riepilogo')
   const selected = player.squadra.find((pokemon) => pokemon.istanzaId === selectedId) ?? player.squadra[0]
   const current = selected ? liveOwnedPokemon(selected, battle) : undefined
@@ -53,13 +52,6 @@ function PlayerTeamScreen({ playerId, onAnalyse, onBag, onDeposit }: TeamScreenP
   const splash = reference && readySplash?.playerId === playerId && readySplash.speciesId === current?.specieId ? readySplash : null
   usePublishPlayerUiSelection(playerId, { instanceId: current?.istanzaId, speciesId: current?.specieId })
 
-  useEffect(() => {
-    const compact = window.matchMedia('(max-width: 760px)')
-    const update = () => setNavigationColumns(compact.matches ? 3 : 6)
-    update()
-    compact.addEventListener('change', update)
-    return () => compact.removeEventListener('change', update)
-  }, [])
 
   function chooseSlot(index: number) {
     const state = useGameStore.getState()
@@ -236,7 +228,7 @@ function PlayerTeamScreen({ playerId, onAnalyse, onBag, onDeposit }: TeamScreenP
           </div>
         </section>
       </div>
-      <SpatialNavigation columns={navigationColumns} selectOnFocus={!movingId} className="pu-team-list" role="group" aria-label={`Squadra di ${player.nome}`}>
+      <SpatialNavigation columns={6} selectOnFocus={!movingId} className="pu-team-list" role="group" aria-label={`Squadra di ${player.nome}`}>
         <StudioSurface source={teamArtwork('squadra')} width={1100} height={240} className="pu-live-team-strip" />
           {Array.from({ length: SQUADRA_MAX }, (_, index) => {
             const owned = player.squadra[index]

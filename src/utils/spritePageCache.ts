@@ -137,7 +137,7 @@ async function decodeNativePage(page: SpritePage, signal: AbortSignal): Promise<
 export const nativeSpritePageCache = createSpritePageCache(decodeNativePage)
 
 export type GraphicsMemoryMode = 'auto' | 'full' | 'low'
-export function getNativeSpriteBudget(mode: GraphicsMemoryMode = 'auto', memory = typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { deviceMemory?: number }).deviceMemory,
-  compact = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(max-width: 768px)').matches)) {
-  return mode === 'low' || mode === 'auto' && (compact || memory !== undefined && memory <= 4) ? 32 * MIB : 64 * MIB
+/** 7 dicembre 2026: il gioco è solo per computer; il budget ridotto dipende dalla memoria del dispositivo, non dallo schermo. */
+export function getNativeSpriteBudget(mode: GraphicsMemoryMode = 'auto', memory = typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { deviceMemory?: number }).deviceMemory) {
+  return mode === 'low' || mode === 'auto' && memory !== undefined && memory <= 4 ? 32 * MIB : 64 * MIB
 }

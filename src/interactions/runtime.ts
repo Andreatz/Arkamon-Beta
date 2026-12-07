@@ -2,7 +2,7 @@ import { ALLENATORI, getAllenatore, getIncontri, getPokemon, squadraAllenatore }
 import { getLocalMap } from '@/data/localMaps'
 import { SECRET_LOCATION_ID, canAccessSecretLocation } from '@/data/secretLocation'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
-import { nuovoTurno, puntoInterazione, puoInteragire, turnoDopoInterazione } from '@/engine/turnoOverworld'
+import { apriNegozio, nuovoTurno, puntoInterazione, puoInteragire, turnoDopoInterazione } from '@/engine/turnoOverworld'
 import type { NavigazioneScena, PokemonIstanza, PosizioneAvatar, PosizioniMappeLocali, StatoBattaglia, StatoGiocatore, StatoTurnoOverworld } from '@/types'
 import { validateInteraction } from './schema'
 import type { InteractionDefinition, InteractionLogEntry, InteractionLoss, InteractionProgress, InteractionResources, InteractionTrigger, PendingInteractionBattle } from './types'
@@ -62,7 +62,9 @@ export function interactionRequirementMessage(
   const missingGyms = r.gymIds.filter((id) => !player.allenatoriSconfitti.has(id))
   if (missingGyms.length) return `Richiede le medaglie di: ${missingGyms.map((id) => getAllenatore(id)?.luogo ?? id).join(', ')}.`
   if (r.minLevel && !player.squadra.some((pokemon) => pokemon.livello >= r.minLevel)) return `Serve almeno un Arkamon in squadra di livello ${r.minLevel}.`
-  if (player.monete < Math.max(r.minCoins, definition.cost.coins)) return `Servono almeno ${Math.max(r.minCoins, definition.cost.coins)} monete.`
+  const ticketHeld = definition.action.kind === 'travel' && !!definition.action.ticket && (player.inventario[definition.action.ticket] ?? 0) > 0
+  const coinsNeeded = Math.max(r.minCoins, ticketHeld ? 0 : definition.cost.coins)
+  if (player.monete < coinsNeeded) return `Servono almeno ${coinsNeeded} monete.`
   // 29 novembre 2026: requisiti e costi valgono per ogni oggetto, non soltanto per il Sacchettino Supremo.
   for (const [id, quantity] of Object.entries(r.items)) if ((player.inventario[id as OggettoId] ?? 0) < Number(quantity)) return `Servono ${quantity} × ${getShopItem(id)?.name ?? id}.`
   for (const [id, quantity] of Object.entries(definition.cost.items)) if ((player.inventario[id as OggettoId] ?? 0) < Number(quantity)) return `Il costo è ${quantity} × ${getShopItem(id)?.name ?? id}.`
@@ -236,7 +238,8 @@ export function isReadOnlyDialogue(definition: Pick<InteractionDefinition, 'acti
   return definition.action.kind === 'dialogue' && empty(definition.cost) && empty(definition.reward) && !definition.outcome?.trim() && !definition.rewardBothPlayers
 }
 
-export function resolveConfiguredInteraction(state: InteractionRuntimeState, definition: InteractionDefinition | undefined, playerId: 1 | 2, rng: () => number = Math.random): InteractionResolution {
+export function resolveConfiguredInteraction(state: InteractionRuntimeState, definition: InteractionDefinition | undefined, playerId: 1 | 2, rng: () => number = Math.random,
+  options: { outcome?: 'success' | 'failure' } = {}): InteractionResolution {
   const failure = (message: string): InteractionResolution => ({ ok: false, message })
   if (!definition || validateInteraction(definition)) return failure('Questa interazione non è più disponibile.')
   if (!definition.enabled) return failure('Questa interazione è disattivata.')
@@ -247,9 +250,11 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   const positions = state[playerId === 1 ? 'posizioniLocali1' : 'posizioniLocali2']
   const map = getLocalMap(definition.mapId)!
   if (state.battaglia || state.interactionProgress.pendingBattle) return failure('Concludi prima la battaglia in corso.')
-  if (state.giocatoreAttivo !== playerId || state.turnoOverworld.giocatoreAttivo !== playerId || state.turnoOverworld.azioniRimaste <= 0) return failure('Il turno di questo giocatore è concluso.')
   const point = puntoInterazione(definition.mapId, definition.nodeId)
-  if (!puoInteragire(state.turnoOverworld, playerId, point)) return failure('Hai già interagito in questo turno: resta un movimento.')
+  // Arkastore già aperto in questo turno su questo pallino: si rientra senza altri costi.
+  const shopReopen = definition.action.kind === 'shop' && state.turnoOverworld.giocatoreAttivo === playerId && state.turnoOverworld.negozioPagato === point
+  if (state.giocatoreAttivo !== playerId || state.turnoOverworld.giocatoreAttivo !== playerId || (state.turnoOverworld.azioniRimaste <= 0 && !shopReopen)) return failure('Il turno di questo giocatore è concluso.')
+  if (!shopReopen && !puoInteragire(state.turnoOverworld, playerId, point)) return failure('Hai già interagito in questo turno: resta un movimento.')
   if (world.mappaId !== 'mappa-principale' || world.luogo !== definition.mapId || (positions[map.id] ?? map.startNode) !== definition.nodeId) return failure('Raggiungi il pallino di questa interazione.')
   if (definition.mapId === SECRET_LOCATION_ID && !canAccessSecretLocation(player, world)) return failure('Il passaggio segreto non è ancora disponibile.')
   const bushKey = definition.action.kind === 'bush' ? `${map.id}:${definition.action.bush}` : null
@@ -261,19 +266,32 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
   const requirement = interactionRequirementMessage(state, definition, playerId)
   if (requirement) return failure(requirement)
   const a = definition.action
-  // Opening a shop is free. The atomic checkout validates the same point again.
+  // 7 dicembre 2026 (richiesta dell'utente): entrare nell'Arkastore è l'interazione e consuma l'azione; dentro si
+  // compra senza spendere altro. L'acquisto ricontrolla lo stesso pallino.
   if (a.kind === 'shop') {
     if (state.scenaCorrente.scena !== 'citta' || state.scenaCorrente.payload?.luogo !== map.id) return failure('Apri la mappa della città e raggiungi il pallino dell’Arkastore.')
-    return { ok: true, message: 'Arkastore disponibile sul pallino. Il turno si conclude soltanto all’acquisto.' }
+    return { ok: true, message: shopReopen ? 'Sei di nuovo nell’Arkastore.' : 'Entri nell’Arkastore: dentro puoi comprare liberamente.',
+      patch: { turnoOverworld: apriNegozio(state.turnoOverworld, playerId, point) } }
   }
   if (a.kind === 'trainer' && player.allenatoriSconfitti.has(a.trainerId)) return failure('Questo allenatore è già stato sconfitto.')
+  if (a.kind === 'manual' && !options.outcome) return failure('Scegli «Successo» o «Fallimento».')
   const startsBattle = a.kind === 'trainer' || a.kind === 'encounter' || a.kind === 'bush' || a.kind === 'duel'
   const battle = startsBattle ? makeBattle(state, definition, player, rng) : null
   if (startsBattle && !battle) return failure(a.kind === 'duel' ? 'Servono Arkamon vivi in entrambe le squadre per la sfida.' : 'Serve un Arkamon vivo in squadra per affrontare questo incontro.')
-  let updatedPlayer = changeResources(player, definition.cost, -1)
+  // Biglietto che vale per sempre (traghetto di Civitavecchia): chi lo ha non paga; gli altri pagano e lo ricevono.
+  const ticket = a.kind === 'travel' ? a.ticket : undefined
+  const hasTicket = !!ticket && (player.inventario[ticket] ?? 0) > 0
+  if (ticket && !hasTicket && player.monete < definition.cost.coins) return failure(`Servono ${definition.cost.coins} monete per il biglietto.`)
+  let updatedPlayer = hasTicket ? player : changeResources(player, definition.cost, -1)
+  if (ticket && !hasTicket) updatedPlayer = { ...updatedPlayer, inventario: { ...updatedPlayer.inventario, [ticket]: 1 } }
   if (useScent) updatedPlayer = { ...updatedPlayer, inventario: { ...updatedPlayer.inventario, 'special-scent': (updatedPlayer.inventario['special-scent'] ?? 1) - 1 } }
   let progress = state.interactionProgress
-  const special = resolveSpecialAction(definition, updatedPlayer, progress, playerId, rng)
+  const special = a.kind === 'manual'
+    ? (options.outcome === 'success'
+      ? { player: updatedPlayer, progress, message: a.successText.trim() || 'Riuscita.', endsTurn: false, rewarded: true }
+      // Al fallimento i costi tornano indietro: il volantino resta al giocatore.
+      : { player: changeResources(updatedPlayer, definition.cost, 1), progress, message: a.failureText.trim() || 'Fallimento.', endsTurn: false, rewarded: false })
+    : resolveSpecialAction(definition, updatedPlayer, progress, playerId, rng)
   if (special) {
     updatedPlayer = special.rewarded ? changeResources(special.player, definition.reward, 1) : special.player
     progress = special.progress

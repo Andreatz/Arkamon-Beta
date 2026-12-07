@@ -151,7 +151,3 @@
  .pu-shell .pu-live-team .pu-team-slot-title>strong{font-size:14px}
  .pu-shell .pu-live-team .pu-empty-slot{position:static;width:100%;font-size:12px}
 }
-@media(max-width:380px){
- .pu-shell .pu-live-team .pu-actions{grid-template-columns:minmax(0,1fr);max-width:280px;margin:8px auto 0}
- .pu-shell .pu-live-team .pu-actions .studio-command{font-size:16px}
-}

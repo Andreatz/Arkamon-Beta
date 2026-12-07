@@ -62,12 +62,12 @@ describe('regia della battaglia', () => {
   })
 
   it('ingrandisce i dadi quando sono pochi e non supera mai la griglia precedente quando sono molti', () => {
-    const widths = [1, 2, 3, 4, 6, 12, 20].map((count) => diceCellWidth(count).desktop)
+    const widths = [1, 2, 3, 4, 6, 12, 20].map((count) => diceCellWidth(count))
     expect(widths).toEqual([210, 190, 168, 146, 124, 106, 80])
     for (let i = 1; i < widths.length; i++) expect(widths[i]).toBeLessThan(widths[i - 1])
     // Sei celle affiancate non devono superare il pannello (680 px meno i margini).
-    expect(diceCellWidth(6).desktop * 6).toBeLessThanOrEqual(760)
-    expect(diceCellWidth(13)).toEqual({ desktop: 80, mobile: 50 })
-    expect(diceCellWidth(9)).toEqual({ desktop: 106, mobile: 94 })
+    expect(diceCellWidth(6) * 6).toBeLessThanOrEqual(760)
+    expect(diceCellWidth(13)).toBe(80)
+    expect(diceCellWidth(9)).toBe(106)
   })
 })

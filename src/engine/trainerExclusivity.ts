@@ -8,13 +8,13 @@ import type { StatoGiocatore } from '@/types'
  */
 export function isExclusiveTrainer(trainerId: number): boolean {
   const trainer = getAllenatore(trainerId)
-  // 6 dicembre 2026 (richiesta dell'utente): anche i capi del Team Towers, Luca e Matteo (tipo «PVP» del Database),
-  // sono esclusivi: a Milano li batte uno solo dei due giocatori. Nel Nascondiglio erano già condivisi.
-  return trainer?.tipo === 'NPC' || (trainer?.tipo === 'PVP' && TEAM_TOWERS_BOSSES.has(trainer.nome))
+  if (!trainer) return false
+  // 7 dicembre 2026 (richiesta dell'utente): sono esclusivi tutti gli allenatori tranne capipalestra, Superquattro
+  // e il Rivale (Percorso 15 e Lega). Ettore, Marco Cugia, Luchino, Edo, Mhanz, Carmine, i capi e i luogotenenti
+  // del Team Towers: chi li batte per primo li toglie all'altro giocatore.
+  if (trainer.tipo === 'Capopalestra' || trainer.tipo === 'Superquattro') return false
+  return !(trainer.rivale && trainer.nome === 'Rivale')
 }
-
-/** Capi del Team Towers (CLAUDE.md, 24 novembre 2026). */
-const TEAM_TOWERS_BOSSES = new Set(['Luca', 'Matteo'])
 
 /** L'allenatore normale è già stato battuto dall'altro giocatore. */
 export function takenByOtherPlayer(trainerId: number, other: Pick<StatoGiocatore, 'allenatoriSconfitti'>): boolean {

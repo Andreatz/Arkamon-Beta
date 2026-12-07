@@ -49,22 +49,4 @@ for (const screen of ['squadra', 'arkadex'] as const) {
     }
     expect(errors).toEqual([])
   })
-
-  test(`${screen}: mobile keeps a complete sharp 16:9 illustration separate from the readable panels`, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto(`/?uiStudioPreview=1&uiConceptFluid=1&uiConcept=aurora&screen=${screen}&splash=41`, { waitUntil: 'domcontentloaded' })
-    const root = page.locator('.pu-shell[data-ui-concept="aurora"]')
-    await expect(root).toHaveAttribute('data-reference-splash-species', '41', { timeout: 30_000 })
-    await expect(root.locator('.pu-splash-backdrop')).toBeHidden()
-    const illustration = root.locator('.pu-splash-hero-presence')
-    await expect(illustration).toBeVisible()
-    const metrics = await illustration.evaluate(element => {
-      const rect = element.getBoundingClientRect(), style = getComputedStyle(element)
-      return { width: rect.width, height: rect.height, backgroundSize: style.backgroundSize, filter: style.filter, transform: style.transform }
-    })
-    expect(metrics.width / metrics.height).toBeCloseTo(16 / 9)
-    expect(metrics.backgroundSize).toBe('contain')
-    expect(metrics.filter).toBe('none')
-    expect(metrics.transform).toBe('none')
-  })
 }

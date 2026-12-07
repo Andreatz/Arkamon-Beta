@@ -22,6 +22,13 @@
 @media(max-height:950px) { .world-map-legend .arka-layout-content { font-size:14px; line-height:1.2; min-height:17px; } }
 
 /* Strade bloccate della mappa principale (24 novembre 2026): le linee rosse della mappa di riferimento. */
+.world-map-road-sea {
+  stroke: rgb(36 110 178 / 0.95);
+  stroke-width: 6;
+  stroke-dasharray: 4 6;
+  stroke-linecap: butt;
+}
+
 .world-map-road-closed {
   stroke: rgb(178 24 32 / 0.95);
   stroke-width: 7;

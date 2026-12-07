@@ -31,7 +31,8 @@ function prepare() {
 }
 describe('interazioni configurate: regole, risorse e persistenza atomica', () => {
   beforeEach(prepare)
-  it('opens the configured shop freely without consuming the turn or awarding rewards', () => {
+  // 7 dicembre 2026 (richiesta dell'utente): entrare nell'Arkastore consuma l'azione; dentro si compra gratis.
+  it('opening the configured shop consumes the action once, without rewards', () => {
     useGameStore.setState({ scenaCorrente: { scena: 'citta', payload: { luogo: map.id } } })
     const entry = definition('test-shop')
     entry.action = { kind: 'shop' }; entry.repeatable = true; entry.cost = { coins: 0, items: {} }; entry.reward = { coins: 0, items: {} }
@@ -40,8 +41,11 @@ describe('interazioni configurate: regole, risorse e persistenza atomica', () =>
     expect(before.eseguiInterazioneConfigurata(1, entry.id)).toMatchObject({ ok: true })
     const after = useGameStore.getState()
     expect(after.giocatore1).toBe(before.giocatore1)
-    expect(after.turnoOverworld).toBe(before.turnoOverworld)
+    expect(after.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: before.turnoOverworld.azioniRimaste - 1, negozioPagato: `${map.id}:${entry.nodeId}` })
     expect(after.interactionProgress).toBe(before.interactionProgress)
+    // Riaprirlo nello stesso turno non costa altro.
+    expect(after.eseguiInterazioneConfigurata(1, entry.id)).toMatchObject({ ok: true })
+    expect(useGameStore.getState().turnoOverworld).toEqual(after.turnoOverworld)
     useGameStore.setState({ posizioniLocali1: { [map.id]: 'n1' } })
     expect(useGameStore.getState().eseguiInterazioneConfigurata(1, entry.id)).toMatchObject({ ok: false })
   })
@@ -216,9 +220,11 @@ describe('interazioni configurate: regole, risorse e persistenza atomica', () =>
     useGameStore.getState().aggiornaBattaglia({ checkpoint: { version: 1, initialPriority: 'A', actedThisRound: [], phase: 'ended', openingComplete: true, outcome: 'vittoria', evolutions: [], rivalMessages: [] } })
     useGameStore.getState().risolviBattagliaNPC('vittoria')
     useGameStore.getState().risolviBattagliaNPC('vittoria')
-    expect(useGameStore.getState().giocatore1.monete).toBe(300)
+    // 7 dicembre 2026: il guadagno dell'allenatore viene dal Database.
+    const gain = trainer.guadagno ?? 200
+    expect(useGameStore.getState().giocatore1.monete).toBe(100 + gain)
     useGameStore.getState().terminaBattaglia(false)
-    expect(useGameStore.getState().giocatore1.monete).toBe(325)
+    expect(useGameStore.getState().giocatore1.monete).toBe(125 + gain)
     expect(useGameStore.getState().giocatore1.allenatoriSconfitti.has(trainer.id)).toBe(true)
     expect(useGameStore.getState().turnoOverworld).toBe(turn)
   })

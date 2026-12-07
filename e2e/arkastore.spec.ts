@@ -75,7 +75,8 @@ test('Arkastore checkout and explicit item cures persist without changing the ot
   expect(saved.giocatore1.monete).toBe(300)
   expect(saved.giocatore1.squadra[0].hp).toBe(3)
   expect(saved.giocatore1.squadra[0].stato.tipo).toBe('Paralizzato')
-  expect(saved.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: 2 })
+  // 7 dicembre 2026: entrare nell'Arkastore consuma l'azione; dentro si compra liberamente.
+  expect(saved.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, negozioPagato: 'Venezia:n56' })
   await shop.getByRole('button', { name: 'Svuota carrello', exact: true }).click()
 
   await shop.getByRole('button', { name: 'Seleziona Pozione', exact: true }).click()
@@ -167,7 +168,11 @@ test('the map editor assigns an Arkastore to a point and the authored access sur
   await expect(page.locator(sceneSelector)).toHaveAttribute('aria-busy', 'false')
   const before = await readCampaign(page)
   const dialog = await openConfiguredShop(page)
-  expect(await readCampaign(page)).toEqual(before)
+  // L'ingresso consuma soltanto l'azione del turno.
+  const opened = await readCampaign(page)
+  expect(opened.giocatore1).toEqual(before.giocatore1)
+  expect(opened.giocatore2).toEqual(before.giocatore2)
+  expect(opened.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, negozioPagato: 'Venezia:n56' })
   await expect(dialog.getByRole('button', { name: 'Negozio', exact: true })).toHaveCount(0)
   await dialog.getByLabel('Quantità di Pozione', { exact: true }).fill('1')
   await dialog.getByRole('button', { name: 'Acquista carrello', exact: true }).click()

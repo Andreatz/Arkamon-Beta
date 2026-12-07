@@ -41,9 +41,9 @@ describe('status rules with visible die results', () => {
     expect(fourth.puoAgire).toBe(true)
     expect(fourth.tiroStato).toBeUndefined()
   })
-  it('poison loses 10% max HP per turn, clamps at zero and has no recovery die', () => {
+  it('poison loses a fifth of max HP per turn, clamps at zero and has no recovery die', () => {
     const result = risolviStatoInizioTurno(applicaStato({ ...base, hp: 5 }, 'Avvelenato'), 100)
-    expect(result.dannoSubito).toBe(10)
+    expect(result.dannoSubito).toBe(20)
     expect(result.istanza.hp).toBe(0)
     expect(result.puoAgire).toBe(false)
     expect(result.tiroStato).toBeUndefined()

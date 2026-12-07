@@ -269,16 +269,6 @@ html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-dex-row .pu-discovery
 html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-dex-row .pu-discovery-mark.has-art .pu-kit-icon { width: 30px; height: 30px; }
 
 /* ======================= Borsa su telefono ======================= */
-/* Con le icone dipinte di Cattura e Strumenti le cinque schede non stanno su una riga: vanno su tre colonne. */
-@media (max-width: 640px) {
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-categories {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    max-width: 100%;
-  }
-  html .pu-shell.pu-live-shell[data-ui-concept="aurora"] .pu-bag-dedicated .pu-live-bag-category { min-width: 0; font-size: var(--arka-size-caption); }
-}
 
 /* ======================= Illustrazioni dipinte ======================= */
 /* Le vecchie sagome CSS (boccetta, cristallo, sfera…) si agganciano a data-icon:

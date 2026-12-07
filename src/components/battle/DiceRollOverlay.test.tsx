@@ -31,7 +31,7 @@ describe('battle dice overlay', () => {
     expect(markup.match(/class="battle-die-frames"/g)).toHaveLength(6)
   })
 
-  it('keeps all twenty high-level dice and their exact sum in a grid that can wrap on mobile', () => {
+  it('keeps all twenty high-level dice and their exact sum in a grid', () => {
     const rolls = Array.from({ length: 20 }, (_, index) => index % 6 + 1)
     const markup = renderToStaticMarkup(
       <DiceRollOverlay roll={rollWith(rolls, { increment: 4, damage: 100 })} />,
@@ -46,7 +46,6 @@ describe('battle dice overlay', () => {
     expect(markup).toContain(`Dadi: ${rolls.join(' + ')} + 4 = 70`)
     expect(markup).not.toContain('Danno finale')
     expect(markup).toContain('--battle-dice-columns:6')
-    expect(markup).toContain('--battle-dice-mobile-columns:4')
   })
 
   it('preserves opponent values and totals when missing images need a numerical fallback', () => {
@@ -72,7 +71,6 @@ describe('battle dice overlay', () => {
     expect(three).toContain('--battle-dice-cell-width:168px')
     const twenty = renderToStaticMarkup(<DiceRollOverlay roll={rollWith(Array.from({ length: 20 }, () => 3))} />)
     expect(twenty).toContain('--battle-dice-cell-width:80px')
-    expect(twenty).toContain('--battle-dice-mobile-cell-width:50px')
   })
 
   it('a risultato rivelato mostra il totale in grande, la riga testuale e l’efficacia', () => {
