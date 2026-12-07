@@ -30,7 +30,7 @@ export function resolveRosterSwap(state: RosterState, playerId: 1 | 2, source: S
   if (swapped.squadra === player.squadra && swapped.deposito === player.deposito)
     return { result: { ok: true, code: 'unchanged', changed: false, message: 'L’Arkamon è già nel posto scelto.' } }
   // Existing saves outside the cap may be repaired by removing a teammate.
-  if (!isTeamWithinLevelCap(swapped.squadra) && swapped.squadra.length >= player.squadra.length)
+  if ((source.tipo !== 'squadra' || target.tipo !== 'squadra') && !isTeamWithinLevelCap(swapped.squadra) && swapped.squadra.length >= player.squadra.length)
     return { result: commandFailure('team-level-cap', teamCapMessage(swapped.squadra)) }
   return { result: commandApplied('Arkamon spostato. Livello, HP e status sono conservati.'),
     patch: { [key]: { ...player, ...swapped }, teamRuleMessage: null } }

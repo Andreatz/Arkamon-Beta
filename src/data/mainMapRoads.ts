@@ -10,6 +10,7 @@ export const MAIN_MAP_ROAD_CONNECTIONS: [string, string][] = [
   ['Percorso_2', 'Percorso_4'],
   ['Milano', 'Percorso_3'],
   ['Percorso_4', 'Percorso_5'],
+  ['Percorso_4', 'Percorso_6'],
   ['Percorso_5', 'Percorso_6'],
   ['Percorso_5', 'Grosseto'],
   ['Percorso_6', 'Torino'],

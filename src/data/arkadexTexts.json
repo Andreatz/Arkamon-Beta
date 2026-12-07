@@ -1,1035 +1,1034 @@
 {
-  "_istruzioni": "Testi descrittivi dell'Arkadex, scritti dall'autore. Compila il campo 'testo' di ogni specie: appare nella scheda Informazioni solo se non è vuoto. Il campo 'nome' serve solo a orientarsi e non viene mostrato.",
   "specie": [
     {
       "id": 1,
       "nome": "Vyrath",
-      "testo": ""
+      "testo": "Piccolo e pieno di energie, esplora il territorio con curiosità affidandosi ai suoi sensi acuti e a una corsa sorprendentemente agile."
     },
     {
       "id": 2,
       "nome": "Vyrath",
-      "testo": ""
+      "testo": "Le sue zampe si irrobustiscono e sviluppa un temperamento più fiero, riuscendo a compiere balzi rapidi per sfuggire ai predatori."
     },
     {
       "id": 3,
       "nome": "Vyrath",
-      "testo": ""
+      "testo": "Ormai esperto nella lotta, guida il branco con sicurezza difendendo il territorio grazie a riflessi fulminei e grande resistenza."
     },
     {
       "id": 4,
       "nome": "Vyrath",
-      "testo": ""
+      "testo": "Giunto al pieno della sua maestosità, questo guardiano dall'aura nobile domina qualsiasi scontro con forza fisica pura e controllo impeccabile."
     },
     {
       "id": 5,
       "nome": "Darklaw",
-      "testo": ""
+      "testo": "Timido alla luce del giorno, si nasconde negli angoli bui affilando i piccoli artigli scuri contro le cortecce degli alberi."
     },
     {
       "id": 6,
       "nome": "Darklaw",
-      "testo": ""
+      "testo": "Il manto si scurisce per confondersi con la notte e gli artigli diventano abbastanza taglienti da fendere la roccia tenera."
     },
     {
       "id": 7,
       "nome": "Darklaw",
-      "testo": ""
+      "testo": "Cacciatore silenzioso e implacabile, si muove tra le ombre senza emettere alcun suono prima di sferrare fendenti rapidissimi."
     },
     {
       "id": 8,
       "nome": "Darklaw",
-      "testo": ""
+      "testo": "Signore indiscusso delle tenebre, i suoi artigli d'ombra sembrano assorbire la luce circostante e incutono timore al solo sguardo."
     },
     {
       "id": 9,
       "nome": "Felyss",
-      "testo": ""
+      "testo": "Felino elegante e molto intuitivo, percepisce gli stati d'animo di chi gli sta vicino facendo vibrare leggermente le lunghe vibrisse."
     },
     {
       "id": 10,
       "nome": "Felyss",
-      "testo": ""
+      "testo": "Inizia a padroneggiare la telecinesi per far levitare piccoli oggetti e muoversi con passo leggero quasi senza toccare terra."
     },
     {
       "id": 11,
       "nome": "Felyss",
-      "testo": ""
+      "testo": "Lo sguardo ipnotico gli permette di prevedere le mosse avversarie con qualche istante d'anticipo, rendendolo quasi inafferrabile."
     },
     {
       "id": 12,
       "nome": "Felyss",
-      "testo": ""
+      "testo": "Avvolto da un'aura psichica regale, comunica solo telepaticamente e piega lo spazio attorno a sé con estrema grazia."
     },
     {
       "id": 13,
       "nome": "Wormaren",
-      "testo": ""
+      "testo": "Striscia appena sotto la superficie delle sabbie calde, nutrendosi di minerali fini per rinforzare la propria pelle."
     },
     {
       "id": 14,
       "nome": "Wormaren",
-      "testo": ""
+      "testo": "La corazza terrosa si indurisce in anelli segmentati che gli consentono di scavare gallerie profonde a velocità impressionante."
     },
     {
       "id": 15,
       "nome": "Wormaren",
-      "testo": ""
+      "testo": "Gigante sotterraneo capace di smuovere intere dune al suo passaggio, generando piccoli tremori quando emerge dal suolo."
     },
     {
       "id": 16,
       "nome": "Clastoom",
-      "testo": ""
+      "testo": "Un nucleo vivente di pietra grezza che attira ciottoli circostanti per proteggere il proprio corpo fragile."
     },
     {
       "id": 17,
       "nome": "Clastoom",
-      "testo": ""
+      "testo": "I frammenti rocciosi si fondono in placche compatte, rendendolo pesante e capace di resistere a urti violentissimi."
     },
     {
       "id": 18,
       "nome": "Clastoom",
-      "testo": ""
+      "testo": "Simile a una fortezza ambulante di roccia antica, ogni suo passo lascia impronte profonde e libera polvere minerale."
     },
     {
       "id": 19,
       "nome": "Colussand",
-      "testo": ""
+      "testo": "Solitario guardiano dei sentieri sabbiosi, accumula granelli di silice sul corpo finché non assume l'aspetto di un colosso inamovibile."
     },
     {
       "id": 20,
       "nome": "Handipus",
-      "testo": ""
+      "testo": "Dotato di tentacoli larghi con ventose molto appiccicose, sposta grandi masse di terriccio in pochi secondi per costruire tane intricate."
     },
     {
       "id": 21,
       "nome": "Shrody",
-      "testo": ""
+      "testo": "Avvolto in un velo psichico cangiante, sembra scomparire e riapparire a piacimento lasciando perplessi tutti gli osservatori."
     },
     {
       "id": 22,
       "nome": "Voltrake",
-      "testo": ""
+      "testo": "Creatura scattante dalla cresta carica di elettricità statica; quando corre veloce lascia dietro di sé scie di scintille azzurre."
     },
     {
       "id": 23,
       "nome": "Sparkly",
-      "testo": ""
+      "testo": "Piccolo e vivacissimo, accumula carica elettrica sfregando le zampe e illumina il buio con bagliori intermittenti."
     },
     {
       "id": 24,
       "nome": "Grimbolt",
-      "testo": ""
+      "testo": "Dall'espressione sempre imbronciata, attira le nubi temporalesche sopra di sé accumulando tensione nelle punte della coda."
     },
     {
       "id": 25,
       "nome": "Grimbolt",
-      "testo": ""
+      "testo": "Quando si infuria scatena scariche elettriche violente, trasformando il proprio corpo in un parafulmine vivente impossibile da avvicinare."
     },
     {
       "id": 26,
       "nome": "Ampereel",
-      "testo": ""
+      "testo": "Anguilla agile che nuota controcorrente generando deboli impulsi elettrici per orientarsi e comunicare con i propri simili."
     },
     {
       "id": 27,
       "nome": "Ampereel",
-      "testo": ""
+      "testo": "Capace di generare voltaggi altissimi lungo l'intero corpo sinuoso, paralizza all'istante qualsiasi preda si avvicini troppo."
     },
     {
       "id": 28,
       "nome": "Silvard",
-      "testo": ""
+      "testo": "Agile custode dei boschi, usa le foglie affilate sugli avambracci per difendere gli alberi dai parassiti."
     },
     {
       "id": 29,
       "nome": "Silvard",
-      "testo": ""
+      "testo": "Guerriero della foresta dall'onore incrollabile, si fonde tra le chiome verdi e colpisce con precisione chirurgica."
     },
     {
       "id": 30,
       "nome": "Eclyps",
-      "testo": ""
+      "testo": "Creatura silenziosa legata indissolubilmente alle fasi lunari; assorbe la luce argentata del satellite e i disegni scuri sul suo corpo mutano forma dalla falce crescente fino al plenilunio. Nelle notti di luna nuova si fonde completamente con l'ombra."
     },
     {
       "id": 31,
       "nome": "Eclyps",
-      "testo": ""
+      "testo": "Emblema vivente dell'eclissi lunare, scatena il suo vero potere quando l'ombra avvolge la luna. Emana un'aura di penombra fredda e solenne capace di oscurare il campo di lotta, colpendo gli avversari guidato dall'attrazione lunare."
     },
     {
       "id": 32,
       "nome": "Blazion",
-      "testo": ""
+      "testo": "Cucciolo focoso e orgoglioso; quando si emoziona, piccole lingue di fuoco danzano lungo il suo collarino di pelo."
     },
     {
       "id": 33,
       "nome": "Blazion",
-      "testo": ""
+      "testo": "La sua criniera arde come un falò perenne e il suo ruggito sprigiona ondate di calore capaci di fondere il ferro."
     },
     {
       "id": 34,
       "nome": "Crawgoyle",
-      "testo": ""
+      "testo": "Simile a una statuetta di pietra animata, costeggia le pareti rocciose restando immobile per ore in attesa di prede."
     },
     {
       "id": 35,
       "nome": "Crawgoyle",
-      "testo": ""
+      "testo": "Le ali di granito si dispiegano con maestosità; pur essendo pesantissimo, plana dai picchi montani con agilità sorprendente."
     },
     {
       "id": 36,
       "nome": "Chimzap",
-      "testo": ""
+      "testo": "Scimmietta iperattiva che salta da un ramo all'altro rilasciando innocue scosse a chiunque tenti di afferrarla."
     },
     {
       "id": 37,
       "nome": "Chimzap",
-      "testo": ""
+      "testo": "Usa la coda come bobina per accumulare energia dai temporali, scagliando sfere elettriche con acrobazie spettacolari."
     },
     {
       "id": 38,
       "nome": "Chimzap",
-      "testo": ""
+      "testo": "Agile e imprevedibile come un fulmine, si lancia in combattimento a velocità folle circondato da saette tonanti."
     },
     {
       "id": 39,
       "nome": "RS-219",
-      "testo": ""
+      "testo": "Unità meccanica giunta da un futuro remoto attraverso una frattura temporale. I suoi sensori analizzano senza sosta l'epoca presente per raccogliere dati e ricalibrare le proprie coordinate cronologiche."
     },
     {
       "id": 40,
       "nome": "RS-219",
-      "testo": ""
+      "testo": "Potenziando il proprio nucleo cronometrico, diventa capace di compiere brevi salti temporali di pochi secondi avanti o indietro nel tempo, schivando i colpi avversari ancor prima che partano."
     },
     {
       "id": 41,
       "nome": "RS-219",
-      "testo": ""
+      "testo": "Sincronizzato perfettamente con il flusso del tempo, può viaggiare liberamente tra passato, presente e futuro aprendo varchi temporali. Elabora simultaneamente infinite linee temporali per guidare ogni suo attacco con precisione infallibile."
     },
     {
       "id": 42,
       "nome": "Felvex",
-      "testo": ""
+      "testo": "Volpe astuta e opportunista che si aggira vicoli affollati, abilissimo nel rubare cibo senza farsi notare."
     },
     {
       "id": 43,
       "nome": "Felvex",
-      "testo": ""
+      "testo": "Sempre più scaltro e veloce, sfida i propri limiti sui tetti cittadini dimostrando un equilibrio infallibile."
     },
     {
       "id": 44,
       "nome": "Felvex",
-      "testo": ""
+      "testo": "Abbandonata la luce del giorno, l'ombra delle dune ne plasma il carattere trasformandolo in un ladro notturno di tipo Oscurità."
     },
     {
       "id": 45,
       "nome": "Spectron",
-      "testo": ""
+      "testo": "Un piccolo agglomerato di energia oscura fluttuante che emette un ronzio inquietante nei luoghi abbandonati."
     },
     {
       "id": 46,
       "nome": "Spectron",
-      "testo": ""
+      "testo": "La sua massa eterea si espande e pulsa di luce violacea, distorcendo le ombre circostanti al suo passaggio."
     },
     {
       "id": 47,
       "nome": "Weedrug",
-      "testo": ""
+      "testo": "Creatura placida ricoperta di erbe aromatiche che rilascia un profumo rilassante ogni volta che si rotola sull'erba."
     },
     {
       "id": 48,
       "nome": "Weedrug",
-      "testo": ""
+      "testo": "Il fitto manto vegetale ospita fiori e radici medicinali; un solo respiro delle sue spore può assopire all'istante."
     },
     {
       "id": 49,
       "nome": "Constrix",
-      "testo": ""
+      "testo": "Serpente dal corpo caldo come brace che si avvolge attorno ai massi soleggiati per immagazzinare calore."
     },
     {
       "id": 50,
       "nome": "Constrix",
-      "testo": ""
+      "testo": "Le sue spire incandescenti stritolano i nemici con forza brutale, bruciando tutto ciò che resta intrappolato nella stretta."
     },
     {
       "id": 51,
       "nome": "Goliash",
-      "testo": ""
+      "testo": "Colosso fatto di cenere compressa e magma vivo; cammina lentamente lasciando dietro di sé braci ancora fumanti."
     },
     {
       "id": 52,
       "nome": "Leafrex",
-      "testo": ""
+      "testo": "Piccolo dinosauro erbivoro il cui piumaggio di foglie cambia colore a seconda della stagione per mimetizzarsi sempre al meglio."
     },
     {
       "id": 53,
       "nome": "Leafrex",
-      "testo": ""
+      "testo": "Crescendo diventa territoriale; le foglie lungo il dorso mutano tinta col passare dei mesi e si fanno più rigide."
     },
     {
       "id": 54,
       "nome": "Leafrex",
-      "testo": ""
+      "testo": "Predatore maestoso dal collare fogliaceo variopinto che segue il ciclo delle stagioni, simbolo vivente della forza della natura."
     },
     {
       "id": 55,
       "nome": "Peek-a-buu",
-      "testo": ""
+      "testo": "Spiritello burlone che si nasconde dietro gli oggetti al buio per saltare fuori all'improvviso e spaventare i viaggiatori."
     },
     {
       "id": 56,
       "nome": "Deephion",
-      "testo": ""
+      "testo": "Anfibio curioso dei corsi d'acqua limpidi, nuota con eleganti colpi di coda prima di avventurarsi verso il mare aperto."
     },
     {
       "id": 57,
       "nome": "Deephion",
-      "testo": ""
+      "testo": "Predatore marino nobile e veloce, fende le correnti profonde grazie a pinne idrodinamiche affilate come lame."
     },
     {
       "id": 58,
       "nome": "Shabyss",
-      "testo": ""
+      "testo": "Piccolo squalo delle acque costiere dotato di una vista eccezionale anche nei fondali più torbidi e ombrosi."
     },
     {
       "id": 59,
       "nome": "Shabyss",
-      "testo": ""
+      "testo": "Si spinge negli abissi più bui dove la sua pelle scura si mimetizza perfettamente, lasciando intravedere solo i denti aguzzi."
     },
     {
       "id": 60,
       "nome": "Shabyss",
-      "testo": ""
+      "testo": "Terrore delle fosse oceaniche, può sopportare pressioni marine estreme e scattare a velocità devastante verso la preda."
     },
     {
       "id": 61,
       "nome": "Wailoom",
-      "testo": ""
+      "testo": "Gigante marino dal carattere mite il cui canto profondo e malinconico viaggia per chilometri sotto la superficie dell'oceano."
     },
     {
       "id": 62,
       "nome": "Fluffet",
-      "testo": ""
+      "testo": "Morbida pallina di pelo candido amatissima dai giovani allenatori; ama rotolare e farsi accarezzare dopo ogni sfida."
     },
     {
       "id": 63,
       "nome": "Fluffet",
-      "testo": ""
+      "testo": "Sotto la spessa pelliccia lanosa, capace di attutire qualsiasi colpo, si nasconde una muscolatura sorprendentemente potente."
     },
     {
       "id": 64,
       "nome": "Hopz",
-      "testo": ""
+      "testo": "Piccola creatura dalle zampe posteriori enormi ed elastiche, capace di saltare ostacoli alti dieci volte la propria statura."
     },
     {
       "id": 65,
       "nome": "Piox",
-      "testo": ""
+      "testo": "Esserino paffuto, vivace e dal verso squillante che esplora ogni anfratto con entusiasmo inesauribile."
     },
     {
       "id": 66,
       "nome": "Hoppiox",
-      "testo": ""
+      "testo": "Nato dalla fusione tra l'agilità acrobatica di Hopz e la vitalità travolgente di Piox, rimbalza in lotta con una coordinazione perfetta."
     },
     {
       "id": 67,
       "nome": "Fearstraw",
-      "testo": ""
+      "testo": "Spaventapasseri animato da una misteriosa energia vitale che sussurra nel vento per tenere lontani gli intrusi dai campi."
     },
     {
       "id": 68,
       "nome": "Fearstraw",
-      "testo": ""
+      "testo": "Il suo sguardo vuoto proietta intense allucinazioni nella mente di chi lo osserva, paralizzando gli avversari con la paura."
     },
     {
       "id": 69,
       "nome": "Lickard",
-      "testo": ""
+      "testo": "Lucertola anfibia dalla lingua lunga e umida che usa per catturare insetti acquatici e pulire la propria pelle scivolosa."
     },
     {
       "id": 70,
       "nome": "Lickard",
-      "testo": ""
+      "testo": "Scatta sulle sponde fangose con agilità incredibile, colpendo a distanza con la lingua potenziata dalla pressione dell'acqua."
     },
     {
       "id": 71,
       "nome": "Blizzaquil",
-      "testo": ""
+      "testo": "Creatura acquatica dalle corte piume brinate; adora giocare tra le acque gelide spruzzando getti freschissimi."
     },
     {
       "id": 72,
       "nome": "Blizzaquil",
-      "testo": ""
+      "testo": "Le punte di ghiaccio lungo il dorso si allungano, permettendogli di congelare all'istante la superficie dell'acqua su cui cammina."
     },
     {
       "id": 73,
       "nome": "Blizzaquil",
-      "testo": ""
+      "testo": "Maestoso signore delle correnti polari, avvolto da un turbine di neve e acqua gelata che congela l'aria al suo passaggio."
     },
     {
       "id": 74,
       "nome": "Impise",
-      "testo": ""
+      "testo": "Folletto dispettoso dalla coda a fiammella che si diverte a lasciare piccole bruciature sugli zaini degli allenatori distratti."
     },
     {
       "id": 75,
       "nome": "Impise",
-      "testo": ""
+      "testo": "Sempre più esuberante e temerario, manipola sfere di fuoco vivo esibendosi in giochi di prestigio incandescenti."
     },
     {
       "id": 76,
       "nome": "Impise",
-      "testo": ""
+      "testo": "Divenuto un potente spirito delle fiamme, ride tra le lingue di fuoco scatenando tempeste ardenti con un solo gesto."
     },
     {
       "id": 77,
       "nome": "Ignitor",
-      "testo": ""
+      "testo": "Nucleo ardente racchiuso in una corazza metallica; una singola scintilla del suo corpo basta a innescare un rogo."
     },
     {
       "id": 78,
       "nome": "Trippix",
-      "testo": ""
+      "testo": "Creatura variopinta tipica dei boschi umidi; il polline iridescente delle sue foglie induce sogni bizzarri e visioni coloratissime."
     },
     {
       "id": 79,
       "nome": "Cellgon",
-      "testo": ""
+      "testo": "Piccolo organismo oscuro dalla struttura quasi cellulare che assorbe energia dalle ombre per potersi dividere e crescere."
     },
     {
       "id": 80,
       "nome": "Cellgon",
-      "testo": ""
+      "testo": "Le sue cellule si aggregano formando arti e squame scure, rendendolo un predatore adattabile a qualsiasi ambiente ostile."
     },
     {
       "id": 81,
       "nome": "Cellgon",
-      "testo": ""
+      "testo": "Raggiunta una forma draconica complessa, questo organismo perfetto rigenera rapidamente i danni assorbendo l'oscurità circostante."
     },
     {
       "id": 82,
       "nome": "Reliskull",
-      "testo": ""
+      "testo": "Antico relitto marino incrostato di coralli e animato dalle correnti; si dice custodisca i ricordi dei navigatori perduti."
     },
     {
       "id": 83,
       "nome": "Cerebron",
-      "testo": ""
+      "testo": "Essere dall'intelletto sovrumano che fluttua grazie alla pura forza del pensiero, risolvendo calcoli complessi in una frazione di secondo."
     },
     {
       "id": 84,
       "nome": "Psycroak",
-      "testo": ""
+      "testo": "Rana dall'ampia sacca golare che emette un gracidio vibrante capace di causare un lieve ronzio mentale."
     },
     {
       "id": 85,
       "nome": "Psycroak",
-      "testo": ""
+      "testo": "Le onde sonore del suo canto psichico ipnotizzano intere schiere di avversari lasciandoli completamente storditi."
     },
     {
       "id": 86,
       "nome": "Teslat",
-      "testo": ""
+      "testo": "Piccolo coniglietto vivace dal pelo soffice che accumula elettricità statica a ogni balzo. Le sue lunghe orecchie si drizzano come piccole antenne per captare le cariche nell'aria, mentre la codina a batuffolo scoppietta di lievi scintille."
     },
     {
       "id": 87,
       "nome": "Teslat",
-      "testo": ""
+      "testo": "Agile e velocissimo, sfreccia a zig-zag lasciando scie elettriche al suo passaggio. Le sue orecchie agiscono come bobine gemelle, incanalando l'energia prodotta dalle sue corse sfrenate in rapidi archi voltaici."
     },
     {
       "id": 88,
       "nome": "Teslat",
-      "testo": ""
+      "testo": "Possente lepre elettrica dalla rapidità abbagliante: un singolo calcio delle sue zampe posteriori scarica al suolo un'onda d'urto folgorante. Tra le lunghe orecchie simili a torri di Tesla crepitano costantemente fulmini ad altissimo voltaggio."
     },
     {
       "id": 89,
       "nome": "Espeiry",
-      "testo": ""
+      "testo": "Creatura fatata delicata e sensitiva; le sue antenne percepiscono emozioni pure e pensieri gentili a chilometri di distanza."
     },
     {
       "id": 90,
       "nome": "Espeiry",
-      "testo": ""
+      "testo": "Fluttua con grazia creando leggere barriere psichiche iridescenti per proteggere sé stessa e gli amici in pericolo."
     },
     {
       "id": 91,
       "nome": "Espeiry",
-      "testo": ""
+      "testo": "Danzatrice eterea dotata di poteri extrasensoriali cristallini, legge il flusso del combattimento come fosse una melodia."
     },
     {
       "id": 92,
       "nome": "Pyrodil",
-      "testo": ""
+      "testo": "Piccolo rettile delle pozze termali; le sue fauci emettono sbuffi di fumo caldo quando si sente minacciato."
     },
     {
       "id": 93,
       "nome": "Pyrodil",
-      "testo": ""
+      "testo": "La pelle squamosa resiste persino alla lava raffreddata, mentre le sue mascelle si riscaldano prima di ogni morso."
     },
     {
       "id": 94,
       "nome": "Pyrodil",
-      "testo": ""
+      "testo": "Coccodrillo vulcanico dalla potenza inaudita: quando serra le fauci incandescenti sprigiona getti di fuoco devastanti."
     },
     {
       "id": 95,
       "nome": "Beestrix",
-      "testo": ""
+      "testo": "Piccola ape operosa dal corpo fiorito che raccoglie nettare trasportando semi preziosi da un prato all'altro."
     },
     {
       "id": 96,
       "nome": "Beestrix",
-      "testo": ""
+      "testo": "Sviluppa pungiglioni vegetali e ali più robuste, difendendo con feroce dedizione il proprio alveare botanico."
     },
     {
       "id": 97,
       "nome": "Beestrix",
-      "testo": ""
+      "testo": "Sovrano guerriero dei prati in fiore, comanda sciami di pollini taglienti con eleganza e autorità assoluta."
     },
     {
       "id": 98,
       "nome": "Grooty",
-      "testo": ""
+      "testo": "Piccolo arbusto vivente dal carattere pacifico; affonda spesso le radici nel terreno umido per godersi il sole per ore."
     },
     {
       "id": 99,
       "nome": "Ervys",
-      "testo": ""
+      "testo": "Volatile snello e scattante dal pelo setoso; è così veloce da risultare quasi una macchia sfocata quando corre."
     },
     {
       "id": 100,
       "nome": "Ervys",
-      "testo": ""
+      "testo": "Maestro di agilità e grazia, schiva gli attacchi più rapidi con movimenti fluidi prima di contrattaccare senza esitazione."
     },
     {
       "id": 101,
       "nome": "Xesar",
-      "testo": ""
+      "testo": "Combattente silenzioso dotato di lame scure e affilate lungo gli arti, che trascorre le notti ad affilare contro le pareti di pietra. Colpisce l'aria nel buio con fendenti rapidi e precisi per perfezionare la propria tecnica di taglio."
     },
     {
       "id": 102,
       "nome": "Xesar",
-      "testo": ""
+      "testo": "Spietato maestro delle lame forgiate nell'ombra, i suoi arti e la sua corazza sono armati di fendenti affilati come rasoi capaci di incidere l'acciaio. Sferra letali colpi incrociati a velocità impercettibile, lasciando nell'oscurità solo il sibilo delle sue lame."
     },
     {
       "id": 103,
       "nome": "Boomrock",
-      "testo": ""
+      "testo": "Masso instabile pieno di sacche di gas minerale; se viene urtato con troppa forza esplode in piccole scosse."
     },
     {
       "id": 104,
       "nome": "Boomrock",
-      "testo": ""
+      "testo": "Colosso roccioso dalla forza sismica: accumula i gas esplosivi bella bocca per poi scatenarli in un unico raggio d'energia"
     },
     {
       "id": 105,
       "nome": "Zoorian",
-      "testo": ""
+      "testo": "Piccola creatura simile a una zanzara che si mimetizza tra l'erba alta grazie alle sue ali sottili e venate come foglie. Usa la proboscide affilata come una spina di rosa per perforare steli e bacche e succhiarne la linfa, scappando poi con un ronzio acuto e scattante."
     },
     {
       "id": 106,
       "nome": "Zoorian",
-      "testo": ""
+      "testo": "Agile e inafferrabile zanzara dal corpo leggero rivestito di corteccia flessibile. Le sue ali fogliacee battono a velocità vertiginosa permettendole manovre improvvise in volo, mentre affonda il lungo pungiglione cavo per drenare all'istante l'energia vitale e i nutrienti degli avversari."
     },
     {
       "id": 107,
       "nome": "Ao-shin",
-      "testo": ""
+      "testo": "Spirito primordiale dalla maestosa aura cerulea, gemello di Aka-shin. Si narra che incarni la quiete assoluta e l'armonia pura che precedono gli elementi, placando con la sola presenza anche le forze più tempestose."
     },
     {
       "id": 108,
       "nome": "Aka-shin",
-      "testo": ""
+      "testo": "Spirito leggendario avvolto in un bagliore cremisi, controparte di Ao-shin. Rappresenta l'impulso vitale e la forza primordiale che spinge il mondo al cambiamento, bilanciando con il suo ardore la serenità del gemello."
     },
     {
       "id": 109,
       "nome": "Oniros",
-      "testo": ""
+      "testo": "Sovrano etereo della dimensione onirica, tesse i sogni e custodisce le visioni di esseri umani e Arkamon. La sua mente sconfinata trascende il tempo, proteggendo la coscienza dall'incubo e dall'oblio."
     },
     {
       "id": 110,
       "nome": "Voider",
-      "testo": ""
+      "testo": "Entità enigmatica nata dal vuoto assoluto che separa le stelle. La sua presenza divora luce, suono e materia, minacciando di dissolvere la realtà e i mondi onirici di Oniros in un silenzio eterno."
     },
     {
       "id": 111,
       "nome": "Cinderon",
-      "testo": ""
+      "testo": "Piccolo picchio dal piumaggio grigio cenere e una vivace cresta di braci accese sul capo. Tamburella rapidamente con il becco duro e caldo contro i tronchi secchi, facendo sprizzare allegre scintille a ogni colpo."
     },
     {
       "id": 112,
       "nome": "Cinderon",
-      "testo": ""
+      "testo": "Le piume della cresta e della coda si allungano in vere lingue di fuoco, mentre il becco si arroventa come ferro forgiato. Martellando rocce e alberi con forza impressionante, scatena folate di faville e lapilli incandescenti."
     },
     {
       "id": 113,
       "nome": "Cinderon",
-      "testo": ""
+      "testo": "Maestosa fenice fiammeggiante che conserva l'inarrestabile becco acuminato di un picchio. Avvolta in maestose piume di fuoco e cenere dorata, si rigenera dal proprio stesso ardore e piomba dal cielo perforando qualsiasi difesa con il suo becco rovente."
     },
     {
       "id": 114,
       "nome": "Watthawk",
-      "testo": ""
+      "testo": "Giovane falco dalle penne elettrizzate che si esercita a planare sfruttando le correnti ascensionali dei temporali."
     },
     {
       "id": 115,
       "nome": "Watthawk",
-      "testo": ""
+      "testo": "Le sue ali fendono il vento creando un crepitio elettrico che stordisce le prede prima ancora della picchiata."
     },
     {
       "id": 116,
       "nome": "Watthawk",
-      "testo": ""
+      "testo": "Rapace supremo delle tempeste, piomba dal cielo come una folgore vivente lasciando dietro di sé solo il tuono."
     },
     {
       "id": 117,
       "nome": "Majestice",
-      "testo": ""
+      "testo": "Giovane pinguino dal piumaggio ancora folto e soffice ma già perfettamente impermeabile al gelo, che si muove tra i ghiacci con sorprendente fierezza. Scivola rapido sul ventre lungo la banchisa e si tuffa nei mari polari sferrando colpi vigorosi con le pinne indurite dalla brina."
     },
     {
       "id": 118,
       "nome": "Majestice",
-      "testo": ""
+      "testo": "Maestoso pinguino imperatore accompagnato dalla sua fedele sfera di neve e ghiaccio. Nuota con eleganza e forza implacabile tra gli iceberg, dominando le correnti glaciali e resistendo imperturbabile alle bufere più feroci."
     },
     {
       "id": 119,
       "nome": "Miasmard",
-      "testo": ""
+      "testo": "Creatura delle paludi putride che esala nebbie scure e dense, nascondendosi al loro interno per tendere imboscate."
     },
     {
       "id": 120,
       "nome": "Brimshell",
-      "testo": ""
+      "testo": "Predatore dal guscio incrostato di zolfo giallo che si scalda rapidamente al minimo attrito."
     },
     {
       "id": 121,
       "nome": "Brimshell",
-      "testo": ""
+      "testo": "La sua corazza sulfurea raggiunge temperature altissime, sprigionando fumi roventi e getti di fiamma dai bordi del carapace."
     },
     {
       "id": 122,
       "nome": "Volturn",
-      "testo": ""
+      "testo": "Imponente avvoltoio che volteggia instancabile ad alta quota sfruttando le correnti dei temporali per accumulare energia elettrica nelle ampie ali. Attirato dalle cariche residue e dalle prede indebolite, piomba dall'alto con forza feroce stringendo il nemico tra artigli crepitanti di fulmini ad alta tensione."
     },
     {
       "id": 123,
       "nome": "Galvastein",
-      "testo": ""
+      "testo": "Creatura bizzarra animata da scariche galvaniche; le sue cuciture brillano ogni volta che assorbe elettricità esterna."
     },
     {
       "id": 124,
       "nome": "Galvastein",
-      "testo": ""
+      "testo": "Potenziata da potenti condensatori naturali sulle spalle, libera scariche colossali che ne amplificano la forza bruta."
     },
     {
       "id": 125,
       "nome": "Frostpaw",
-      "testo": ""
+      "testo": "Cucciolo di orso polare dalla pelliccia folta e candida e dalle zampe enormi rispetto al corpo, sempre coperte da uno strato di brina. Nuota con sorprendente potenza tra i mari gelati, lasciando impronte ghiacciate sulla neve e sull'acqua bassa."
     },
     {
       "id": 126,
       "nome": "Frostpaw",
-      "testo": ""
+      "testo": "Imponente orso polare signore dei ghiacciai, armato di zampe gigantesche avvolte in guanti naturali di ghiaccio durissimo. Con una sola zampata può frantumare la banchisa e congelare le onde sotto di sé per caricare i nemici anche in mare aperto."
     },
     {
       "id": 127,
       "nome": "Lilydea",
-      "testo": ""
+      "testo": "Graziosa creatura nata dal cuore di un giglio d'acqua; il suo profumo delicato infonde calma immediata a chi le sta accanto."
     },
     {
       "id": 128,
       "nome": "Nyxclaw",
-      "testo": ""
+      "testo": "Predatore notturno silenzioso e agile; le sue pupille si dilatano nel buio assoluto per non perdere mai la preda."
     },
     {
       "id": 129,
       "nome": "Nyxclaw",
-      "testo": ""
+      "testo": "Gli artigli neri come l'ossidiana tagliano l'oscurità con fendenti invisibili, rendendolo un cacciatore perfetto della notte."
     },
     {
       "id": 130,
       "nome": "Axolux",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 131,
       "nome": "Nyxclaw (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 132,
       "nome": "Ampereel (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 133,
       "nome": "Crawgoyle (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 134,
       "nome": "Cerebron (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 135,
       "nome": "Deephion (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 136,
       "nome": "Silvard (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 137,
       "nome": "Blazion (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 138,
       "nome": "Fluffet (luce)",
-      "testo": ""
+      "testo": "???"
     },
     {
       "id": 139,
       "nome": "Bulldoyle",
-      "testo": ""
+      "testo": "Segugio massiccio dalla pelle grigia dura come granito; una volta afferrato qualcosa tra le fauci di pietra, non molla la presa."
     },
     {
       "id": 140,
       "nome": "Meridias",
-      "testo": ""
+      "testo": "Antico costrutto terrestre allineato alle linee magnetiche del pianeta; funge da bussola naturale per chi attraversa i deserti."
     },
     {
       "id": 141,
       "nome": "Tecton",
-      "testo": ""
+      "testo": "Giovane capra di montagna dalla pelliccia ruvida come pietra, capace di saltare con agilità sorprendente lungo le pareti rocciose più ripide. I suoi zoccoli duri fanno presa sulle sporgenze più sottili, mentre tempra le piccole corna minerali cozzando contro i massi."
     },
     {
       "id": 142,
       "nome": "Tecton",
-      "testo": ""
+      "testo": "Imponente capra montana protetta da pesanti placche di roccia stratificata e coronata da possenti corna di granito. Saldo ed equilibrato anche sugli strapiombi, quando carica a testa bassa o batte gli zoccoli al suolo sprigiona scosse telluriche capaci di far franare interi costoni."
     },
     {
       "id": 143,
       "nome": "Stacklay",
-      "testo": ""
+      "testo": "Piccolo essere fatto di argilla morbida che modella il proprio corpo per infiltrarsi nelle crepe del terreno umido."
     },
     {
       "id": 144,
       "nome": "Stacklay",
-      "testo": ""
+      "testo": "Impila nuovi strati di fango essiccato su sé stesso, aumentando di statura e formando una corazza sempre più solida."
     },
     {
       "id": 145,
       "nome": "Stacklay",
-      "testo": ""
+      "testo": "Torre vivente di terracotta indurita al sole, capace di assorbire colpi tremendi e schiacciare il nemico col suo peso."
     },
     {
       "id": 146,
       "nome": "Geomit",
-      "testo": ""
+      "testo": "Piccolo paguro terrestre che ripara il corpo delicato dentro un sasso cavo punteggiato di minuscoli cristalli grezzi. Sgattaiola veloce tra le crepe delle rocce e, se spaventato, si chiude all'istante bloccando l'ingresso con una chela."
     },
     {
       "id": 147,
       "nome": "Geomit",
-      "testo": ""
+      "testo": "Cambia dimora scegliendo un ampio guscio di roccia spiraliforme incrostato di quarzi, pirite e minerali scintillanti. Nonostante il carico prezioso, corre con sorprendente agilità sui sentieri pietrosi difendendo la propria corazza a colpi di chela."
     },
     {
       "id": 148,
       "nome": "Geomit",
-      "testo": ""
+      "testo": "Mastodontico paguro di terra che trasporta sul dorso una vera fortezza minerale irta di grandi cristalli e filoni metallici. Saldo e inamovibile, sfonda i macigni con le sue possenti chele corazzate e accumula energia tellurica nelle gemme del guscio."
     },
     {
       "id": 149,
       "nome": "Vitreoth",
-      "testo": ""
+      "testo": "Larva dal corpo traslucido simile a vetro levigato, rivestita lungo il dorso da piccole placche lucenti come frammenti di specchio. Striscia silenziosa catturando sulla propria superficie riflettente deboli echi psichici e scintille di anime erranti, prima di racchiudersi in un bozzolo cristallino."
     },
     {
       "id": 150,
       "nome": "Vitreoth",
-      "testo": ""
+      "testo": "Falena eterea dalle ampie ali incastonate di enigmatici specchi al posto dei normali disegni. Quegli specchi non riflettono la realtà, ma attirano, riflettono e custodiscono al loro interno le anime vaganti; chiunque fissi troppo a lungo le sue ali rischia di vedere il proprio spirito intrappolato nel riflesso."
     },
     {
       "id": 151,
       "nome": "Banshoof",
-      "testo": ""
+      "testo": "Cerbiatto spettrale dal corpo evanescente, sui cui piccoli palchi ardono candele di cera pallida dalla fiamma fredda e immobile. Avvistarlo nella nebbia del crepuscolo è considerato un inquietante presagio di sventura, poiché il tremolio delle sue candele sembra misurare il filo della vita."
     },
     {
       "id": 152,
       "nome": "Banshoof",
-      "testo": ""
+      "testo": "Imponente cervo spettrale coronato da grandi corna ramificate su cui bruciano numerose candele dalla luce livida e psichica. Temuto da sempre come presagio di morte, quando il suo lamento ultraterreno risuona nella notte annuncia l'avvicinarsi della fine e accompagna le anime oltre il confine dell'aldilà."
     },
     {
       "id": 153,
       "nome": "Ghospell",
-      "testo": ""
+      "testo": "Piccolo spettro maligno che si nasconde nell'ombra per sussurrare perfidi sortilegi mentali. Si nutre dello spavento altrui insinuando dubbi improvvisi e incubi nella mente di chi gli passa vicino."
     },
     {
       "id": 154,
       "nome": "Ghospell",
-      "testo": ""
+      "testo": "Spirito crudele dal ghigno sinistro, fluttua silenziosamente intessendo maledizioni psichiche sempre più insidiose. Intrappola le vittime in allucinazioni angoscianti per spezzarne lo spirito e assorbirne l'energia mentale."
     },
     {
       "id": 155,
       "nome": "Ghospell",
-      "testo": ""
+      "testo": "Terrificante spettro maligno ammantato di pura malizia psichica, maestro indiscusso delle maledizioni oscure. I suoi incantesimi silenziosi colpiscono con forza devastante, paralizzando la mente dei nemici in un vortice di puro terrore."
     },
     {
       "id": 156,
       "nome": "Hypnote",
-      "testo": ""
+      "testo": "Piccolo polpo dal portamento fiero, ornato sul capo da una piccola cresta simile a una coroncina e dotato di occhi a spirale luminescenti. Muove i tentacoli in cadenze ipnotiche per incantare chi lo osserva e stordire le prede."
     },
     {
       "id": 157,
       "nome": "Hypnote",
-      "testo": ""
+      "testo": "Polpo aristocratico il cui mantello si apre come un raffinato manto regale percorso da anelli luminosi pulsanti. Con l'ondeggiare elegante dei tentacoli e bagliori ritmici attira gli avversari in una trance profonda e docile."
     },
     {
       "id": 158,
       "nome": "Hypnote",
-      "testo": ""
+      "testo": "Maestoso polpo sovrano coronato da un imponente diadema psichico e circondato da tentacoli fluenti come drappi reali. Dotato di poteri ipnotici assoluti, gli basta uno sguardo solenne per sottomettere la volontà di chiunque osi sfidarlo."
     },
     {
       "id": 159,
       "nome": "Mumpox",
-      "testo": ""
+      "testo": "Blob velenoso dalla consistenza gelatinosa le cui emozioni cambiano in continuazione, alterando di riflesso le sue onde psichiche. A seconda che sia euforico, triste o furioso, le tossine che trasuda cambiano colore e intensità, disorientando la mente di chi gli sta intorno."
     },
     {
       "id": 160,
       "nome": "Fulvibe",
-      "testo": ""
+      "testo": "Piccolo pipistrello elettrico che dorme appeso ai cavi ad alta tensione per assorbirne la carica. Emette brevi squittii elettrici al posto dei normali ultrasuoni per orientarsi e stordire i piccoli insetti nel buio."
     },
     {
       "id": 161,
       "nome": "Fulvibe",
-      "testo": ""
+      "testo": "Le sue ali membranose si allargano e si ricoprono di venature conduttive brillanti. Vola silenzioso nelle grotte rilasciando impulsi elettrici ritmici che rimbalzano sulle pareti rivelando ogni preda nascosta."
     },
     {
       "id": 162,
       "nome": "Fulvibe",
-      "testo": ""
+      "testo": "Signore elettrico della notte, questo pipistrello fende l'aria a velocità vertiginosa generando onde elettromagnetiche ad altissima frequenza con ogni battito d'ali, paralizzando i nemici prima ancora di mostrarsi."
     },
     {
       "id": 163,
       "nome": "Phyllodillo",
-      "testo": ""
+      "testo": "Piccolo armadillo dal corpo protetto da tenere squame fogliacee sovrapposte. Appena avverte un pericolo si chiude a riccio trasformandosi in un compatto bocciolo verde difficile da scalfire."
     },
     {
       "id": 164,
       "nome": "Phyllodillo",
-      "testo": ""
+      "testo": "Crescendo assume l'aspetto di un agile pangolino corazzato da foglie rigide e corteccia flessibile. Rotola a grande velocità lungo i sentieri boschivi falciando l'erba alta con i bordi affilati delle sue squame."
     },
     {
       "id": 165,
       "nome": "Phyllodillo",
-      "testo": ""
+      "testo": "Possente pangolino d'erba rivestito da spesse placche legnose e liane intrecciate come un'armatura impenetrabile. Lanciandosi a palla in una carica rotante, travolge alberi e macigni senza subire alcun danno."
     },
     {
       "id": 166,
       "nome": "Bogfly",
-      "testo": ""
+      "testo": "Giovane creatura delle paludi simile a una piccola libellula dalle ali venate come foglie umide. All'estremità del suo addome si intravedono già disegni che ricordano i tratti di un minuscolo muso draconico per spaventare i predatori."
     },
     {
       "id": 167,
       "nome": "Bogfly",
-      "testo": ""
+      "testo": "Libellula agile e silenziosa che sfreccia a pelo d'acqua tra le canne palustri. La lunga coda articolata termina ora in una vera e propria testa di drago vegetale capace di scattare all'indietro e mordere chiunque la insegua."
     },
     {
       "id": 168,
       "nome": "Bogfly",
-      "testo": ""
+      "testo": "Maestosa libellula delle paludi le cui quattro ali creano vortici d'aria tra gli acquitrini. La sua coda culmina in una feroce faccia di drago corazzata di legno e spine, che usa come un'arma autonoma e letale durante il volo."
     },
     {
       "id": 169,
       "nome": "Masquifowl",
-      "testo": ""
+      "testo": "Giovane volatile dal piumaggio verde brillante che porta sul volto una maschera naturale di corteccia intagliata e foglie. Cammina con passo fiero mostrando i primi boccioli colorati che spuntano sulla corta coda."
     },
     {
       "id": 170,
       "nome": "Masquifowl",
-      "testo": ""
+      "testo": "Pavone erboso dalla maestosa presenza, adorno di un'elaborata maschera cerimoniale sul viso. Quando apre a ventaglio la sua immensa coda fiorita, sbocciano decine di fiori profumati che liberano raffiche di petali taglienti e polline abbagliante."
     },
     {
       "id": 171,
       "nome": "Nightmare",
-      "testo": ""
+      "testo": "Puledro spettrale dal corpo evanescente fatto di nebbia notturna e ombre sottili. Galoppa senza fare alcun rumore nella foschia delle notti senza luna, svanendo al sorgere dell'alba."
     },
     {
       "id": 172,
       "nome": "Nightmare",
-      "testo": ""
+      "testo": "Destriero spettrale dalla criniera ondeggiante di fumo scuro e dagli occhi ardenti di luce spettrale. I suoi zoccoli non toccano quasi mai il suolo, lasciando dietro di sé solo una scia di freddo glaciale."
     },
     {
       "id": 173,
       "nome": "Nightmare",
-      "testo": ""
+      "testo": "Imponente cavallo spettrale forgiato dalle tenebre più profonde, simbolo di terrore notturno. Quando parte al galoppo sembra fendere l'aria stessa, travolgendo gli avversari in una carica carica d'oscurità e sgomento."
     },
     {
       "id": 174,
       "nome": "Toxicamp",
-      "testo": ""
+      "testo": "Antica ampolla di vetro scuro incrinata dal tempo, colma di un liquido velenoso e ribollente. Dal collo della bottiglia fuoriescono sottili sbuffi di fumo tossico che sembrano muoversi con volontà propria."
     },
     {
       "id": 175,
       "nome": "Toxicamp",
-      "testo": ""
+      "testo": "I vapori oscuri e velenosi che salgono dall'ampolla si addensano lentamente, prendendo la forma di braccia spettrali e di un busto minaccioso sospeso sopra il vetro."
     },
     {
       "id": 176,
       "nome": "Toxicamp",
-      "testo": ""
+      "testo": "Dai fumi tossici fuoriusciti dall'ampolla è ormai emersa una figura mostruosa e imponente fatta di miasmi oscuri solidificati. Legata per sempre al recipiente alla sua base, avvolge l'intera area in nubi mefitiche e colpisce con pugni di fumo denso."
     },
     {
       "id": 177,
       "nome": "Grimbird",
-      "testo": ""
+      "testo": "Uccello cupo e solitario dalle piume nere che gli ricadono sul corpo come un cappuccio sfilacciato, ricordando una miniatura del Tristo Mietitore. Il suo becco pallido come osso e il volo silenzioso mettono i brividi a chi lo incrocia."
     },
     {
       "id": 178,
       "nome": "Grimbird",
-      "testo": ""
+      "testo": "Solenne creatura alata avvolta in un mantello di piume d'ombra che evoca l'immagine del Tristo Mietitore. Con il volto chiaro simile a un teschio e le estremità delle ali affilate come falci, plana in silenzio annunciando sventura."
     },
     {
       "id": 179,
       "nome": "Sulphurix",
-      "testo": ""
+      "testo": "Piccolo essere dal corpo sottile simile a un fiammifero di legno vivo con la testa rossa ricca di zolfo. Basta sfregare il capo contro una pietra perché scaturisca all'istante una vivace fiammella."
     },
     {
       "id": 180,
       "nome": "Sulphurix",
-      "testo": ""
+      "testo": "Crescendo si trasforma in una robusta torcia vivente intrisa di resina infiammabile. Sulla sua sommità arde ormai una fiamma costante e vigorosa che illumina le grotte più buie e scaglia lapilli ardenti."
     },
     {
       "id": 181,
       "nome": "Sulphurix",
-      "testo": ""
+      "testo": "Evolutosi in una splendida fiaccola avvolta in fiamme ruggenti e dorate, brucia con intensità inestinguibile. Danzando velocemente nell'aria come un fuoco sacro, sprigiona vortici incandescenti in ogni direzione."
     },
     {
       "id": 182,
       "nome": "Steambull",
-      "testo": ""
+      "testo": "Torello meccanico dal corpo di ferro rivettato, spinto da una piccola caldaia ardente nel petto. Sbuffa getti di vapore bollente dai tubi sul dorso mentre si prepara a caricare con testardaggine."
     },
     {
       "id": 183,
       "nome": "Steambull",
-      "testo": ""
+      "testo": "Imponente toro meccanico alimentato da una gigantesca caldaia interna incandescente. Quando la pressione raggiunge il limite, i suoi pistoni pompano a tutta forza trasformando la sua carica in un impatto ferroviario avvolto da vapore rovente."
     },
     {
       "id": 184,
       "nome": "Sparfly",
-      "testo": ""
+      "testo": "Lucciola incandescente dal corpo luminoso come una brace viva sospesa nell'aria. Sfreccia rapida nelle notti d'estate disegnando arabeschi di scintille infuocate e riscaldando l'aria al suo passaggio."
     },
     {
       "id": 185,
       "nome": "Avalusk",
-      "testo": ""
+      "testo": "Tenero ma testardo cucciolo di mammuth dal folto pelo ispido e due piccole zanne appena spuntate. Adora sfidare avversari più grandi caricando a testa bassa con una forza sorprendente per la sua taglia."
     },
     {
       "id": 186,
       "nome": "Avalusk",
-      "testo": ""
+      "testo": "Giovane mammuth ormai cresciuto, dalla pelliccia spessa e zanne ricurve già abbastanza robuste da abbattere tronchi secchi. Si allena spingendo grandi massi lungo i pendii montani per temprare i muscoli."
     },
     {
       "id": 187,
       "nome": "Avalusk",
-      "testo": ""
+      "testo": "Colossale mammuth adulto dalle zanne imponenti e dal passo pesante come una frana. Quando carica a tutta velocità, nulla può fermare la sua mole travolgente simile a una valanga vivente."
     },
     {
       "id": 188,
       "nome": "Goblivius",
-      "testo": ""
+      "testo": "Piccolo goblin dalle orecchie a punta e dallo sguardo perennemente sbadato ma furbissimo. Si muove svelto tra i cespugli sgraffignando oggetti luccicanti e tendendo piccoli scherzi ai viandanti."
     },
     {
       "id": 189,
       "nome": "Goblivius",
-      "testo": ""
+      "testo": "Goblin agile e scaltro che fabbrica clave e strumenti rudimentali con ciò che trova nei boschi. Lavora in squadra con i propri simili per tendere imboscate rapide prima di dileguarsi nel nulla."
     },
     {
       "id": 190,
       "nome": "Goblivius",
-      "testo": ""
+      "testo": "Capo-tribù goblin veloce e imprevedibile, temprato da innumerevoli scorribande. Nonostante l'aria sempre un po' svampita, guida il gruppo con riflessi fulminei e attacchi frenetici senza tregua."
     },
     {
       "id": 191,
       "nome": "Weafur",
-      "testo": ""
+      "testo": "Piccolo furetto dal corpo allungato e dalla pelliccia morbidissima, incapace di stare fermo per più di un secondo. Si infila con agilità fulminea nelle tane più strette sbucando dove meno te lo aspetti."
     },
     {
       "id": 192,
       "nome": "Weafur",
-      "testo": ""
+      "testo": "Furetto elegante e scattante dal manto lucente e flessuoso come seta. Schiva i colpi attorcigliando il proprio corpo in aria con equilibrio perfetto, per poi contrattaccare con rapidità micidiale."
     },
     {
       "id": 193,
       "nome": "Tinkring",
-      "testo": ""
+      "testo": "Delicata campanellina vivente dal corpo metallico lucido e dal suono cristallino. Fluttua oscillando dolcemente a mezz'aria: i suoi tintinnii armoniosi calmano gli animi o risuonano in onde sonore capaci di stordire chi la disturba."
     },
     {
       "id": 194,
       "nome": "Flastorm",
-      "testo": ""
+      "testo": "Piccola nuvola grigia e irrequieta che fluttua bassa sui mari e sulle pianure. Quando si agita, scarica all'improvviso scrosci di pioggia torrenziale e folate improvvise per poi sfrecciare via subito dopo."
     },
     {
       "id": 195,
       "nome": "Flastorm",
-      "testo": ""
+      "testo": "Imponente nuvola tempestosa dal cuore gonfio di pioggia e venti sferzanti. Capace di oscurare il cielo in pochi istanti, scatena veri e propri nubifragi e mareggiate violente sotto il proprio vortice oscuro."
     },
     {
       "id": 196,
       "nome": "Spilldrain",
-      "testo": ""
+      "testo": "Antico vaso di terracotta dal quale sgorga incessantemente acqua limpida che trabocca dal bordo. Le increspature del liquido sembrano animarsi debolmente come se cercassero di sollevarsi nell'aria."
     },
     {
       "id": 197,
       "nome": "Spilldrain",
-      "testo": ""
+      "testo": "L'acqua che fuoriesce dal vaso prende ora consistenza, modellandosi in lunghe braccia fluide e in una figura sinuosa sospesa sopra l'orlo della giara."
     },
     {
       "id": 198,
       "nome": "Spilldrain",
-      "testo": ""
+      "testo": "Maestoso spirito elementale scolpito interamente in acqua viva e cristallina che zampilla senza fine dal vaso decorato alla sua base. Controlla i flussi liquidi con calma assoluta, scatenando getti e maree travolgenti."
     },
     {
       "id": 199,
       "nome": "Blowcheek",
-      "testo": ""
+      "testo": "Simpatico pesce palla dalle guance tonde ed elastiche che gonfia d'acqua e aria al minimo spavento. Galleggia come un palloncino spinoso finché il pericolo non è passato."
     },
     {
       "id": 200,
       "nome": "Blowcheek",
-      "testo": ""
+      "testo": "Pesce palla irascibile dalle guance enormi capaci di trattenere litri d'acqua ad altissima pressione. Può sgonfiarsi di colpo per schizzare via come un siluro o sparare potenti getti idrici dalla bocca."
     },
     {
       "id": 201,
       "nome": "Kelpsteed",
-      "testo": ""
+      "testo": "Piccolo cavalluccio marino intessuto di tenere alghe verdi che ondeggiano con la corrente. Si mimetizza perfettamente tra le praterie sottomarine aggrappandosi agli steli con la coda arricciata."
     },
     {
       "id": 202,
       "nome": "Kelpsteed",
-      "testo": ""
+      "testo": "Nobile e robusto cavalluccio marino formato da spesse alghe intrecciate come una corazza fibrosa. Galoppa contro le forti correnti oceaniche frustando i nemici con lunghi nastri d'alga marina."
     },
     {
       "id": 203,
       "nome": "Redkorg",
-      "testo": ""
+      "testo": "Feroce gorilla fiammeggiante dalla muscolatura possente e dalla corazza scarlatta percorsa da vene di magma. Colpisce il suolo con pugni incandescenti e costituisce il cuore ardente e la struttura centrale nella fusione del leggendario Trinitron."
     },
     {
       "id": 204,
       "nome": "Bluewing",
-      "testo": ""
+      "testo": "Maestosa manta marina dalle ampie pinne cerulee dai bordi metallici, capace di solcare gli oceani come se volasse nell'acqua. Comanda le correnti marine con potenza e forma le imponenti ali idrodinamiche del leggendario Trinitron."
     },
     {
       "id": 205,
       "nome": "Gildbird",
-      "testo": ""
+      "testo": "Elegante fenicottero elettrico dal piumaggio dorato e lucente, percorso da archi voltaici lungo il collo sinuoso. Raccoglie l'elettricità statica restando in equilibrio su una zampa per poi liberarla in folgori accecanti, completando come testa e nucleo energetico la fusione di Trinitron."
     },
     {
       "id": 206,
       "nome": "Trinitron",
-      "testo": ""
+      "testo": "Leggendario megazord colossale nato dall'incastro perfetto tra Redkorg, Bluewing e Gildbird. La forza bruta e fiammeggiante del gorilla forma i pugni e il busto corazzato, le ali della manta diventano un maestoso reattore alato sulle spalle e il fenicottero dorato ne corona l'elmo e il nucleo centrale, fondendo fuoco, acqua ed elettricità in un'unica potenza suprema."
     }
   ]
 }

@@ -37,6 +37,20 @@ describe('uscite delle mappe locali (4 dicembre 2026)', () => {
     expect(result.patch?.turnoOverworld?.azioniRimaste).toBe(1)
   })
 
+  it('passa direttamente dal Percorso 4 al 6 finché nessun giocatore batte Asso', () => {
+    standOn('Percorso_4', 39)
+    expect(store().muoviAvatarMappaPrincipale(1, 'Percorso_5')).toBe(false)
+    expect(resolveLocalExit(store(), 1, exitsOf, [], []).destination).toBe('Percorso_6')
+    expect(store().muoviAvatarMappaPrincipale(1, 'Percorso_6')).toBe(true)
+    standOn('Percorso_6', 1)
+    expect(resolveLocalExit(store(), 1, exitsOf, [], []).destination).toBe('Percorso_4')
+    standOn('Grosseto', 1)
+    expect(resolveLocalExit(store(), 1, exitsOf, [], []).message).toContain('Asso')
+    useGameStore.setState((state) => ({ giocatore2: { ...state.giocatore2, allenatoriSconfitti: new Set([233]) } }))
+    expect(resolveLocalExit(store(), 1, exitsOf, [], []).destination).toBe('Percorso_5')
+    expect(store().muoviAvatarMappaPrincipale(1, 'Percorso_5')).toBe(true)
+  })
+
   it('da Venezia si entra nel Percorso 1 dall’ingresso del documento (1/50), non dall’uscita verso Piacenza', () => {
     standOn('Venezia', 20)
     const result = resolveLocalExit(store(), 1, exitsOf, BUILT_IN_ROAD_BLOCKS, BUILT_IN_INTERACTIONS)

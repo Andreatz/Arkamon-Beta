@@ -104,6 +104,10 @@
 /* 5 dicembre 2026: nome e livello al centro della fascia scura della targa (alta il 60% del riquadro), fra il
    medaglione e lo svolazzo destro; i numeri degli HP al centro della scanalatura, sopra la cornice. */
 [data-battle-layout-root][data-reference-ui="aurora"] [data-battle-hp-side][data-battle-framed] [data-ui-hp-labels] { left: 15%; right: 14%; top: 0; height: 60%; }
+[data-battle-hp-side] .battle-hp-badge { display: grid; place-items: center; flex: none; width: clamp(14px, 1.65vw, 29px); aspect-ratio: 1; }
+.battle-hp-badge[data-type] { object-fit: contain; }
+.battle-hp-badge > .game-art { width: 100%; height: 100%; }
+.battle-hp-badge[data-battle-caught] { filter: drop-shadow(0 1px 2px #000b); }
 [data-battle-layout-root][data-reference-ui="aurora"] [data-battle-framed] .battle-hp-track-frame { z-index: 1; }
 [data-battle-layout-root][data-reference-ui="aurora"] [data-battle-hp-side][data-battle-framed] [data-ui-hp-value] { z-index: 2; }
 

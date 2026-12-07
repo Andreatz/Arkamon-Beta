@@ -13,7 +13,7 @@
  */
 import { getLocalMap } from '@/data/localMaps'
 import { canEnterHiddenLocation, getHiddenLocation } from '@/data/secretLocation'
-import { mainRoadBlock, localRoadBlocks } from '@/engine/roadBlocks'
+import { mainRoadBlock, localRoadBlocks, ROUTE_FIVE } from '@/engine/roadBlocks'
 import { consumaAzione } from '@/engine/turnoOverworld'
 import { getLocalMapNode } from '@/engine/localMapMovement'
 import { localMapArrivalGroup } from '@/data/localMapExits'
@@ -34,6 +34,14 @@ export interface LocalExitResult {
   destination?: string
   patch?: InteractionPatch
   notices?: InteractionNotice[]
+}
+
+export function localExitDestination(here: string, destination: string, routeFiveLocked?: boolean): string {
+  if (routeFiveLocked && destination === ROUTE_FIVE) {
+    if (here === 'Percorso_4') return 'Percorso_6'
+    if (here === 'Percorso_6') return 'Percorso_4'
+  }
+  return destination
 }
 
 /**
@@ -61,11 +69,12 @@ export function resolveLocalExit(
     return { ok: false, message: 'Non restano movimenti in questo turno.' }
   const positionKey = playerId === 1 ? 'posizioniLocali1' : 'posizioniLocali2'
   const node = getLocalMapNode(map, state[positionKey][here]).id
-  const destination = exitsOf(map)[node]
-  if (!destination || destination === here) return { ok: false, message: 'Questo pallino non porta fuori dal luogo.' }
+  const mappedDestination = exitsOf(map)[node]
+  if (!mappedDestination || mappedDestination === here) return { ok: false, message: 'Questo pallino non porta fuori dal luogo.' }
+  const context = roadBlockContextFor(state, playerId)
+  const destination = localExitDestination(here, mappedDestination, context.routeFiveLocked)
   const player = state[playerId === 1 ? 'giocatore1' : 'giocatore2']
   if (getHiddenLocation(destination) && !canEnterHiddenLocation(player, destination)) return { ok: false, message: `${placeLabel(destination)} non è ancora accessibile.` }
-  const context = roadBlockContextFor(state, playerId)
   const origin = getHiddenLocation(here)?.origin
   const block = mainRoadBlock(roadBlocks, context, here, destination, MAIN_MAP_BLOCK_ID)
     ?? (origin ? mainRoadBlock(roadBlocks, context, origin, destination, MAIN_MAP_BLOCK_ID) : undefined)

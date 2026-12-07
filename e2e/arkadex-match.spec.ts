@@ -19,8 +19,8 @@ async function startCampaign(page: Page) {
   await startCampaignToWorldMap(page, ['Dex Uno', 'Dex Due'])
 }
 
-async function battleFixture(page: Page, fixture: 'battle' | 'evolution' | 'final-stage' = 'battle') {
-  await page.addInitScript(({ fixture }) => {
+async function battleFixture(page: Page, fixture: 'battle' | 'evolution' | 'final-stage' = 'battle', previousOwner: 1 | 2 | null = null) {
+  await page.addInitScript(({ fixture, previousOwner }) => {
     if (localStorage.getItem('e2e-arkadex-fixture')) return
     const evolution = fixture === 'evolution'
     const finalStageOnly = fixture === 'final-stage'
@@ -36,7 +36,7 @@ async function battleFixture(page: Page, fixture: 'battle' | 'evolution' | 'fina
       posizione1: position, posizione2: position, turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 },
       posizioniLocali1: {}, posizioniLocali2: {}, audioMuted: true,
       scenaCorrente: finalStageOnly ? { scena: 'citta', payload: { luogo: 'Venezia' } } : { scena: 'battaglia' }, scenaPrecedente: { scena: 'mappa-principale' },
-      arkadex: { seen1: [attacker.specieId], seen2: [5], caught1: [attacker.specieId], caught2: [5] },
+      arkadex: { seen1: [attacker.specieId], seen2: [5], caught1: [attacker.specieId, ...(previousOwner === 1 ? [13] : [])], caught2: [5, ...(previousOwner === 2 ? [13] : [])] },
       matchLog: { version: 1, nextSequence: 1, events: [] },
       interactionProgress: { completed1: [], completed2: [], completedShared: [], log1: [], log2: [], pendingBattle: null },
       battaglia: finalStageOnly ? null : { tipo: 'Selvatico', pokemonA: attacker, pokemonB: defender, squadraA: [attacker], squadraB: [defender], hpMaxA: evolution ? 25 : 19, hpMaxB: 12, turnoCorrente: 'A', luogoRitorno: 'mappa-principale', log: ['Incontro per verifica Arkadex.'], evoluzioneInAttesa: null,
@@ -45,11 +45,18 @@ async function battleFixture(page: Page, fixture: 'battle' | 'evolution' | 'fina
     } }))
     localStorage.setItem('arkamon-preferences-v1', JSON.stringify({ version: 1, state: { musicVolume: 0, effectsVolume: 0, animationSpeed: 'fast', reducedMotion: 'on' } }))
     localStorage.setItem('e2e-arkadex-fixture', 'seeded')
-  }, { fixture })
+  }, { fixture, previousOwner })
   await page.goto('/')
   const scene = fixture === 'final-stage' ? 'citta:Venezia' : 'battaglia'
   await expect(page.locator(`[data-presented-scene="${scene}"]`)).toHaveAttribute('aria-busy', 'false')
 }
+
+for (const owner of [1, 2] as const) test(`wild battle shows both types and checks capture history for player ${owner}`, async ({ page }) => {
+  await battleFixture(page, 'battle', owner)
+  await expect(page.locator('[data-battle-hp-side="player"] .battle-hp-badge[data-type]')).toBeVisible()
+  await expect(page.locator('[data-battle-hp-side="enemy"] .battle-hp-badge[data-type]')).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Già catturato', exact: true })).toHaveCount(owner === 1 ? 1 : 0)
+})
 
 test('Arkadex keeps starter discoveries personal, locks unknown search and is accessible', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', (error) => errors.push(error.message))

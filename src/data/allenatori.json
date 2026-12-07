@@ -9,7 +9,9 @@
         "pokemonId": 101,
         "livello": 5
       }
-    ]
+    ],
+    "guadagno": 50,
+    "perdita": -25
   },
   {
     "id": 202,
@@ -21,7 +23,9 @@
         "pokemonId": 101,
         "livello": 5
       }
-    ]
+    ],
+    "guadagno": 50,
+    "perdita": -25
   },
   {
     "id": 203,
@@ -37,7 +41,9 @@
         "pokemonId": 185,
         "livello": 10
       }
-    ]
+    ],
+    "guadagno": 400,
+    "perdita": -200
   },
   {
     "id": 204,
@@ -53,7 +59,9 @@
         "pokemonId": 56,
         "livello": 5
       }
-    ]
+    ],
+    "guadagno": 100,
+    "perdita": -50
   },
   {
     "id": 205,
@@ -69,7 +77,9 @@
         "pokemonId": 56,
         "livello": 5
       }
-    ]
+    ],
+    "guadagno": 100,
+    "perdita": -50
   },
   {
     "id": 206,
@@ -85,7 +95,9 @@
         "pokemonId": 89,
         "livello": 6
       }
-    ]
+    ],
+    "guadagno": 120,
+    "perdita": -60
   },
   {
     "id": 207,
@@ -101,7 +113,9 @@
         "pokemonId": 89,
         "livello": 6
       }
-    ]
+    ],
+    "guadagno": 120,
+    "perdita": -60
   },
   {
     "id": 208,
@@ -117,7 +131,9 @@
         "pokemonId": 71,
         "livello": 9
       }
-    ]
+    ],
+    "guadagno": 180,
+    "perdita": -90
   },
   {
     "id": 209,
@@ -133,7 +149,9 @@
         "pokemonId": 71,
         "livello": 9
       }
-    ]
+    ],
+    "guadagno": 180,
+    "perdita": -90
   },
   {
     "id": 210,
@@ -149,7 +167,9 @@
         "pokemonId": 36,
         "livello": 10
       }
-    ]
+    ],
+    "guadagno": 200,
+    "perdita": -100
   },
   {
     "id": 211,
@@ -165,7 +185,9 @@
         "pokemonId": 36,
         "livello": 10
       }
-    ]
+    ],
+    "guadagno": 200,
+    "perdita": -100
   },
   {
     "id": 212,
@@ -185,7 +207,9 @@
         "pokemonId": 78,
         "livello": 11
       }
-    ]
+    ],
+    "guadagno": 310,
+    "perdita": -155
   },
   {
     "id": 213,
@@ -205,7 +229,9 @@
         "pokemonId": 78,
         "livello": 11
       }
-    ]
+    ],
+    "guadagno": 310,
+    "perdita": -155
   },
   {
     "id": 214,
@@ -225,7 +251,9 @@
         "pokemonId": 78,
         "livello": 12
       }
-    ]
+    ],
+    "guadagno": 350,
+    "perdita": -175
   },
   {
     "id": 215,
@@ -245,7 +273,9 @@
         "pokemonId": 78,
         "livello": 12
       }
-    ]
+    ],
+    "guadagno": 350,
+    "perdita": -175
   },
   {
     "id": 216,
@@ -265,7 +295,9 @@
         "pokemonId": 199,
         "livello": 14
       }
-    ]
+    ],
+    "guadagno": 400,
+    "perdita": -200
   },
   {
     "id": 217,
@@ -285,7 +317,9 @@
         "pokemonId": 160,
         "livello": 14
       }
-    ]
+    ],
+    "guadagno": 400,
+    "perdita": -200
   },
   {
     "id": 218,
@@ -305,7 +339,9 @@
         "pokemonId": 30,
         "livello": 15
       }
-    ]
+    ],
+    "guadagno": 860,
+    "perdita": -430
   },
   {
     "id": 219,
@@ -325,7 +361,9 @@
         "pokemonId": 45,
         "livello": 15
       }
-    ]
+    ],
+    "guadagno": 860,
+    "perdita": -430
   },
   {
     "id": 220,
@@ -345,7 +383,9 @@
         "pokemonId": 53,
         "livello": 19
       }
-    ]
+    ],
+    "guadagno": 1100,
+    "perdita": -550
   },
   {
     "id": 221,
@@ -361,7 +401,9 @@
         "pokemonId": 16,
         "livello": 19
       }
-    ]
+    ],
+    "guadagno": 370,
+    "perdita": -185
   },
   {
     "id": 222,
@@ -377,7 +419,9 @@
         "pokemonId": 16,
         "livello": 19
       }
-    ]
+    ],
+    "guadagno": 370,
+    "perdita": -185
   },
   {
     "id": 223,
@@ -393,7 +437,9 @@
         "pokemonId": 151,
         "livello": 20
       }
-    ]
+    ],
+    "guadagno": 390,
+    "perdita": -195
   },
   {
     "id": 224,
@@ -409,7 +455,9 @@
         "pokemonId": 151,
         "livello": 20
       }
-    ]
+    ],
+    "guadagno": 390,
+    "perdita": -195
   },
   {
     "id": 225,
@@ -425,7 +473,9 @@
         "pokemonId": 144,
         "livello": 22
       }
-    ]
+    ],
+    "guadagno": 420,
+    "perdita": -210
   },
   {
     "id": 226,
@@ -441,7 +491,9 @@
         "pokemonId": 144,
         "livello": 22
       }
-    ]
+    ],
+    "guadagno": 420,
+    "perdita": -210
   },
   {
     "id": 227,
@@ -457,7 +509,9 @@
         "pokemonId": 87,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 450,
+    "perdita": -225
   },
   {
     "id": 228,
@@ -473,7 +527,9 @@
         "pokemonId": 87,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 450,
+    "perdita": -225
   },
   {
     "id": 229,
@@ -493,7 +549,9 @@
         "pokemonId": 120,
         "livello": 22
       }
-    ]
+    ],
+    "guadagno": 660,
+    "perdita": -330
   },
   {
     "id": 230,
@@ -513,7 +571,9 @@
         "pokemonId": 169,
         "livello": 22
       }
-    ]
+    ],
+    "guadagno": 660,
+    "perdita": -330
   },
   {
     "id": 231,
@@ -533,7 +593,9 @@
         "pokemonId": 149,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 1380,
+    "perdita": -690
   },
   {
     "id": 232,
@@ -553,7 +615,9 @@
         "pokemonId": 125,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 1380,
+    "perdita": -690
   },
   {
     "id": 233,
@@ -573,7 +637,9 @@
         "pokemonId": 104,
         "livello": 26
       }
-    ]
+    ],
+    "guadagno": 1520,
+    "perdita": -760
   },
   {
     "id": 234,
@@ -589,7 +655,9 @@
         "pokemonId": 147,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 460,
+    "perdita": -230
   },
   {
     "id": 235,
@@ -605,7 +673,9 @@
         "pokemonId": 147,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 460,
+    "perdita": -230
   },
   {
     "id": 236,
@@ -625,7 +695,9 @@
         "pokemonId": 67,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 690,
+    "perdita": -345
   },
   {
     "id": 237,
@@ -645,7 +717,9 @@
         "pokemonId": 67,
         "livello": 23
       }
-    ]
+    ],
+    "guadagno": 690,
+    "perdita": -345
   },
   {
     "id": 238,
@@ -665,7 +739,9 @@
         "pokemonId": 169,
         "livello": 24
       }
-    ]
+    ],
+    "guadagno": 720,
+    "perdita": -360
   },
   {
     "id": 239,
@@ -685,7 +761,9 @@
         "pokemonId": 169,
         "livello": 24
       }
-    ]
+    ],
+    "guadagno": 720,
+    "perdita": -360
   },
   {
     "id": 240,
@@ -709,7 +787,9 @@
         "pokemonId": 75,
         "livello": 27
       }
-    ]
+    ],
+    "guadagno": 1070,
+    "perdita": -535
   },
   {
     "id": 241,
@@ -733,7 +813,9 @@
         "pokemonId": 59,
         "livello": 27
       }
-    ]
+    ],
+    "guadagno": 1070,
+    "perdita": -535
   },
   {
     "id": 242,
@@ -757,7 +839,9 @@
         "pokemonId": 51,
         "livello": 31
       }
-    ]
+    ],
+    "guadagno": 2440,
+    "perdita": -1220
   },
   {
     "id": 243,
@@ -781,7 +865,9 @@
         "pokemonId": 35,
         "livello": 29
       }
-    ]
+    ],
+    "guadagno": 2300,
+    "perdita": -1150
   },
   {
     "id": 244,
@@ -805,7 +891,9 @@
         "pokemonId": 124,
         "livello": 29
       }
-    ]
+    ],
+    "guadagno": 2300,
+    "perdita": -1150
   },
   {
     "id": 245,
@@ -825,7 +913,9 @@
         "pokemonId": 144,
         "livello": 30
       }
-    ]
+    ],
+    "guadagno": 900,
+    "perdita": -450
   },
   {
     "id": 246,
@@ -845,7 +935,9 @@
         "pokemonId": 144,
         "livello": 30
       }
-    ]
+    ],
+    "guadagno": 900,
+    "perdita": -450
   },
   {
     "id": 247,
@@ -865,7 +957,9 @@
         "pokemonId": 59,
         "livello": 31
       }
-    ]
+    ],
+    "guadagno": 930,
+    "perdita": -465
   },
   {
     "id": 248,
@@ -885,7 +979,9 @@
         "pokemonId": 59,
         "livello": 31
       }
-    ]
+    ],
+    "guadagno": 930,
+    "perdita": -465
   },
   {
     "id": 249,
@@ -909,7 +1005,9 @@
         "pokemonId": 93,
         "livello": 32
       }
-    ]
+    ],
+    "guadagno": 1280,
+    "perdita": -640
   },
   {
     "id": 250,
@@ -933,7 +1031,9 @@
         "pokemonId": 93,
         "livello": 32
       }
-    ]
+    ],
+    "guadagno": 1280,
+    "perdita": -640
   },
   {
     "id": 251,
@@ -961,7 +1061,9 @@
         "pokemonId": 154,
         "livello": 33
       }
-    ]
+    ],
+    "guadagno": 3240,
+    "perdita": -1620
   },
   {
     "id": 252,
@@ -989,7 +1091,9 @@
         "pokemonId": 31,
         "livello": 33
       }
-    ]
+    ],
+    "guadagno": 3240,
+    "perdita": -1620
   },
   {
     "id": 253,
@@ -1017,7 +1121,9 @@
         "pokemonId": 126,
         "livello": 37
       }
-    ]
+    ],
+    "guadagno": 3640,
+    "perdita": -1820
   },
   {
     "id": 254,
@@ -1041,7 +1147,9 @@
         "pokemonId": 175,
         "livello": 34
       }
-    ]
+    ],
+    "guadagno": 1360,
+    "perdita": -680
   },
   {
     "id": 255,
@@ -1065,7 +1173,9 @@
         "pokemonId": 175,
         "livello": 34
       }
-    ]
+    ],
+    "guadagno": 1360,
+    "perdita": -680
   },
   {
     "id": 256,
@@ -1090,6 +1200,8 @@
         "livello": 35
       }
     ],
+    "guadagno": 2800,
+    "perdita": -1400,
     "rivale": true
   },
   {
@@ -1114,7 +1226,9 @@
         "pokemonId": 150,
         "livello": 35
       }
-    ]
+    ],
+    "guadagno": 2800,
+    "perdita": -1400
   },
   {
     "id": 258,
@@ -1142,7 +1256,9 @@
         "pokemonId": 155,
         "livello": 40
       }
-    ]
+    ],
+    "guadagno": 4000,
+    "perdita": -2000
   },
   {
     "id": 259,
@@ -1170,7 +1286,9 @@
         "pokemonId": 27,
         "livello": 38
       }
-    ]
+    ],
+    "guadagno": 1900,
+    "perdita": -950
   },
   {
     "id": 260,
@@ -1198,7 +1316,9 @@
         "pokemonId": 27,
         "livello": 38
       }
-    ]
+    ],
+    "guadagno": 1900,
+    "perdita": -950
   },
   {
     "id": 261,
@@ -1226,7 +1346,9 @@
         "pokemonId": 72,
         "livello": 39
       }
-    ]
+    ],
+    "guadagno": 1950,
+    "perdita": -975
   },
   {
     "id": 262,
@@ -1254,7 +1376,9 @@
         "pokemonId": 72,
         "livello": 39
       }
-    ]
+    ],
+    "guadagno": 1950,
+    "perdita": -975
   },
   {
     "id": 263,
@@ -1282,7 +1406,9 @@
         "pokemonId": 48,
         "livello": 40
       }
-    ]
+    ],
+    "guadagno": 2000,
+    "perdita": -1000
   },
   {
     "id": 264,
@@ -1310,7 +1436,9 @@
         "pokemonId": 48,
         "livello": 40
       }
-    ]
+    ],
+    "guadagno": 2000,
+    "perdita": -1000
   },
   {
     "id": 265,
@@ -1338,7 +1466,9 @@
         "pokemonId": 154,
         "livello": 43
       }
-    ]
+    ],
+    "guadagno": 2110,
+    "perdita": -1055
   },
   {
     "id": 266,
@@ -1366,7 +1496,9 @@
         "pokemonId": 31,
         "livello": 43
       }
-    ]
+    ],
+    "guadagno": 2110,
+    "perdita": -1055
   },
   {
     "id": 267,
@@ -1398,7 +1530,9 @@
         "pokemonId": 15,
         "livello": 44
       }
-    ]
+    ],
+    "guadagno": 5280,
+    "perdita": -2640
   },
   {
     "id": 268,
@@ -1430,7 +1564,9 @@
         "pokemonId": 15,
         "livello": 44
       }
-    ]
+    ],
+    "guadagno": 5280,
+    "perdita": -2640
   },
   {
     "id": 269,
@@ -1462,7 +1598,9 @@
         "pokemonId": 29,
         "livello": 45
       }
-    ]
+    ],
+    "guadagno": 5400,
+    "perdita": -2700
   },
   {
     "id": 270,
@@ -1494,7 +1632,9 @@
         "pokemonId": 29,
         "livello": 45
       }
-    ]
+    ],
+    "guadagno": 5400,
+    "perdita": -2700
   },
   {
     "id": 271,
@@ -1526,7 +1666,9 @@
         "pokemonId": 88,
         "livello": 46
       }
-    ]
+    ],
+    "guadagno": 5520,
+    "perdita": -2760
   },
   {
     "id": 272,
@@ -1558,7 +1700,9 @@
         "pokemonId": 88,
         "livello": 46
       }
-    ]
+    ],
+    "guadagno": 5520,
+    "perdita": -2760
   },
   {
     "id": 273,
@@ -1590,7 +1734,9 @@
         "pokemonId": 155,
         "livello": 48
       }
-    ]
+    ],
+    "guadagno": 5700,
+    "perdita": -2850
   },
   {
     "id": 274,
@@ -1622,7 +1768,9 @@
         "pokemonId": 155,
         "livello": 48
       }
-    ]
+    ],
+    "guadagno": 5700,
+    "perdita": -2850
   },
   {
     "id": 275,
@@ -1654,7 +1802,9 @@
         "pokemonId": 129,
         "livello": 50
       }
-    ]
+    ],
+    "guadagno": 5940,
+    "perdita": -2970
   },
   {
     "id": 276,
@@ -1686,7 +1836,9 @@
         "pokemonId": 129,
         "livello": 50
       }
-    ]
+    ],
+    "guadagno": 5940,
+    "perdita": -2970
   },
   {
     "id": 277,
@@ -1710,7 +1862,9 @@
         "pokemonId": 202,
         "livello": 48
       }
-    ]
+    ],
+    "guadagno": 1920,
+    "perdita": -960
   },
   {
     "id": 278,
@@ -1734,7 +1888,9 @@
         "pokemonId": 202,
         "livello": 48
       }
-    ]
+    ],
+    "guadagno": 1920,
+    "perdita": -960
   },
   {
     "id": 279,
@@ -1758,7 +1914,9 @@
         "pokemonId": 142,
         "livello": 49
       }
-    ]
+    ],
+    "guadagno": 1960,
+    "perdita": -980
   },
   {
     "id": 280,
@@ -1782,7 +1940,9 @@
         "pokemonId": 142,
         "livello": 49
       }
-    ]
+    ],
+    "guadagno": 1960,
+    "perdita": -980
   },
   {
     "id": 281,
@@ -1814,7 +1974,9 @@
         "pokemonId": 119,
         "livello": 50
       }
-    ]
+    ],
+    "guadagno": 2970,
+    "perdita": -1485
   },
   {
     "id": 282,
@@ -1846,7 +2008,9 @@
         "pokemonId": 121,
         "livello": 50
       }
-    ]
+    ],
+    "guadagno": 2970,
+    "perdita": -1485
   },
   {
     "id": 283,
@@ -1878,7 +2042,9 @@
         "pokemonId": 142,
         "livello": 52
       }
-    ]
+    ],
+    "guadagno": 3090,
+    "perdita": -1545
   },
   {
     "id": 284,
@@ -1910,7 +2076,9 @@
         "pokemonId": 142,
         "livello": 52
       }
-    ]
+    ],
+    "guadagno": 3090,
+    "perdita": -1545
   },
   {
     "id": 285,
@@ -1942,7 +2110,9 @@
         "pokemonId": 81,
         "livello": 53
       }
-    ]
+    ],
+    "guadagno": 3150,
+    "perdita": -1575
   },
   {
     "id": 286,
@@ -1974,7 +2144,9 @@
         "pokemonId": 81,
         "livello": 53
       }
-    ]
+    ],
+    "guadagno": 3150,
+    "perdita": -1575
   },
   {
     "id": 287,
@@ -2006,7 +2178,9 @@
         "pokemonId": 132,
         "livello": 55
       }
-    ]
+    ],
+    "guadagno": 6600,
+    "perdita": -3300
   },
   {
     "id": 288,
@@ -2026,7 +2200,9 @@
         "pokemonId": 57,
         "livello": 55
       }
-    ]
+    ],
+    "guadagno": 1630,
+    "perdita": -815
   },
   {
     "id": 289,
@@ -2046,7 +2222,9 @@
         "pokemonId": 57,
         "livello": 55
       }
-    ]
+    ],
+    "guadagno": 1630,
+    "perdita": -815
   },
   {
     "id": 290,
@@ -2066,7 +2244,9 @@
         "pokemonId": 81,
         "livello": 56
       }
-    ]
+    ],
+    "guadagno": 1660,
+    "perdita": -830
   },
   {
     "id": 291,
@@ -2086,7 +2266,9 @@
         "pokemonId": 81,
         "livello": 56
       }
-    ]
+    ],
+    "guadagno": 1660,
+    "perdita": -830
   },
   {
     "id": 292,
@@ -2110,7 +2292,9 @@
         "pokemonId": 148,
         "livello": 56
       }
-    ]
+    ],
+    "guadagno": 2240,
+    "perdita": -1120
   },
   {
     "id": 293,
@@ -2134,7 +2318,9 @@
         "pokemonId": 148,
         "livello": 56
       }
-    ]
+    ],
+    "guadagno": 2240,
+    "perdita": -1120
   },
   {
     "id": 294,
@@ -2158,7 +2344,9 @@
         "pokemonId": 131,
         "livello": 56
       }
-    ]
+    ],
+    "guadagno": 2240,
+    "perdita": -1120
   },
   {
     "id": 295,
@@ -2182,7 +2370,9 @@
         "pokemonId": 131,
         "livello": 56
       }
-    ]
+    ],
+    "guadagno": 2240,
+    "perdita": -1120
   },
   {
     "id": 296,
@@ -2214,7 +2404,9 @@
         "pokemonId": 176,
         "livello": 60
       }
-    ]
+    ],
+    "guadagno": 7200,
+    "perdita": -3600
   },
   {
     "id": 297,
@@ -2242,7 +2434,9 @@
         "pokemonId": 165,
         "livello": 58
       }
-    ]
+    ],
+    "guadagno": 2900,
+    "perdita": -1450
   },
   {
     "id": 298,
@@ -2270,7 +2464,9 @@
         "pokemonId": 165,
         "livello": 58
       }
-    ]
+    ],
+    "guadagno": 2900,
+    "perdita": -1450
   },
   {
     "id": 299,
@@ -2302,7 +2498,9 @@
         "pokemonId": 159,
         "livello": 59
       }
-    ]
+    ],
+    "guadagno": 3540,
+    "perdita": -1770
   },
   {
     "id": 300,
@@ -2334,7 +2532,9 @@
         "pokemonId": 159,
         "livello": 59
       }
-    ]
+    ],
+    "guadagno": 3540,
+    "perdita": -1770
   },
   {
     "id": 301,
@@ -2366,7 +2566,9 @@
         "pokemonId": 198,
         "livello": 60
       }
-    ]
+    ],
+    "guadagno": 3600,
+    "perdita": -1800
   },
   {
     "id": 302,
@@ -2398,7 +2600,9 @@
         "pokemonId": 198,
         "livello": 60
       }
-    ]
+    ],
+    "guadagno": 3600,
+    "perdita": -1800
   },
   {
     "id": 303,
@@ -2426,7 +2630,9 @@
         "pokemonId": 148,
         "livello": 61
       }
-    ]
+    ],
+    "guadagno": 3050,
+    "perdita": -1525
   },
   {
     "id": 304,
@@ -2454,7 +2660,9 @@
         "pokemonId": 148,
         "livello": 61
       }
-    ]
+    ],
+    "guadagno": 3050,
+    "perdita": -1525
   },
   {
     "id": 305,
@@ -2486,7 +2694,9 @@
         "pokemonId": 65,
         "livello": 62
       }
-    ]
+    ],
+    "guadagno": 3720,
+    "perdita": -1860
   },
   {
     "id": 306,
@@ -2518,7 +2728,9 @@
         "pokemonId": 65,
         "livello": 62
       }
-    ]
+    ],
+    "guadagno": 3720,
+    "perdita": -1860
   },
   {
     "id": 307,
@@ -2550,7 +2762,9 @@
         "pokemonId": 136,
         "livello": 64
       }
-    ]
+    ],
+    "guadagno": 3840,
+    "perdita": -1920
   },
   {
     "id": 308,
@@ -2582,7 +2796,9 @@
         "pokemonId": 136,
         "livello": 64
       }
-    ]
+    ],
+    "guadagno": 3840,
+    "perdita": -1920
   },
   {
     "id": 309,
@@ -2614,7 +2830,9 @@
         "pokemonId": 158,
         "livello": 65
       }
-    ]
+    ],
+    "guadagno": 3900,
+    "perdita": -1950
   },
   {
     "id": 310,
@@ -2646,7 +2864,9 @@
         "pokemonId": 158,
         "livello": 65
       }
-    ]
+    ],
+    "guadagno": 3900,
+    "perdita": -1950
   },
   {
     "id": 311,
@@ -2678,7 +2898,9 @@
         "pokemonId": 138,
         "livello": 67
       }
-    ]
+    ],
+    "guadagno": 4020,
+    "perdita": -2010
   },
   {
     "id": 312,
@@ -2710,7 +2932,9 @@
         "pokemonId": 138,
         "livello": 67
       }
-    ]
+    ],
+    "guadagno": 4020,
+    "perdita": -2010
   },
   {
     "id": 313,
@@ -2743,6 +2967,8 @@
         "livello": 71
       }
     ],
+    "guadagno": 6344,
+    "perdita": -3172,
     "rivale": true
   },
   {
@@ -2763,7 +2989,9 @@
         "pokemonId": 158,
         "livello": 70
       }
-    ]
+    ],
+    "guadagno": 2100,
+    "perdita": -1050
   },
   {
     "id": 315,
@@ -2783,7 +3011,9 @@
         "pokemonId": 158,
         "livello": 70
       }
-    ]
+    ],
+    "guadagno": 2100,
+    "perdita": -1050
   },
   {
     "id": 316,
@@ -2803,7 +3033,9 @@
         "pokemonId": 193,
         "livello": 70
       }
-    ]
+    ],
+    "guadagno": 2100,
+    "perdita": -1050
   },
   {
     "id": 317,
@@ -2823,7 +3055,9 @@
         "pokemonId": 193,
         "livello": 70
       }
-    ]
+    ],
+    "guadagno": 2100,
+    "perdita": -1050
   },
   {
     "id": 318,
@@ -2843,7 +3077,9 @@
         "pokemonId": 76,
         "livello": 71
       }
-    ]
+    ],
+    "guadagno": 2130,
+    "perdita": -1065
   },
   {
     "id": 319,
@@ -2863,7 +3099,9 @@
         "pokemonId": 76,
         "livello": 71
       }
-    ]
+    ],
+    "guadagno": 2130,
+    "perdita": -1065
   },
   {
     "id": 320,
@@ -2883,7 +3121,9 @@
         "pokemonId": 98,
         "livello": 71
       }
-    ]
+    ],
+    "guadagno": 2130,
+    "perdita": -1065
   },
   {
     "id": 321,
@@ -2903,7 +3143,9 @@
         "pokemonId": 98,
         "livello": 71
       }
-    ]
+    ],
+    "guadagno": 2130,
+    "perdita": -1065
   },
   {
     "id": 322,
@@ -2923,7 +3165,9 @@
         "pokemonId": 193,
         "livello": 73
       }
-    ]
+    ],
+    "guadagno": 2190,
+    "perdita": -1095
   },
   {
     "id": 323,
@@ -2943,7 +3187,9 @@
         "pokemonId": 193,
         "livello": 73
       }
-    ]
+    ],
+    "guadagno": 2190,
+    "perdita": -1095
   },
   {
     "id": 324,
@@ -2963,7 +3209,9 @@
         "pokemonId": 138,
         "livello": 73
       }
-    ]
+    ],
+    "guadagno": 2190,
+    "perdita": -1095
   },
   {
     "id": 325,
@@ -2983,7 +3231,9 @@
         "pokemonId": 138,
         "livello": 73
       }
-    ]
+    ],
+    "guadagno": 2190,
+    "perdita": -1095
   },
   {
     "id": 326,
@@ -3007,7 +3257,9 @@
         "pokemonId": 132,
         "livello": 76
       }
-    ]
+    ],
+    "guadagno": 3020,
+    "perdita": -1510
   },
   {
     "id": 327,
@@ -3031,7 +3283,9 @@
         "pokemonId": 132,
         "livello": 76
       }
-    ]
+    ],
+    "guadagno": 3020,
+    "perdita": -1510
   },
   {
     "id": 328,
@@ -3055,7 +3309,9 @@
         "pokemonId": 138,
         "livello": 76
       }
-    ]
+    ],
+    "guadagno": 3020,
+    "perdita": -1510
   },
   {
     "id": 329,
@@ -3079,7 +3335,9 @@
         "pokemonId": 158,
         "livello": 76
       }
-    ]
+    ],
+    "guadagno": 3020,
+    "perdita": -1510
   },
   {
     "id": 330,
@@ -3111,7 +3369,9 @@
         "pokemonId": 193,
         "livello": 78
       }
-    ]
+    ],
+    "guadagno": 4650,
+    "perdita": -2325
   },
   {
     "id": 331,
@@ -3143,7 +3403,9 @@
         "pokemonId": 193,
         "livello": 78
       }
-    ]
+    ],
+    "guadagno": 4650,
+    "perdita": -2325
   },
   {
     "id": 332,
@@ -3175,7 +3437,9 @@
         "pokemonId": 133,
         "livello": 81
       }
-    ]
+    ],
+    "guadagno": 24150,
+    "perdita": -12075
   },
   {
     "id": 333,
@@ -3207,7 +3471,9 @@
         "pokemonId": 19,
         "livello": 81
       }
-    ]
+    ],
+    "guadagno": 24150,
+    "perdita": -12075
   },
   {
     "id": 334,
@@ -3239,7 +3505,9 @@
         "pokemonId": 122,
         "livello": 83
       }
-    ]
+    ],
+    "guadagno": 24750,
+    "perdita": -12375
   },
   {
     "id": 335,
@@ -3271,7 +3539,9 @@
         "pokemonId": 132,
         "livello": 83
       }
-    ]
+    ],
+    "guadagno": 24750,
+    "perdita": -12375
   },
   {
     "id": 336,
@@ -3303,7 +3573,9 @@
         "pokemonId": 134,
         "livello": 85
       }
-    ]
+    ],
+    "guadagno": 25350,
+    "perdita": -12675
   },
   {
     "id": 337,
@@ -3335,7 +3607,9 @@
         "pokemonId": 152,
         "livello": 85
       }
-    ]
+    ],
+    "guadagno": 25350,
+    "perdita": -12675
   },
   {
     "id": 338,
@@ -3367,7 +3641,9 @@
         "pokemonId": 41,
         "livello": 87
       }
-    ]
+    ],
+    "guadagno": 25950,
+    "perdita": -12975
   },
   {
     "id": 339,
@@ -3399,7 +3675,9 @@
         "pokemonId": 138,
         "livello": 87
       }
-    ]
+    ],
+    "guadagno": 25950,
+    "perdita": -12975
   },
   {
     "id": 340,
@@ -3432,6 +3710,8 @@
         "livello": 90
       }
     ],
+    "guadagno": 32200,
+    "perdita": -16100,
     "rivale": true
   }
 ]

@@ -3,12 +3,29 @@
  * principale o a una mappa locale finché il giocatore non soddisfa le condizioni di riapertura.
  */
 import type { LocalMapDefinition } from '@data/localMaps'
-import type { RoadBlockDefinition } from '@/interactions/types'
+import { MAIN_MAP_BLOCK_ID, type RoadBlockDefinition } from '@/interactions/types'
+import type { StatoGiocatore } from '@/types'
 
 export interface RoadBlockContext {
   gymIds: ReadonlySet<number>
   leagueWon: boolean
   isCompleted: (interactionId: string) => boolean
+  routeFiveLocked?: boolean
+}
+
+const ASSO_GYM_ID = 233
+export const ROUTE_FIVE = 'Percorso_5'
+const ROUTE_FIVE_BLOCK: RoadBlockDefinition = {
+  id: 'percorso-5-asso', mapId: MAIN_MAP_BLOCK_ID, enabled: true,
+  title: 'Percorso 5 bloccato', message: 'Il Percorso 5 si apre dopo aver sconfitto Asso, il capopalestra di Torino.',
+  roads: [['Percorso_4', ROUTE_FIVE], ['Percorso_6', ROUTE_FIVE], ['Grosseto', ROUTE_FIVE]], nodes: [],
+  unlock: { league: false, gymIds: [ASSO_GYM_ID], completedInteractions: [] },
+}
+
+type GymProgress = Pick<StatoGiocatore, 'allenatoriSconfitti'>
+export function routeFiveEntryBlock(state: { giocatore1: GymProgress; giocatore2: GymProgress }, destination: string): RoadBlockDefinition | undefined {
+  if (destination === ROUTE_FIVE && !state.giocatore1.allenatoriSconfitti.has(ASSO_GYM_ID)
+    && !state.giocatore2.allenatoriSconfitti.has(ASSO_GYM_ID)) return ROUTE_FIVE_BLOCK
 }
 
 export const roadKey = (a: string, b: string) => a < b ? `${a}|${b}` : `${b}|${a}`
@@ -26,6 +43,7 @@ export function isRoadBlockActive(block: RoadBlockDefinition, context: RoadBlock
 
 /** Il primo blocco attivo che chiude la strada fra due luoghi della mappa principale. */
 export function mainRoadBlock(blocks: readonly RoadBlockDefinition[], context: RoadBlockContext, from: string, to: string, mainMapId: string): RoadBlockDefinition | undefined {
+  if (mainMapId === MAIN_MAP_BLOCK_ID && context.routeFiveLocked && to === ROUTE_FIVE) return ROUTE_FIVE_BLOCK
   const key = roadKey(from, to)
   return blocks.find((block) => block.mapId === mainMapId && block.roads.some(([a, b]) => roadKey(a, b) === key) && isRoadBlockActive(block, context))
 }

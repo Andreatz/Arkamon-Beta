@@ -90,7 +90,8 @@ describe('durable compound gameplay transactions', () => {
     disk.blocked.delete(GAME_SAVE_STORAGE_KEY); disk.writes.length = 0
     expect(retry()).toBe(true)
     const after = useGameStore.getState()
-    expect(after.giocatore1).toMatchObject({ monete: 550, squadra: [finalPokemon], inventario: { masterball: 5 } })
+    const balance = before.giocatore1.monete + trainer.guadagno! + 50
+    expect(after.giocatore1).toMatchObject({ monete: balance, squadra: [finalPokemon], inventario: { masterball: 5 } })
     expect(after.giocatore1.allenatoriSconfitti.has(trainer.id)).toBe(true)
     expect(after.giocatore2).toEqual(before.giocatore2)
     expect(after.battaglia).toBeNull()
@@ -103,7 +104,7 @@ describe('durable compound gameplay transactions', () => {
     expect(JSON.parse(localStorage.getItem(GAME_SAVE_STORAGE_KEY)!).state).toEqual(serializeGameState(after))
     expect(retry()).toBe(false)
     after.risolviBattagliaNPC('vittoria')
-    expect(useGameStore.getState().giocatore1.monete).toBe(550)
+    expect(useGameStore.getState().giocatore1.monete).toBe(balance)
     expect(primaryWrites()).toBe(1)
     expect(useSaveWriteStatus.getState().error).toBeNull()
     unsubscribe()

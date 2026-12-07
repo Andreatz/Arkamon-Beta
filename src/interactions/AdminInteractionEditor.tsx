@@ -210,6 +210,8 @@ export function AdminInteractionEditor() {
         <label>Testo del fallimento<textarea maxLength={1000} value={draft.action.failureText} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, failureText: e.target.value } }) }} /></label>
         <LossFields legend="In caso di fallimento il giocatore perde" loss={draft.action.failure} onChange={(failure) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, failure } }) }} />
         <label>Turni di fermo in caso di fallimento<input type="number" min={0} max={5} value={draft.action.failureHoldTurns} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, failureHoldTurns: Number(e.target.value) } }) }} /></label>
+        <label>Turni di fermo in caso di successo<input type="number" min={0} max={5} value={draft.action.successHoldTurns ?? 0} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, successHoldTurns: Number(e.target.value) } }) }} /></label>
+        <label><input type="checkbox" checked={!!draft.action.retryOnFailure} onChange={(e) => { if (draft.action.kind === 'check') change({ action: { ...draft.action, retryOnFailure: e.target.checked } }) }} /> Riprova in caso di fallimento e paga solo alla riuscita</label>
         <p className="interaction-note">La ricompensa al completamento va solo a chi riesce la prova.</p>
       </>}
       {draft.action.kind === 'trainer' && <>

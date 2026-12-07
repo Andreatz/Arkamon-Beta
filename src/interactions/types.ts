@@ -41,8 +41,8 @@ export type InteractionAction =
   | { kind: 'travel'; mapId: string; nodeId: string }
   /** Furto o multa: toglie monete e oggetti senza richiederli prima. */
   | { kind: 'penalty'; loss: InteractionLoss }
-  /** Prova col dado: riuscita con un tiro ≥ `target`; la ricompensa va alla riuscita, la perdita e il fermo al fallimento. */
-  | { kind: 'check'; die: 6 | 20; target: number; successText: string; failureText: string; failure: InteractionLoss; failureHoldTurns: number }
+  /** Una prova ritentabile esige il costo soltanto quando riesce. */
+  | { kind: 'check'; die: 6 | 20; target: number; successText: string; failureText: string; failure: InteractionLoss; failureHoldTurns: number; successHoldTurns?: number; retryOnFailure?: boolean }
   // 1° dicembre 2026
   /** Sfida 1 contro 1 fra i due giocatori, sullo stesso pallino. Chi interagisce è lo sfidante. */
   | { kind: 'duel'; rewards: DuelRewards }
@@ -168,6 +168,8 @@ export interface InteractionProgress {
   log1: InteractionLogEntry[]
   log2: InteractionLogEntry[]
   pendingBattle: PendingInteractionBattle | null
+  /** Mappe in cui i due giocatori hanno già usato la loro sfida. */
+  duelMaps?: string[]
   /** Turni ancora da saltare per un fermo (29 novembre 2026). */
   heldTurns1?: number
   heldTurns2?: number
@@ -202,9 +204,9 @@ export function newRoadBlockDefinition(mapId: string, id: string): RoadBlockDefi
 
 /** Sfida libera fra i giocatori (1° dicembre 2026): id riservato, mai salvato nel catalogo. */
 export const FREE_DUEL_ID = 'duello-libero'
+export const ASSO_HOME_INTERACTION_ID = 'doc-torino-casa-asso'
 /**
- * Definizione sintetica della sfida libera: su qualunque pallino dove si trovano entrambi i giocatori,
- * ripetibile, senza premi. Consuma il turno come ogni interazione.
+ * Definizione sintetica della sfida libera. Il limite viene registrato per mappa.
  */
 export function freeDuelDefinition(mapId: string, nodeId: string): InteractionDefinition {
   return {

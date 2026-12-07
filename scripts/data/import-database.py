@@ -10,6 +10,7 @@ correzioni conservate dal gioco sono elencate in CORREZIONI e nel report.
 
 Scrive:
   src/data/pokemon.json      206 specie
+  src/data/arkadexTexts.json descrizioni delle specie
   src/data/mosse.json        tutte le mosse (danno e Status)
   src/data/incontri.json     cespugli di percorsi e città
   src/data/allenatori.json   allenatori, capipalestra, Superquattro, rivale
@@ -120,6 +121,7 @@ def main() -> int:
     # ---------------- Specie ----------------
     _, species_rows = rows(workbook, 'Pokemon_Base')
     species: list[dict] = []
+    arkadex_texts: list[dict] = []
     derived_rates: list[int] = []
     for r in species_rows:
         sid = number(r.get('ID'))
@@ -134,9 +136,11 @@ def main() -> int:
             warnings.append(f'Specie {sid}: categoria mancante, uso Media.')
             categoria = 'Media'
         evo = CORREZIONI['evoluzione'].get(sid, number(r.get('Evoluzione_ID')) or 0)
+        nome = str(r.get('Nome')).strip()
+        arkadex_texts.append({'id': sid, 'nome': nome, 'testo': str(r.get('Descrizione Arkadex') or '').strip()})
         species.append({
             'id': sid,
-            'nome': str(r.get('Nome')).strip(),
+            'nome': nome,
             'categoria': categoria,
             'tipo': tipo,
             'hpBase': number(r.get('HP_Base')) or 12,
@@ -317,12 +321,17 @@ def main() -> int:
                 continue
             team.append({'pokemonId': pid, 'livello': level})
         entry = {'id': tid, 'nome': raw_name, 'luogo': luogo, 'tipo': kind, 'squadra': team}
+        for column, field in (('Guadagno', 'guadagno'), ('Perdita', 'perdita')):
+            amount = number(r.get(column))
+            if amount is not None:
+                entry[field] = amount
         if rival:
             entry['rivale'] = True
         trainers.append(entry)
 
     outputs = {
         DATA / 'pokemon.json': species,
+        DATA / 'arkadexTexts.json': {'specie': arkadex_texts},
         DATA / 'mosse.json': moves,
         DATA / 'incontri.json': encounters,
         DATA / 'allenatori.json': trainers,

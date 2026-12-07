@@ -122,6 +122,8 @@ export interface AllenatoreDef {
   tipo: TipoAllenatore
   /** pokemonId 0 nello slot 1 del rivale = starter scartato dai giocatori. */
   squadra: { pokemonId: number; livello: number }[]
+  guadagno?: number
+  perdita?: number
   /** Il rivale: lo slot 1 diventa la sua linea di starter. */
   rivale?: boolean
 }
@@ -222,6 +224,12 @@ export interface StatoBattaglia {
 /** Contatore degli usi delle mosse con limite per lotta (es. 3 per «Ripristina tanti HP»). */
 export type UsiMosse = Record<string, Record<string, number>>
 
+export interface BattleAttackParticipation {
+  side: Lato
+  attackerId: string
+  targetId: string
+}
+
 export interface BattleCheckpoint {
   version: 1
   initialPriority: Lato
@@ -232,6 +240,7 @@ export interface BattleCheckpoint {
   switchRequest?: { motivo: string; prossimoPasso: 'passaAdA' | 'passaAB' }
   evolutions: { istanzaId: string; oldSpecieId: number; newSpecieId: number }[]
   rivalMessages: string[]
+  attackParticipation?: BattleAttackParticipation[]
   /** Distinguishes separate battles and B turns when a phone ballot is resumed. */
   audienceBattleId?: string
   opponentTurnNumber?: number

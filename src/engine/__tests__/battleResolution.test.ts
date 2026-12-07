@@ -1,12 +1,31 @@
 import { describe, expect, it } from 'vitest'
 import { calcolaAzioneSuprema, calcolaDanno } from '../battleEngine'
-import { resolveBattleAttack } from '../battleResolution'
+import { awardBattleKO, resolveBattleAttack } from '../battleResolution'
 import type { Lato, PokemonIstanza } from '@/types'
 
 const creature = (id: string, level: number, hp: number): PokemonIstanza => ({ istanzaId: id, specieId: 1, nome: id, livello: level, hp, xp: 0 })
 function squads(attacker: PokemonIstanza, defender: PokemonIstanza, side: Lato) { return side === 'A' ? [[attacker], [defender]] : [[defender], [attacker]] }
 
 describe('risoluzione comune ai due lati', () => {
+  it('assegna l’EXP di un KO anche al compagno che aveva attaccato, una sola volta e senza rianimarlo', () => {
+    const first = creature('first', 5, 12), finisher = creature('finisher', 5, 12)
+    const reserve = creature('reserve', 5, 12), enemy = creature('enemy', 5, 4)
+    const initial = resolveBattleAttack(calcolaDanno(first, enemy, 0, () => 0)!, 'A', [first, finisher, reserve], [enemy], 100, 100, false, true, [])
+    expect(initial.defender.hp).toBe(2)
+    const team = [creature('first', 5, 0), finisher, reserve]
+    const knockout = resolveBattleAttack(calcolaDanno(finisher, initial.defender, 0, () => 0)!, 'A', team, initial.squadB, 100, 100, false, true, initial.participation)
+    expect(knockout.squadA.map(({ livello, hp }) => [livello, hp])).toEqual([[6, 0], [6, 13], [5, 12]])
+    expect(knockout.sharedProgression?.awards.map(({ pokemon }) => pokemon.istanzaId)).toEqual(['first'])
+    expect(awardBattleKO(knockout.squadA, knockout.participation!, 'A', knockout.defender, knockout.defender).awards).toEqual([])
+  })
+
+  it('un KO indiretto premia chi aveva attaccato quel bersaglio anche dopo lo scambio', () => {
+    const first = creature('first', 5, 12), active = creature('active', 5, 12)
+    const enemy = creature('enemy', 5, 4)
+    const reward = awardBattleKO([first, active], [{ side: 'A', attackerId: 'first', targetId: 'enemy' }], 'A', enemy, { ...enemy, hp: 0 })
+    expect(reward.squad.map(({ livello }) => livello)).toEqual([6, 5])
+    expect(reward.awards).toHaveLength(1)
+  })
   it.each(['A', 'B'] as const)('risolve doppio KO da Suprema %s con XP prima del costo e vittoria dell’attaccante', (side) => {
     const attacker = creature('attacker', 14, 11)
     const defender = creature('defender', 5, 1)

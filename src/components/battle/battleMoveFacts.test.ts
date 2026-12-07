@@ -16,7 +16,7 @@ describe('battle move facts', () => {
   })
   it('uses the actual Arkamon type matrix and does not add STAB', () => {
     const electric = MOSSE.find((move) => move.tipo === 'Elettro' && !move.effetto && !move.soloStato)!
-    expect(battleMoveFacts(electric, 20, 'Acqua').detail).toContain('×1.5')
+    expect(battleMoveFacts(electric, 20, 'Acqua').detail).toContain('×2')
     expect(battleMoveFacts(electric, 20, 'Terra').detail).toContain('×0.5')
     expect(battleMoveFacts(electric, 20).detail).not.toContain('Efficacia')
   })

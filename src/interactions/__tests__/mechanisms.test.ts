@@ -65,6 +65,8 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(store().giocatore2.squadra[0].istanzaId).toBe(useGameStore.getState().giocatore2.squadra[0].istanzaId)
     expect(store().interactionProgress.completed1).toEqual([])
     expect(store().interactionProgress.log2.slice(-1)[0]?.message).toBe('Maggi vince la sfida.')
+    useGameStore.setState({ giocatoreAttivo: 2, turnoOverworld: { giocatoreAttivo: 2, azioniRimaste: 2 } })
+    expect(store().sfidaGiocatore(2)).toMatchObject({ ok: false, message: expect.stringContaining('già stata disputata') })
   })
 
   it('l’id della sfida libera è riservato nel catalogo', () => {
@@ -95,7 +97,7 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     const trainer = ALLENATORI.find((item) => item.tipo === 'NPC' && getLocalMap(item.luogo))!
     const trainerMap = getLocalMap(trainer.luogo)!
     useGameStore.setState({ posizione1: { ...store().posizione1, luogo: trainerMap.id }, posizioniLocali1: { [trainerMap.id]: trainerMap.startNode } })
-    save({ ...entry('tirchio'), mapId: trainerMap.id, nodeId: trainerMap.startNode, action: { kind: 'trainer', trainerId: trainer.id, coins: { win: -200, loss: 0 } } })
+    save({ ...entry('tirchio'), mapId: trainerMap.id, nodeId: trainerMap.startNode, action: { kind: 'trainer', trainerId: trainer.id, coins: { win: -trainer.guadagno!, loss: 0 } } })
     expect(store().eseguiInterazioneConfigurata(1, 'tirchio').ok).toBe(true)
     expect(finish('vittoria').ok).toBe(true)
     expect(store().giocatore1.monete).toBe(300)
@@ -214,7 +216,7 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
 
   it('la revisione 3 aggiorna le voci della revisione 2 solo se la regia non le ha toccate', () => {
     const mauro = DOCUMENT_CONTENT.updates.find((update) => update.before.id === 'doc-percorso-5-mauro')!
-    expect(mauro.after.action).toMatchObject({ kind: 'trainer', coins: { win: -200, loss: 0 } })
+    expect(mauro.after.action).toMatchObject({ kind: 'trainer', coins: { win: -460, loss: 0 } })
     const edited = { ...mauro.before, title: 'Mauro della regia' }
     const untouched = mergeDocumentContent({ interactions: [structuredClone(mauro.before)], roadBlocks: [] }, DOCUMENT_CONTENT)
     expect(untouched.interactions.find((entry) => entry.id === mauro.before.id)).toEqual(mauro.after)
