@@ -3,11 +3,23 @@ import { applicaXP, evolviIstanza, xpGuadagnato } from './battleEngine'
 import { teamProgressionLimit } from './teamLevelCap'
 
 /**
- * Esperienza condivisa (7 dicembre 2026, richiesta dell'utente): quando un avversario va KO, l'EXP spetta a
- * tutti gli Arkamon della squadra che lo hanno attaccato, non solo a chi ha dato il colpo finale. Chi ha dato
- * il colpo la riceve già dalla risoluzione dell'attacco; qui la ricevono gli altri partecipanti ancora in piedi,
- * uno dopo l'altro, con la fascia di livelli della squadra aggiornata a ogni salita.
+ * Esperienza condivisa (7 dicembre 2026, richieste dell'utente): quando un avversario va KO l'EXP spetta agli
+ * ultimi due Arkamon della squadra che lo hanno attaccato, anche se non hanno dato il colpo finale (sera del
+ * 7 dicembre: non più a tutti quelli che lo hanno attaccato). Chi ha dato il colpo la riceve già dalla
+ * risoluzione dell'attacco; qui la ricevono gli altri partecipanti ancora in piedi, con la fascia di livelli
+ * della squadra aggiornata a ogni salita.
  */
+export const MAX_ARKAMON_CON_EXP = 2
+
+/** Registra un attacco: l'attaccante passa in fondo all'elenco (dal meno al più recente), senza doppioni. */
+export function registraAttaccante(attaccanti: readonly string[], istanzaId: string): string[] {
+  return [...attaccanti.filter((id) => id !== istanzaId), istanzaId]
+}
+
+/** Gli ultimi due Arkamon diversi che hanno attaccato l'avversario, dal più recente. */
+export function ultimiAttaccanti(attaccanti: readonly string[]): string[] {
+  return attaccanti.slice(-MAX_ARKAMON_CON_EXP).reverse()
+}
 export interface SharedExperienceGain {
   prima: PokemonIstanza
   dopo: PokemonIstanza

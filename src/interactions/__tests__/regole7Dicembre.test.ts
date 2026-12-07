@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getLocalMap } from '@/data/localMaps'
+import { exitLabelPlacement } from '@/components/map/pointNames'
 import { getAdjacentMainMapNodes, isMainMapSeaRoute } from '@/data/mainMapRoads'
 import { builtInExits, localMapArrival } from '@/data/localMapExits'
 import { calcolaVariazioneMonete, calcolaHPMax } from '@/engine/battleEngine'
 import { closedPlaceOf, mainRoadBlock } from '@/engine/roadBlocks'
-import { condividiEsperienza } from '@/engine/sharedExperience'
+import { condividiEsperienza, registraAttaccante, ultimiAttaccanti } from '@/engine/sharedExperience'
 import { apriNegozio, chiudiNegozio } from '@/engine/turnoOverworld'
 import { useGameStore, creaIstanza } from '@/store/gameStore'
 import type { PokemonIstanza } from '@/types'
@@ -57,6 +58,16 @@ describe('esperienza condivisa', () => {
     expect(result.squadra.find((p) => p.istanzaId === 'a')?.livello).toBe(8)
     expect(result.squadra.find((p) => p.istanzaId === 'c')?.livello).toBe(7)
     expect(result.squadra.find((p) => p.istanzaId === 'd')?.livello).toBe(7)
+  })
+  it('vale solo per gli ultimi due Arkamon che hanno attaccato (sera del 7 dicembre)', () => {
+    let attaccanti: string[] = []
+    for (const id of ['a', 'b', 'c', 'b', 'd']) attaccanti = registraAttaccante(attaccanti, id)
+    expect(attaccanti).toEqual(['a', 'c', 'b', 'd'])
+    expect(ultimiAttaccanti(attaccanti)).toEqual(['d', 'b'])
+    const squadra = [pokemon('a', 8), pokemon('b', 7), pokemon('c', 7), pokemon('d', 8)]
+    const result = condividiEsperienza(squadra, ultimiAttaccanti(attaccanti), 'd', creaIstanza(13, 5)!)
+    expect(result.guadagni.map((gain) => gain.prima.istanzaId)).toEqual(['b'])
+    expect(result.squadra.map((p) => p.livello)).toEqual([8, 8, 7, 8])
   })
   it('rispetta la fascia di dieci livelli della squadra', () => {
     const squadra = [pokemon('a', 5), pokemon('b', 15)]
@@ -203,6 +214,16 @@ describe('strade del 7 dicembre', () => {
     const cagliari = getLocalMap('Cagliari')!, palermo = getLocalMap('Palermo')!
     expect(Object.values(builtInExits(cagliari))).toContain('Palermo')
     expect(Object.values(builtInExits(palermo))).toContain('Cagliari')
+  })
+  it('sul Percorso 9 il cartiglio «Palermo» non finisce sotto il pallino vicino (sera del 7 dicembre)', () => {
+    const map = getLocalMap('Percorso_9')!
+    const exit = map.nodes.find((node) => node.label === 'Punto 1')!
+    expect(exitLabelPlacement(exit, map.nodes, 'Palermo').side).not.toBe('ovest')
+    const venezia = getLocalMap('Venezia')!
+    for (const [nodeId, place] of Object.entries(builtInExits(venezia))) {
+      const node = venezia.nodes.find((entry) => entry.id === nodeId)!
+      expect(['est', 'ovest', 'nord', 'sud']).toContain(exitLabelPlacement(node, venezia.nodes, place).side)
+    }
   })
   it('Milano ha le uscite verso i Percorsi 2 e 3', () => {
     const exits = Object.values(builtInExits(getLocalMap('Milano')!))

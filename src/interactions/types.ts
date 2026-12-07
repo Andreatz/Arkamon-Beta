@@ -33,7 +33,9 @@ export type InteractionAction =
    */
   | { kind: 'trainer'; trainerId: number; coins?: TrainerCoinAdjustment }
   | { kind: 'bush'; bush: string }
-  | { kind: 'encounter'; speciesId: number; level: number }
+  | { kind: 'encounter'; speciesId: number; level: number
+    /** Battaglia senza cattura (7 dicembre 2026, Draghi Leggendari dell'Etna): l'Arkamon si sconfigge, non si cattura. */
+    noCapture?: boolean }
   // 29 novembre 2026: azioni per i contenuti del documento «Interazioni».
   /** Fermo (carcere di Torino): il giocatore salta i prossimi `turns` turni. */
   | { kind: 'hold'; turns: number }

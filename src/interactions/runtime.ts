@@ -1,4 +1,5 @@
 import { ALLENATORI, getAllenatore, getIncontri, getPokemon, squadraAllenatore } from '@/data'
+import { placeLabel } from '@/utils/placeLabel'
 import { getLocalMap } from '@/data/localMaps'
 import { SECRET_LOCATION_ID, canAccessSecretLocation } from '@/data/secretLocation'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
@@ -162,6 +163,7 @@ function makeBattle(state: InteractionRuntimeState, definition: InteractionDefin
   const pokemonB = opponents[0]
   return {
     tipo: type, pokemonA, pokemonB, squadraA: player.squadra, ...(trainerId !== undefined ? { squadraB: opponents, allenatoreId: trainerId } : {}),
+    ...(a.kind === 'encounter' && a.noCapture ? { catturaVietata: true } : {}),
     hpMaxA: calcolaHPMax(pokemonA), hpMaxB: calcolaHPMax(pokemonB),
     turnoCorrente: determinaIniziativa(pokemonA.livello, pokemonB.livello, rng, pokemonA.stato?.tipo, pokemonB.stato?.tipo),
     luogoRitorno: definition.mapId, log: [intro], evoluzioneInAttesa: null,
@@ -201,9 +203,8 @@ function resolveSpecialAction(definition: InteractionDefinition, player: StatoGi
     return { player: loss.player, progress, message: join(lead, loss.text), endsTurn: false, rewarded: true }
   }
   if (a.kind === 'travel') {
-    const destination = getLocalMap(a.mapId)
-    const node = destination?.nodes.find((entry) => entry.id === a.nodeId)
-    return { player, progress, message: join(lead, `Arrivi a ${a.mapId.replace(/_/g, ' ')}${node ? ` · ${node.label}` : ''}.`), endsTurn: true, travel: { mapId: a.mapId, nodeId: a.nodeId }, rewarded: true }
+    // 7 dicembre 2026: il nome del luogo, mai «Punto N».
+    return { player, progress, message: join(lead, `Arrivi a ${placeLabel(a.mapId)}.`), endsTurn: true, travel: { mapId: a.mapId, nodeId: a.nodeId }, rewarded: true }
   }
   if (a.kind === 'check') {
     const roll = 1 + Math.floor(Math.min(.99999999, Math.max(0, rng())) * a.die)

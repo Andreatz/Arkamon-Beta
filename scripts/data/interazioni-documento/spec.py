@@ -505,8 +505,34 @@ NOTES['Cagliari'] = ['Ettore e Marco Cugia: una battaglia ciascuno, una volta pe
 # PERCORSO 8
 R['Percorso_8'] = [
     *[E(**{**b, 'req': ['@risveglio']}) for b in bushes([(29, 'A'), (47, 'B')])],
+    # 7 dicembre 2026 (richiesta dell'utente): il Drago del Mulinello, per il giocatore 1, dopo il risveglio. Si sconfigge, non si cattura.
+    E(p=16, k='dragon', slug='drago-mulinello', title='Ao-shin, il Drago del Mulinello', scope='shared', player=1, req=['@risveglio'],
+      species=107, level=55,
+      text=('Il teletrasporto ti lascia su uno scoglio sul bordo del gorgo. Le acque si alzano di colpo e dal centro del Mulinello emerge Ao-shin, '
+            'il Drago degli abissi: è la sagoma che si intravedeva sotto le onde dal traghetto. Il risveglio forzato lo ha reso furioso.'),
+      outcome=('Ao-shin si placa. Riconosce che non vuoi usarlo né per la vanagloria di Luca né per gli affari di Matteo, abbassa la testa e '
+               'parla con una voce che sembra il mare: «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» Poi si '
+               'immerge nel gorgo. Sulla piattaforma il teletrasporto verso l’Etna si riattiva.')),
+    E(p=16, k='travel', slug='ritorno-etna', title='Teletrasporto verso l’Etna', scope='shared', player=1, req=['drago-mulinello'], price=0,
+      to=('Nascondiglio_Team_Towers', 1), text='Il teletrasporto si è riattivato: riporta all’uscita dell’Etna.'),
 ]
-NOTES['Percorso_8'] = ['Cespugli 29 e 47 solo dopo gli eventi dell’Etna. La sagoma del drago e la zona del drago leggendario restano da definire.']
+NOTES['Percorso_8'] = ['Cespugli 29 e 47 solo dopo gli eventi dell’Etna.',
+                       '7 dicembre 2026: al 16 il Drago del Mulinello (Ao-shin, livello 55, senza cattura) per il giocatore 1, poi il teletrasporto verso l’Etna.']
+
+# LUOGO LEGGENDARIO DEL PERCORSO 12 (Vesuvio)
+R['Leggendario_Percorso_12'] = [
+    # 7 dicembre 2026 (richiesta dell'utente): il Drago del Vesuvio, per il giocatore 2, dopo il risveglio. Si sconfigge, non si cattura.
+    E(p=20, k='dragon', slug='drago-vesuvio', title='Aka-shin, il Drago del Vesuvio', scope='shared', player=2, req=['@risveglio'],
+      species=108, level=55,
+      text=('Il teletrasporto ti lascia su una colonna di basalto sopra il mare di lava. Dal centro del vortice di fuoco si solleva Aka-shin, il '
+            'Drago della brace sotto il Vesuvio: le scaglie rosse brillano come tizzoni. Il risveglio forzato lo ha reso furioso.'),
+      outcome=('Aka-shin si placa. Riconosce che non vuoi usarlo né per la vanagloria di Luca né per gli affari di Matteo, piega il collo e '
+               'parla con una voce di brace: «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» Poi torna a dormire '
+               'nella lava. Sulla colonna il teletrasporto verso l’Etna si riattiva.')),
+    E(p=20, k='travel', slug='ritorno-etna', title='Teletrasporto verso l’Etna', scope='shared', player=2, req=['drago-vesuvio'], price=0,
+      to=('Nascondiglio_Team_Towers', 1), text='Il teletrasporto si è riattivato: riporta all’uscita dell’Etna.'),
+]
+NOTES['Leggendario_Percorso_12'] = ['7 dicembre 2026: al 20 il Drago del Vesuvio (Aka-shin, livello 55, senza cattura) per il giocatore 2, poi il teletrasporto verso l’Etna.']
 
 # PALERMO
 R['Palermo'] = [
@@ -636,19 +662,46 @@ R['Nascondiglio_Team_Towers'] = [
             'che odio nelle lotte moderne! Con i due Draghi al nostro fianco costringeremo la Lega a riscrivere ogni regola!»')),
     E(p=72, k='trainer', tid=276, slug='matteo', title='Matteo, capo del Team Towers', npc='Matteo (Team Towers)', scope='shared',
       text='Sistema i gemelli della giacca con un sorriso affaristico: «Preparatevi a una lezione di vera strategia… anche se dubito che riuscireste a capire le regole avanzate senza una guida adeguata.»'),
+    # 7 dicembre 2026 (richiesta dell'utente): dopo Luca e Matteo i Draghi fuggono; le piattaforme di teletrasporto della base (73 e 71)
+    # portano il giocatore 1 al Mulinello (Percorso 8) e il giocatore 2 al Vesuvio (luogo leggendario del Percorso 12). Battuti i Draghi
+    # (senza cattura) il teletrasporto riporta all'uscita dell'Etna (1), dove c'è l'epilogo e AnimeeTopi consegna l'Abbonamento.
     E(p=72, k='npc', slug='risveglio', title='Il risveglio dei Draghi', scope='shared', req=['luca', 'matteo'],
       text='Luca cade in ginocchio. Sul terminale centrale compaiono ordini di spedizione per mezzo milione di scatole…',
-      outcome=('Matteo alza le spalle: «Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia?» In quel momento le macchine '
-               'liberano i due Draghi Leggendari. Melia e Maggi li calmano, dimostrando di non volerli usare: i Draghi si placano e volano verso il '
-               'Mulinello e il Vesuvio. «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» All’uscita il Team Towers viene '
-               'arrestato e la capopalestra di Grosseto è libera. AnimeeTopi della Lega vi consegna l’Abbonamento a Vita sugli Spostamenti.')),
-    E(p=72, k='place', slug='abbonamento', title='Abbonamento a Vita sugli Spostamenti', npc='AnimeeTopi (Superquattro)', req=['risveglio'], reward={'abbonamento-spostamenti': 1},
-      text='AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme: ecco il premio riservato ai migliori.»',
-      outcome='Ricevi l’Abbonamento a Vita sugli Spostamenti: dalla mappa principale puoi teletrasportarti in un luogo già visitato, al costo di un movimento.'),
+      outcome=('Luca: «Matteo… cos’è quel file sul terminale centrale?! Perché ci sono ordini di spedizione per mezzo milione di scatole con il '
+               'nostro simbolo?!» Matteo alza le spalle: «Suvvia, Luca! Secondo te avevo finanziato questa base dentro un vulcano per pura '
+               'filosofia? A nessuno interessa se le lotte sono veloci o lente… a meno che non siano così complicate da costringere tutti i '
+               'ragazzini d’Italia a comprare il mio gioco TOWERS! E ora che i Draghi sono quasi svegli—» In quel momento le macchine lasciate '
+               'attive da Matteo liberano i due Draghi Leggendari, che emergono furiosi dal sonno millenario e fuggono: uno verso il Mulinello, '
+               'l’altro verso il Vesuvio. Le piattaforme di teletrasporto ai lati della Sala dei Bottoni si accendono sulle loro tracce: '
+               'Maggi raggiunge il Mulinello, Melia il Vesuvio.')),
+    E(p=73, k='travel', slug='teletrasporto-mulinello', title='Teletrasporto verso il Mulinello', scope='shared', player=1, req=['risveglio'], price=0,
+      to=('Percorso_8', 16),
+      text='La piattaforma di teletrasporto di Matteo punta ancora sul Mulinello, dove è fuggito il Drago degli abissi. Maggi sale sulla piattaforma.'),
+    E(p=71, k='travel', slug='teletrasporto-vesuvio', title='Teletrasporto verso il Vesuvio', scope='shared', player=2, req=['risveglio'], price=0,
+      to=('Leggendario_Percorso_12', 20),
+      text='La piattaforma di teletrasporto di Matteo punta ancora sul Vesuvio, dove è fuggito il Drago della brace. Melia sale sulla piattaforma.'),
+    E(p=1, k='npc', slug='epilogo-arresto', title='All’uscita dell’Etna', npc='Sara (Capopalestra)', scope='shared',
+      req=['Percorso_8:drago-mulinello', 'Leggendario_Percorso_12:drago-vesuvio'],
+      text=('All’uscita dell’Etna c’è una scena trionfale: l’intero Team Towers, Jack, Frank e tutti i luogotenenti compresi, è ammanettato e '
+            'scortato via dalle autorità. Luca e Matteo passano a testa bassa, senza più guardarsi. Dalla cella della Sala dei Bottoni esce, sana '
+            'e salva, Sara, la capopalestra di Grosseto: «Non sapevo se qualcuno sarebbe mai arrivato fin qui… Grazie, ragazzi. La mia palestra vi '
+            'aspetta, e stavolta senza sbarre.»')),
+    E(p=1, k='npc', slug='epilogo-vik', title='Vik, per i Capipalestra', npc='Vik (Capopalestra)', scope='shared', req=['epilogo-arresto'],
+      text=('Vik: «I capipalestra della nazione erano in allerta da giorni: è stato il sindaco di Reggio Calabria ad avvisarci, dopo avervi '
+             'incontrati. Avete fatto quello che nessuno di noi è riuscito a fare. Parlo a nome di tutte le palestre: grazie.»')),
+    E(p=1, k='npc', slug='epilogo-ben', title='Ben, l’ex sindaco', npc='Beniamino (sindaco)', scope='shared', req=['epilogo-arresto'],
+      text=('Ben: «Ex sindaco, ormai. Mi sono dimesso dopo lo scandalo: un sindaco che si fa ingannare così non merita la fascia. Ma almeno '
+             'una cosa giusta l’ho fatta, avvisare le palestre. Il resto l’avete fatto voi.»')),
+    E(p=1, k='place', slug='abbonamento', title='Abbonamento a Vita sugli Spostamenti', npc='AnimeeTopi (Superquattro)', req=['epilogo-arresto'],
+      reward={'abbonamento-spostamenti': 1},
+      text=('AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme. Come riconoscimento ufficiale '
+            'per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»'),
+      outcome=('Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto '
+               '(un movimento).')),
 ]
 NOTES['Nascondiglio_Team_Towers'] = ['Ogni coppia di luogotenenti: due battaglie (una per giocatore), una volta per la partita. La postazione del codice (111) richiede le quattro coppie.',
-                                     'Premio «Teletrasporto»: dopo il risveglio ognuno ritira l’Abbonamento a Vita sugli Spostamenti al 72 (comando «Teletrasporto» sulla mappa principale).',
-                                     'La prigioniera di Grosseto e la riunione con Vik, Ben e AnimeeTopi sono nel testo del risveglio.']
+                                     '7 dicembre 2026 (richiesta dell’utente): dopo Luca e Matteo (72) il risveglio apre i teletrasporti 73 (giocatore 1 → Mulinello, Percorso 8) e 71 (giocatore 2 → Vesuvio, luogo leggendario del Percorso 12).',
+                                     'Battuti i due Draghi si torna all’uscita (1): epilogo con Sara, Vik e Ben; AnimeeTopi consegna l’Abbonamento (Teletrasporto) a ciascun giocatore.']
 
 # PERCORSO 10
 R['Percorso_10'] = [

@@ -219,6 +219,8 @@ export interface StatoBattaglia {
   checkpoint?: BattleCheckpoint
   /** Reward settlement is idempotent even if the game reloads before leaving the scene. */
   ricompenseApplicate?: boolean
+  /** Selvatico che non si può catturare (7 dicembre 2026, Draghi Leggendari dell'Etna). */
+  catturaVietata?: boolean
   /** Usi delle mosse limitate in questa lotta: istanzaId → id mossa → usi già fatti. */
   usiMosse?: UsiMosse
 }

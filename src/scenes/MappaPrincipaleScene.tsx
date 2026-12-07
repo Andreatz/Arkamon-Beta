@@ -245,6 +245,8 @@ export function MappaPrincipaleScene() {
   const teletrasporta = useGameStore((s) => s.teletrasporta)
   // Teletrasporto (1° dicembre 2026): Abbonamento a Vita sugli Spostamenti, verso i luoghi già visitati.
   const [teleportOpen, setTeleportOpen] = useState(false)
+  // 7 dicembre 2026 (richiesta dell'utente): con l'Abbonamento si clicca la città o il percorso già visitato e si conferma.
+  const [teleportConfirm, setTeleportConfirm] = useState<string | null>(null)
   const teleportTargets = useGameStore((s) => {
     const id = s.turnoOverworld.giocatoreAttivo
     return teleportDestinations(s[id === 1 ? 'giocatore1' : 'giocatore2'], s[id === 1 ? 'posizione1' : 'posizione2'], s[id === 1 ? 'posizioniLocali1' : 'posizioniLocali2']).join('|')
@@ -310,7 +312,7 @@ export function MappaPrincipaleScene() {
     rect: AdminLayoutRect
   ) => updateSceneLayout({ scene: 'mainMapUi', key, rect })
 
-  useEffect(() => { setSelectedDestination(null); setPreviewDestination(null) }, [activeNodeName, giocatoreAttivo])
+  useEffect(() => { setSelectedDestination(null); setPreviewDestination(null); setTeleportConfirm(null) }, [activeNodeName, giocatoreAttivo])
 
   // Regia della mappa: la camera accompagna ogni spostamento e ogni cambio di turno;
   // la fascia "Turno di …" attraversa lo schermo quando il turno passa.
@@ -368,6 +370,10 @@ export function MappaPrincipaleScene() {
 
     if (movimentoDisponibile && reachableNodeNames.includes(nome)) {
       setSelectedDestination(nome)
+      setTeleportConfirm(null)
+    } else if (movimentoDisponibile && teleportTargets.split('|').includes(nome)) {
+      setSelectedDestination(null)
+      setTeleportConfirm(nome)
     }
 
     void tipo
@@ -756,7 +762,8 @@ export function MappaPrincipaleScene() {
         const isCurrent = luogo.nome === activeNodeName
         const isReachable =
           movimentoDisponibile && reachableNodeNames.includes(luogo.nome)
-        const isActionable = isCurrent || isReachable
+        const isTeleportTarget = !isReachable && movimentoDisponibile && !!teleportTargets && teleportTargets.split('|').includes(luogo.nome)
+        const isActionable = isCurrent || isReachable || isTeleportTarget
         const iconSize = getMapNodeIconSize(luogo.nome, coord.tipo)
         return (
           <div
@@ -784,7 +791,8 @@ export function MappaPrincipaleScene() {
               onFocus={() => setPreviewDestination(isReachable ? luogo.nome : null)}
               onBlur={() => setPreviewDestination(null)}
               aria-pressed={selectedDestination === luogo.nome}
-              aria-label={`${placeLabel(luogo.nome)}${isCurrent ? ', posizione attuale' : isReachable ? ', 1 movimento' : ', non raggiungibile'}`}
+              aria-label={`${placeLabel(luogo.nome)}${isCurrent ? ', posizione attuale' : isReachable ? ', 1 movimento' : isTeleportTarget ? ', teletrasporto · 1 movimento' : ', non raggiungibile'}`}
+              data-teleport-target={isTeleportTarget || undefined}
               className={`world-map-node flex flex-col items-center justify-center gap-0.5 ${
                 !layoutEditing && !isActionable ? 'cursor-default' : ''
               }`}
@@ -970,6 +978,13 @@ export function MappaPrincipaleScene() {
         title={closedRoad(activeNodeName, hiddenPassageOnMap.id)?.message}
         disabled={!movimentoDisponibile || !!closedRoad(activeNodeName, hiddenPassageOnMap.id)} onClick={() => attraversaPassaggioSegreto(giocatoreAttivo)}>
         {closedRoad(activeNodeName, hiddenPassageOnMap.id)?.title ?? `Verso ${placeLabel(hiddenPassageOnMap.id)} · 1 movimento`}</GameButton>}
+
+      {teleportConfirm && !previewDestination && movimentoDisponibile && !layoutEditing && <aside className="world-map-destination" aria-label="Teletrasporto" data-teleport-confirm={teleportConfirm}>
+        <p>Teletrasporto</p><h2>{placeLabel(teleportConfirm)}</h2>
+        <p>Abbonamento a Vita sugli Spostamenti · 1 movimento</p>
+        <GameButton tone="primary" onClick={() => { if (teletrasporta(giocatoreAttivo, teleportConfirm)) setTeleportConfirm(null) }}>Conferma teletrasporto</GameButton>
+        <GameButton onClick={() => setTeleportConfirm(null)}>Annulla</GameButton>
+      </aside>}
 
       {previewDestination && reachableNodeNames.includes(previewDestination) && movimentoDisponibile && !layoutEditing && <aside className="world-map-destination" aria-label="Destinazione selezionata">
         <p>Prossima destinazione</p><h2>{placeLabel(previewDestination)}</h2>

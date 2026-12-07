@@ -6206,6 +6206,142 @@
   }
  },
  {
+  "id": "doc-percorso-8-drago-mulinello",
+  "mapId": "Percorso_8",
+  "nodeId": "n16",
+  "title": "Ao-shin, il Drago del Mulinello",
+  "dialogue": "Il teletrasporto ti lascia su uno scoglio sul bordo del gorgo. Le acque si alzano di colpo e dal centro del Mulinello emerge Ao-shin, il Drago degli abissi: è la sagoma che si intravedeva sotto le onde dal traghetto. Il risveglio forzato lo ha reso furioso.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-risveglio"
+   ],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "encounter",
+   "speciesId": 107,
+   "level": 55,
+   "noCapture": true
+  },
+  "outcome": "Ao-shin si placa. Riconosce che non vuoi usarlo né per la vanagloria di Luca né per gli affari di Matteo, abbassa la testa e parla con una voce che sembra il mare: «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» Poi si immerge nel gorgo. Sulla piattaforma il teletrasporto verso l’Etna si riattiva."
+ },
+ {
+  "id": "doc-percorso-8-ritorno-etna",
+  "mapId": "Percorso_8",
+  "nodeId": "n16",
+  "title": "Teletrasporto verso l’Etna",
+  "dialogue": "Il teletrasporto si è riattivato: riporta all’uscita dell’Etna.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-percorso-8-drago-mulinello"
+   ],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "travel",
+   "mapId": "Nascondiglio_Team_Towers",
+   "nodeId": "n1"
+  }
+ },
+ {
+  "id": "doc-leggendario-percorso-12-drago-vesuvio",
+  "mapId": "Leggendario_Percorso_12",
+  "nodeId": "n20",
+  "title": "Aka-shin, il Drago del Vesuvio",
+  "dialogue": "Il teletrasporto ti lascia su una colonna di basalto sopra il mare di lava. Dal centro del vortice di fuoco si solleva Aka-shin, il Drago della brace sotto il Vesuvio: le scaglie rosse brillano come tizzoni. Il risveglio forzato lo ha reso furioso.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-risveglio"
+   ],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "encounter",
+   "speciesId": 108,
+   "level": 55,
+   "noCapture": true
+  },
+  "outcome": "Aka-shin si placa. Riconosce che non vuoi usarlo né per la vanagloria di Luca né per gli affari di Matteo, piega il collo e parla con una voce di brace: «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» Poi torna a dormire nella lava. Sulla colonna il teletrasporto verso l’Etna si riattiva."
+ },
+ {
+  "id": "doc-leggendario-percorso-12-ritorno-etna",
+  "mapId": "Leggendario_Percorso_12",
+  "nodeId": "n20",
+  "title": "Teletrasporto verso l’Etna",
+  "dialogue": "Il teletrasporto si è riattivato: riporta all’uscita dell’Etna.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-leggendario-percorso-12-drago-vesuvio"
+   ],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "travel",
+   "mapId": "Nascondiglio_Team_Towers",
+   "nodeId": "n1"
+  }
+ },
+ {
   "id": "doc-palermo-oggetto",
   "mapId": "Palermo",
   "nodeId": "n51",
@@ -8098,15 +8234,15 @@
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Matteo alza le spalle: «Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia?» In quel momento le macchine liberano i due Draghi Leggendari. Melia e Maggi li calmano, dimostrando di non volerli usare: i Draghi si placano e volano verso il Mulinello e il Vesuvio. «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» All’uscita il Team Towers viene arrestato e la capopalestra di Grosseto è libera. AnimeeTopi della Lega vi consegna l’Abbonamento a Vita sugli Spostamenti."
+  "outcome": "Luca: «Matteo… cos’è quel file sul terminale centrale?! Perché ci sono ordini di spedizione per mezzo milione di scatole con il nostro simbolo?!» Matteo alza le spalle: «Suvvia, Luca! Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia? A nessuno interessa se le lotte sono veloci o lente… a meno che non siano così complicate da costringere tutti i ragazzini d’Italia a comprare il mio gioco TOWERS! E ora che i Draghi sono quasi svegli—» In quel momento le macchine lasciate attive da Matteo liberano i due Draghi Leggendari, che emergono furiosi dal sonno millenario e fuggono: uno verso il Mulinello, l’altro verso il Vesuvio. Le piattaforme di teletrasporto ai lati della Sala dei Bottoni si accendono sulle loro tracce: Maggi raggiunge il Mulinello, Melia il Vesuvio."
  },
  {
-  "id": "doc-nascondiglio-team-towers-abbonamento",
+  "id": "doc-nascondiglio-team-towers-teletrasporto-mulinello",
   "mapId": "Nascondiglio_Team_Towers",
-  "nodeId": "n72",
-  "title": "Abbonamento a Vita sugli Spostamenti",
-  "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme: ecco il premio riservato ai migliori.»",
-  "scope": "player",
+  "nodeId": "n73",
+  "title": "Teletrasporto verso il Mulinello",
+  "dialogue": "La piattaforma di teletrasporto di Matteo punta ancora sul Mulinello, dove è fuggito il Drago degli abissi. Maggi sale sulla piattaforma.",
+  "scope": "shared",
   "enabled": true,
   "repeatable": false,
   "requirements": {
@@ -8116,6 +8252,163 @@
    "items": {},
    "completedInteractions": [
     "doc-nascondiglio-team-towers-risveglio"
+   ],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "travel",
+   "mapId": "Percorso_8",
+   "nodeId": "n16"
+  }
+ },
+ {
+  "id": "doc-nascondiglio-team-towers-teletrasporto-vesuvio",
+  "mapId": "Nascondiglio_Team_Towers",
+  "nodeId": "n71",
+  "title": "Teletrasporto verso il Vesuvio",
+  "dialogue": "La piattaforma di teletrasporto di Matteo punta ancora sul Vesuvio, dove è fuggito il Drago della brace. Melia sale sulla piattaforma.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-risveglio"
+   ],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "travel",
+   "mapId": "Leggendario_Percorso_12",
+   "nodeId": "n20"
+  }
+ },
+ {
+  "id": "doc-nascondiglio-team-towers-epilogo-arresto",
+  "mapId": "Nascondiglio_Team_Towers",
+  "nodeId": "n1",
+  "title": "All’uscita dell’Etna",
+  "dialogue": "All’uscita dell’Etna c’è una scena trionfale: l’intero Team Towers, Jack, Frank e tutti i luogotenenti compresi, è ammanettato e scortato via dalle autorità. Luca e Matteo passano a testa bassa, senza più guardarsi. Dalla cella della Sala dei Bottoni esce, sana e salva, Sara, la capopalestra di Grosseto: «Non sapevo se qualcuno sarebbe mai arrivato fin qui… Grazie, ragazzi. La mia palestra vi aspetta, e stavolta senza sbarre.»",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-percorso-8-drago-mulinello",
+    "doc-leggendario-percorso-12-drago-vesuvio"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  }
+ },
+ {
+  "id": "doc-nascondiglio-team-towers-epilogo-vik",
+  "mapId": "Nascondiglio_Team_Towers",
+  "nodeId": "n1",
+  "title": "Vik, per i Capipalestra",
+  "dialogue": "Vik: «I capipalestra della nazione erano in allerta da giorni: è stato il sindaco di Reggio Calabria ad avvisarci, dopo avervi incontrati. Avete fatto quello che nessuno di noi è riuscito a fare. Parlo a nome di tutte le palestre: grazie.»",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-epilogo-arresto"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  }
+ },
+ {
+  "id": "doc-nascondiglio-team-towers-epilogo-ben",
+  "mapId": "Nascondiglio_Team_Towers",
+  "nodeId": "n1",
+  "title": "Ben, l’ex sindaco",
+  "dialogue": "Ben: «Ex sindaco, ormai. Mi sono dimesso dopo lo scandalo: un sindaco che si fa ingannare così non merita la fascia. Ma almeno una cosa giusta l’ho fatta, avvisare le palestre. Il resto l’avete fatto voi.»",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-epilogo-arresto"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  }
+ },
+ {
+  "id": "doc-nascondiglio-team-towers-abbonamento",
+  "mapId": "Nascondiglio_Team_Towers",
+  "nodeId": "n1",
+  "title": "Abbonamento a Vita sugli Spostamenti",
+  "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme. Come riconoscimento ufficiale per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-nascondiglio-team-towers-epilogo-arresto"
    ]
   },
   "cost": {
@@ -8131,7 +8424,7 @@
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Ricevi l’Abbonamento a Vita sugli Spostamenti: dalla mappa principale puoi teletrasportarti in un luogo già visitato, al costo di un movimento."
+  "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
  },
  {
   "id": "doc-percorso-10-telefonata-prof",

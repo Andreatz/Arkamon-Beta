@@ -21,8 +21,8 @@ describe('ritratti degli NPC (4 dicembre 2026)', () => {
     expect(trainerPortrait(333)).toBe('trainer-fedeasc')
     expect(trainerPortrait(335)).toBe('trainer-paradox')
     expect(trainerPortrait(330)).toBe('npc-lempo')
-    // Il vecchio ritratto di Edo era Poggio: Edo resta senza immagine.
-    expect(trainerPortrait(256)).toBeUndefined()
+    // 7 dicembre 2026 («Edo/Poggio/Rivale»): Edo è il rivale, con il ritratto e il pupazzetto di Poggio.
+    expect(trainerPortrait(256)).toBe('trainer-poggio')
   })
 
   it('ogni ritratto citato esiste in public/ui/npc', () => {

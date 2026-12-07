@@ -1664,6 +1664,72 @@
   },
   {
    "before": {
+    "id": "doc-nascondiglio-team-towers-risveglio",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n72",
+    "title": "Il risveglio dei Draghi",
+    "dialogue": "Luca cade in ginocchio. Sul terminale centrale compaiono ordini di spedizione per mezzo milione di scatole…",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-luca",
+      "doc-nascondiglio-team-towers-matteo"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Matteo alza le spalle: «Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia?» In quel momento le macchine liberano i due Draghi Leggendari. Melia e Maggi li calmano, dimostrando di non volerli usare: i Draghi si placano e volano verso il Mulinello e il Vesuvio. «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» All’uscita il Team Towers viene arrestato e la capopalestra di Grosseto è libera. AnimeeTopi della Lega vi consegna l’Abbonamento a Vita sugli Spostamenti."
+   },
+   "after": {
+    "id": "doc-nascondiglio-team-towers-risveglio",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n72",
+    "title": "Il risveglio dei Draghi",
+    "dialogue": "Luca cade in ginocchio. Sul terminale centrale compaiono ordini di spedizione per mezzo milione di scatole…",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-luca",
+      "doc-nascondiglio-team-towers-matteo"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Luca: «Matteo… cos’è quel file sul terminale centrale?! Perché ci sono ordini di spedizione per mezzo milione di scatole con il nostro simbolo?!» Matteo alza le spalle: «Suvvia, Luca! Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia? A nessuno interessa se le lotte sono veloci o lente… a meno che non siano così complicate da costringere tutti i ragazzini d’Italia a comprare il mio gioco TOWERS! E ora che i Draghi sono quasi svegli—» In quel momento le macchine lasciate attive da Matteo liberano i due Draghi Leggendari, che emergono furiosi dal sonno millenario e fuggono: uno verso il Mulinello, l’altro verso il Vesuvio. Le piattaforme di teletrasporto ai lati della Sala dei Bottoni si accendono sulle loro tracce: Maggi raggiunge il Mulinello, Melia il Vesuvio."
+   }
+  },
+  {
+   "before": {
     "id": "doc-foggia-volantino-1",
     "mapId": "Foggia",
     "nodeId": "n42",
@@ -2252,6 +2318,74 @@
     "action": {
      "kind": "dialogue"
     }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-nascondiglio-team-towers-abbonamento",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n72",
+    "title": "Abbonamento a Vita sugli Spostamenti",
+    "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme: ecco il premio riservato ai migliori.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-risveglio"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "abbonamento-spostamenti": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Ricevi l’Abbonamento a Vita sugli Spostamenti: dalla mappa principale puoi teletrasportarti in un luogo già visitato, al costo di un movimento."
+   },
+   "after": {
+    "id": "doc-nascondiglio-team-towers-abbonamento",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n1",
+    "title": "Abbonamento a Vita sugli Spostamenti",
+    "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme. Come riconoscimento ufficiale per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-epilogo-arresto"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "abbonamento-spostamenti": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
    }
   }
  ],

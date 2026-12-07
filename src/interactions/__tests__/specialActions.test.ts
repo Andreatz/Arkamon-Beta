@@ -145,7 +145,9 @@ describe('nuove azioni delle interazioni (29 novembre 2026)', () => {
     expect(validateInteraction(entry('a', { trigger: 'arrival', cost: { coins: 5, items: {} } }))).toContain('non ha un costo')
     expect(validateInteraction(entry('b', { trigger: 'arrival', action: { kind: 'encounter', speciesId: 1, level: 5 } }))).toContain('In automatico')
     expect(validateInteraction(entry('c', { action: { kind: 'travel', mapId: map.id, nodeId: map.startNode } }))).toContain('altro luogo')
-    expect(validateInteraction(entry('d', { action: { kind: 'travel', mapId: 'Leggendario_Percorso_3', nodeId: getLocalMap('Leggendario_Percorso_3')!.startNode } }))).toContain('luoghi nascosti')
+    // 7 dicembre 2026: i luoghi nascosti liberi si raggiungono in viaggio (teletrasporti dell'Etna); la Lega no.
+    expect(validateInteraction(entry('d', { action: { kind: 'travel', mapId: 'Leggendario_Percorso_3', nodeId: getLocalMap('Leggendario_Percorso_3')!.startNode } }))).toBeNull()
+    expect(validateInteraction(entry('d', { action: { kind: 'travel', mapId: 'Lega_2', nodeId: getLocalMap('Lega_2')!.startNode } }))).toContain('Lega')
     expect(validateInteraction(entry('e', { action: { kind: 'penalty', loss: emptyLoss() } }))).toContain('perde il giocatore')
     expect(validateInteraction(entry('f', { action: { kind: 'check', die: 6, target: 7, successText: '', failureText: '', failure: emptyLoss(), failureHoldTurns: 0 } }))).toContain('d6 o un d20')
     expect(validateInteraction(entry('g', { arrivalNeedsBothPlayers: true }))).toContain('solo per gli eventi')

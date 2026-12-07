@@ -228,6 +228,7 @@ export function AdminInteractionEditor() {
       {draft.action.kind === 'encounter' && <>
         <label>Specie<select value={draft.action.speciesId} onChange={(e) => { if (draft.action.kind === 'encounter') change({ action: { ...draft.action, speciesId: Number(e.target.value) } }) }}>{POKEMON_BASE.map((species) => <option key={species.id} value={species.id}>{species.nome}</option>)}</select></label>
         <label>Livello incontro<input type="number" min={5} max={100} value={draft.action.level} onChange={(e) => { if (draft.action.kind === 'encounter') change({ action: { ...draft.action, level: Number(e.target.value) } }) }} /></label>
+        <label><input type="checkbox" checked={!!draft.action.noCapture} onChange={(e) => { if (draft.action.kind === 'encounter') change({ action: { ...draft.action, noCapture: e.target.checked || undefined } }) }} /> Senza cattura (si sconfigge soltanto)</label>
       </>}
       <label className="interaction-check"><input type="checkbox" checked={draft.enabled} onChange={(e) => change({ enabled: e.target.checked })} />Disponibile nel gioco</label>
       <label className="interaction-check"><input type="checkbox" disabled={!REPEATABLE_KINDS.includes(draft.action.kind) || draft.action.kind === 'shop'} checked={draft.repeatable} onChange={(e) => change({ repeatable: e.target.checked })} />Ripetibile, senza premio (non per battaglie, cespugli e incontri)</label>

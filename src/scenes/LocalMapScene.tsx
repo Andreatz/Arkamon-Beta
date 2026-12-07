@@ -1,4 +1,5 @@
 import { puoInteragire } from '@/engine/turnoOverworld'
+import { AnimatedNumber } from '@/motion/ui/AnimatedNumber'
 import { GameButton } from '@/components/ui/GameButton'
 import { isRouteLocation } from '@/data/routeLocation'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -216,7 +217,11 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   const figures: Record<string, { src: string; name: string; portrait: string }> = {}
   for (const metOnly of [true, false]) {
     for (const entry of definitions) {
-      if (!entry.enabled || entry.mapId !== map.id || figures[entry.nodeId] || interactionTrigger(entry) !== 'interact') continue
+      if (!entry.enabled || entry.mapId !== map.id || figures[entry.nodeId]) continue
+      // 7 dicembre 2026 (richiesta dell'utente: Poggio a Venezia): anche gli eventi all'arrivo con un personaggio mostrano
+      // il pupazzetto, finché l'evento non è avvenuto.
+      const trigger = interactionTrigger(entry)
+      if (trigger !== 'interact' && (trigger !== 'arrival' || isInteractionComplete(progress, entry, actor))) continue
       const portrait = interactionPortrait(entry)
       if (!portrait) continue
       const met = isInteractionComplete(progress, entry, actor)
@@ -390,7 +395,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
         {[player1, player2].map((owner) => <PlayerFace key={owner.id} playerId={owner.id} />)}
       </PanelIcon> : <div className="ref-local-players arka-panel-collapsible" aria-label="Giocatori">
         <MinimizeButton label="giocatori" onClick={() => setPlayersCollapsed(true)} />
-        {[player1,player2].map(owner=><span key={owner.id} data-active={owner.id===actor}><PlayerFace playerId={owner.id} /><span>{owner.nome || `Giocatore ${owner.id}`} · G{owner.id}<small>{owner.id===actor?'Turno attuale':'In attesa'}</small></span></span>)}</div>}
+        {[player1,player2].map(owner=><span key={owner.id} data-active={owner.id===actor}><PlayerFace playerId={owner.id} /><span>{owner.nome || `Giocatore ${owner.id}`} · G{owner.id}<small>{owner.id===actor?'Turno attuale':'In attesa'}</small>
+          {/* 7 dicembre 2026 (richiesta dell'utente): le monete di ciascun giocatore anche sulla mappa locale. */}
+          <b className="ref-local-coins" data-player-coins={owner.id} aria-label={`${owner.monete} monete`}>₳ <AnimatedNumber value={owner.monete} /></b></span></span>)}</div>}
       {passage}
       <div className="ref-local-turn-buttons">
         {undo}

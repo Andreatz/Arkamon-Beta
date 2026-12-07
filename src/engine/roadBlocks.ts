@@ -4,6 +4,7 @@
  */
 import type { LocalMapDefinition } from '@data/localMaps'
 import type { RoadBlockDefinition } from '@/interactions/types'
+import { isHiddenLocation } from '@/data/secretLocation'
 
 export interface RoadBlockContext {
   gymIds: ReadonlySet<number>
@@ -26,9 +27,13 @@ export function isRoadBlockActive(block: RoadBlockDefinition, context: RoadBlock
 
 /**
  * Luogo chiuso da un blocco (7 dicembre 2026): quando il blocco chiude due o più strade che hanno un solo luogo in
- * comune (tutte le strade del Percorso 5), quel luogo è chiuso. Chi ci si trova già può uscirne; nessuno può entrarci.
+ * comune (tutte le strade del Percorso 5), oppure la sola strada verso un luogo nascosto, quel luogo è chiuso. Chi ci
+ * si trova già può uscirne; nessuno può entrarci.
  */
 export function closedPlaceOf(block: RoadBlockDefinition): string | undefined {
+  // 7 dicembre 2026 (sera): una porta verso un luogo nascosto (luoghi leggendari) chiude il luogo nascosto. Chi c'è
+  // arrivato col teletrasporto dell'Etna ne esce; da fuori non si entra.
+  if (block.roads.length === 1) return block.roads[0].find((place) => isHiddenLocation(place))
   if (block.roads.length < 2) return undefined
   const common = block.roads.slice(1).reduce<string[]>((places, [a, b]) => places.filter((place) => place === a || place === b), [...block.roads[0]])
   return common.length === 1 ? common[0] : undefined

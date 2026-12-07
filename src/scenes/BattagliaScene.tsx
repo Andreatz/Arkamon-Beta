@@ -30,7 +30,7 @@ import { BattleLayoutProvider, useResolvedBattleLayout } from '@/ui-studio/battl
 import { useRegiaStore } from '@/regia/regiaStore'
 import { usePublicPresentation } from '@/regia/publicPresentation'
 import { teamProgressionLimit } from '@/engine/teamLevelCap'
-import { condividiEsperienza } from '@/engine/sharedExperience'
+import { condividiEsperienza, registraAttaccante, ultimiAttaccanti } from '@/engine/sharedExperience'
 import { nextSeededRandom } from '@/challenges/seededRandom'
 import { exitChallenge } from '@/challenges/challengeRuntime'
 import { BattleItemDialog } from '@/shop/BattleItemDialog'
@@ -355,7 +355,8 @@ export function BattagliaScene() {
   // 5 dicembre 2026 (richiesta dell'utente): l'evoluzione avvenuta in battaglia ha la sua animazione, sopra la battaglia.
   const [evoluzioniInScena, setEvoluzioniInScena] = useState<BattleEvolution[]>([])
   // 7 dicembre 2026: chi ha attaccato ciascun avversario (id avversario → id dei tuoi Arkamon), per l'EXP condivisa.
-  const attaccantiPerAvversario = useRef(new Map<string, Set<string>>())
+  // Attaccanti di ogni avversario, dal meno al più recente: l'EXP del KO va agli ultimi due (7 dicembre 2026).
+  const attaccantiPerAvversario = useRef(new Map<string, string[]>())
   const annunciaEvoluzione = (prima: PokemonIstanza, dopo: PokemonIstanza) => {
     if (prima.specieId === dopo.specieId) return
     setEvoluzioniInScena((coda) => [...coda, { key: `${dopo.istanzaId}:${dopo.specieId}`, oldSpecieId: prima.specieId, newSpecieId: dopo.specieId, nome: prima.nome, nuovoNome: dopo.nome, livello: dopo.livello }])
@@ -1221,8 +1222,7 @@ export function BattagliaScene() {
     if (!ris) return
 
     const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge, !isDuel)
-    const attaccanti = attaccantiPerAvversario.current.get(pkmnB.istanzaId) ?? new Set<string>()
-    attaccanti.add(pkmnAEffettivo.istanzaId)
+    const attaccanti = registraAttaccante(attaccantiPerAvversario.current.get(pkmnB.istanzaId) ?? [], pkmnAEffettivo.istanzaId)
     attaccantiPerAvversario.current.set(pkmnB.istanzaId, attaccanti)
     let nuovoB = settlement.defenderAfterImpact
     let nuovaSquadraB = updateInSquadra(squadraB, nuovoB)
@@ -1239,7 +1239,7 @@ export function BattagliaScene() {
       const aggiornatoA = settlement.attacker
       // EXP condivisa: anche gli altri tuoi Arkamon che hanno attaccato questo avversario salgono di livello.
       const condivisa = !isDuel && pkmnB.hp > 0 && settlement.defenderAfterImpact.hp <= 0
-        ? condividiEsperienza(settlement.squadA, attaccanti, pkmnAEffettivo.istanzaId, pkmnB) : null
+        ? condividiEsperienza(settlement.squadA, ultimiAttaccanti(attaccanti), pkmnAEffettivo.istanzaId, pkmnB) : null
       const nuovaSquadraA = condivisa?.squadra ?? settlement.squadA
       appendChronicle(settledAttackEvents(ris, settlement, 'A', actionId))
       mostraMessaggi([...statusMessages, ...risoluzione.messaggi])
@@ -1373,6 +1373,7 @@ export function BattagliaScene() {
 
   /** Cattura con un Sacchettino della borsa: il sacchetto si consuma sempre, insieme all'esito salvato. */
   const eseguiCattura = (itemId: CaptureItemId) => {
+    if (battaglia?.catturaVietata) return
     if (!haSpazioPokemon(giocatore, pkmnB)) {
       mostraMessaggi(['Nessun posto disponibile per questo Arkamon: libera uno slot nel deposito o una posizione compatibile in squadra.'])
       return
@@ -1979,7 +1980,7 @@ export function BattagliaScene() {
               ))}
             </div>
 
-            {isSelvatico && battaglia && (
+            {isSelvatico && battaglia && !battaglia.catturaVietata && (
               <div className="mt-3 flex justify-end gap-2">
                 {pendingCaptureSave && (
                   <ActionButton disabled={false} onClick={() => {

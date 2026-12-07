@@ -15,7 +15,7 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 11
+export const DOCUMENT_REVISION = 12
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
@@ -29,6 +29,9 @@ export const DOCUMENT_REVISION = 11
 // Revisione 11 (7 dicembre 2026, richieste dell'utente): volantini con la prova «Affare o Fuffa?» giocata fuori dal gioco (Successo o
 // Fallimento, il pallino va al primo che arriva); la Casa di Asso vale per entrambi; il biglietto del traghetto vale per sempre;
 // i ritratti di Eddy e Paz erano invertiti; Percorso 5 chiuso fino ad Asso, Percorso 8 chiuso fino al risveglio dell'Etna.
+// Revisione 12 (7 dicembre 2026, sera, richiesta dell'utente): dopo Luca e Matteo i teletrasporti dell'Etna portano ai Draghi del
+// Mulinello (Percorso 8) e del Vesuvio (luogo leggendario del Percorso 12), da sconfiggere senza cattura; poi il ritorno all'uscita
+// dell'Etna con l'epilogo (Sara, Vik, Ben) e l'Abbonamento di AnimeeTopi.
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 
