@@ -1,4 +1,5 @@
 import { DepthBackground } from '@/motion/depth/DepthBackground'
+import { isRouteLocation } from '@/data/routeLocation'
 import { RpgCommand } from '@/components/rpg'
 import './rpgScenes.css'
 import { useSceneNavigation } from '@/components/transitions/SceneNavigationContext'
@@ -88,7 +89,8 @@ export function EvoluzioneScene() {
     if (navigationRequestedRef.current) return
     navigationRequestedRef.current = true
 
-    const isPercorso = /^Percorso_/.test(luogoRitorno)
+    // 7 dicembre 2026: anche i luoghi nascosti (Nascondiglio, Via Vittoria, leggendari) tornano alla scena del percorso.
+    const isPercorso = isRouteLocation(luogoRitorno)
     if (luogoRitorno === 'lega') {
       vaiAScena('lega', { playerId: giocatoreId })
     } else if (isPercorso) {

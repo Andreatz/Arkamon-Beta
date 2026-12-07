@@ -223,3 +223,29 @@ describe('vittoria contro un capopalestra (5 dicembre 2026)', () => {
     expect(useGameStore.getState().giocatore1.squadra.map(p => p.livello)).toEqual([10, 12])
   })
 })
+
+// 7 dicembre 2026: dopo Ingiustamente «Prosegui» diceva «luogo di ritorno non disponibile» e il gioco restava bloccato.
+describe('ritorno da una battaglia in un luogo nascosto', () => {
+  const nascondiglio = 'Nascondiglio_Team_Towers'
+  function hidden(position: string) {
+    const initial = initialGameSave(), a = pokemon('lead', 10, 5)
+    const enemy = pokemon('interaction-x-1-0', 5, 0)
+    const battle: StatoBattaglia = { tipo: 'NPC', allenatoreId: 267, pokemonA: a, pokemonB: enemy, squadraA: [a], squadraB: [enemy],
+      hpMaxA: calcolaHPMax(a), hpMaxB: calcolaHPMax(enemy), turnoCorrente: 'A', luogoRitorno: nascondiglio, log: [], evoluzioneInAttesa: null, checkpoint: ended }
+    useGameStore.setState({ ...initial, challengeContext: null, campaignRevision: 0, teamRuleMessage: null,
+      giocatore1: { ...initial.giocatore1, squadra: [a] }, battaglia: battle, scenaCorrente: { scena: 'battaglia' },
+      posizione1: { ...initial.posizione1, mappaId: 'mappa-principale', luogo: position } })
+  }
+  it('torna alla mappa del Nascondiglio', () => {
+    hidden(nascondiglio)
+    expect(useGameStore.getState().concludiBattaglia('vittoria')).toMatchObject({ ok: true })
+    expect(useGameStore.getState().scenaCorrente).toEqual({ scena: 'percorso', payload: { luogo: nascondiglio } })
+    expect(useGameStore.getState().battaglia).toBeNull()
+  })
+  it('se il luogo non è raggiungibile chiude comunque la battaglia e torna alla mappa principale', () => {
+    hidden('Percorso_9')
+    expect(useGameStore.getState().concludiBattaglia('vittoria')).toMatchObject({ ok: true })
+    expect(useGameStore.getState().scenaCorrente).toEqual({ scena: 'mappa-principale' })
+    expect(useGameStore.getState().battaglia).toBeNull()
+  })
+})

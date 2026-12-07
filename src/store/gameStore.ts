@@ -861,9 +861,11 @@ export const useGameStore = create<GameState>()(
         if (denied) return denied
         const state = get(), resolved = resolveBattleConclusion(state, esito)
         if (!resolved.result.ok || !resolved.patch) return resolved.result
-        if (resolved.patch.scenaCorrente && !navigazioneSegretaConsentita(state, resolved.patch.scenaCorrente))
-          return commandFailure('secret-locked', 'Il luogo di ritorno non è disponibile. Il risultato della battaglia resta salvato.')
-        return applyCommand(resolved.patch, resolved.result.message)
+        // 7 dicembre 2026: se il luogo di ritorno non è raggiungibile la battaglia si chiude comunque e si torna alla
+        // mappa principale (prima il comando falliva e «Prosegui» restava bloccato).
+        const patch = resolved.patch.scenaCorrente && !navigazioneSegretaConsentita(state, resolved.patch.scenaCorrente)
+          ? { ...resolved.patch, scenaCorrente: { scena: 'mappa-principale' as const } } : resolved.patch
+        return applyCommand(patch, resolved.result.message)
       },
 
       eseguiInterazioneConfigurata: (giocatoreId, interactionId, esito) => {
