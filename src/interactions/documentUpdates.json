@@ -2063,6 +2063,66 @@
   },
   {
    "before": {
+    "id": "doc-foggia-questura",
+    "mapId": "Foggia",
+    "nodeId": "n15",
+    "title": "Questura",
+    "dialogue": "L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   },
+   "after": {
+    "id": "doc-foggia-questura",
+    "mapId": "Foggia",
+    "nodeId": "n15",
+    "title": "Questura",
+    "dialogue": "L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [
+      287
+     ],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   }
+  },
+  {
+   "before": {
     "id": "doc-percorso-13-venditore",
     "mapId": "Percorso_13",
     "nodeId": "n14",
@@ -2646,6 +2706,146 @@
      "kind": "dialogue"
     },
     "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-foggia-recupero-bicicletta",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera la Bicicletta",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-bicicletta": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "bicycle": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona la Bicicletta sul marciapiede. In Questura ti premiano con 300 monete."
+   },
+   "after": {
+    "id": "doc-foggia-recupero-bicicletta",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera la Bicicletta",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [
+      287
+     ],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-bicicletta": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "bicycle": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona la Bicicletta sul marciapiede. In Questura ti premiano con 300 monete."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-foggia-recupero-monopattino",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera il Monopattino",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-monopattino": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "scooter": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete."
+   },
+   "after": {
+    "id": "doc-foggia-recupero-monopattino",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera il Monopattino",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [
+      287
+     ],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-monopattino": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "scooter": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete."
    }
   },
   {

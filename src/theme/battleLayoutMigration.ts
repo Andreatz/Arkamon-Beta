@@ -32,6 +32,15 @@ export function migrateBattleLayout(saved?: Partial<AdminBattleLayout>): AdminBa
       ...(Object.keys(offsets).length ? { contentOffsets: offsets } : {}),
     }
   }
+  // 8 dicembre 2026 (richiesta dell'utente): il nome della mossa riempie la parte alta del pulsante, va a capo e si legge
+  // tutto. I vecchi spostamenti del solo nome (fino all'80% verso l'alto) lo portavano fuori dal pulsante: si tolgono.
+  for (const key of ['playerMoves', 'enemyMoves'] as const) {
+    const rect = layout[key]
+    if (!rect?.contentOffsets) continue
+    const offsets = Object.fromEntries(Object.entries(rect.contentOffsets).filter(([text]) => !/^move-\d+-name$/.test(text)))
+    const { contentOffsets: _offsets, ...base } = rect
+    layout[key] = { ...base, ...(Object.keys(offsets).length ? { contentOffsets: offsets } : {}) }
+  }
   return layout
 }
 

@@ -15,7 +15,7 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 13
+export const DOCUMENT_REVISION = 14
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
@@ -36,6 +36,7 @@ export const DOCUMENT_REVISION = 13
 // l'Abbonamento, Fausto a Piacenza e i tre sigilli dopo la telefonata, rito di fusione a Pordenone (Poggio ruba Triniton); Arena con
 // 5 medaglie e Poggio solo per chi perde; Percorso 3 chiuso fino all'arresto del Team Towers, con l'Alpinista; nave per Palermo dopo
 // Ettore e Marco Cugia; Superpozione al 23 del Percorso 5.
+// Revisione 14 (8 dicembre 2026, richiesta dell'utente): Questura e Asciugamano di Foggia solo dopo la palestra di Foggia.
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 

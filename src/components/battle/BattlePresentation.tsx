@@ -733,18 +733,22 @@ export function MoveButton({
       <BattleFrame kind="move" />
       <span className="battle-command-cursor" aria-hidden="true">▶</span>
       {usiRimasti !== undefined && mossa.usiMassimi ? <span className="battle-move-uses" aria-label={`Usi rimasti ${usiRimasti} su ${mossa.usiMassimi}`}>{usiRimasti}/{mossa.usiMassimi}</span> : null}
+      {/* 8 dicembre 2026 (richiesta dell'utente): il nome si legge tutto. Va a capo su due righe e rimpicciolisce con la lunghezza. */}
       <div
         data-admin-layout-text-key={`${textKeyPrefix}-name`}
-        className="arka-layout-content truncate px-[4%] text-center text-[clamp(16px,1.65vw,28px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
+        data-move-name-length={mossa.nome.length > 18 ? 'long' : mossa.nome.length > 11 ? 'medium' : undefined}
+        className="battle-move-name arka-layout-content flex h-[64%] items-center justify-center px-[2%] text-center text-[clamp(16px,1.65vw,28px)] leading-[0.98] text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
       >
-        {mossa.nome}
+        <span>{mossa.nome}</span>
       </div>
       <div className="absolute bottom-[9%] left-[12%] flex h-[18%] w-[48%] items-center justify-start">
         <span
           data-admin-layout-text-key={`${textKeyPrefix}-dice`}
           className="arka-layout-content flex items-center gap-[0.14em] whitespace-nowrap text-[clamp(14px,1.45vw,24px)] leading-none text-white [text-shadow:-1px_-1px_0_#111,1px_-1px_0_#111,-1px_1px_0_#111,1px_1px_0_#111,0_3px_3px_rgba(0,0,0,0.55)]"
         >
-          {facts.kind !== 'attack' ? <span className="text-[0.65em]">{facts.label}</span> : <>
+          {facts.kind !== 'attack' ? <span className="text-[0.65em]">{facts.label}</span>
+            // 8 dicembre 2026 (richiesta dell'utente): il danno fisso mostra il suo valore, senza «0» e senza dado.
+            : mossa.effetto === 'DANNO_FISSO' ? <span aria-label={facts.label}>{Math.max(1, Math.floor(mossa.valoreEffetto ?? 0))} <span className="text-[0.65em]">danni</span></span> : <>
             <span>{dadi}</span>
             <span className="text-[0.78em]" aria-label="dadi D6">🎲</span>
             {incremento !== 0 && <span>{incremento > 0 ? `+${incremento}` : incremento}</span>}

@@ -85,6 +85,23 @@ export function interactionRequirementMessage(
   if ((r.withOtherPlayer || definition.action.kind === 'duel') && !otherPlayerOnPoint(state, playerId, definition.mapId, definition.nodeId)) return 'Serve anche l’altro giocatore su questo pallino.'
   return null
 }
+/**
+ * Sfida fra i giocatori (8 dicembre 2026, richiesta dell'utente): livelli ed evoluzioni guadagnati dalla squadra B tornano
+ * agli Arkamon dello sfidato, a HP pieni e senza status come ogni squadra che ha combattuto.
+ */
+function withDuelProgress(opponent: StatoGiocatore, battle: StatoBattaglia | null | undefined, prefix: string): StatoGiocatore {
+  const origins = battle?.duello?.origini
+  if (!origins?.length) return opponent
+  const squadra = opponent.squadra.map((pokemon) => {
+    const index = origins.indexOf(pokemon.istanzaId)
+    const fought = index < 0 ? undefined : battle?.squadraB?.find((entry) => entry.istanzaId === `${prefix}-${index}`)
+    if (!fought || (fought.livello <= pokemon.livello && fought.specieId === pokemon.specieId)) return pokemon
+    const { stato: _status, immunitaStati: _immunity, ...rest } = pokemon
+    const grown = { ...rest, livello: fought.livello, specieId: fought.specieId, nome: fought.nome, xp: 0 }
+    return { ...grown, hp: calcolaHPMax(grown) }
+  })
+  return { ...opponent, squadra }
+}
 /** Medaglie ottenute: capipalestra sconfitti. */
 function countGymBadges(player: StatoGiocatore): number {
   return [...player.allenatoriSconfitti].filter((id) => getAllenatore(id)?.tipo === 'Capopalestra').length
@@ -144,12 +161,13 @@ function makeBattle(state: InteractionRuntimeState, definition: InteractionDefin
     // Sfida 1 contro 1 (1° dicembre 2026): la squadra B è una copia di quella dell'altro giocatore, guidata da lui.
     const opponentId = player.id === 1 ? 2 : 1
     const opponent = state[opponentId === 1 ? 'giocatore1' : 'giocatore2']
-    opponents = opponent.squadra.filter((pokemon) => pokemon.hp > 0).map((pokemon, index) => ({ ...structuredClone(pokemon), istanzaId: `interaction-${definition.id}-${player.id}-${index}` }))
+    const fielded = opponent.squadra.filter((pokemon) => pokemon.hp > 0)
+    opponents = fielded.map((pokemon, index) => ({ ...structuredClone(pokemon), istanzaId: `interaction-${definition.id}-${player.id}-${index}` }))
     type = 'PVP'; intro = `${opponent.nome} accetta la sfida di ${player.nome}!`
     if (!opponents.length) return null
     const pokemonB = opponents[0]
     return {
-      tipo: type, pokemonA, pokemonB, squadraA: player.squadra, squadraB: opponents, duello: { sfidante: player.id, avversario: opponentId },
+      tipo: type, pokemonA, pokemonB, squadraA: player.squadra, squadraB: opponents, duello: { sfidante: player.id, avversario: opponentId, origini: fielded.map((pokemon) => pokemon.istanzaId) },
       hpMaxA: calcolaHPMax(pokemonA), hpMaxB: calcolaHPMax(pokemonB),
       turnoCorrente: determinaIniziativa(pokemonA.livello, pokemonB.livello, rng, pokemonA.stato?.tipo, pokemonB.stato?.tipo),
       luogoRitorno: definition.mapId, log: [intro], evoluzioneInAttesa: null,
@@ -376,7 +394,7 @@ export function finalizeConfiguredBattle(state: InteractionRuntimeState, interac
   if (belongsToBattle && outcome && pending.duel) {
     // Le sfide fra i giocatori si completano comunque finiscano: premi per esito e per ruolo.
     const opponentKey = pending.duel.opponentId === 1 ? 'giocatore1' : 'giocatore2'
-    let opponent = state[opponentKey]
+    let opponent = withDuelProgress(state[opponentKey], state.battaglia, `interaction-${pending.interactionId}-${pending.playerId}`)
     const r = pending.duel.rewards
     if (!completed) {
       if (!success && !pending.repeatable) progress = complete(progress, pending)

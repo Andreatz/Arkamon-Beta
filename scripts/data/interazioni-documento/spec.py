@@ -792,19 +792,20 @@ R['Foggia'] = [
       loss={'scooter': 1}, reward={'verbale-monopattino': 1},
       text='Esci dalla palestra con la medaglia… e dove avevi parcheggiato il Monopattino trovi solo la catena tagliata per terra!',
       outcome='Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.'),
-    E(p=32, k='place', slug='recupero-bicicletta', title='Asciugamano · recupera la Bicicletta', npc='Asciugamano (ricettatore)',
+    E(p=32, k='place', slug='recupero-bicicletta', title='Asciugamano · recupera la Bicicletta', npc='Asciugamano (ricettatore)', req_gyms=[287],
       cost_items={'verbale-bicicletta': 1}, reward={'bicycle': 1}, coins=300,
       text='Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.',
       outcome='Il ladruncolo scappa terrorizzato e abbandona la Bicicletta sul marciapiede. In Questura ti premiano con 300 monete.'),
-    E(p=32, k='place', slug='recupero-monopattino', title='Asciugamano · recupera il Monopattino', npc='Asciugamano (ricettatore)',
+    E(p=32, k='place', slug='recupero-monopattino', title='Asciugamano · recupera il Monopattino', npc='Asciugamano (ricettatore)', req_gyms=[287],
       cost_items={'verbale-monopattino': 1}, reward={'scooter': 1}, coins=300,
       text='Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.',
       outcome='Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete.'),
-    E(p=34, k='place', slug='questura', title='Questura', npc='Ispettore della Questura', repeatable=True,
+    E(p=34, k='place', slug='questura', title='Questura', npc='Ispettore della Questura', repeatable=True, req_gyms=[287],
       text=('L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica '
             'vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»')),
 ]
-NOTES['Foggia'] = ['Furto del mezzo: evento automatico dopo la vittoria in palestra, al primo vincitore che possiede la Bicicletta o il Monopattino (se li ha entrambi, li perde entrambi). Il verbale si consegna ad Asciugamano al negozio 32, che restituisce il mezzo con 300 monete della Questura.',
+NOTES['Foggia'] = ['8 dicembre 2026 (richiesta dell’utente): Questura (34) e Asciugamano (32) solo dopo la palestra di Foggia.',
+                   'Furto del mezzo: evento automatico dopo la vittoria in palestra, al primo vincitore che possiede la Bicicletta o il Monopattino (se li ha entrambi, li perde entrambi). Il verbale si consegna ad Asciugamano al negozio 32, che restituisce il mezzo con 300 monete della Questura.',
                    'Volantini ai pallini 22 e 26 (schedatura precedente: il documento non li cita a Foggia).']
 
 # PERCORSO 11

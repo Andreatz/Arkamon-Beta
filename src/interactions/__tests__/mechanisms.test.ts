@@ -56,7 +56,7 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(store().sfidaGiocatore(1).ok).toBe(true)
     const battle = store().battaglia!
     expect(battle.tipo).toBe('PVP')
-    expect(battle.duello).toEqual({ sfidante: 1, avversario: 2 })
+    expect(battle.duello).toEqual({ sfidante: 1, avversario: 2, origini: [store().giocatore2.squadra[0].istanzaId] })
     expect(battle.squadraB?.[0].specieId).toBe(5)
     expect(store().turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     expect(finish('vittoria').ok).toBe(true)
@@ -69,6 +69,19 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(store().interactionProgress.completedShared).toContain(freeDuelId(map.id))
     useGameStore.setState({ giocatoreAttivo: 2, turnoOverworld: { giocatoreAttivo: 2, azioniRimaste: 2 } })
     expect(store().sfidaGiocatore(2)).toMatchObject({ ok: false, message: expect.stringContaining('una sola per mappa') })
+  })
+
+  it('nella sfida fra i giocatori anche lo sfidato tiene i livelli guadagnati (8 dicembre 2026)', () => {
+    const original = store().giocatore2.squadra[0]
+    expect(store().sfidaGiocatore(1).ok).toBe(true)
+    const battle = store().battaglia!
+    const grown = { ...battle.squadraB![0], livello: 7, hp: 3 }
+    store().aggiornaBattaglia({ squadraB: [grown], pokemonB: grown, pokemonA: { ...battle.pokemonA, hp: 0 }, squadraA: [{ ...battle.squadraA![0], hp: 0 }] })
+    expect(finish('sconfitta').ok).toBe(true)
+    const after = store().giocatore2.squadra[0]
+    expect(after.istanzaId).toBe(original.istanzaId)
+    expect(after.livello).toBe(7)
+    expect(after.hp).toBeGreaterThan(original.hp)
   })
 
   it('l’id della sfida libera è riservato nel catalogo', () => {

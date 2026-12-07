@@ -197,7 +197,8 @@ export interface StatoBattaglia {
    * Sfida 1 contro 1 fra i giocatori (1° dicembre 2026): lato A è lo sfidante, lato B una copia della squadra
    * dell'altro giocatore, che sceglie le sue mosse. Niente EXP e niente monete; a fine lotta entrambe le squadre sono in forma.
    */
-  duello?: { sfidante: 1 | 2; avversario: 1 | 2 }
+  /** `origini` (8 dicembre 2026): id degli Arkamon dello sfidato copiati nella squadra B, nello stesso ordine; servono a riportargli i livelli guadagnati. */
+  duello?: { sfidante: 1 | 2; avversario: 1 | 2; origini?: string[] }
   /** Lato A = giocatore principale, lato B = avversario */
   pokemonA: PokemonIstanza
   pokemonB: PokemonIstanza

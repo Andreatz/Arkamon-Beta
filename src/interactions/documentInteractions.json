@@ -9803,7 +9803,9 @@
   "enabled": true,
   "repeatable": false,
   "requirements": {
-   "gymIds": [],
+   "gymIds": [
+    287
+   ],
    "minLevel": 0,
    "minCoins": 0,
    "items": {},
@@ -9836,7 +9838,9 @@
   "enabled": true,
   "repeatable": false,
   "requirements": {
-   "gymIds": [],
+   "gymIds": [
+    287
+   ],
    "minLevel": 0,
    "minCoins": 0,
    "items": {},
@@ -9869,7 +9873,9 @@
   "enabled": true,
   "repeatable": true,
   "requirements": {
-   "gymIds": [],
+   "gymIds": [
+    287
+   ],
    "minLevel": 0,
    "minCoins": 0,
    "items": {},
