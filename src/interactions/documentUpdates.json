@@ -67,6 +67,254 @@
   },
   {
    "before": {
+    "id": "doc-percorso-1-alvise",
+    "mapId": "Percorso_1",
+    "nodeId": "n14",
+    "title": "Alvise, seguace",
+    "dialogue": "Alvise ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 204
+    },
+    "outcome": "«Ogni tipo ha forze e debolezze: un Arkamon Acqua spegne il Fuoco, l’Erba assorbe l’Acqua… impara la tabella e vincerai.»"
+   },
+   "after": {
+    "id": "doc-percorso-1-alvise",
+    "mapId": "Percorso_1",
+    "nodeId": "n33",
+    "title": "Alvise, seguace",
+    "dialogue": "Alvise ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 204
+    },
+    "outcome": "«Ogni tipo ha forze e debolezze: un Arkamon Acqua spegne il Fuoco, l’Erba assorbe l’Acqua… impara la tabella e vincerai.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-1-bianca",
+    "mapId": "Percorso_1",
+    "nodeId": "n50",
+    "title": "Bianca, seguace",
+    "dialogue": "Bianca ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 205
+    },
+    "outcome": "«Lo sapevi? In questo percorso vivono 4 specie selvatiche.»"
+   },
+   "after": {
+    "id": "doc-percorso-1-bianca",
+    "mapId": "Percorso_1",
+    "nodeId": "n16",
+    "title": "Bianca, seguace",
+    "dialogue": "Bianca ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 205
+    },
+    "outcome": "«Lo sapevi? In questo percorso vivono 4 specie selvatiche.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-1-veronica",
+    "mapId": "Percorso_1",
+    "nodeId": "n30",
+    "title": "Veronica, seguace",
+    "dialogue": "Veronica ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 206
+    },
+    "outcome": "«La strada per Roma è chiusa: non provarci neanche.»"
+   },
+   "after": {
+    "id": "doc-percorso-1-veronica",
+    "mapId": "Percorso_1",
+    "nodeId": "n50",
+    "title": "Veronica, seguace",
+    "dialogue": "Veronica ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 206
+    },
+    "outcome": "«La strada per Roma è chiusa: non provarci neanche.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-1-daniele",
+    "mapId": "Percorso_1",
+    "nodeId": "n4",
+    "title": "Daniele, seguace",
+    "dialogue": "Daniele ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 207
+    },
+    "outcome": "«Esistono 3 tipologie di Arkamon: difensivi, bilanciati e offensivi.»"
+   },
+   "after": {
+    "id": "doc-percorso-1-daniele",
+    "mapId": "Percorso_1",
+    "nodeId": "n44",
+    "title": "Daniele, seguace",
+    "dialogue": "Daniele ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 207
+    },
+    "outcome": "«Esistono 3 tipologie di Arkamon: difensivi, bilanciati e offensivi.»"
+   }
+  },
+  {
+   "before": {
     "id": "doc-percorso-1-venditore",
     "mapId": "Percorso_1",
     "nodeId": "n28",
@@ -127,6 +375,186 @@
      "kind": "dialogue"
     },
     "outcome": "Compri un Profumo speciale."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-1-cespuglio-b",
+    "mapId": "Percorso_1",
+    "nodeId": "n33",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-1-cespuglio-b",
+    "mapId": "Percorso_1",
+    "nodeId": "n14",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-1-cespuglio-c",
+    "mapId": "Percorso_1",
+    "nodeId": "n44",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-1-cespuglio-c",
+    "mapId": "Percorso_1",
+    "nodeId": "n30",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-1-cespuglio-d",
+    "mapId": "Percorso_1",
+    "nodeId": "n16",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-1-cespuglio-d",
+    "mapId": "Percorso_1",
+    "nodeId": "n4",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
    }
   },
   {
@@ -192,6 +620,432 @@
      "kind": "dialogue"
     },
     "outcome": "«Io sono Giovi, il guardiano designato di Gildbird, e custodisco il primo dei tre frammenti di Triniton. Le antiche scritture parlano di quattro Leggendari: due Draghi figli della terra e delle tempeste, e due Alieni giunti da oltre le stelle. Quando i Draghi si scontrarono, un antico allenatore intrecciò la luce dell’alba, il calore della terra e il respiro del mare e diede vita a Triniton, il Custode dell’Equilibrio. Prima di scomparire Triniton si divise in tre frammenti: Gildbird qui a Piacenza, Redkorg a Civitavecchia con Poky, Bluewing a Reggio Calabria con Fabio. Gildbird non risponde alla forza bruta: risolvete tre indovinelli.\n1. Sono una parola di sei lettere che descrive la lucentezza delle ali di Gildbird. Se mi togli la prima lettera divento un pesce; se togli anche la seconda divento ciò che paga chi compra a credito. Che parola sono?\n2. Tre scrigni: solo uno contiene una Piuma d’Oro. Sul primo: «La Piuma d’Oro è qui». Sul secondo: «La Piuma d’Oro NON è qui». Sul terzo: «La Piuma d’Oro non è nel primo scrigno». Una sola frase è vera: dove si trova la Piuma?\n3. Più ne perdi e più ne guadagni; nessuno può trattenermi ma tutti provano a misurarmi; trasformo la pietra in polvere e i giovani in vecchi, ma davanti ai leggendari sembro fermarmi. Cosa sono?»\n\n«Avete dimostrato una mente degna! Il sigillo d’oro si è spezzato… Gildbird si leva in volo verso le nuvole! Attenderà lassù che i suoi fratelli siano liberi.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-2-angelo",
+    "mapId": "Percorso_2",
+    "nodeId": "n37",
+    "title": "Angelo, studente",
+    "dialogue": "Angelo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 215
+    },
+    "outcome": "«Il capopalestra di Milano usa Arkamon di tipo Erba.»"
+   },
+   "after": {
+    "id": "doc-percorso-2-angelo",
+    "mapId": "Percorso_2",
+    "nodeId": "n12",
+    "title": "Angelo, studente",
+    "dialogue": "Angelo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 215
+    },
+    "outcome": "«Il capopalestra di Milano usa Arkamon di tipo Erba.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-2-francesca",
+    "mapId": "Percorso_2",
+    "nodeId": "n6",
+    "title": "Francesca, manager",
+    "dialogue": "Francesca ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 213
+    },
+    "outcome": "«Il primo Arkamon del capopalestra di Milano è Weedrug.»"
+   },
+   "after": {
+    "id": "doc-percorso-2-francesca",
+    "mapId": "Percorso_2",
+    "nodeId": "n16",
+    "title": "Francesca, manager",
+    "dialogue": "Francesca ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 213
+    },
+    "outcome": "«Il primo Arkamon del capopalestra di Milano è Weedrug.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-2-rosa",
+    "mapId": "Percorso_2",
+    "nodeId": "n12",
+    "title": "Rosa, fioraia",
+    "dialogue": "Rosa ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 214
+    },
+    "outcome": "«L’Arkamon più forte del capopalestra di Milano è Leafrex.»"
+   },
+   "after": {
+    "id": "doc-percorso-2-rosa",
+    "mapId": "Percorso_2",
+    "nodeId": "n20",
+    "title": "Rosa, fioraia",
+    "dialogue": "Rosa ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 214
+    },
+    "outcome": "«L’Arkamon più forte del capopalestra di Milano è Leafrex.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-2-cespuglio-a",
+    "mapId": "Percorso_2",
+    "nodeId": "n17",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-2-cespuglio-a",
+    "mapId": "Percorso_2",
+    "nodeId": "n6",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-2-cespuglio-b",
+    "mapId": "Percorso_2",
+    "nodeId": "n16",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-2-cespuglio-b",
+    "mapId": "Percorso_2",
+    "nodeId": "n37",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-2-cespuglio-c",
+    "mapId": "Percorso_2",
+    "nodeId": "n40",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-2-cespuglio-c",
+    "mapId": "Percorso_2",
+    "nodeId": "n17",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-2-cespuglio-d",
+    "mapId": "Percorso_2",
+    "nodeId": "n20",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-2-cespuglio-d",
+    "mapId": "Percorso_2",
+    "nodeId": "n40",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
    }
   },
   {
@@ -580,6 +1434,554 @@
   },
   {
    "before": {
+    "id": "doc-percorso-4-enrico",
+    "mapId": "Percorso_4",
+    "nodeId": "n4",
+    "title": "Enrico, studioso",
+    "dialogue": "Enrico ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 223
+    },
+    "outcome": "«Asso, il capopalestra di Torino, ha 3 Arkamon.»"
+   },
+   "after": {
+    "id": "doc-percorso-4-enrico",
+    "mapId": "Percorso_4",
+    "nodeId": "n47",
+    "title": "Enrico, studioso",
+    "dialogue": "Enrico ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 223
+    },
+    "outcome": "«Asso, il capopalestra di Torino, ha 3 Arkamon.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-4-erwin",
+    "mapId": "Percorso_4",
+    "nodeId": "n25",
+    "title": "Erwin Rudolf",
+    "dialogue": "Fissa una scatola di legno appoggiata sull’erba: «Lo sai che Shrody non esce mai dalla sua scatola?»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 221
+    }
+   },
+   "after": {
+    "id": "doc-percorso-4-erwin",
+    "mapId": "Percorso_4",
+    "nodeId": "n1",
+    "title": "Erwin Rudolf",
+    "dialogue": "Fissa una scatola di legno appoggiata sull’erba: «Lo sai che Shrody non esce mai dalla sua scatola?»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 221
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-4-cespuglio-a",
+    "mapId": "Percorso_4",
+    "nodeId": "n1",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-4-cespuglio-a",
+    "mapId": "Percorso_4",
+    "nodeId": "n25",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-4-cespuglio-b",
+    "mapId": "Percorso_4",
+    "nodeId": "n47",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-4-cespuglio-b",
+    "mapId": "Percorso_4",
+    "nodeId": "n4",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-6-amedeo",
+    "mapId": "Percorso_6",
+    "nodeId": "n9",
+    "title": "Amedeo, vinellista",
+    "dialogue": "Amedeo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 225
+    },
+    "outcome": "«Asso usa solo Arkamon di tipo Terra.»"
+   },
+   "after": {
+    "id": "doc-percorso-6-amedeo",
+    "mapId": "Percorso_6",
+    "nodeId": "n20",
+    "title": "Amedeo, vinellista",
+    "dialogue": "Amedeo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 225
+    },
+    "outcome": "«Asso usa solo Arkamon di tipo Terra.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-6-pablo",
+    "mapId": "Percorso_6",
+    "nodeId": "n4",
+    "title": "Pablo, spazzino",
+    "dialogue": "Pablo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 227
+    },
+    "outcome": "«Il primo Arkamon di Asso è Wormaren.»"
+   },
+   "after": {
+    "id": "doc-percorso-6-pablo",
+    "mapId": "Percorso_6",
+    "nodeId": "n25",
+    "title": "Pablo, spazzino",
+    "dialogue": "Pablo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 227
+    },
+    "outcome": "«Il primo Arkamon di Asso è Wormaren.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-6-camilla",
+    "mapId": "Percorso_6",
+    "nodeId": "n25",
+    "title": "Camilla, escursionista",
+    "dialogue": "Camilla ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 226
+    },
+    "outcome": "«Il primo Arkamon di Asso ha una mossa di tipo Fuoco.»"
+   },
+   "after": {
+    "id": "doc-percorso-6-camilla",
+    "mapId": "Percorso_6",
+    "nodeId": "n15",
+    "title": "Camilla, escursionista",
+    "dialogue": "Camilla ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 226
+    },
+    "outcome": "«Il primo Arkamon di Asso ha una mossa di tipo Fuoco.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-6-cespuglio-a",
+    "mapId": "Percorso_6",
+    "nodeId": "n20",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-6-cespuglio-a",
+    "mapId": "Percorso_6",
+    "nodeId": "n4",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-6-cespuglio-b",
+    "mapId": "Percorso_6",
+    "nodeId": "n15",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-6-cespuglio-b",
+    "mapId": "Percorso_6",
+    "nodeId": "n9",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
     "id": "doc-torino-casa-asso",
     "mapId": "Torino",
     "nodeId": "n14",
@@ -940,7 +2342,7 @@
    "after": {
     "id": "doc-percorso-5-mauro",
     "mapId": "Percorso_5",
-    "nodeId": "n10",
+    "nodeId": "n30",
     "title": "Mauro il Tirchio",
     "dialogue": "Mauro ti indica come attraversare il ponte e ti sfida.",
     "scope": "player",
@@ -1006,7 +2408,7 @@
    "after": {
     "id": "doc-percorso-5-sofia",
     "mapId": "Percorso_5",
-    "nodeId": "n14",
+    "nodeId": "n43",
     "title": "Sofia la Tirchia",
     "dialogue": "«Attraverso quel ponte si possono visitare tantissime città diverse!»",
     "scope": "player",
@@ -1036,6 +2438,432 @@
      }
     },
     "outcome": "«…Come? La ricompensa per la lotta? Mi dispiace, ho investito tutto in criptovalute Arkamon, sono al verde!»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-dante",
+    "mapId": "Percorso_5",
+    "nodeId": "n29",
+    "title": "Dante, scrittore",
+    "dialogue": "Dante ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 236
+    },
+    "outcome": "«Sara ha 4 Arkamon.»"
+   },
+   "after": {
+    "id": "doc-percorso-5-dante",
+    "mapId": "Percorso_5",
+    "nodeId": "n35",
+    "title": "Dante, scrittore",
+    "dialogue": "Dante ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 236
+    },
+    "outcome": "«Sara ha 4 Arkamon.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-beatrice",
+    "mapId": "Percorso_5",
+    "nodeId": "n35",
+    "title": "Beatrice, musa",
+    "dialogue": "Beatrice ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 237
+    },
+    "outcome": "«Il primo Arkamon di Sara è Cinderon.»"
+   },
+   "after": {
+    "id": "doc-percorso-5-beatrice",
+    "mapId": "Percorso_5",
+    "nodeId": "n14",
+    "title": "Beatrice, musa",
+    "dialogue": "Beatrice ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 237
+    },
+    "outcome": "«Il primo Arkamon di Sara è Cinderon.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-massimiliano",
+    "mapId": "Percorso_5",
+    "nodeId": "n43",
+    "title": "Massimiliano, esperto ippico",
+    "dialogue": "Massimiliano ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 239
+    },
+    "outcome": "«L’Arkamon più forte di Sara è Goliash.»"
+   },
+   "after": {
+    "id": "doc-percorso-5-massimiliano",
+    "mapId": "Percorso_5",
+    "nodeId": "n25",
+    "title": "Massimiliano, esperto ippico",
+    "dialogue": "Massimiliano ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 239
+    },
+    "outcome": "«L’Arkamon più forte di Sara è Goliash.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-cespuglio-a",
+    "mapId": "Percorso_5",
+    "nodeId": "n6",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-5-cespuglio-a",
+    "mapId": "Percorso_5",
+    "nodeId": "n39",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-cespuglio-b",
+    "mapId": "Percorso_5",
+    "nodeId": "n25",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-5-cespuglio-b",
+    "mapId": "Percorso_5",
+    "nodeId": "n10",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-cespuglio-c",
+    "mapId": "Percorso_5",
+    "nodeId": "n39",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-5-cespuglio-c",
+    "mapId": "Percorso_5",
+    "nodeId": "n29",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-cespuglio-d",
+    "mapId": "Percorso_5",
+    "nodeId": "n30",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-5-cespuglio-d",
+    "mapId": "Percorso_5",
+    "nodeId": "n6",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
    }
   },
   {
@@ -1373,6 +3201,494 @@
   },
   {
    "before": {
+    "id": "doc-percorso-7-cespuglio-a",
+    "mapId": "Percorso_7",
+    "nodeId": "n39",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-7-cespuglio-a",
+    "mapId": "Percorso_7",
+    "nodeId": "n21",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-7-cespuglio-b",
+    "mapId": "Percorso_7",
+    "nodeId": "n42",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-7-cespuglio-b",
+    "mapId": "Percorso_7",
+    "nodeId": "n19",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-7-cespuglio-c",
+    "mapId": "Percorso_7",
+    "nodeId": "n21",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-7-cespuglio-c",
+    "mapId": "Percorso_7",
+    "nodeId": "n34",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-7-cespuglio-d",
+    "mapId": "Percorso_7",
+    "nodeId": "n12",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-7-cespuglio-d",
+    "mapId": "Percorso_7",
+    "nodeId": "n42",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-7-sisinnio",
+    "mapId": "Percorso_7",
+    "nodeId": "n3",
+    "title": "Marinaio Sisinnio",
+    "dialogue": "Sisinnio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 245
+    },
+    "outcome": "«Il capopalestra di Cagliari usa solo Arkamon di tipo Acqua.»"
+   },
+   "after": {
+    "id": "doc-percorso-7-sisinnio",
+    "mapId": "Percorso_7",
+    "nodeId": "n39",
+    "title": "Marinaio Sisinnio",
+    "dialogue": "Sisinnio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 245
+    },
+    "outcome": "«Il capopalestra di Cagliari usa solo Arkamon di tipo Acqua.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-7-antonio",
+    "mapId": "Percorso_7",
+    "nodeId": "n10",
+    "title": "Pastore Antonio",
+    "dialogue": "Antonio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 246
+    },
+    "outcome": "«Il capopalestra di Cagliari ha 5 Arkamon.»"
+   },
+   "after": {
+    "id": "doc-percorso-7-antonio",
+    "mapId": "Percorso_7",
+    "nodeId": "n3",
+    "title": "Pastore Antonio",
+    "dialogue": "Antonio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 246
+    },
+    "outcome": "«Il capopalestra di Cagliari ha 5 Arkamon.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-7-minca",
+    "mapId": "Percorso_7",
+    "nodeId": "n19",
+    "title": "Studiosa Minca",
+    "dialogue": "Minca ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 247
+    },
+    "outcome": "«Il primo Arkamon del capopalestra di Cagliari è un Wailoom.»"
+   },
+   "after": {
+    "id": "doc-percorso-7-minca",
+    "mapId": "Percorso_7",
+    "nodeId": "n10",
+    "title": "Studiosa Minca",
+    "dialogue": "Minca ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 247
+    },
+    "outcome": "«Il primo Arkamon del capopalestra di Cagliari è un Wailoom.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-7-pasquale",
+    "mapId": "Percorso_7",
+    "nodeId": "n34",
+    "title": "Montanaro Pasquale",
+    "dialogue": "Pasquale ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 248
+    },
+    "outcome": "«L’Arkamon più forte del capopalestra di Cagliari è Frostpaw.»"
+   },
+   "after": {
+    "id": "doc-percorso-7-pasquale",
+    "mapId": "Percorso_7",
+    "nodeId": "n12",
+    "title": "Montanaro Pasquale",
+    "dialogue": "Pasquale ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 248
+    },
+    "outcome": "«L’Arkamon più forte del capopalestra di Cagliari è Frostpaw.»"
+   }
+  },
+  {
+   "before": {
     "id": "doc-cagliari-volantino-1",
     "mapId": "Cagliari",
     "nodeId": "n12",
@@ -1648,6 +3964,546 @@
      "kind": "manual",
      "successText": "Il cittadino prende il volantino e ti lascia una ricevuta del negozio.",
      "failureText": "Il cittadino non si fida e rifiuta il volantino, che resta a te."
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-cespuglio-a",
+    "mapId": "Percorso_9",
+    "nodeId": "n122",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-cespuglio-a",
+    "mapId": "Percorso_9",
+    "nodeId": "n100",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-cespuglio-b",
+    "mapId": "Percorso_9",
+    "nodeId": "n105",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-cespuglio-b",
+    "mapId": "Percorso_9",
+    "nodeId": "n90",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-cespuglio-c",
+    "mapId": "Percorso_9",
+    "nodeId": "n50",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-cespuglio-c",
+    "mapId": "Percorso_9",
+    "nodeId": "n122",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-cespuglio-d",
+    "mapId": "Percorso_9",
+    "nodeId": "n25",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-cespuglio-d",
+    "mapId": "Percorso_9",
+    "nodeId": "n105",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-giulia",
+    "mapId": "Percorso_9",
+    "nodeId": "n100",
+    "title": "Geologa Giulia",
+    "dialogue": "«Da qualche settimana dei loschi figuri si aggirano nelle zone dell’Etna.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 260
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-giulia",
+    "mapId": "Percorso_9",
+    "nodeId": "n20",
+    "title": "Geologa Giulia",
+    "dialogue": "«Da qualche settimana dei loschi figuri si aggirano nelle zone dell’Etna.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 260
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-rocco",
+    "mapId": "Percorso_9",
+    "nodeId": "n90",
+    "title": "Camionista Rocco",
+    "dialogue": "«Hai mai provato la funivia che collega la Sicilia e la Calabria?»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 261
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-rocco",
+    "mapId": "Percorso_9",
+    "nodeId": "n72",
+    "title": "Camionista Rocco",
+    "dialogue": "«Hai mai provato la funivia che collega la Sicilia e la Calabria?»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 261
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-chiara",
+    "mapId": "Percorso_9",
+    "nodeId": "n20",
+    "title": "Fotografa Chiara",
+    "dialogue": "«Si dice che l’ideatore della funivia sullo stretto, il grande ingegner Marcone, sia impegnato in un nuovo progetto per ridurre il traffico cittadino.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 262
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-chiara",
+    "mapId": "Percorso_9",
+    "nodeId": "n25",
+    "title": "Fotografa Chiara",
+    "dialogue": "«Si dice che l’ideatore della funivia sullo stretto, il grande ingegner Marcone, sia impegnato in un nuovo progetto per ridurre il traffico cittadino.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 262
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-saverio",
+    "mapId": "Percorso_9",
+    "nodeId": "n72",
+    "title": "Allenatore Saverio",
+    "dialogue": "«Se vai a Reggio Calabria fai attenzione: in città gira voce che ci sia un blocco totale e che anche l’uscita verso la funivia sia controllata!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 263
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-saverio",
+    "mapId": "Percorso_9",
+    "nodeId": "n58",
+    "title": "Allenatore Saverio",
+    "dialogue": "«Se vai a Reggio Calabria fai attenzione: in città gira voce che ci sia un blocco totale e che anche l’uscita verso la funivia sia controllata!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 263
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-9-peppino",
+    "mapId": "Percorso_9",
+    "nodeId": "n58",
+    "title": "Anziano Peppino",
+    "dialogue": "«Le vecchie leggende dicono che nelle viscere dell’Etna dormano forze antichissime… chi le disturba finisce per far tremare tutta l’Italia.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 264
+    }
+   },
+   "after": {
+    "id": "doc-percorso-9-peppino",
+    "mapId": "Percorso_9",
+    "nodeId": "n50",
+    "title": "Anziano Peppino",
+    "dialogue": "«Le vecchie leggende dicono che nelle viscere dell’Etna dormano forze antichissime… chi le disturba finisce per far tremare tutta l’Italia.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 264
     }
    }
   },
@@ -1923,6 +4779,494 @@
   },
   {
    "before": {
+    "id": "doc-percorso-10-cespuglio-a",
+    "mapId": "Percorso_10",
+    "nodeId": "n6",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-10-cespuglio-a",
+    "mapId": "Percorso_10",
+    "nodeId": "n14",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-10-cespuglio-b",
+    "mapId": "Percorso_10",
+    "nodeId": "n106",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-10-cespuglio-b",
+    "mapId": "Percorso_10",
+    "nodeId": "n60",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-10-cespuglio-c",
+    "mapId": "Percorso_10",
+    "nodeId": "n51",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-10-cespuglio-c",
+    "mapId": "Percorso_10",
+    "nodeId": "n6",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-10-cespuglio-d",
+    "mapId": "Percorso_10",
+    "nodeId": "n27",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-10-cespuglio-d",
+    "mapId": "Percorso_10",
+    "nodeId": "n106",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-10-gennaro",
+    "mapId": "Percorso_10",
+    "nodeId": "n14",
+    "title": "Elettricista Gennaro",
+    "dialogue": "Gennaro ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 277
+    },
+    "outcome": "«Il capopalestra di Foggia ha 6 Arkamon.»"
+   },
+   "after": {
+    "id": "doc-percorso-10-gennaro",
+    "mapId": "Percorso_10",
+    "nodeId": "n51",
+    "title": "Elettricista Gennaro",
+    "dialogue": "Gennaro ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 277
+    },
+    "outcome": "«Il capopalestra di Foggia ha 6 Arkamon.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-10-serena",
+    "mapId": "Percorso_10",
+    "nodeId": "n60",
+    "title": "Marinaia Serena",
+    "dialogue": "Serena ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 278
+    },
+    "outcome": "«Il capopalestra di Foggia usa Arkamon di tipo Elettro.»"
+   },
+   "after": {
+    "id": "doc-percorso-10-serena",
+    "mapId": "Percorso_10",
+    "nodeId": "n93",
+    "title": "Marinaia Serena",
+    "dialogue": "Serena ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 278
+    },
+    "outcome": "«Il capopalestra di Foggia usa Arkamon di tipo Elettro.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-10-nadia",
+    "mapId": "Percorso_10",
+    "nodeId": "n93",
+    "title": "Esploratrice Nadia",
+    "dialogue": "Nadia ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 281
+    },
+    "outcome": "«Il capopalestra di Napoli ha 6 Arkamon.»"
+   },
+   "after": {
+    "id": "doc-percorso-10-nadia",
+    "mapId": "Percorso_10",
+    "nodeId": "n77",
+    "title": "Esploratrice Nadia",
+    "dialogue": "Nadia ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 281
+    },
+    "outcome": "«Il capopalestra di Napoli ha 6 Arkamon.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-10-ciro",
+    "mapId": "Percorso_10",
+    "nodeId": "n77",
+    "title": "Fattore Ciro",
+    "dialogue": "Ciro ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 282
+    },
+    "outcome": "«Il capopalestra di Napoli usa Arkamon di tipo Oscurità.»"
+   },
+   "after": {
+    "id": "doc-percorso-10-ciro",
+    "mapId": "Percorso_10",
+    "nodeId": "n27",
+    "title": "Fattore Ciro",
+    "dialogue": "Ciro ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 282
+    },
+    "outcome": "«Il capopalestra di Napoli usa Arkamon di tipo Oscurità.»"
+   }
+  },
+  {
+   "before": {
     "id": "doc-foggia-volantino-1",
     "mapId": "Foggia",
     "nodeId": "n42",
@@ -2123,6 +5467,494 @@
   },
   {
    "before": {
+    "id": "doc-percorso-12-cespuglio-c",
+    "mapId": "Percorso_12",
+    "nodeId": "n117",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-12-cespuglio-c",
+    "mapId": "Percorso_12",
+    "nodeId": "n21",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-12-cespuglio-d",
+    "mapId": "Percorso_12",
+    "nodeId": "n16",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-12-cespuglio-d",
+    "mapId": "Percorso_12",
+    "nodeId": "n100",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-12-valerio",
+    "mapId": "Percorso_12",
+    "nodeId": "n21",
+    "title": "Allenatore Valerio",
+    "dialogue": "Valerio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 288
+    },
+    "outcome": "«Il capopalestra di Napoli usa solo Arkamon di tipo Oscurità.»"
+   },
+   "after": {
+    "id": "doc-percorso-12-valerio",
+    "mapId": "Percorso_12",
+    "nodeId": "n49",
+    "title": "Allenatore Valerio",
+    "dialogue": "Valerio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 288
+    },
+    "outcome": "«Il capopalestra di Napoli usa solo Arkamon di tipo Oscurità.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-12-claudia",
+    "mapId": "Percorso_12",
+    "nodeId": "n49",
+    "title": "Stratega Claudia",
+    "dialogue": "Claudia ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 289
+    },
+    "outcome": "«Il capopalestra di Napoli ha 6 Arkamon.»"
+   },
+   "after": {
+    "id": "doc-percorso-12-claudia",
+    "mapId": "Percorso_12",
+    "nodeId": "n16",
+    "title": "Stratega Claudia",
+    "dialogue": "Claudia ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 289
+    },
+    "outcome": "«Il capopalestra di Napoli ha 6 Arkamon.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-12-irene",
+    "mapId": "Percorso_12",
+    "nodeId": "n80",
+    "title": "Ricercatrice Irene",
+    "dialogue": "Irene ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 290
+    },
+    "outcome": "«A Napoli c’è un mercatino che vende merce di basso valore.»"
+   },
+   "after": {
+    "id": "doc-percorso-12-irene",
+    "mapId": "Percorso_12",
+    "nodeId": "n117",
+    "title": "Ricercatrice Irene",
+    "dialogue": "Irene ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 290
+    },
+    "outcome": "«A Napoli c’è un mercatino che vende merce di basso valore.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-12-raffaele",
+    "mapId": "Percorso_12",
+    "nodeId": "n100",
+    "title": "Osservatore Raffaele",
+    "dialogue": "Raffaele ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 291
+    },
+    "outcome": "«Il primo Arkamon del capopalestra di Napoli ha una mossa Elettro.»"
+   },
+   "after": {
+    "id": "doc-percorso-12-raffaele",
+    "mapId": "Percorso_12",
+    "nodeId": "n80",
+    "title": "Osservatore Raffaele",
+    "dialogue": "Raffaele ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 291
+    },
+    "outcome": "«Il primo Arkamon del capopalestra di Napoli ha una mossa Elettro.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-13-cespuglio-a",
+    "mapId": "Percorso_13",
+    "nodeId": "n15",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-13-cespuglio-a",
+    "mapId": "Percorso_13",
+    "nodeId": "n8",
+    "title": "Cespuglio A",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "A"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-13-cespuglio-b",
+    "mapId": "Percorso_13",
+    "nodeId": "n18",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-13-cespuglio-b",
+    "mapId": "Percorso_13",
+    "nodeId": "n35",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
     "id": "doc-percorso-13-venditore",
     "mapId": "Percorso_13",
     "nodeId": "n14",
@@ -2183,6 +6015,430 @@
      "kind": "dialogue"
     },
     "outcome": "Compri un Profumo speciale."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-13-mattia",
+    "mapId": "Percorso_13",
+    "nodeId": "n35",
+    "title": "Collezionista Mattia",
+    "dialogue": "«Sono qui per catturare la specie nuova!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 297
+    }
+   },
+   "after": {
+    "id": "doc-percorso-13-mattia",
+    "mapId": "Percorso_13",
+    "nodeId": "n15",
+    "title": "Collezionista Mattia",
+    "dialogue": "«Sono qui per catturare la specie nuova!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 297
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-13-samuele",
+    "mapId": "Percorso_13",
+    "nodeId": "n34",
+    "title": "Allenatore Samuele",
+    "dialogue": "«Sto cercando l’Arkamon di cui tanto si parla: si dice che abbia i colori dell’arcobaleno!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 298
+    }
+   },
+   "after": {
+    "id": "doc-percorso-13-samuele",
+    "mapId": "Percorso_13",
+    "nodeId": "n2",
+    "title": "Allenatore Samuele",
+    "dialogue": "«Sto cercando l’Arkamon di cui tanto si parla: si dice che abbia i colori dell’arcobaleno!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 298
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-13-giacomo",
+    "mapId": "Percorso_13",
+    "nodeId": "n8",
+    "title": "Sfidante Giacomo",
+    "dialogue": "«Ho catturato l’Arkamon nuovo ma non è presente né nella mia squadra né nel box!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 299
+    }
+   },
+   "after": {
+    "id": "doc-percorso-13-giacomo",
+    "mapId": "Percorso_13",
+    "nodeId": "n18",
+    "title": "Sfidante Giacomo",
+    "dialogue": "«Ho catturato l’Arkamon nuovo ma non è presente né nella mia squadra né nel box!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 299
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-13-noemi",
+    "mapId": "Percorso_13",
+    "nodeId": "n2",
+    "title": "Avventuriera Noemi",
+    "dialogue": "«A quanto pare il nuovo Arkamon ha un’affinità con alcune specie di Arkamon autoctone.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 300
+    }
+   },
+   "after": {
+    "id": "doc-percorso-13-noemi",
+    "mapId": "Percorso_13",
+    "nodeId": "n34",
+    "title": "Avventuriera Noemi",
+    "dialogue": "«A quanto pare il nuovo Arkamon ha un’affinità con alcune specie di Arkamon autoctone.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 300
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-14-cespuglio-b",
+    "mapId": "Percorso_14",
+    "nodeId": "n19",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-14-cespuglio-b",
+    "mapId": "Percorso_14",
+    "nodeId": "n13",
+    "title": "Cespuglio B",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "B"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-14-simone",
+    "mapId": "Percorso_14",
+    "nodeId": "n13",
+    "title": "Giornalista Simone",
+    "dialogue": "Simone ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 305
+    },
+    "outcome": "«Tra gli Arkamon dei vip di Pescara ci sono Piox e Crawgoyle (luce).»"
+   },
+   "after": {
+    "id": "doc-percorso-14-simone",
+    "mapId": "Percorso_14",
+    "nodeId": "n30",
+    "title": "Giornalista Simone",
+    "dialogue": "Simone ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 305
+    },
+    "outcome": "«Tra gli Arkamon dei vip di Pescara ci sono Piox e Crawgoyle (luce).»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-14-azzurra",
+    "mapId": "Percorso_14",
+    "nodeId": "n30",
+    "title": "Veterana Azzurra",
+    "dialogue": "Azzurra ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 306
+    },
+    "outcome": "«Tra gli Arkamon dei vip di Pescara ci sono Cerebron (luce) e Mumpox.»"
+   },
+   "after": {
+    "id": "doc-percorso-14-azzurra",
+    "mapId": "Percorso_14",
+    "nodeId": "n19",
+    "title": "Veterana Azzurra",
+    "dialogue": "Azzurra ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 306
+    },
+    "outcome": "«Tra gli Arkamon dei vip di Pescara ci sono Cerebron (luce) e Mumpox.»"
    }
   },
   {
@@ -2264,6 +6520,366 @@
      }
     },
     "outcome": "La sfida dell’Arena è conclusa: il Safari della città è aperto."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-pescara-rob",
+    "mapId": "Pescara",
+    "nodeId": "n11",
+    "title": "Rob McQuack",
+    "dialogue": "«Ehi, Paperi! Qui la cultura pop è di casa, e la vostra storia finora sembra scritta davvero bene… ma prima del finale di stagione voglio vedere come ve la cavate sul campo!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 307
+    }
+   },
+   "after": {
+    "id": "doc-pescara-rob",
+    "mapId": "Pescara",
+    "nodeId": "n48",
+    "title": "Rob McQuack",
+    "dialogue": "«Ehi, Paperi! Qui la cultura pop è di casa, e la vostra storia finora sembra scritta davvero bene… ma prima del finale di stagione voglio vedere come ve la cavate sul campo!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 307
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-pescara-re",
+    "mapId": "Pescara",
+    "nodeId": "n23",
+    "title": "Il Re",
+    "dialogue": "«Vi credete già i campioni indiscussi solo perché siete arrivati fin qui? Davanti al Re si dimostra il proprio valore turno dopo turno. Fatevi sotto!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 308
+    }
+   },
+   "after": {
+    "id": "doc-pescara-re",
+    "mapId": "Pescara",
+    "nodeId": "n42",
+    "title": "Il Re",
+    "dialogue": "«Vi credete già i campioni indiscussi solo perché siete arrivati fin qui? Davanti al Re si dimostra il proprio valore turno dopo turno. Fatevi sotto!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 308
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-pescara-massicande",
+    "mapId": "Pescara",
+    "nodeId": "n30",
+    "title": "Massicande",
+    "dialogue": "«Allenamento costante, zero paura e determinazione assoluta! Proprio come un vero spadaccino a tre spade, io non faccio mai un passo indietro!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 309
+    }
+   },
+   "after": {
+    "id": "doc-pescara-massicande",
+    "mapId": "Pescara",
+    "nodeId": "n23",
+    "title": "Massicande",
+    "dialogue": "«Allenamento costante, zero paura e determinazione assoluta! Proprio come un vero spadaccino a tre spade, io non faccio mai un passo indietro!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 309
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-pescara-caverna",
+    "mapId": "Pescara",
+    "nodeId": "n42",
+    "title": "Caverna di Platone",
+    "dialogue": "«Siete sicuri che queste medaglie vi mostrino la vera realtà della Lega, o state solo inseguendo delle ombre proiettate sul muro della caverna?»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 310
+    }
+   },
+   "after": {
+    "id": "doc-pescara-caverna",
+    "mapId": "Pescara",
+    "nodeId": "n50",
+    "title": "Caverna di Platone",
+    "dialogue": "«Siete sicuri che queste medaglie vi mostrino la vera realtà della Lega, o state solo inseguendo delle ombre proiettate sul muro della caverna?»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 310
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-pescara-namek",
+    "mapId": "Pescara",
+    "nodeId": "n48",
+    "title": "Abitante di Namek",
+    "dialogue": "«Percepisco un’aura davvero insolita provenire dai vostri Arkamon… vediamo se la vostra forza combattiva è all’altezza delle leggende!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 311
+    }
+   },
+   "after": {
+    "id": "doc-pescara-namek",
+    "mapId": "Pescara",
+    "nodeId": "n11",
+    "title": "Abitante di Namek",
+    "dialogue": "«Percepisco un’aura davvero insolita provenire dai vostri Arkamon… vediamo se la vostra forza combattiva è all’altezza delle leggende!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 311
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-pescara-sommobuta",
+    "mapId": "Pescara",
+    "nodeId": "n50",
+    "title": "Sommobuta",
+    "dialogue": "«Di sfide mediocri e combattimenti scritti coi piedi ne ho visti fin troppi, ragazzi. Fatemi vedere una lotta degna di una recensione positiva… o vi boccio senza pietà!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 312
+    }
+   },
+   "after": {
+    "id": "doc-pescara-sommobuta",
+    "mapId": "Pescara",
+    "nodeId": "n30",
+    "title": "Sommobuta",
+    "dialogue": "«Di sfide mediocri e combattimenti scritti coi piedi ne ho visti fin troppi, ragazzi. Fatemi vedere una lotta degna di una recensione positiva… o vi boccio senza pietà!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 312
+    }
    }
   },
   {
@@ -2398,6 +7014,618 @@
   },
   {
    "before": {
+    "id": "doc-percorso-15-cespuglio-c",
+    "mapId": "Percorso_15",
+    "nodeId": "n2",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-15-cespuglio-c",
+    "mapId": "Percorso_15",
+    "nodeId": "n4",
+    "title": "Cespuglio C",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "C"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-cespuglio-d",
+    "mapId": "Percorso_15",
+    "nodeId": "n12",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-15-cespuglio-d",
+    "mapId": "Percorso_15",
+    "nodeId": "n22",
+    "title": "Cespuglio D",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "D"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-cespuglio-e",
+    "mapId": "Percorso_15",
+    "nodeId": "n32",
+    "title": "Cespuglio E",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "E"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-15-cespuglio-e",
+    "mapId": "Percorso_15",
+    "nodeId": "n23",
+    "title": "Cespuglio E",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "E"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-cespuglio-f",
+    "mapId": "Percorso_15",
+    "nodeId": "n28",
+    "title": "Cespuglio F",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "F"
+    }
+   },
+   "after": {
+    "id": "doc-percorso-15-cespuglio-f",
+    "mapId": "Percorso_15",
+    "nodeId": "n32",
+    "title": "Cespuglio F",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "F"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-claudio",
+    "mapId": "Percorso_15",
+    "nodeId": "n23",
+    "title": "Allenatore Claudio",
+    "dialogue": "Claudio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 314
+    },
+    "outcome": "«L’ultima sfida prima della Lega è affrontare un centurione al suo ingresso: Lempo o Carmen.»"
+   },
+   "after": {
+    "id": "doc-percorso-15-claudio",
+    "mapId": "Percorso_15",
+    "nodeId": "n2",
+    "title": "Allenatore Claudio",
+    "dialogue": "Claudio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 314
+    },
+    "outcome": "«L’ultima sfida prima della Lega è affrontare un centurione al suo ingresso: Lempo o Carmen.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-lavinia",
+    "mapId": "Percorso_15",
+    "nodeId": "n4",
+    "title": "Studiosa Lavinia",
+    "dialogue": "Lavinia ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 315
+    },
+    "outcome": "«L’ultima sfida prima della Lega è affrontare un centurione al suo ingresso: Lempo o Carmen.»"
+   },
+   "after": {
+    "id": "doc-percorso-15-lavinia",
+    "mapId": "Percorso_15",
+    "nodeId": "n8",
+    "title": "Studiosa Lavinia",
+    "dialogue": "Lavinia ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 315
+    },
+    "outcome": "«L’ultima sfida prima della Lega è affrontare un centurione al suo ingresso: Lempo o Carmen.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-ruggero",
+    "mapId": "Percorso_15",
+    "nodeId": "n8",
+    "title": "Veterano Ruggero",
+    "dialogue": "Ruggero ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 316
+    },
+    "outcome": "«I Superquattro non sono 4: sono ben 8!»"
+   },
+   "after": {
+    "id": "doc-percorso-15-ruggero",
+    "mapId": "Percorso_15",
+    "nodeId": "n28",
+    "title": "Veterano Ruggero",
+    "dialogue": "Ruggero ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 316
+    },
+    "outcome": "«I Superquattro non sono 4: sono ben 8!»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-niccolo",
+    "mapId": "Percorso_15",
+    "nodeId": "n22",
+    "title": "Astronomo Niccolò",
+    "dialogue": "Niccolò ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 317
+    },
+    "outcome": "«Ogni Superquattro ha Arkamon non tutti dello stesso tipo.»"
+   },
+   "after": {
+    "id": "doc-percorso-15-niccolo",
+    "mapId": "Percorso_15",
+    "nodeId": "n12",
+    "title": "Astronomo Niccolò",
+    "dialogue": "Niccolò ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 317
+    },
+    "outcome": "«Ogni Superquattro ha Arkamon non tutti dello stesso tipo.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-gregorio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n4",
+    "title": "Tattico Gregorio",
+    "dialogue": "Gregorio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 318
+    },
+    "outcome": "«Pur essendoci 8 Superquattro, nella scalata per diventare campione ne vanno affrontati solo quattro.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-gregorio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n50",
+    "title": "Tattico Gregorio",
+    "dialogue": "Gregorio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 318
+    },
+    "outcome": "«Pur essendoci 8 Superquattro, nella scalata per diventare campione ne vanno affrontati solo quattro.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-viola",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n7",
+    "title": "Erborista Viola",
+    "dialogue": "Viola ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 319
+    },
+    "outcome": "«Il primo Superquattro è Damiano, e ha almeno un Arkamon di tipo Terra.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-viola",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n4",
+    "title": "Erborista Viola",
+    "dialogue": "Viola ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 319
+    },
+    "outcome": "«Il primo Superquattro è Damiano, e ha almeno un Arkamon di tipo Terra.»"
+   }
+  },
+  {
+   "before": {
     "id": "doc-via-vittoria-3-riccardo",
     "mapId": "Via_Vittoria_3",
     "nodeId": "n11",
@@ -2430,7 +7658,7 @@
    "after": {
     "id": "doc-via-vittoria-3-riccardo",
     "mapId": "Via_Vittoria_3",
-    "nodeId": "n11",
+    "nodeId": "n53",
     "title": "Illusionista Riccardo",
     "dialogue": "Riccardo ti sfida.",
     "scope": "player",
@@ -2456,6 +7684,68 @@
      "trainerId": 320
     },
     "outcome": "«Il primo Superquattro è FedeAsc, e ha almeno un Arkamon di tipo Fuoco.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-maurizio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n14",
+    "title": "Arbitro Maurizio",
+    "dialogue": "Maurizio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 321
+    },
+    "outcome": "«L’Arkamon più forte di Damiano è Crawgoyle (luce).»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-maurizio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n11",
+    "title": "Arbitro Maurizio",
+    "dialogue": "Maurizio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 321
+    },
+    "outcome": "«L’Arkamon più forte di Damiano è Crawgoyle (luce).»"
    }
   },
   {
@@ -2492,7 +7782,7 @@
    "after": {
     "id": "doc-via-vittoria-3-manuel",
     "mapId": "Via_Vittoria_3",
-    "nodeId": "n18",
+    "nodeId": "n15",
     "title": "Sfiduciato Manuel",
     "dialogue": "Manuel ti sfida.",
     "scope": "player",
@@ -2518,6 +7808,252 @@
      "trainerId": 322
     },
     "outcome": "«L’Arkamon più forte di FedeAsc è Tecton.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-mirko",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n15",
+    "title": "Allenatore Mirko",
+    "dialogue": "Mirko ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 323
+    },
+    "outcome": "«Da quando è stata istituita la Lega nessuno ha mai superato i Superquattro: non c’è mai stato un campione ufficiale.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-mirko",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n9",
+    "title": "Allenatore Mirko",
+    "dialogue": "Mirko ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 323
+    },
+    "outcome": "«Da quando è stata istituita la Lega nessuno ha mai superato i Superquattro: non c’è mai stato un campione ufficiale.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-gaia",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n27",
+    "title": "Fotoreporter Gaia",
+    "dialogue": "«Quando arrivi a Roma, non fiondarti subito dai Superquattro: esplora tutta la città, potrebbe riservarti delle sorprese molto gradevoli.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 324
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-gaia",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n7",
+    "title": "Fotoreporter Gaia",
+    "dialogue": "«Quando arrivi a Roma, non fiondarti subito dai Superquattro: esplora tutta la città, potrebbe riservarti delle sorprese molto gradevoli.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 324
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-filippo",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n35",
+    "title": "Analista Filippo",
+    "dialogue": "Filippo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 325
+    },
+    "outcome": "«La Via Vittoria è l’ultima zona in cui allenarsi prima della Lega, ed è la più competitiva: qui ci sono allenatori che hanno già affrontato la Lega o hanno abbastanza medaglie per farlo.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-filippo",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n21",
+    "title": "Analista Filippo",
+    "dialogue": "Filippo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 325
+    },
+    "outcome": "«La Via Vittoria è l’ultima zona in cui allenarsi prima della Lega, ed è la più competitiva: qui ci sono allenatori che hanno già affrontato la Lega o hanno abbastanza medaglie per farlo.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-flavio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n37",
+    "title": "Ranger Flavio",
+    "dialogue": "Flavio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 326
+    },
+    "outcome": "«Dopo Damiano, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Ceccio, che ha almeno un Arkamon di tipo Acqua.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-flavio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n14",
+    "title": "Ranger Flavio",
+    "dialogue": "Flavio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 326
+    },
+    "outcome": "«Dopo Damiano, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Ceccio, che ha almeno un Arkamon di tipo Acqua.»"
    }
   },
   {
@@ -2554,7 +8090,7 @@
    "after": {
     "id": "doc-via-vittoria-3-silvano",
     "mapId": "Via_Vittoria_3",
-    "nodeId": "n42",
+    "nodeId": "n15",
     "title": "Guardiano Silvano",
     "dialogue": "Silvano ti sfida.",
     "scope": "player",
@@ -2580,6 +8116,610 @@
      "trainerId": 327
     },
     "outcome": "«Dopo FedeAsc, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-corrado",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n44",
+    "title": "Istruttore Corrado",
+    "dialogue": "Corrado ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 328
+    },
+    "outcome": "«L’Arkamon più forte di Ceccio è Volturn.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-corrado",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n18",
+    "title": "Istruttore Corrado",
+    "dialogue": "Corrado ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 328
+    },
+    "outcome": "«L’Arkamon più forte di Ceccio è Volturn.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-ottavio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n53",
+    "title": "Araldo Ottavio",
+    "dialogue": "Ottavio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 329
+    },
+    "outcome": "«L’Arkamon più forte di Paradox è Ampereel (luce).»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-ottavio",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n17",
+    "title": "Araldo Ottavio",
+    "dialogue": "Ottavio ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 329
+    },
+    "outcome": "«L’Arkamon più forte di Paradox è Ampereel (luce).»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-g",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n2",
+    "title": "Cespuglio G",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "G"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-g",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n27",
+    "title": "Cespuglio G",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "G"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-h",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n9",
+    "title": "Cespuglio H",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "H"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-h",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n44",
+    "title": "Cespuglio H",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "H"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-i",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n15",
+    "title": "Cespuglio I",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "I"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-i",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n2",
+    "title": "Cespuglio I",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "I"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-j",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n17",
+    "title": "Cespuglio J",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "J"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-j",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n47",
+    "title": "Cespuglio J",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "J"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-k",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n21",
+    "title": "Cespuglio K",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "K"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-k",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n40",
+    "title": "Cespuglio K",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "K"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-n",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n40",
+    "title": "Cespuglio N",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "N"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-n",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n35",
+    "title": "Cespuglio N",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "N"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-o",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n47",
+    "title": "Cespuglio O",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "O"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-o",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n42",
+    "title": "Cespuglio O",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "O"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-cespuglio-p",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n50",
+    "title": "Cespuglio P",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "P"
+    }
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-cespuglio-p",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n37",
+    "title": "Cespuglio P",
+    "dialogue": "",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "bush",
+     "bush": "P"
+    }
    }
   },
   {
@@ -2638,6 +8778,146 @@
     "action": {
      "kind": "dialogue"
     }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-mauro",
+    "mapId": "Percorso_5",
+    "nodeId": "n10",
+    "title": "Mauro il Tirchio",
+    "dialogue": "Mauro ti indica come attraversare il ponte e ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 234,
+     "coins": {
+      "win": -200,
+      "loss": 0
+     }
+    },
+    "outcome": "Se lo batti si tocca le tasche: «Ottima lotta! Purtroppo oggi ho solo carte di credito bloccate, niente contanti… ciao!»"
+   },
+   "after": {
+    "id": "doc-percorso-5-mauro",
+    "mapId": "Percorso_5",
+    "nodeId": "n30",
+    "title": "Mauro il Tirchio",
+    "dialogue": "Mauro ti indica come attraversare il ponte e ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 234,
+     "coins": {
+      "win": -200,
+      "loss": 0
+     }
+    },
+    "outcome": "Se lo batti si tocca le tasche: «Ottima lotta! Purtroppo oggi ho solo carte di credito bloccate, niente contanti… ciao!»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-5-sofia",
+    "mapId": "Percorso_5",
+    "nodeId": "n14",
+    "title": "Sofia la Tirchia",
+    "dialogue": "«Attraverso quel ponte si possono visitare tantissime città diverse!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 235,
+     "coins": {
+      "win": -200,
+      "loss": 0
+     }
+    },
+    "outcome": "«…Come? La ricompensa per la lotta? Mi dispiace, ho investito tutto in criptovalute Arkamon, sono al verde!»"
+   },
+   "after": {
+    "id": "doc-percorso-5-sofia",
+    "mapId": "Percorso_5",
+    "nodeId": "n43",
+    "title": "Sofia la Tirchia",
+    "dialogue": "«Attraverso quel ponte si possono visitare tantissime città diverse!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 235,
+     "coins": {
+      "win": -200,
+      "loss": 0
+     }
+    },
+    "outcome": "«…Come? La ricompensa per la lotta? Mi dispiace, ho investito tutto in criptovalute Arkamon, sono al verde!»"
    }
   },
   {
@@ -2945,6 +9225,192 @@
      }
     },
     "outcome": "La sfida dell’Arena è conclusa: il Safari della città è aperto."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-riccardo",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n11",
+    "title": "Illusionista Riccardo",
+    "dialogue": "Riccardo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 320
+    },
+    "outcome": "«Il primo Superquattro è FedeAsc, e ha almeno un Arkamon di tipo Fuoco.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-riccardo",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n53",
+    "title": "Illusionista Riccardo",
+    "dialogue": "Riccardo ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 320
+    },
+    "outcome": "«Il primo Superquattro è FedeAsc, e ha almeno un Arkamon di tipo Fuoco.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-manuel",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n18",
+    "title": "Sfiduciato Manuel",
+    "dialogue": "Manuel ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 322
+    },
+    "outcome": "«L’Arkamon più forte di FedeAsc è Tecton.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-manuel",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n15",
+    "title": "Sfiduciato Manuel",
+    "dialogue": "Manuel ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 322
+    },
+    "outcome": "«L’Arkamon più forte di FedeAsc è Tecton.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-via-vittoria-3-silvano",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n42",
+    "title": "Guardiano Silvano",
+    "dialogue": "Silvano ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 327
+    },
+    "outcome": "«Dopo FedeAsc, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»"
+   },
+   "after": {
+    "id": "doc-via-vittoria-3-silvano",
+    "mapId": "Via_Vittoria_3",
+    "nodeId": "n15",
+    "title": "Guardiano Silvano",
+    "dialogue": "Silvano ti sfida.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 327
+    },
+    "outcome": "«Dopo FedeAsc, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»"
    }
   }
  ],

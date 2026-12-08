@@ -48,7 +48,9 @@ describe('contenuti del documento INTERAZIONI (1° dicembre 2026)', () => {
     // Vincent al Punto 5 del Percorso 14, Mattia al Punto 9 del Percorso 13.
     const label = (entry: InteractionDefinition) => getLocalMap(entry.mapId)!.nodes.find((node) => node.id === entry.nodeId)!.label
     expect(label(byId('doc-percorso-14-vincent'))).toBe('Punto 5')
-    expect(label(byId('doc-percorso-13-mattia'))).toBe('Punto 9')
+    // Mattia era al 9: dall'8 dicembre i cespugli stanno vicino all'ingresso e gli allenatori più avanti (redistribute.py).
+    expect(label(byId('doc-percorso-13-mattia'))).toBe('Punto 14')
+    expect(label(byId('doc-percorso-13-davide'))).toBe('Punto 34')
   })
 
   it('la postazione del codice riceve i luogotenenti solo se la regia non l’ha cambiata', () => {

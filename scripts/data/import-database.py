@@ -41,6 +41,8 @@ CORREZIONI = {
     'mossa_per_proprietario': {107: 109, 108: 110, 109: 107, 110: 108},
     # Axolux (130) non ha tipo nel foglio: Normale (decisione dell'utente del 7 dicembre 2026, prima era Acqua).
     'tipo': {130: 'Normale'},
+    # Il Superquattro 333 si chiama FedeAsc (decisione dell'utente del 4 dicembre 2026); il foglio dell'8 dicembre scrive «Fedeasc».
+    'nome_allenatore': {333: 'FedeAsc'},
 }
 
 # Testo della colonna Status → regola in src/data/statusMoveRules.json.
@@ -284,7 +286,7 @@ def main() -> int:
         if tid is None:
             continue
         luogo = place(r.get('Luogo'))
-        raw_name = str(r.get('Nome Allenatore') or '').strip()
+        raw_name = CORREZIONI['nome_allenatore'].get(tid) or str(r.get('Nome Allenatore') or '').strip()
         raw_kind = str(r.get('Tipo') or '').strip()
         rival = raw_name.startswith('Rivale') or '(rivale)' in raw_name.lower()
         # Dal 1° dicembre 2026 il foglio dà i nomi: «Pelle (capopalestra)», «Edo (rivale)».
