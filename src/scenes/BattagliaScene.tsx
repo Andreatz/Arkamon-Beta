@@ -30,7 +30,7 @@ import { BattleLayoutProvider, useResolvedBattleLayout } from '@/ui-studio/battl
 import { useRegiaStore } from '@/regia/regiaStore'
 import { usePublicPresentation } from '@/regia/publicPresentation'
 import { canJoinTeam, teamProgressionLimit } from '@/engine/teamLevelCap'
-import { tiroObbedienza } from '@/engine/fusion'
+import { latoBTiraObbedienza, tiroObbedienza } from '@/engine/fusion'
 import { condividiEsperienza, esperienzaDaCattura, registraAttaccante, ultimiAttaccanti } from '@/engine/sharedExperience'
 import { nextSeededRandom } from '@/challenges/seededRandom'
 import { exitChallenge } from '@/challenges/challengeRuntime'
@@ -156,6 +156,9 @@ export function BattagliaScene() {
   const challengeContext = useGameStore((s) => s.challengeContext)
   const isChallenge = !!challengeContext
   const isDuel = useGameStore((s) => !!s.battaglia?.duello)
+  /** Lato B comandato da qualcuno (giocatore o allenatore, non Superquattro): le sue forme «(luce)» tirano per obbedire. */
+  const allenatoreB = battaglia?.leagueOpponent ?? (battaglia?.allenatoreId !== undefined ? getAllenatore(battaglia.allenatoreId) : undefined)
+  const obbedienzaB = latoBTiraObbedienza({ duello: isDuel, tipoAllenatore: allenatoreB?.tipo })
   const giocatore1Nome = useGameStore((s) => s.giocatore1.nome)
   const giocatore2Nome = useGameStore((s) => s.giocatore2.nome)
   const randomState = useRef(battaglia?.seeded)
@@ -1000,8 +1003,6 @@ export function BattagliaScene() {
     setMostraMoseB(false)
     const messaggiIniziali = messaggiTurnoBRef.current
     messaggiTurnoBRef.current = []
-    // Nella sfida fra i giocatori anche l'altro giocatore comanda: la forma «(luce)» può non obbedire.
-    if (isDuel && !disobbedisce(pkmnB, 'B', messaggiIniziali)) return
     eseguiMossaB(pkmnB, calcolaHPMax(pkmnB), numeroMossa, messaggiIniziali, suprema)
   }
 
@@ -1684,6 +1685,9 @@ export function BattagliaScene() {
       }
     }
 
+    // Forme «(luce)» del lato B: obbediscono una volta su tre nella sfida fra i giocatori e, dall'8 dicembre 2026 (richiesta
+    // dell'utente), anche con gli allenatori avversari, tranne i Superquattro. I selvatici non ricevono comandi.
+    if (obbedienzaB && !disobbedisce(bEffettivo, 'B', messaggiIniziali)) return
     if (mossaDefB && !suprema) moveUses.current = registraUsoMossa(moveUses.current, bEffettivo.istanzaId, mossaDefB)
     if (mossaDefB && èMossaCura(mossaDefB)) {
       if (suprema) return

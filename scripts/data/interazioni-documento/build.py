@@ -12,6 +12,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 from spec import R, NOTES, REMOVED_IDS
+import redistribute
+# 8 dicembre 2026 (richiesta dell'utente): cespugli vicino all'ingresso, allenatori in ordine di forza verso l'uscita.
+redistribute.apply(R, NOTES)
 import portraits as P
 from maps import all_maps
 import openpyxl
@@ -26,7 +29,8 @@ trainers = {}
 for r in wb['Allenatori_NPC'].iter_rows(min_row=2, values_only=True):
     if r[0] is None: continue
     team = [f'{species.get(int(r[i]), "?") if r[i] else "starter scartato"} Lv {int(r[i+1])}' for i in range(4, 16, 2) if r[i+1]] if any(r[4:16]) else []
-    trainers[int(r[0])] = {'nome': r[1], 'tipo': r[2], 'luogo': r[3], 'team': team}
+    # Stessa correzione del nome di import-database.py (CORREZIONI['nome_allenatore']): il Superquattro 333 è FedeAsc.
+    trainers[int(r[0])] = {'nome': {333: 'FedeAsc'}.get(int(r[0]), r[1]), 'tipo': r[2], 'luogo': r[3], 'team': team}
 
 PLACE = {'Percorso_13': 'Percorso 13', 'Percorso_14': 'Percorso 14', 'Percorso_15': 'Percorso 15 · Parte 1',
          'Via_Vittoria_3': 'Percorso 15 · Parte 2', 'ReggioCalabria': 'Reggio Calabria', 'Nascondiglio_Team_Towers': 'Etna · Nascondiglio del Team Towers'}
@@ -173,10 +177,10 @@ text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
 # Le voci cambiate rispetto a una revisione precedente si aggiornano nei cataloghi salvati soltanto se la regia
 # non le ha modificate; le voci tolte (REMOVED_IDS di spec.py) si tolgono alla stessa condizione. Il confronto
-# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json, revision-11.json, revision-12.json e revision-13.json.
+# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json, revision-11.json, revision-12.json, revision-13.json e revision-14.json.
 current = {d['id']: d for d in out}
 updates, removals = [], []
-for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json', 'revision-12.json', 'revision-13.json'):
+for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json', 'revision-12.json', 'revision-13.json', 'revision-14.json'):
     for before in json.loads((HERE / name).read_text()):
         if before['id'] in current:
             if before != current[before['id']] and all(u['before'] != before for u in updates):

@@ -477,7 +477,7 @@
  {
   "id": "doc-percorso-1-alvise",
   "mapId": "Percorso_1",
-  "nodeId": "n14",
+  "nodeId": "n33",
   "title": "Alvise, seguace",
   "dialogue": "Alvise ti sfida.",
   "scope": "player",
@@ -507,7 +507,7 @@
  {
   "id": "doc-percorso-1-bianca",
   "mapId": "Percorso_1",
-  "nodeId": "n50",
+  "nodeId": "n16",
   "title": "Bianca, seguace",
   "dialogue": "Bianca ti sfida.",
   "scope": "player",
@@ -537,7 +537,7 @@
  {
   "id": "doc-percorso-1-veronica",
   "mapId": "Percorso_1",
-  "nodeId": "n30",
+  "nodeId": "n50",
   "title": "Veronica, seguace",
   "dialogue": "Veronica ti sfida.",
   "scope": "player",
@@ -567,7 +567,7 @@
  {
   "id": "doc-percorso-1-daniele",
   "mapId": "Percorso_1",
-  "nodeId": "n4",
+  "nodeId": "n44",
   "title": "Daniele, seguace",
   "dialogue": "Daniele ti sfida.",
   "scope": "player",
@@ -657,7 +657,7 @@
  {
   "id": "doc-percorso-1-cespuglio-b",
   "mapId": "Percorso_1",
-  "nodeId": "n33",
+  "nodeId": "n14",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -686,7 +686,7 @@
  {
   "id": "doc-percorso-1-cespuglio-c",
   "mapId": "Percorso_1",
-  "nodeId": "n44",
+  "nodeId": "n30",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -715,7 +715,7 @@
  {
   "id": "doc-percorso-1-cespuglio-d",
   "mapId": "Percorso_1",
-  "nodeId": "n16",
+  "nodeId": "n4",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -1582,7 +1582,7 @@
  {
   "id": "doc-percorso-2-angelo",
   "mapId": "Percorso_2",
-  "nodeId": "n37",
+  "nodeId": "n12",
   "title": "Angelo, studente",
   "dialogue": "Angelo ti sfida.",
   "scope": "player",
@@ -1612,7 +1612,7 @@
  {
   "id": "doc-percorso-2-francesca",
   "mapId": "Percorso_2",
-  "nodeId": "n6",
+  "nodeId": "n16",
   "title": "Francesca, manager",
   "dialogue": "Francesca ti sfida.",
   "scope": "player",
@@ -1642,7 +1642,7 @@
  {
   "id": "doc-percorso-2-rosa",
   "mapId": "Percorso_2",
-  "nodeId": "n12",
+  "nodeId": "n20",
   "title": "Rosa, fioraia",
   "dialogue": "Rosa ti sfida.",
   "scope": "player",
@@ -1700,7 +1700,7 @@
  {
   "id": "doc-percorso-2-cespuglio-a",
   "mapId": "Percorso_2",
-  "nodeId": "n17",
+  "nodeId": "n6",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -1729,7 +1729,7 @@
  {
   "id": "doc-percorso-2-cespuglio-b",
   "mapId": "Percorso_2",
-  "nodeId": "n16",
+  "nodeId": "n37",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -1758,7 +1758,7 @@
  {
   "id": "doc-percorso-2-cespuglio-c",
   "mapId": "Percorso_2",
-  "nodeId": "n40",
+  "nodeId": "n17",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -1787,7 +1787,7 @@
  {
   "id": "doc-percorso-2-cespuglio-d",
   "mapId": "Percorso_2",
-  "nodeId": "n20",
+  "nodeId": "n40",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -2755,7 +2755,7 @@
  {
   "id": "doc-percorso-4-enrico",
   "mapId": "Percorso_4",
-  "nodeId": "n4",
+  "nodeId": "n47",
   "title": "Enrico, studioso",
   "dialogue": "Enrico ti sfida.",
   "scope": "player",
@@ -2785,7 +2785,7 @@
  {
   "id": "doc-percorso-4-erwin",
   "mapId": "Percorso_4",
-  "nodeId": "n25",
+  "nodeId": "n1",
   "title": "Erwin Rudolf",
   "dialogue": "Fissa una scatola di legno appoggiata sull’erba: «Lo sai che Shrody non esce mai dalla sua scatola?»",
   "scope": "player",
@@ -2901,7 +2901,7 @@
  {
   "id": "doc-percorso-4-cespuglio-a",
   "mapId": "Percorso_4",
-  "nodeId": "n1",
+  "nodeId": "n25",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -2930,7 +2930,7 @@
  {
   "id": "doc-percorso-4-cespuglio-b",
   "mapId": "Percorso_4",
-  "nodeId": "n47",
+  "nodeId": "n4",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -3083,7 +3083,7 @@
  {
   "id": "doc-percorso-6-amedeo",
   "mapId": "Percorso_6",
-  "nodeId": "n9",
+  "nodeId": "n20",
   "title": "Amedeo, vinellista",
   "dialogue": "Amedeo ti sfida.",
   "scope": "player",
@@ -3113,7 +3113,7 @@
  {
   "id": "doc-percorso-6-pablo",
   "mapId": "Percorso_6",
-  "nodeId": "n4",
+  "nodeId": "n25",
   "title": "Pablo, spazzino",
   "dialogue": "Pablo ti sfida.",
   "scope": "player",
@@ -3143,7 +3143,7 @@
  {
   "id": "doc-percorso-6-camilla",
   "mapId": "Percorso_6",
-  "nodeId": "n25",
+  "nodeId": "n15",
   "title": "Camilla, escursionista",
   "dialogue": "Camilla ti sfida.",
   "scope": "player",
@@ -3202,7 +3202,7 @@
  {
   "id": "doc-percorso-6-cespuglio-a",
   "mapId": "Percorso_6",
-  "nodeId": "n20",
+  "nodeId": "n4",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -3231,7 +3231,7 @@
  {
   "id": "doc-percorso-6-cespuglio-b",
   "mapId": "Percorso_6",
-  "nodeId": "n15",
+  "nodeId": "n9",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -4143,7 +4143,7 @@
  {
   "id": "doc-percorso-5-mauro",
   "mapId": "Percorso_5",
-  "nodeId": "n10",
+  "nodeId": "n30",
   "title": "Mauro il Tirchio",
   "dialogue": "Mauro ti indica come attraversare il ponte e ti sfida.",
   "scope": "player",
@@ -4177,7 +4177,7 @@
  {
   "id": "doc-percorso-5-sofia",
   "mapId": "Percorso_5",
-  "nodeId": "n14",
+  "nodeId": "n43",
   "title": "Sofia la Tirchia",
   "dialogue": "«Attraverso quel ponte si possono visitare tantissime città diverse!»",
   "scope": "player",
@@ -4241,7 +4241,7 @@
  {
   "id": "doc-percorso-5-dante",
   "mapId": "Percorso_5",
-  "nodeId": "n29",
+  "nodeId": "n35",
   "title": "Dante, scrittore",
   "dialogue": "Dante ti sfida.",
   "scope": "player",
@@ -4271,7 +4271,7 @@
  {
   "id": "doc-percorso-5-beatrice",
   "mapId": "Percorso_5",
-  "nodeId": "n35",
+  "nodeId": "n14",
   "title": "Beatrice, musa",
   "dialogue": "Beatrice ti sfida.",
   "scope": "player",
@@ -4301,7 +4301,7 @@
  {
   "id": "doc-percorso-5-massimiliano",
   "mapId": "Percorso_5",
-  "nodeId": "n43",
+  "nodeId": "n25",
   "title": "Massimiliano, esperto ippico",
   "dialogue": "Massimiliano ti sfida.",
   "scope": "player",
@@ -4331,7 +4331,7 @@
  {
   "id": "doc-percorso-5-cespuglio-a",
   "mapId": "Percorso_5",
-  "nodeId": "n6",
+  "nodeId": "n39",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -4360,7 +4360,7 @@
  {
   "id": "doc-percorso-5-cespuglio-b",
   "mapId": "Percorso_5",
-  "nodeId": "n25",
+  "nodeId": "n10",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -4389,7 +4389,7 @@
  {
   "id": "doc-percorso-5-cespuglio-c",
   "mapId": "Percorso_5",
-  "nodeId": "n39",
+  "nodeId": "n29",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -4418,7 +4418,7 @@
  {
   "id": "doc-percorso-5-cespuglio-d",
   "mapId": "Percorso_5",
-  "nodeId": "n30",
+  "nodeId": "n6",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -5444,7 +5444,7 @@
  {
   "id": "doc-percorso-7-cespuglio-a",
   "mapId": "Percorso_7",
-  "nodeId": "n39",
+  "nodeId": "n21",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -5473,7 +5473,7 @@
  {
   "id": "doc-percorso-7-cespuglio-b",
   "mapId": "Percorso_7",
-  "nodeId": "n42",
+  "nodeId": "n19",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -5502,7 +5502,7 @@
  {
   "id": "doc-percorso-7-cespuglio-c",
   "mapId": "Percorso_7",
-  "nodeId": "n21",
+  "nodeId": "n34",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -5531,7 +5531,7 @@
  {
   "id": "doc-percorso-7-cespuglio-d",
   "mapId": "Percorso_7",
-  "nodeId": "n12",
+  "nodeId": "n42",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -5653,7 +5653,7 @@
  {
   "id": "doc-percorso-7-sisinnio",
   "mapId": "Percorso_7",
-  "nodeId": "n3",
+  "nodeId": "n39",
   "title": "Marinaio Sisinnio",
   "dialogue": "Sisinnio ti sfida.",
   "scope": "player",
@@ -5683,7 +5683,7 @@
  {
   "id": "doc-percorso-7-antonio",
   "mapId": "Percorso_7",
-  "nodeId": "n10",
+  "nodeId": "n3",
   "title": "Pastore Antonio",
   "dialogue": "Antonio ti sfida.",
   "scope": "player",
@@ -5713,7 +5713,7 @@
  {
   "id": "doc-percorso-7-minca",
   "mapId": "Percorso_7",
-  "nodeId": "n19",
+  "nodeId": "n10",
   "title": "Studiosa Minca",
   "dialogue": "Minca ti sfida.",
   "scope": "player",
@@ -5743,7 +5743,7 @@
  {
   "id": "doc-percorso-7-pasquale",
   "mapId": "Percorso_7",
-  "nodeId": "n34",
+  "nodeId": "n12",
   "title": "Montanaro Pasquale",
   "dialogue": "Pasquale ti sfida.",
   "scope": "player",
@@ -7073,7 +7073,7 @@
  {
   "id": "doc-percorso-9-cespuglio-a",
   "mapId": "Percorso_9",
-  "nodeId": "n122",
+  "nodeId": "n100",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -7102,7 +7102,7 @@
  {
   "id": "doc-percorso-9-cespuglio-b",
   "mapId": "Percorso_9",
-  "nodeId": "n105",
+  "nodeId": "n90",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -7131,7 +7131,7 @@
  {
   "id": "doc-percorso-9-cespuglio-c",
   "mapId": "Percorso_9",
-  "nodeId": "n50",
+  "nodeId": "n122",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -7160,7 +7160,7 @@
  {
   "id": "doc-percorso-9-cespuglio-d",
   "mapId": "Percorso_9",
-  "nodeId": "n25",
+  "nodeId": "n105",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -7374,7 +7374,7 @@
  {
   "id": "doc-percorso-9-giulia",
   "mapId": "Percorso_9",
-  "nodeId": "n100",
+  "nodeId": "n20",
   "title": "Geologa Giulia",
   "dialogue": "«Da qualche settimana dei loschi figuri si aggirano nelle zone dell’Etna.»",
   "scope": "player",
@@ -7403,7 +7403,7 @@
  {
   "id": "doc-percorso-9-rocco",
   "mapId": "Percorso_9",
-  "nodeId": "n90",
+  "nodeId": "n72",
   "title": "Camionista Rocco",
   "dialogue": "«Hai mai provato la funivia che collega la Sicilia e la Calabria?»",
   "scope": "player",
@@ -7432,7 +7432,7 @@
  {
   "id": "doc-percorso-9-chiara",
   "mapId": "Percorso_9",
-  "nodeId": "n20",
+  "nodeId": "n25",
   "title": "Fotografa Chiara",
   "dialogue": "«Si dice che l’ideatore della funivia sullo stretto, il grande ingegner Marcone, sia impegnato in un nuovo progetto per ridurre il traffico cittadino.»",
   "scope": "player",
@@ -7461,7 +7461,7 @@
  {
   "id": "doc-percorso-9-saverio",
   "mapId": "Percorso_9",
-  "nodeId": "n72",
+  "nodeId": "n58",
   "title": "Allenatore Saverio",
   "dialogue": "«Se vai a Reggio Calabria fai attenzione: in città gira voce che ci sia un blocco totale e che anche l’uscita verso la funivia sia controllata!»",
   "scope": "player",
@@ -7490,7 +7490,7 @@
  {
   "id": "doc-percorso-9-peppino",
   "mapId": "Percorso_9",
-  "nodeId": "n58",
+  "nodeId": "n50",
   "title": "Anziano Peppino",
   "dialogue": "«Le vecchie leggende dicono che nelle viscere dell’Etna dormano forze antichissime… chi le disturba finisce per far tremare tutta l’Italia.»",
   "scope": "player",
@@ -8623,7 +8623,7 @@
  {
   "id": "doc-percorso-10-cespuglio-a",
   "mapId": "Percorso_10",
-  "nodeId": "n6",
+  "nodeId": "n14",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -8652,7 +8652,7 @@
  {
   "id": "doc-percorso-10-cespuglio-b",
   "mapId": "Percorso_10",
-  "nodeId": "n106",
+  "nodeId": "n60",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -8681,7 +8681,7 @@
  {
   "id": "doc-percorso-10-cespuglio-c",
   "mapId": "Percorso_10",
-  "nodeId": "n51",
+  "nodeId": "n6",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -8710,7 +8710,7 @@
  {
   "id": "doc-percorso-10-cespuglio-d",
   "mapId": "Percorso_10",
-  "nodeId": "n27",
+  "nodeId": "n106",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -8922,7 +8922,7 @@
  {
   "id": "doc-percorso-10-gennaro",
   "mapId": "Percorso_10",
-  "nodeId": "n14",
+  "nodeId": "n51",
   "title": "Elettricista Gennaro",
   "dialogue": "Gennaro ti sfida.",
   "scope": "player",
@@ -8952,7 +8952,7 @@
  {
   "id": "doc-percorso-10-serena",
   "mapId": "Percorso_10",
-  "nodeId": "n60",
+  "nodeId": "n93",
   "title": "Marinaia Serena",
   "dialogue": "Serena ti sfida.",
   "scope": "player",
@@ -9041,7 +9041,7 @@
  {
   "id": "doc-percorso-10-nadia",
   "mapId": "Percorso_10",
-  "nodeId": "n93",
+  "nodeId": "n77",
   "title": "Esploratrice Nadia",
   "dialogue": "Nadia ti sfida.",
   "scope": "player",
@@ -9071,7 +9071,7 @@
  {
   "id": "doc-percorso-10-ciro",
   "mapId": "Percorso_10",
-  "nodeId": "n77",
+  "nodeId": "n27",
   "title": "Fattore Ciro",
   "dialogue": "Ciro ti sfida.",
   "scope": "player",
@@ -9954,7 +9954,7 @@
  {
   "id": "doc-percorso-12-cespuglio-c",
   "mapId": "Percorso_12",
-  "nodeId": "n117",
+  "nodeId": "n21",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -9983,7 +9983,7 @@
  {
   "id": "doc-percorso-12-cespuglio-d",
   "mapId": "Percorso_12",
-  "nodeId": "n16",
+  "nodeId": "n100",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -10164,7 +10164,7 @@
  {
   "id": "doc-percorso-12-valerio",
   "mapId": "Percorso_12",
-  "nodeId": "n21",
+  "nodeId": "n49",
   "title": "Allenatore Valerio",
   "dialogue": "Valerio ti sfida.",
   "scope": "player",
@@ -10194,7 +10194,7 @@
  {
   "id": "doc-percorso-12-claudia",
   "mapId": "Percorso_12",
-  "nodeId": "n49",
+  "nodeId": "n16",
   "title": "Stratega Claudia",
   "dialogue": "Claudia ti sfida.",
   "scope": "player",
@@ -10224,7 +10224,7 @@
  {
   "id": "doc-percorso-12-irene",
   "mapId": "Percorso_12",
-  "nodeId": "n80",
+  "nodeId": "n117",
   "title": "Ricercatrice Irene",
   "dialogue": "Irene ti sfida.",
   "scope": "player",
@@ -10254,7 +10254,7 @@
  {
   "id": "doc-percorso-12-raffaele",
   "mapId": "Percorso_12",
-  "nodeId": "n100",
+  "nodeId": "n80",
   "title": "Osservatore Raffaele",
   "dialogue": "Raffaele ti sfida.",
   "scope": "player",
@@ -10827,7 +10827,7 @@
  {
   "id": "doc-percorso-13-cespuglio-a",
   "mapId": "Percorso_13",
-  "nodeId": "n15",
+  "nodeId": "n8",
   "title": "Cespuglio A",
   "dialogue": "",
   "scope": "player",
@@ -10856,7 +10856,7 @@
  {
   "id": "doc-percorso-13-cespuglio-b",
   "mapId": "Percorso_13",
-  "nodeId": "n18",
+  "nodeId": "n35",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -10978,7 +10978,7 @@
  {
   "id": "doc-percorso-13-mattia",
   "mapId": "Percorso_13",
-  "nodeId": "n35",
+  "nodeId": "n15",
   "title": "Collezionista Mattia",
   "dialogue": "«Sono qui per catturare la specie nuova!»",
   "scope": "player",
@@ -11007,7 +11007,7 @@
  {
   "id": "doc-percorso-13-samuele",
   "mapId": "Percorso_13",
-  "nodeId": "n34",
+  "nodeId": "n2",
   "title": "Allenatore Samuele",
   "dialogue": "«Sto cercando l’Arkamon di cui tanto si parla: si dice che abbia i colori dell’arcobaleno!»",
   "scope": "player",
@@ -11036,7 +11036,7 @@
  {
   "id": "doc-percorso-13-giacomo",
   "mapId": "Percorso_13",
-  "nodeId": "n8",
+  "nodeId": "n18",
   "title": "Sfidante Giacomo",
   "dialogue": "«Ho catturato l’Arkamon nuovo ma non è presente né nella mia squadra né nel box!»",
   "scope": "player",
@@ -11065,7 +11065,7 @@
  {
   "id": "doc-percorso-13-noemi",
   "mapId": "Percorso_13",
-  "nodeId": "n2",
+  "nodeId": "n34",
   "title": "Avventuriera Noemi",
   "dialogue": "«A quanto pare il nuovo Arkamon ha un’affinità con alcune specie di Arkamon autoctone.»",
   "scope": "player",
@@ -11183,7 +11183,7 @@
  {
   "id": "doc-percorso-14-cespuglio-b",
   "mapId": "Percorso_14",
-  "nodeId": "n19",
+  "nodeId": "n13",
   "title": "Cespuglio B",
   "dialogue": "",
   "scope": "player",
@@ -11455,7 +11455,7 @@
  {
   "id": "doc-percorso-14-simone",
   "mapId": "Percorso_14",
-  "nodeId": "n13",
+  "nodeId": "n30",
   "title": "Giornalista Simone",
   "dialogue": "Simone ti sfida.",
   "scope": "player",
@@ -11485,7 +11485,7 @@
  {
   "id": "doc-percorso-14-azzurra",
   "mapId": "Percorso_14",
-  "nodeId": "n30",
+  "nodeId": "n19",
   "title": "Veterana Azzurra",
   "dialogue": "Azzurra ti sfida.",
   "scope": "player",
@@ -11747,7 +11747,7 @@
  {
   "id": "doc-pescara-rob",
   "mapId": "Pescara",
-  "nodeId": "n11",
+  "nodeId": "n48",
   "title": "Rob McQuack",
   "dialogue": "«Ehi, Paperi! Qui la cultura pop è di casa, e la vostra storia finora sembra scritta davvero bene… ma prima del finale di stagione voglio vedere come ve la cavate sul campo!»",
   "scope": "player",
@@ -11776,7 +11776,7 @@
  {
   "id": "doc-pescara-re",
   "mapId": "Pescara",
-  "nodeId": "n23",
+  "nodeId": "n42",
   "title": "Il Re",
   "dialogue": "«Vi credete già i campioni indiscussi solo perché siete arrivati fin qui? Davanti al Re si dimostra il proprio valore turno dopo turno. Fatevi sotto!»",
   "scope": "player",
@@ -11805,7 +11805,7 @@
  {
   "id": "doc-pescara-massicande",
   "mapId": "Pescara",
-  "nodeId": "n30",
+  "nodeId": "n23",
   "title": "Massicande",
   "dialogue": "«Allenamento costante, zero paura e determinazione assoluta! Proprio come un vero spadaccino a tre spade, io non faccio mai un passo indietro!»",
   "scope": "player",
@@ -11834,7 +11834,7 @@
  {
   "id": "doc-pescara-caverna",
   "mapId": "Pescara",
-  "nodeId": "n42",
+  "nodeId": "n50",
   "title": "Caverna di Platone",
   "dialogue": "«Siete sicuri che queste medaglie vi mostrino la vera realtà della Lega, o state solo inseguendo delle ombre proiettate sul muro della caverna?»",
   "scope": "player",
@@ -11863,7 +11863,7 @@
  {
   "id": "doc-pescara-namek",
   "mapId": "Pescara",
-  "nodeId": "n48",
+  "nodeId": "n11",
   "title": "Abitante di Namek",
   "dialogue": "«Percepisco un’aura davvero insolita provenire dai vostri Arkamon… vediamo se la vostra forza combattiva è all’altezza delle leggende!»",
   "scope": "player",
@@ -11892,7 +11892,7 @@
  {
   "id": "doc-pescara-sommobuta",
   "mapId": "Pescara",
-  "nodeId": "n50",
+  "nodeId": "n30",
   "title": "Sommobuta",
   "dialogue": "«Di sfide mediocri e combattimenti scritti coi piedi ne ho visti fin troppi, ragazzi. Fatemi vedere una lotta degna di una recensione positiva… o vi boccio senza pietà!»",
   "scope": "player",
@@ -12397,7 +12397,7 @@
  {
   "id": "doc-percorso-15-cespuglio-c",
   "mapId": "Percorso_15",
-  "nodeId": "n2",
+  "nodeId": "n4",
   "title": "Cespuglio C",
   "dialogue": "",
   "scope": "player",
@@ -12426,7 +12426,7 @@
  {
   "id": "doc-percorso-15-cespuglio-d",
   "mapId": "Percorso_15",
-  "nodeId": "n12",
+  "nodeId": "n22",
   "title": "Cespuglio D",
   "dialogue": "",
   "scope": "player",
@@ -12455,7 +12455,7 @@
  {
   "id": "doc-percorso-15-cespuglio-e",
   "mapId": "Percorso_15",
-  "nodeId": "n32",
+  "nodeId": "n23",
   "title": "Cespuglio E",
   "dialogue": "",
   "scope": "player",
@@ -12484,7 +12484,7 @@
  {
   "id": "doc-percorso-15-cespuglio-f",
   "mapId": "Percorso_15",
-  "nodeId": "n28",
+  "nodeId": "n32",
   "title": "Cespuglio F",
   "dialogue": "",
   "scope": "player",
@@ -12513,7 +12513,7 @@
  {
   "id": "doc-percorso-15-claudio",
   "mapId": "Percorso_15",
-  "nodeId": "n23",
+  "nodeId": "n2",
   "title": "Allenatore Claudio",
   "dialogue": "Claudio ti sfida.",
   "scope": "player",
@@ -12543,7 +12543,7 @@
  {
   "id": "doc-percorso-15-lavinia",
   "mapId": "Percorso_15",
-  "nodeId": "n4",
+  "nodeId": "n8",
   "title": "Studiosa Lavinia",
   "dialogue": "Lavinia ti sfida.",
   "scope": "player",
@@ -12573,7 +12573,7 @@
  {
   "id": "doc-percorso-15-ruggero",
   "mapId": "Percorso_15",
-  "nodeId": "n8",
+  "nodeId": "n28",
   "title": "Veterano Ruggero",
   "dialogue": "Ruggero ti sfida.",
   "scope": "player",
@@ -12603,7 +12603,7 @@
  {
   "id": "doc-percorso-15-niccolo",
   "mapId": "Percorso_15",
-  "nodeId": "n22",
+  "nodeId": "n12",
   "title": "Astronomo Niccolò",
   "dialogue": "Niccolò ti sfida.",
   "scope": "player",
@@ -12689,7 +12689,7 @@
  {
   "id": "doc-via-vittoria-3-gregorio",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n4",
+  "nodeId": "n50",
   "title": "Tattico Gregorio",
   "dialogue": "Gregorio ti sfida.",
   "scope": "player",
@@ -12719,7 +12719,7 @@
  {
   "id": "doc-via-vittoria-3-viola",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n7",
+  "nodeId": "n4",
   "title": "Erborista Viola",
   "dialogue": "Viola ti sfida.",
   "scope": "player",
@@ -12749,7 +12749,7 @@
  {
   "id": "doc-via-vittoria-3-riccardo",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n11",
+  "nodeId": "n53",
   "title": "Illusionista Riccardo",
   "dialogue": "Riccardo ti sfida.",
   "scope": "player",
@@ -12779,7 +12779,7 @@
  {
   "id": "doc-via-vittoria-3-maurizio",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n14",
+  "nodeId": "n11",
   "title": "Arbitro Maurizio",
   "dialogue": "Maurizio ti sfida.",
   "scope": "player",
@@ -12809,7 +12809,7 @@
  {
   "id": "doc-via-vittoria-3-manuel",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n18",
+  "nodeId": "n15",
   "title": "Sfiduciato Manuel",
   "dialogue": "Manuel ti sfida.",
   "scope": "player",
@@ -12839,7 +12839,7 @@
  {
   "id": "doc-via-vittoria-3-mirko",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n15",
+  "nodeId": "n9",
   "title": "Allenatore Mirko",
   "dialogue": "Mirko ti sfida.",
   "scope": "player",
@@ -12869,7 +12869,7 @@
  {
   "id": "doc-via-vittoria-3-gaia",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n27",
+  "nodeId": "n7",
   "title": "Fotoreporter Gaia",
   "dialogue": "«Quando arrivi a Roma, non fiondarti subito dai Superquattro: esplora tutta la città, potrebbe riservarti delle sorprese molto gradevoli.»",
   "scope": "player",
@@ -12898,7 +12898,7 @@
  {
   "id": "doc-via-vittoria-3-filippo",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n35",
+  "nodeId": "n21",
   "title": "Analista Filippo",
   "dialogue": "Filippo ti sfida.",
   "scope": "player",
@@ -12928,7 +12928,7 @@
  {
   "id": "doc-via-vittoria-3-flavio",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n37",
+  "nodeId": "n14",
   "title": "Ranger Flavio",
   "dialogue": "Flavio ti sfida.",
   "scope": "player",
@@ -12958,7 +12958,7 @@
  {
   "id": "doc-via-vittoria-3-silvano",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n42",
+  "nodeId": "n15",
   "title": "Guardiano Silvano",
   "dialogue": "Silvano ti sfida.",
   "scope": "player",
@@ -12988,7 +12988,7 @@
  {
   "id": "doc-via-vittoria-3-corrado",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n44",
+  "nodeId": "n18",
   "title": "Istruttore Corrado",
   "dialogue": "Corrado ti sfida.",
   "scope": "player",
@@ -13018,7 +13018,7 @@
  {
   "id": "doc-via-vittoria-3-ottavio",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n53",
+  "nodeId": "n17",
   "title": "Araldo Ottavio",
   "dialogue": "Ottavio ti sfida.",
   "scope": "player",
@@ -13110,7 +13110,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-g",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n2",
+  "nodeId": "n27",
   "title": "Cespuglio G",
   "dialogue": "",
   "scope": "player",
@@ -13139,7 +13139,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-h",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n9",
+  "nodeId": "n44",
   "title": "Cespuglio H",
   "dialogue": "",
   "scope": "player",
@@ -13168,7 +13168,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-i",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n15",
+  "nodeId": "n2",
   "title": "Cespuglio I",
   "dialogue": "",
   "scope": "player",
@@ -13197,7 +13197,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-j",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n17",
+  "nodeId": "n47",
   "title": "Cespuglio J",
   "dialogue": "",
   "scope": "player",
@@ -13226,7 +13226,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-k",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n21",
+  "nodeId": "n40",
   "title": "Cespuglio K",
   "dialogue": "",
   "scope": "player",
@@ -13313,7 +13313,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-n",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n40",
+  "nodeId": "n35",
   "title": "Cespuglio N",
   "dialogue": "",
   "scope": "player",
@@ -13342,7 +13342,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-o",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n47",
+  "nodeId": "n42",
   "title": "Cespuglio O",
   "dialogue": "",
   "scope": "player",
@@ -13371,7 +13371,7 @@
  {
   "id": "doc-via-vittoria-3-cespuglio-p",
   "mapId": "Via_Vittoria_3",
-  "nodeId": "n50",
+  "nodeId": "n37",
   "title": "Cespuglio P",
   "dialogue": "",
   "scope": "player",

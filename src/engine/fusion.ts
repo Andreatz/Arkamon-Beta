@@ -40,6 +40,14 @@ export function tiroObbedienza(specieId: number, rng: () => number = Math.random
   return { obbedisce: tiro >= 5, tiro }
 }
 
+/**
+ * Chi tira per l'obbedienza dal lato B: il giocatore sfidato nelle sfide fra i giocatori e, dall'8 dicembre 2026 (richiesta
+ * dell'utente), ogni allenatore avversario tranne i Superquattro. I selvatici non ricevono comandi.
+ */
+export function latoBTiraObbedienza(context: { duello: boolean; tipoAllenatore?: string | null }): boolean {
+  return context.duello || (!!context.tipoAllenatore && context.tipoAllenatore !== 'Superquattro')
+}
+
 export function èCompatibileConAxolux(specieId: number): boolean {
   return FUSIONI_AXOLUX.has(specieId)
 }

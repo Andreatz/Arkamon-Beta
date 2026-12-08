@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ALLENATORI, getPokemon } from '@/data'
 import { closedPlaceOf, mainRoadBlock } from '@/engine/roadBlocks'
 import { esperienzaDaCattura } from '@/engine/sharedExperience'
-import { tiroObbedienza, èFormaLuce } from '@/engine/fusion'
+import { latoBTiraObbedienza, tiroObbedienza, èFormaLuce } from '@/engine/fusion'
 import { useGameStore, creaIstanza } from '@/store/gameStore'
 import { DOCUMENT_CONTENT } from '../documentCatalog'
 import { useInteractionStore } from '../interactionStore'
@@ -62,6 +62,11 @@ describe('regole della notte del 7 dicembre', () => {
     expect(tiroObbedienza(131, roll(4))).toEqual({ obbedisce: false, tiro: 4 })
     expect(tiroObbedienza(131, roll(5))).toEqual({ obbedisce: true, tiro: 5 })
     expect(tiroObbedienza(1, roll(1))).toEqual({ obbedisce: true, tiro: null })
+    // 8 dicembre 2026: tirano anche gli allenatori avversari, non i Superquattro né i selvatici.
+    expect(latoBTiraObbedienza({ duello: true })).toBe(true)
+    for (const tipo of ['NPC', 'Capopalestra', 'PVP']) expect(latoBTiraObbedienza({ duello: false, tipoAllenatore: tipo })).toBe(true)
+    expect(latoBTiraObbedienza({ duello: false, tipoAllenatore: 'Superquattro' })).toBe(false)
+    expect(latoBTiraObbedienza({ duello: false })).toBe(false)
   })
 
   it('Axolux è di tipo Normale', () => {
