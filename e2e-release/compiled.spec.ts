@@ -40,6 +40,9 @@ test('compiled laboratory creates and restores a real new campaign', async ({ pa
   await page.getByRole('button', { name: 'Continua', exact: true }).click()
   // Dal 6 dicembre 2026 il Prof. Arkamon parla prima della scelta: «Salta» chiude le sue battute.
   await page.getByRole('button', { name: 'Salta', exact: true }).click()
+  // Dall'8 dicembre 2026 testa o croce decide chi sceglie per primo.
+  await page.getByRole('button', { name: 'Lancia la moneta', exact: true }).click()
+  await page.getByRole('dialog', { name: 'Chi sceglie per primo?' }).getByRole('button', { name: 'Continua', exact: true }).click()
   await page.getByRole('button', { name: /Vyrath/ }).first().click()
   await page.getByRole('button', { name: /Darklaw/ }).first().click()
   await expect(page.locator('[data-presented-scene]')).toHaveAttribute('aria-busy', 'false')
