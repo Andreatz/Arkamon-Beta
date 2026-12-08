@@ -74,7 +74,8 @@ test('finished NPC reward, residual roster and navigation wait for one successfu
   await expect(failure).toHaveCount(0)
   await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
   const saved = await snapshot(page)
-  expect(saved.giocatore1.monete).toBe(900)
+  // Premio dalla colonna Guadagno del Database (7 dicembre 2026): Mascherato 2 (202) dà 50 monete.
+  expect(saved.giocatore1.monete).toBe(750)
   expect(saved.giocatore1.allenatoriSconfitti).toContain(202)
   // Fine battaglia: HP pieni e nessuno status (regola del 21 novembre 2026).
   expect(saved.giocatore1.squadra[0]).toMatchObject({ livello: 11, hp: 21 })

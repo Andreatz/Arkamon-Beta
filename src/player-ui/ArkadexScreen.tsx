@@ -20,7 +20,7 @@ import { useSplashArtwork } from './reference/SplashArtworkContext'
 
 const AnimatedArkamon = lazy(async () => ({ default: (await import('@/components/arkamon/ArkamonBattleSprite')).ArkamonBattleSprite }))
 const statusLabels = { unknown: 'Da scoprire', seen: 'Visto', caught: 'Ottenuto' } as const
-type ArkadexDetailTab = 'information' | 'moves' | 'evolution'
+type ArkadexDetailTab = 'information' | 'habitat' | 'moves' | 'evolution'
 
 export interface ArkadexScreenProps {
   playerId: 1 | 2
@@ -192,13 +192,16 @@ export function ArkadexScreen({ playerId, onPlayerChange, showPlayerPicker = tru
           </select></label>}
           <p>{specimen ? `Esemplare in ${specimen.source}: ${pokemon.nome}, livello ${pokemon.livello}.` : 'Dati di riferimento al livello 5: nessun esemplare di questa specie disponibile.'}</p>
           <nav className="pu-tabs pu-dex-detail-tabs" aria-label="Sezioni della scheda Arkadex">
-            {([['information', 'Informazioni'], ['moves', 'Mosse'], ['evolution', 'Evoluzioni']] as const).map(([id, label]) => <KitButton key={id} active={detailTab === id} aria-pressed={detailTab === id} onClick={() => setDetailTab(id)}>{label}</KitButton>)}
+            {([['information', 'Informazioni'], ['habitat', 'Habitat'], ['moves', 'Mosse'], ['evolution', 'Evoluzioni']] as const).map(([id, label]) => <KitButton key={id} active={detailTab === id} aria-pressed={detailTab === id} onClick={() => setDetailTab(id)}>{label}</KitButton>)}
           </nav>
           <div className="pu-dex-tab-content" data-arkadex-detail={detailTab}>
           {detailTab === 'information' && <>
             <dl className="pu-facts"><div><dt>Tipo</dt><dd><TypeBadge type={species.tipo} /></dd></div><div><dt>Categoria</dt><dd>{species.categoria}</dd></div><div><dt>HP massimi</dt><dd>{calcolaHPMax(pokemon)}</dd></div><div><dt>HP attuali</dt><dd>{specimen ? pokemon.hp : '—'}</dd></div><div><dt>Tasso cattura</dt><dd>{species.tassoCattura} / 5</dd></div><div><dt>Livello</dt><dd>{pokemon.livello}</dd></div></dl>
             {specimen && <p>Status: {pokemon.stato?.tipo ?? 'nessuno'}.</p>}
             {arkadexText && <p className="pu-dex-entry-text" data-arkadex-text>{arkadexText}</p>}
+          </>}
+          {/* 8 dicembre 2026: con la descrizione del Database l'Informazioni non entrava più a 768 px: l'habitat ha la sua scheda. */}
+          {detailTab === 'habitat' && <>
             <section className="pu-dex-habitats" aria-label={`Habitat di ${species.nome}`}>
               <h3>Habitat</h3>
               {habitats.length ? <ul>{habitats.map((habitat) => <li key={habitat.place}><span>{habitat.label}</span><small>{habitat.rarity}</small></li>)}</ul>

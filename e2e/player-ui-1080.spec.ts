@@ -379,7 +379,7 @@ test.describe('Six real player tools at 1920×1080 with maximum content', () => 
         await dialog.getByLabel('Cerca specie scoperta o numero').fill('1')
         await dialog.getByRole('button', { name: /^Numero 1:/ }).click()
         const detailTabs = dialog.getByRole('navigation', { name: 'Sezioni della scheda Arkadex', exact: true })
-        for (const tab of ['Informazioni', 'Mosse', 'Evoluzioni']) {
+        for (const tab of ['Informazioni', 'Habitat', 'Mosse', 'Evoluzioni']) {
           await detailTabs.getByRole('button', { name: tab, exact: true }).click()
           await assertFitsWithoutScroll(dialog, `Arkadex: ${tab}, owned specimen with complete four-stage chain`)
         }
@@ -454,7 +454,7 @@ test.describe('Six real player tools at 1920×1080 with maximum content', () => 
     await selectScreen(dialog, 'Arkadex', 'arkadex')
     await dialog.getByRole('button', { name: /^Numero 1:/ }).click()
     const tabs = dialog.getByRole('navigation', { name: 'Sezioni della scheda Arkadex', exact: true })
-    for (const tab of ['Informazioni', 'Mosse', 'Evoluzioni']) {
+    for (const tab of ['Informazioni', 'Habitat', 'Mosse', 'Evoluzioni']) {
       await tabs.getByRole('button', { name: tab, exact: true }).click()
       await assertFitsWithoutScroll(dialog, `G2 Arkadex: ${tab} before selecting an undiscovered species`)
     }
@@ -557,7 +557,7 @@ for (const { width, height } of [{ width: 1920, height: 900 }, { width: 1920, he
         if (id === 'deposito') await dialog.getByRole('button', { name: /^Box 1, posto 35:/ }).click()
         if (id === 'arkadex') {
           const tabs = dialog.getByRole('navigation', { name: 'Sezioni della scheda Arkadex', exact: true })
-          for (const tab of ['Mosse', 'Evoluzioni', 'Informazioni']) {
+          for (const tab of ['Mosse', 'Evoluzioni', 'Habitat', 'Informazioni']) {
             await tabs.getByRole('button', { name: tab, exact: true }).click()
             await assertFitsWithoutScroll(dialog, `${height}px dialog, G1 Arkadex ${tab}`)
           }
@@ -602,7 +602,10 @@ for (const { width, height } of [{ width: 1920, height: 900 }, { width: 1920, he
       }
       await expect(dialog.locator('.pu-cart-line')).toHaveCount(ITEMS.length)
       await assertFitsWithoutScroll(dialog, `${height}px returned city, complete cart and checkout warnings`)
-      expect(await savedCampaign(page)).toEqual(returnedCampaign)
+      // Dal 7 dicembre 2026 entrare nell'Arkastore consuma l'azione (gli acquisti dentro sono gratis); il carrello non cambia altro.
+      const afterCart = await savedCampaign(page)
+      expect({ ...afterCart, turnoOverworld: returnedCampaign.turnoOverworld }).toEqual(returnedCampaign)
+      expect(afterCart.turnoOverworld).toMatchObject({ azioniRimaste: returnedCampaign.turnoOverworld.azioniRimaste - 1, negozioPagato: 'Venezia:n56' })
     })
   })
 }
