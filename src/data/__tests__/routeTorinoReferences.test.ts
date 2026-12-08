@@ -180,7 +180,8 @@ describe('precisazioni Torino e Percorso 15', () => {
     expect(last.reduce((total, map) => total + map.roads.length, 0)).toBe(43)
     expect(last.flatMap((map) => map.nodes.filter((node) => node.drawMarker).map((node) => `${map.id}/${node.id}`)).sort())
       .toEqual(['Lega_2/n9', 'Percorso_11/n9', 'Percorso_3/n12', ...Array.from({ length: 12 }, (_, index) => `Pordenone/n${index + 1}`)].sort())
-    const maps = Object.values(LOCAL_MAPS).filter((map) => !added.has(map.id) && !latest.has(map.id) && !lastMaps.has(map.id))
+    // 8 dicembre 2026: l'arena della Lega di Roma non fa parte di queste reti.
+    const maps = Object.values(LOCAL_MAPS).filter((map) => !added.has(map.id) && !latest.has(map.id) && !lastMaps.has(map.id) && map.id !== 'Lega_Roma')
     expect(maps).toHaveLength(16)
     expect(maps.reduce((total, map) => total + map.nodes.length, 0)).toBe(771)
     expect(maps.reduce((total, map) => total + map.roads.length, 0)).toBe(922)

@@ -35,6 +35,7 @@ import { Percorso3 } from './localMaps/Percorso_3'
 import { Percorso11 } from './localMaps/Percorso_11'
 import { Pordenone } from './localMaps/Pordenone'
 import { Lega2 } from './localMaps/Lega_2'
+import { LegaRoma } from './localMaps/Lega_Roma'
 
 // Coordinate, identificatori e strade conservati; un modulo per ciascuna foto.
 export const LOCAL_MAPS: Readonly<Record<string, LocalMapDefinition>> = {
@@ -80,6 +81,8 @@ export const LOCAL_MAPS: Readonly<Record<string, LocalMapDefinition>> = {
   'Percorso_11': Percorso11,
   'Pordenone': Pordenone,
   'Lega_2': Lega2,
+  // 8 dicembre 2026: la Lega di Roma ha la sua mappa (l'arena); le sale dei Superquattro stanno nella schermata della Lega.
+  'Lega_Roma': LegaRoma,
 }
 
 export function getLocalMap(id: string): LocalMapDefinition | undefined {

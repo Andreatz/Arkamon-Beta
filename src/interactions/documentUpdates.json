@@ -8991,6 +8991,256 @@
   },
   {
    "before": {
+    "id": "doc-percorso-10-gara-fusioni",
+    "mapId": "Percorso_10",
+    "nodeId": "n1",
+    "title": "Gara del Prof · la prima Fusione",
+    "dialogue": "Il primo dei due che cattura (o ottiene) una Fusione «(luce)» vince la gara del Prof. Arkamon.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-percorso-10-telefonata-prof"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 1500,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il telefono squilla: «Ce l’hai fatta, una Fusione! Ti ho mandato la ricompensa promessa: 1.500 monete!»",
+    "trigger": "capture",
+    "captureSpecies": [
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138
+    ]
+   },
+   "after": {
+    "id": "doc-percorso-10-gara-fusioni",
+    "mapId": "Percorso_10",
+    "nodeId": "n1",
+    "title": "Gara del Prof · la prima Fusione",
+    "dialogue": "Hai catturato (o ottenuto) una Fusione «(luce)» prima dell’altro giocatore: hai vinto la gara del Prof. Arkamon.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-percorso-12-telefonata-prof"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 1500,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il telefono squilla: «Ce l’hai fatta, una Fusione! Ti ho mandato la ricompensa promessa: 1.500 monete!»",
+    "trigger": "capture",
+    "captureSpecies": [
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138
+    ]
+   }
+  },
+  {
+   "before": {
+    "id": "doc-foggia-furto-bicicletta",
+    "mapId": "Foggia",
+    "nodeId": "n41",
+    "title": "Furto della Bicicletta",
+    "dialogue": "Esci dalla palestra con la medaglia… e dove avevi parcheggiato la Bicicletta trovi solo la catena tagliata per terra!",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {
+      "bicycle": 1
+     },
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "verbale-bicicletta": 1
+     }
+    },
+    "action": {
+     "kind": "penalty",
+     "loss": {
+      "coins": 0,
+      "coinsPercent": 0,
+      "items": {
+       "bicycle": 1
+      }
+     }
+    },
+    "outcome": "Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.",
+    "trigger": "victory"
+   },
+   "after": {
+    "id": "doc-foggia-furto-bicicletta",
+    "mapId": "Foggia",
+    "nodeId": "n41",
+    "title": "Furto della Bicicletta",
+    "dialogue": "Esci dalla palestra con la medaglia… e dove avevi parcheggiato la Bicicletta trovi solo la catena tagliata per terra!",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {
+      "bicycle": 1
+     },
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "penalty",
+     "loss": {
+      "coins": 0,
+      "coinsPercent": 0,
+      "items": {
+       "bicycle": 1
+      }
+     }
+    },
+    "outcome": "Ti hanno rubato la Bicicletta! Vai subito in Questura a sporgere denuncia.",
+    "trigger": "victory"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-foggia-furto-monopattino",
+    "mapId": "Foggia",
+    "nodeId": "n41",
+    "title": "Furto del Monopattino",
+    "dialogue": "Esci dalla palestra con la medaglia… e dove avevi parcheggiato il Monopattino trovi solo la catena tagliata per terra!",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {
+      "scooter": 1
+     },
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "verbale-monopattino": 1
+     }
+    },
+    "action": {
+     "kind": "penalty",
+     "loss": {
+      "coins": 0,
+      "coinsPercent": 0,
+      "items": {
+       "scooter": 1
+      }
+     }
+    },
+    "outcome": "Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.",
+    "trigger": "victory"
+   },
+   "after": {
+    "id": "doc-foggia-furto-monopattino",
+    "mapId": "Foggia",
+    "nodeId": "n41",
+    "title": "Furto del Monopattino",
+    "dialogue": "Esci dalla palestra con la medaglia… e dove avevi parcheggiato il Monopattino trovi solo la catena tagliata per terra!",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {
+      "scooter": 1
+     },
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "penalty",
+     "loss": {
+      "coins": 0,
+      "coinsPercent": 0,
+      "items": {
+       "scooter": 1
+      }
+     }
+    },
+    "outcome": "Ti hanno rubato il Monopattino! Vai subito in Questura a sporgere denuncia.",
+    "trigger": "victory"
+   }
+  },
+  {
+   "before": {
     "id": "doc-foggia-recupero-bicicletta",
     "mapId": "Foggia",
     "nodeId": "n23",
@@ -9482,6 +9732,134 @@
     },
     "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento). AnimeeTopi aggiunge anche un Sacchettino Supremo: cattura garantita."
    }
+  },
+  {
+   "before": {
+    "id": "doc-leggendario-percorso-3-voider",
+    "mapId": "Leggendario_Percorso_3",
+    "nodeId": "n18",
+    "title": "Voider, l’Alieno delle Stelle",
+    "dialogue": "In cima al sentiero l’aria vibra e le bussole girano a vuoto. Fra le rocce si apre un bagliore viola: Voider, il guardiano venuto dalle stelle che secoli fa fermò il conquistatore diretto oltre le Alpi, ti osserva in silenzio.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "encounter",
+     "speciesId": 110,
+     "level": 55
+    },
+    "outcome": "Il bagliore viola si spegne: la vetta torna silenziosa."
+   },
+   "after": {
+    "id": "doc-leggendario-percorso-3-voider",
+    "mapId": "Leggendario_Percorso_3",
+    "nodeId": "n18",
+    "title": "Voider, l’Alieno delle Stelle",
+    "dialogue": "In cima al sentiero l’aria vibra e le bussole girano a vuoto. Fra le rocce si apre un bagliore viola: Voider, il guardiano venuto dalle stelle che secoli fa fermò il conquistatore diretto oltre le Alpi, ti osserva in silenzio.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "encounter",
+     "speciesId": 110,
+     "level": 78
+    },
+    "outcome": "Il bagliore viola si spegne: la vetta torna silenziosa."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-leggendario-percorso-11-oniros",
+    "mapId": "Leggendario_Percorso_11",
+    "nodeId": "n18",
+    "title": "Oniros, l’entità onirica",
+    "dialogue": "Il sentiero dimenticato sembra vuoto: solo cespugli e una nebbia che sa di sogno. In fondo, dove la nebbia è più fitta, qualcosa si desta: Oniros, l’entità che dorme finché i campioni non raggiungono la vetta.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "encounter",
+     "speciesId": 109,
+     "level": 55
+    },
+    "outcome": "La nebbia si dirada: il sentiero torna quieto."
+   },
+   "after": {
+    "id": "doc-leggendario-percorso-11-oniros",
+    "mapId": "Leggendario_Percorso_11",
+    "nodeId": "n18",
+    "title": "Oniros, l’entità onirica",
+    "dialogue": "Il sentiero dimenticato sembra vuoto: solo cespugli e una nebbia che sa di sogno. In fondo, dove la nebbia è più fitta, qualcosa si desta: Oniros, l’entità che dorme finché i campioni non raggiungono la vetta.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "encounter",
+     "speciesId": 109,
+     "level": 78
+    },
+    "outcome": "La nebbia si dirada: il sentiero torna quieto."
+   }
   }
  ],
  "removals": [
@@ -9680,6 +10058,36 @@
    "action": {
     "kind": "dialogue"
    }
+  },
+  {
+   "id": "doc-percorso-10-telefonata-prof",
+   "mapId": "Percorso_10",
+   "nodeId": "n1",
+   "title": "Telefonata del Prof. Arkamon",
+   "dialogue": "Squillano i telefoni di entrambi: «Melia, Maggi! La nascita di Triniton ha generato un’eco naturale in tutto il Sud: sono state avvistate vere e proprie Fusioni selvatiche nei dintorni di Foggia e Napoli! Facciamo una gara amichevole: il primo che ne cattura una avrà una ricompensa speciale. State attenti: sono molto più forti del normale!»",
+   "scope": "shared",
+   "enabled": true,
+   "repeatable": false,
+   "requirements": {
+    "gymIds": [],
+    "minLevel": 0,
+    "minCoins": 0,
+    "items": {},
+    "completedInteractions": []
+   },
+   "cost": {
+    "coins": 0,
+    "items": {}
+   },
+   "reward": {
+    "coins": 0,
+    "items": {}
+   },
+   "action": {
+    "kind": "dialogue"
+   },
+   "trigger": "arrival",
+   "arrivalNeedsBothPlayers": true
   },
   {
    "id": "doc-percorso-10-sinistri-6",

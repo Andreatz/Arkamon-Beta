@@ -245,7 +245,8 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
 
   it('le revisioni 4 e 5 tolgono il gruppo dei sei, salvo modifiche della regia, e lasciano gli individui', () => {
     const removed = DOCUMENT_CONTENT.removals ?? []
-    expect(removed.map((entry) => entry.mapId).sort()).toEqual(['Percorso_1', 'Percorso_10', 'Percorso_12', 'Percorso_13', 'Percorso_14', 'Percorso_2', 'Percorso_4', 'Percorso_5', 'Percorso_6', 'Percorso_7', 'Percorso_9'])
+    // 8 dicembre 2026: anche la telefonata della gara del Prof. lascia il Percorso 10.
+    expect(removed.map((entry) => entry.mapId).sort()).toEqual(['Percorso_1', 'Percorso_10', 'Percorso_10', 'Percorso_12', 'Percorso_13', 'Percorso_14', 'Percorso_2', 'Percorso_4', 'Percorso_5', 'Percorso_6', 'Percorso_7', 'Percorso_9'])
     expect(DOCUMENT_CONTENT.interactions.some((entry) => /sinistri/i.test(`${entry.id} ${entry.title} ${entry.dialogue}`))).toBe(false)
     const individuals = ['percorso-4-zeccarossa', 'percorso-5-six', 'percorso-10-juddepi', 'percorso-12-ggino', 'percorso-14-vincent', 'percorso-2-aut']
     for (const id of individuals) expect(DOCUMENT_CONTENT.interactions.some((entry) => entry.id === `doc-${id}`), id).toBe(true)

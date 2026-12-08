@@ -83,7 +83,9 @@ def vendor(punto, what='Profumo speciale', price=300):
 # 4 dicembre 2026 (decisione dell'utente): il gruppo non esiste più nel gioco; Zeccarossa, Six, Juddepi, Ggino, Vincent
 # e Aut (Percorso 2, punto 40 del documento) sono individui singoli, con id nuovi.
 REMOVED_IDS = ({f'doc-percorso-{n}-sinistri-6' for n in (1, 2, 6, 7, 9, 13)}
-               | {f'doc-percorso-{n}-sinistri-6' for n in (4, 5, 10, 12, 14)})
+               | {f'doc-percorso-{n}-sinistri-6' for n in (4, 5, 10, 12, 14)}
+               # 8 dicembre 2026 (notte): la telefonata della gara si sposta sul Percorso 12.
+               | {'doc-percorso-10-telefonata-prof'})
 
 
 def wanderer(punto, nome, text):
@@ -297,22 +299,30 @@ NOTES['Percorso_3'] = ['Chiuso dalla mappa principale fino all’arresto del Tea
                        'Alpinista al pallino 2: battuta mia, ricavata dal documento e dal giornale. Voider al 18 della mappa leggendaria (8 dicembre 2026).']
 
 # LUOGHI LEGGENDARI DEI PERCORSI 3 E 11 (8 dicembre 2026, richiesta dell'utente): dopo la Via Vittoria si aprono e i leggendari si
-# catturano. Livello 55 come i Draghi (scelta mia da confermare); una battaglia per giocatore.
+# catturano al livello 78 (8 dicembre 2026, notte, decisione dell'utente); una battaglia per giocatore.
+# LEGA DI ROMA (8 dicembre 2026, notte): la mappa dell'arena. Dal pallino 2 «Entra nella Lega» apre la schermata con le sale.
+R['Lega_Roma'] = [
+    E(p=2, k='place', slug='arena', title='Ingresso della Lega', repeatable=True,
+      text=('Il centro dell’arena della Lega: le tribune ruggiscono. Con «Entra nella Lega» si sale alle otto sale dei Superquattro: '
+            'quattro incontri consecutivi nello stesso turno.')),
+]
+NOTES['Lega_Roma'] = ['8 dicembre 2026: mappa dell’arena (Lega-1). Al 2 l’ingresso della Lega; le sale dei Superquattro (Lega-2) sono nella schermata della Lega.']
+
 R['Leggendario_Percorso_3'] = [
-    E(p=18, k='legendary', slug='voider', title='Voider, l’Alieno delle Stelle', species=110, level=55,
+    E(p=18, k='legendary', slug='voider', title='Voider, l’Alieno delle Stelle', species=110, level=78,
       text=('In cima al sentiero l’aria vibra e le bussole girano a vuoto. Fra le rocce si apre un bagliore viola: Voider, il guardiano '
             'venuto dalle stelle che secoli fa fermò il conquistatore diretto oltre le Alpi, ti osserva in silenzio.'),
       outcome='Il bagliore viola si spegne: la vetta torna silenziosa.'),
 ]
-NOTES['Leggendario_Percorso_3'] = ['8 dicembre 2026: al 18 Voider (livello 55, catturabile), una battaglia per giocatore.']
+NOTES['Leggendario_Percorso_3'] = ['8 dicembre 2026: al 18 Voider (livello 78, catturabile), una battaglia per giocatore.']
 
 R['Leggendario_Percorso_11'] = [
-    E(p=18, k='legendary', slug='oniros', title='Oniros, l’entità onirica', species=109, level=55,
+    E(p=18, k='legendary', slug='oniros', title='Oniros, l’entità onirica', species=109, level=78,
       text=('Il sentiero dimenticato sembra vuoto: solo cespugli e una nebbia che sa di sogno. In fondo, dove la nebbia è più fitta, qualcosa '
             'si desta: Oniros, l’entità che dorme finché i campioni non raggiungono la vetta.'),
       outcome='La nebbia si dirada: il sentiero torna quieto.'),
 ]
-NOTES['Leggendario_Percorso_11'] = ['8 dicembre 2026: in fondo al sentiero (18, il pallino più lontano dall’ingresso) Oniros (livello 55, catturabile), una battaglia per giocatore.']
+NOTES['Leggendario_Percorso_11'] = ['8 dicembre 2026: in fondo al sentiero (18, il pallino più lontano dall’ingresso) Oniros (livello 78, catturabile), una battaglia per giocatore.']
 
 # PERCORSO 4
 R['Percorso_4'] = [
@@ -750,12 +760,10 @@ NOTES['Nascondiglio_Team_Towers'] = ['Ogni coppia di luogotenenti: due battaglie
 
 # PERCORSO 10
 R['Percorso_10'] = [
-    E(p=1, k='event', slug='telefonata-prof', title='Telefonata del Prof. Arkamon', npc='Prof. Arkamon', both=True, scope='shared',
-      text=('Squillano i telefoni di entrambi: «Melia, Maggi! La nascita di Triniton ha generato un’eco naturale in tutto il Sud: sono state avvistate '
-            'vere e proprie Fusioni selvatiche nei dintorni di Foggia e Napoli! Facciamo una gara amichevole: il primo che ne cattura una avrà una '
-            'ricompensa speciale. State attenti: sono molto più forti del normale!»')),
-    E(p=1, k='capture_event', slug='gara-fusioni', title='Gara del Prof · la prima Fusione', npc='Prof. Arkamon', scope='shared', req=['telefonata-prof'], coins=1500,
-      text='Il primo dei due che cattura (o ottiene) una Fusione «(luce)» vince la gara del Prof. Arkamon.',
+    # 8 dicembre 2026 (notte): la gara si annuncia all'arrivo sul Percorso 12; qui resta soltanto il premio alla prima Fusione
+    # (l'evento di cattura non dipende dal luogo, quindi l'id resta quello del Percorso 10).
+    E(p=1, k='capture_event', slug='gara-fusioni', title='Gara del Prof · la prima Fusione', npc='Prof. Arkamon', scope='shared', req=['Percorso_12:telefonata-prof'], coins=1500,
+      text='Hai catturato (o ottenuto) una Fusione «(luce)» prima dell’altro giocatore: hai vinto la gara del Prof. Arkamon.',
       outcome='Il telefono squilla: «Ce l’hai fatta, una Fusione! Ti ho mandato la ricompensa promessa: 1.500 monete!»'),
     *bushes([(6, 'A'), (106, 'B'), (51, 'C'), (27, 'D')]),
     item(35, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(44, 'Ultra Sacchettino', {'ultra-sacchettino': 1}),
@@ -803,14 +811,16 @@ R['Foggia'] = [
     E(p=29, k='gym', tid=287, slug='palestra', title='Palestra di Foggia · Falsh', npc='Falsh (Capopalestra)',
       text='Il capopalestra di Foggia accoglie gli sfidanti con spirito avventuroso e disciplina marziale: tipo Elettro.'),
     *safari(47, 'Foggia', 287, 'ABCD'),
+    # 8 dicembre 2026 (notte, richiesta dell'utente): il furto manda in Questura a sporgere denuncia; il verbale lo dà la Questura.
     E(p=29, k='victory_event', slug='furto-bicicletta', title='Furto della Bicicletta', scope='shared', req_items={'bicycle': 1},
-      loss={'bicycle': 1}, reward={'verbale-bicicletta': 1},
+      loss={'bicycle': 1},
       text='Esci dalla palestra con la medaglia… e dove avevi parcheggiato la Bicicletta trovi solo la catena tagliata per terra!',
-      outcome='Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.'),
+      outcome='Ti hanno rubato la Bicicletta! Vai subito in Questura a sporgere denuncia.'),
+    # 8 dicembre 2026 (notte, richiesta dell'utente): il furto manda in Questura a sporgere denuncia; il verbale lo dà la Questura.
     E(p=29, k='victory_event', slug='furto-monopattino', title='Furto del Monopattino', scope='shared', req_items={'scooter': 1},
-      loss={'scooter': 1}, reward={'verbale-monopattino': 1},
+      loss={'scooter': 1},
       text='Esci dalla palestra con la medaglia… e dove avevi parcheggiato il Monopattino trovi solo la catena tagliata per terra!',
-      outcome='Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.'),
+      outcome='Ti hanno rubato il Monopattino! Vai subito in Questura a sporgere denuncia.'),
     E(p=32, k='place', slug='recupero-bicicletta', title='Asciugamano · recupera la Bicicletta', npc='Asciugamano (ricettatore)', req_gyms=[287],
       cost_items={'verbale-bicicletta': 1}, reward={'bicycle': 1}, coins=300,
       text='Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.',
@@ -819,6 +829,12 @@ R['Foggia'] = [
       cost_items={'verbale-monopattino': 1}, reward={'scooter': 1}, coins=300,
       text='Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.',
       outcome='Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete.'),
+    *[E(p=34, k='place', slug=f'denuncia-{slug}', title=f'Questura · denuncia il furto {of}', npc='Ispettore della Questura', scope='shared',
+        req=[f'furto-{slug}'], reward={verbale: 1},
+        text=f'L’ispettore ascolta il racconto del furto {of} davanti alla palestra e compila la denuncia.',
+        outcome=('Ecco il verbale. «È sicuramente quel ricettatore Asciugamano che bazzica vicino al Negozio Bici/Monopattino: mostragli '
+                 'il verbale e restituirà il mezzo.»'))
+      for slug, of, verbale in (('bicicletta', 'della Bicicletta', 'verbale-bicicletta'), ('monopattino', 'del Monopattino', 'verbale-monopattino'))],
     E(p=34, k='place', slug='questura', title='Questura', npc='Ispettore della Questura', repeatable=True, req_gyms=[287],
       text=('L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica '
             'vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»')),
@@ -832,6 +848,12 @@ NOTES['Percorso_11'] = ['Area segreta del dopo-gioco (Oniros): solo cespugli, se
 
 # PERCORSO 12
 R['Percorso_12'] = [
+    # 8 dicembre 2026 (notte, richiesta dell'utente): la gara del Prof. parte appena un giocatore entra nel Percorso 12 (accesso da Foggia,
+    # 39/31), non più sul Percorso 10 con entrambi i giocatori.
+    E(p=39, k='event', slug='telefonata-prof', title='Telefonata del Prof. Arkamon · la gara delle Fusioni', npc='Prof. Arkamon', scope='shared',
+      text=('Squillano i telefoni di entrambi: «Melia, Maggi! La nascita di Triniton ha generato un’eco naturale in tutto il Sud: sono state avvistate '
+            'vere e proprie Fusioni selvatiche nei dintorni di Foggia e Napoli! Facciamo una gara amichevole: il primo che ne cattura una avrà una '
+            'ricompensa speciale. State attenti: sono molto più forti del normale!»')),
     *bushes([(68, 'A'), (44, 'B'), (117, 'C'), (16, 'D')]),
     vendor(64),
     item(6, 'Ultra Sacchettino', {'ultra-sacchettino': 1}), item(75, 'Boost danno', {'boost-damage': 1}),
@@ -846,7 +868,7 @@ R['Percorso_12'] = [
     E(p=100, k='trainer', tid=291, slug='raffaele', title='Osservatore Raffaele', npc='Osservatore Raffaele',
       text='Raffaele ti sfida.', outcome='«Il primo Arkamon del capopalestra di Napoli ha una mossa Elettro.»'),
 ]
-NOTES['Percorso_12'] = ['Gara del Prof: evento automatico, dopo la telefonata, al primo che cattura una Fusione «(luce)» (anche con la fusione di Axolux): 1.500 monete.',
+NOTES['Percorso_12'] = ['Gara del Prof: la telefonata parte quando il primo giocatore entra (39/31); poi 1.500 monete al primo che cattura o ottiene una Fusione «(luce)» (evento di cattura `doc-percorso-10-gara-fusioni`).',
                         'Ggino al 115: nessuna battuta nel documento; la battuta del «piano quinquennale» è mia (4 dicembre 2026).']
 
 # NAPOLI

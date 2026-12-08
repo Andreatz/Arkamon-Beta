@@ -9,6 +9,8 @@ import { hasUnlockedSecretLocation } from '@/data/secretLocation'
 import { useGameMotionPreferences } from '@/settings/gamePreferences'
 import { leagueConfigurationOrDefault, leagueConfigurationProblems, leagueOpponents } from './leagueModel'
 import type { OggettoId } from '@/types'
+import { LeagueRoomsMap } from './LeagueRoomsMap'
+import { getLocalMap } from '@/data/localMaps'
 import './league.css'
 
 /** A playable competition screen. Names, opponents and rules come only from saved configuration. */
@@ -42,6 +44,8 @@ export function LeagueScene() {
     </header>
     <div className="league-content">
       <KitPanel className="league-path"><h2>{winner ? 'Il cammino del Campione' : 'Il percorso della Lega'}</h2>
+        <LeagueRoomsMap playerId={shownPlayerId} stages={opponents.map((opponent) => opponent.name)} completed={progress.completedStages}
+          current={running ? progress.nextStage : null} />
         <ol className="league-stages">{Array.from({ length: Math.max(4, opponents.length) }, (_, index) => {
           const opponent = opponents[index], complete = progress.completedStages.includes(index), active = running && progress.nextStage === index
           return <li key={index} className={`${complete ? 'is-completed' : ''} ${active ? 'is-current' : ''}`} aria-current={active ? 'step' : undefined}>
@@ -68,7 +72,13 @@ export function LeagueScene() {
         <GameButton onClick={() => setConfirmAbandon(!confirmAbandon)}>{confirmAbandon ? 'Mantieni il tentativo' : 'Termina il tentativo'}</GameButton>
         {confirmAbandon && <GameButton onClick={() => runAction(() => useGameStore.getState().abbandonaLega())}>Conferma fine tentativo</GameButton>}</>
         : <>{!winner && <GameButton disabled={configurationProblems.length > 0 || shownPlayerId !== currentPlayerId} onClick={() => runAction(() => useGameStore.getState().iniziaLega())}>{progress.status === 'defeated' ? 'Nuovo tentativo' : 'Entra nella Lega'}</GameButton>}
-          <GameButton onClick={() => useGameStore.getState().vaiAScena('mappa-principale')}>Torna alla mappa</GameButton></>}
+          <GameButton onClick={() => {
+            // 8 dicembre 2026: dalla Lega si torna all'arena della Lega di Roma (o alla mappa in cui si trova il giocatore).
+            const state = useGameStore.getState(), world = state.giocatoreAttivo === 1 ? state.posizione1 : state.posizione2
+            const local = world.mappaId === 'mappa-principale' ? getLocalMap(world.luogo ?? '') : undefined
+            if (local && state.apriMappaLocale(state.giocatoreAttivo, local.id)) state.vaiAScena('citta', { luogo: local.id })
+            else state.vaiAScena('mappa-principale')
+          }}>Torna alla mappa</GameButton></>}
       </div>
     </footer>
   </main>

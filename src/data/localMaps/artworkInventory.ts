@@ -3,7 +3,5 @@
  * connections and invalidate existing location progress. Keep it available as
  * source artwork without silently enabling a new route topology.
  */
-// Prima mappa della Lega (28 novembre 2026): un solo pallino dipinto e nessuna foto «Interazioni».
-export const PENDING_LOCAL_MAP_ARTWORK: readonly { id: string; image: string }[] = [
-  { id: 'Lega_1', image: '/maps/Lega-1.webp' },
-]
+// La prima mappa della Lega (Lega-1) è diventata la mappa della Lega di Roma l'8 dicembre 2026: nessuna pittura in attesa.
+export const PENDING_LOCAL_MAP_ARTWORK: readonly { id: string; image: string }[] = []

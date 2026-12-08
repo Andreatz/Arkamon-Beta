@@ -13,7 +13,7 @@ const sourceName = (image: string) => image.replace('/maps/', '').replace(/\.web
 const mapDefinitions = Object.values(LOCAL_MAPS)
 const LIGHT_MARKER_MAPS = new Set(['Leggendario_Percorso_3', 'Leggendario_Percorso_11', 'Nascondiglio_Team_Towers', 'Pescara'])
 /** Pallini che le foto aggiungono e il gioco disegna: non sono nella pittura. */
-const GAME_DRAWN_MARKERS = new Set(['Pescara/n54', 'Percorso_3/n12', 'Percorso_11/n9', 'Lega_2/n9'])
+const GAME_DRAWN_MARKERS = new Set(['Pescara/n54', 'Percorso_3/n12', 'Percorso_11/n9', 'Lega_2/n9', 'Lega_Roma/n1'])
 /** Pitture pulite, senza pallini dipinti: li disegna il gioco (Pordenone, 4 dicembre 2026). */
 const CLEAN_PAINTINGS = new Set(['Pordenone'])
 
@@ -36,8 +36,10 @@ describe('mappe locali disegnate', () => {
     expect([...reviewed, ...pending].sort()).toEqual(images)
     expect(new Set([...reviewed, ...pending]).size).toBe(images.length)
     for (const artwork of PENDING_LOCAL_MAP_ARTWORK) expect(getLocalMap(artwork.id)).toBeUndefined()
-    expect(mapDefinitions).toHaveLength(35)
-    expect(PENDING_LOCAL_MAP_ARTWORK).toEqual([{ id: 'Lega_1', image: '/maps/Lega-1.webp' }])
+    // 8 dicembre 2026: la pittura Lega-1 è la mappa della Lega di Roma.
+    expect(mapDefinitions).toHaveLength(36)
+    expect(PENDING_LOCAL_MAP_ARTWORK).toEqual([])
+    expect(getLocalMap('Lega_Roma')?.image).toBe('/maps/Lega-1.webp')
     expect(getLocalMap('Via_Vittoria_3')?.image).toBe('/maps/Percorso_15-2.webp')
     expect(getLocalMap('ReggioCalabria')?.image).toBe('/maps/Reggio-Calabria.webp')
     // 1° dicembre 2026: ogni pittura torna al suo percorso; la Parte 1 del Percorso 15 è «Percorso_15-1».
@@ -45,7 +47,7 @@ describe('mappe locali disegnate', () => {
     expect(getLocalMap('Percorso_15')?.image).toBe('/maps/Percorso_15-1.webp')
     expect(getLocalMap('Percorso_14')?.image).toBe('/maps/Percorso_14.webp')
     expect(getLocalMap('Percorso_13')?.image).toBe('/maps/Percorso_13.webp')
-    expect(getLocalMap('Lega_Roma')).toBeUndefined()
+    expect(getLocalMap('Lega_Roma')?.image).toBe('/maps/Lega-1.webp')
     expect(getLocalMap('Nascondiglio_Team_Towers')?.image).toBe('/maps/Nascondiglio_Team_Towers.webp')
     expect(getLocalMap('Pordenone')?.image).toBe('/maps/Pordenone.webp')
     expect(getLocalMap('Lega_2')?.image).toBe('/maps/Lega-2.webp')
@@ -66,6 +68,8 @@ describe('mappe locali disegnate', () => {
       Percorso_9: 127, Percorso_10: 120, Percorso_12: 120, Pescara: 54, Via_Vittoria_3: 55,
       // Foto del 28 novembre 2026.
       Percorso_3: 12, Percorso_11: 9, Pordenone: 12, Lega_2: 9,
+      // 8 dicembre 2026: arena della Lega di Roma (ingresso disegnato dal gioco e pallino dipinto).
+      Lega_Roma: 2,
     })
   })
 

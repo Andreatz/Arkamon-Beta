@@ -50,8 +50,9 @@ describe('store - passaggio individuale da Roma alla Lega', () => {
     }))
   })
 
-  it('la Lega non ha ancora una mappa dipinta né contenuti propri', () => {
-    expect(getLocalMap(LEGA)).toBeUndefined()
+  // 8 dicembre 2026: la Lega di Roma ha la mappa dell'arena (Lega-1); gli allenatori restano nella schermata della Lega.
+  it('la Lega ha la mappa dell’arena e nessun allenatore proprio', () => {
+    expect(getLocalMap(LEGA)?.image).toBe('/maps/Lega-1.webp')
     expect(ALLENATORI.some((a) => a.luogo === LEGA)).toBe(false)
   })
 
@@ -94,25 +95,25 @@ describe('store - passaggio individuale da Roma alla Lega', () => {
     const s = useGameStore.getState()
     expect(s.attraversaPassaggioSegreto(1)).toBe(true)
     expect(useGameStore.getState().turnoOverworld.azioniRimaste).toBe(1)
-    // Senza mappa dipinta si resta sulla mappa principale, che mostra il passaggio di ritorno.
-    expect(useGameStore.getState().scenaCorrente).toEqual({ scena: 'mappa-principale' })
+    // Con la mappa dell'arena si entra nel luogo, dall'ingresso in basso.
+    expect(useGameStore.getState().scenaCorrente.payload).toEqual({ luogo: LEGA })
+    expect(useGameStore.getState().posizioniLocali1[LEGA]).toBe('n1')
     expect(s.attraversaPassaggioSegreto(1)).toBe(true)
     expect(useGameStore.getState().posizione1.luogo).toBe('Roma')
     expect(useGameStore.getState().scenaCorrente).toEqual({ scena: 'citta', payload: { luogo: 'Roma' } })
     expect(useGameStore.getState().posizione2).toBe(other)
-    expect(useGameStore.getState().posizioniLocali1).toEqual({ Roma: romaNode })
+    expect(useGameStore.getState().posizioniLocali1).toEqual({ Roma: romaNode, [LEGA]: 'n1' })
     expect(useGameStore.getState().turnoOverworld.azioniRimaste).toBe(0)
     expect(s.attraversaPassaggioSegreto(1)).toBe(false)
   })
 
-  it('nella Lega senza mappa l’interazione apre il luogo come attività ordinaria e chiude il turno', () => {
+  it('nella Lega si cammina fino all’arena con un movimento', () => {
     unlock(1)
     const s = useGameStore.getState()
     expect(s.attraversaPassaggioSegreto(1)).toBe(true)
-    expect(s.apriMappaLocale(1, LEGA)).toBe(false)
     expect(useGameStore.getState().turnoOverworld.azioniRimaste).toBe(1)
-    expect(s.interagisciLuogoMappaPrincipale(1)).toEqual({ tipo: 'luogo', luogo: LEGA })
-    expect(useGameStore.getState().fallbackLocationActivity).toEqual({ playerId: 1, location: LEGA })
+    expect(s.muoviAvatarMappaLocale(1, LEGA, 'n2')).toBe(true)
+    expect(useGameStore.getState().posizioniLocali1[LEGA]).toBe('n2')
     expect(useGameStore.getState().posizione2.luogo).toBe('Roma')
   })
 
@@ -165,7 +166,7 @@ describe('store - passaggio individuale da Roma alla Lega', () => {
     expect(restored.posizione1.luogo).toBe(LEGA)
     expect(restored.posizione2.luogo).toBe('Roma')
     expect(restored.turnoOverworld.azioniRimaste).toBe(1)
-    expect(restored.scenaCorrente).toEqual({ scena: 'mappa-principale' })
+    expect(restored.scenaCorrente).toEqual({ scena: 'percorso', payload: { luogo: LEGA } })
   })
 
   it('ricaricando un salvataggio non sbloccato torna a Roma senza alterare il budget né mostrare il luogo', () => {

@@ -15,7 +15,7 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 16
+export const DOCUMENT_REVISION = 17
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
@@ -41,6 +41,8 @@ export const DOCUMENT_REVISION = 16
 // forza verso le uscite, nei percorsi e nelle città (`redistribute.py` del generatore).
 // Revisione 16 (8 dicembre 2026, sera, richieste dell'utente): strade chiuse dopo il percorso che segue una palestra non completata,
 // AnimeeTopi dà anche un Sacchettino Supremo a testa, porte dei leggendari dei Percorsi 3 e 11 aperte dopo la Via Vittoria.
+// Revisione 17 (8 dicembre 2026, notte, richieste dell'utente): Voider e Oniros al livello 78; a Foggia il furto manda in Questura a
+// sporgere denuncia (il verbale lo dà la Questura); la gara del Prof. si annuncia all'arrivo sul Percorso 12.
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 

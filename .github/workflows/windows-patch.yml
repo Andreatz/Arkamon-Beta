@@ -36,6 +36,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # 8 dicembre 2026: la storia completa serve a `git diff` con la versione di partenza (vedi sotto).
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -67,12 +69,14 @@ jobs:
           Copy-Item src-tauri/target/release/arkamon.exe (Join-Path $patch 'Arkamon.exe')
           Copy-Item scripts/desktop/patch/* $patch
           # Risorse cambiate dalla versione di partenza: stesse cartelle di dist-desktop-resources.
+          # 8 dicembre 2026: `git diff` invece dell'API «compare», che elenca al massimo 300 file: le splash art dalla 164
+          # in poi e i segnalini nuovi restavano fuori dalla patch.
           $compare = "repos/${{ github.repository }}/compare/$env:BASE...${{ github.sha }}"
-          $rows = gh api $compare --jq '.files[] | [.status, .filename] | @tsv'
+          $files = git -c core.quotepath=off diff --name-only --diff-filter=d $env:BASE ${{ github.sha }} -- public/
+          if ($LASTEXITCODE -ne 0) { throw "git diff con $env:BASE non riuscito" }
           $copied = 0
-          foreach ($row in $rows) {
-            $status, $file = $row -split "`t", 2
-            if ($status -eq 'removed' -or -not $file.StartsWith('public/')) { continue }
+          foreach ($file in $files) {
+            if (-not $file.StartsWith('public/')) { continue }
             $source = Join-Path 'dist-desktop-resources' $file.Substring(7)
             if (-not (Test-Path $source)) { continue }
             $target = Join-Path (Join-Path $patch 'assets') $file.Substring(7)

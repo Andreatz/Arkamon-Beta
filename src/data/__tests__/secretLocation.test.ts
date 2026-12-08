@@ -59,8 +59,8 @@ describe('luoghi nascosti dei Percorsi 3, 9, 11 e 12', () => {
       expect(getAllenatoriInLuogo(entry.id)).toEqual([])
       expect(ALLENATORI.some((trainer) => trainer.luogo === entry.id)).toBe(false)
     }
-    // Dal 23 novembre 2026 i luoghi leggendari e il nascondiglio hanno la rete di pallini; la Lega attende la pittura.
-    expect(HIDDEN_LOCATIONS.filter((entry) => !getLocalMap(entry.id)).map((entry) => entry.id)).toEqual(['Lega_Roma'])
+    // Dal 23 novembre 2026 i luoghi leggendari e il nascondiglio hanno la rete di pallini; dall'8 dicembre anche la Lega di Roma.
+    expect(HIDDEN_LOCATIONS.filter((entry) => !getLocalMap(entry.id)).map((entry) => entry.id)).toEqual([])
     expect(hiddenLocationFrom('Venezia')).toBeUndefined()
     // 1° dicembre 2026: la Parte 2 del Percorso 15 si raggiunge dalla Parte 1.
     expect(hiddenLocationFrom('Percorso_15')?.id).toBe('Via_Vittoria_3')

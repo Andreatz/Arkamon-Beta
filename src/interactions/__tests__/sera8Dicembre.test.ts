@@ -71,9 +71,9 @@ describe('leggendari dopo la Via Vittoria', () => {
     expect(merged.roadBlocks.find((block) => block.id === 'porta-leggendario-percorso-11')?.unlock.anyCompletedInteractions).toHaveLength(2)
   })
 
-  it('Voider e Oniros si catturano al livello 55; l’arrivo a Roma è un evento per ciascun giocatore', () => {
-    expect(doc('doc-leggendario-percorso-3-voider').action).toEqual({ kind: 'encounter', speciesId: 110, level: 55 })
-    expect(doc('doc-leggendario-percorso-11-oniros').action).toEqual({ kind: 'encounter', speciesId: 109, level: 55 })
+  it('Voider e Oniros si catturano al livello 78; l’arrivo a Roma è un evento per ciascun giocatore', () => {
+    expect(doc('doc-leggendario-percorso-3-voider').action).toEqual({ kind: 'encounter', speciesId: 110, level: 78 })
+    expect(doc('doc-leggendario-percorso-11-oniros').action).toEqual({ kind: 'encounter', speciesId: 109, level: 78 })
     expect(doc('doc-roma-fine-via-vittoria')).toMatchObject({ trigger: 'arrival', requirements: { playerId: 1 } })
     expect(doc('doc-roma-fine-via-vittoria-42')).toMatchObject({ trigger: 'arrival', requirements: { playerId: 2 } })
   })

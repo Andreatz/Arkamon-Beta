@@ -6,6 +6,10 @@
 .fusion-notice-stage { position: relative; width: 100%; height: 11rem; }
 .fusion-notice-creature { position: absolute; top: 50%; width: 8.5rem; height: 8.5rem; translate: -50% -50%; }
 .fusion-notice-creature > * { width: 100%; height: 100%; }
+/* 8 dicembre 2026 (segnalazione dell'utente): il ritratto «grande» della scheda Squadra (390 px di altezza) usciva dal palco e finiva
+   sul testo. Qui il ritratto riempie soltanto il suo riquadro, al centro del palco. */
+.fusion-notice .fusion-notice-creature .pu-creature-portrait { display: block; width: 100%; height: 100%; overflow: visible; }
+.fusion-notice .fusion-notice-creature .pu-creature-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .fusion-notice-creature.is-axolux { left: 22%; animation: fusion-left 1.6s cubic-bezier(.5, 0, .3, 1) forwards; }
 .fusion-notice-creature.is-partner { left: 78%; animation: fusion-right 1.6s cubic-bezier(.5, 0, .3, 1) forwards; }
 .fusion-notice-creature.is-result { left: 50%; opacity: 0; scale: .6; animation: fusion-reveal .9s 1.45s cubic-bezier(.2, 1.4, .4, 1) forwards; filter: drop-shadow(0 0 18px rgb(255 240 190 / .85)); }
