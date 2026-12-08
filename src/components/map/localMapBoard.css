@@ -208,6 +208,10 @@
 .local-map-node-kind[data-kind='heal'] { --node-kind-color: #ff9fb4; }
 .local-map-node-kind[data-kind='shop'] { --node-kind-color: #7cc7ff; }
 .local-map-node-kind[data-kind='dialogue'] { --node-kind-color: #f4e3b5; }
+.local-map-node-kind[data-kind='league'] { --node-kind-color: #f6c453; }
+.local-map-node-kind[data-kind='travel'] { --node-kind-color: #7cc7ff; }
+.local-map-node-kind[data-kind='item'] { --node-kind-color: #f6c453; }
+.local-map-node-kind[data-kind='news'] { --node-kind-color: #f4e3b5; }
 /* L'erba alta ondeggia (il pulsante resta fermo: si muove solo il glifo). */
 .local-map-node-kind[data-kind='grass'] > .local-map-node-glyph { transform-origin: 50% 90%; animation: local-grass-sway calc(var(--motion-scale, 1) * 2400ms) ease-in-out infinite; }
 @keyframes local-grass-sway { 0%, 100% { transform: rotate(45deg) skewX(0deg); } 50% { transform: rotate(45deg) skewX(-10deg); } }

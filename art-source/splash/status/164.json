@@ -1,0 +1,36 @@
+{
+  "id": 164,
+  "name": "Phyllodillo",
+  "type": "Erba",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/164.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/164-phyllodillo.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/164-phyllodillo.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 894778,
+  "sha256": "26d8cd968901ddf37120ea123547f42c356a7ce711c3d12223c99e47b1c6aa32",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

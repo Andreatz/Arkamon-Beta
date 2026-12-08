@@ -1,18 +1,30 @@
 import type { InteractionAction } from '@/interactions/types'
 
 /** Tipo di un pallino della mappa locale, dedotto dall'interazione configurata dal Game Master. */
-export type LocalNodeKind = 'gym' | 'trainer' | 'grass' | 'encounter' | 'heal' | 'shop' | 'dialogue'
+export type LocalNodeKind = 'gym' | 'trainer' | 'grass' | 'encounter' | 'heal' | 'shop' | 'dialogue' | 'league' | 'travel' | 'item' | 'news'
 
 export const LOCAL_NODE_KIND_LABELS: Record<LocalNodeKind, string> = {
   gym: 'Palestra', trainer: 'Allenatore', grass: 'Erba alta', encounter: 'Incontro',
   heal: 'Cura', shop: 'Negozio', dialogue: 'Dialogo',
+  league: 'Lega', travel: 'Viaggio', item: 'Oggetto', news: 'Edicola',
 }
 
 /** Priorità quando lo stesso pallino ospita più interazioni: vince la più importante. */
-const PRIORITY: LocalNodeKind[] = ['gym', 'shop', 'heal', 'trainer', 'grass', 'encounter', 'dialogue']
+const PRIORITY: LocalNodeKind[] = ['gym', 'league', 'shop', 'heal', 'trainer', 'grass', 'encounter', 'travel', 'news', 'item', 'dialogue']
 
-export function nodeKindOf(action: InteractionAction, isGymLeader: (trainerId: number) => boolean): LocalNodeKind {
+/**
+ * Segnalini dell'8 dicembre 2026 (consegnati dall'utente): Lega, viaggi (traghetti, navi, teletrasporti), oggetti a terra ed
+ * edicole. Gli ultimi due si riconoscono dal titolo pubblico, lo stesso che il giocatore vede prima di interagire.
+ */
+export function nodeKindOf(action: InteractionAction, isGymLeader: (trainerId: number) => boolean, title = ''): LocalNodeKind {
+  const publicTitle = title.split(':')[0].trim().toLocaleLowerCase('it-IT')
+  if (action.kind === 'dialogue') {
+    if (publicTitle === 'oggetto a terra') return 'item'
+    if (publicTitle.startsWith('edicola')) return 'news'
+    if (publicTitle.startsWith('ingresso della lega')) return 'league'
+  }
   switch (action.kind) {
+    case 'travel': return 'travel'
     case 'trainer': return isGymLeader(action.trainerId) ? 'gym' : 'trainer'
     case 'duel': return 'trainer'
     case 'bush': return 'grass'
@@ -24,10 +36,10 @@ export function nodeKindOf(action: InteractionAction, isGymLeader: (trainerId: n
 }
 
 /** Un tipo per pallino: il più importante fra le interazioni attive di quel punto. */
-export function nodeKinds(entries: readonly { nodeId: string; action: InteractionAction }[], isGymLeader: (trainerId: number) => boolean): Record<string, LocalNodeKind> {
+export function nodeKinds(entries: readonly { nodeId: string; action: InteractionAction; title?: string }[], isGymLeader: (trainerId: number) => boolean): Record<string, LocalNodeKind> {
   const result: Record<string, LocalNodeKind> = {}
   for (const entry of entries) {
-    const kind = nodeKindOf(entry.action, isGymLeader)
+    const kind = nodeKindOf(entry.action, isGymLeader, entry.title)
     const current = result[entry.nodeId]
     if (!current || PRIORITY.indexOf(kind) < PRIORITY.indexOf(current)) result[entry.nodeId] = kind
   }
@@ -43,10 +55,14 @@ const GLYPHS: Record<LocalNodeKind, string> = {
   heal: 'M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z',
   shop: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
   dialogue: 'M4 5h16v10H10l-5 4v-4H4z',
+  league: 'M5 18h14v2H5zM6 17l-1-9 4 3 3-6 3 6 4-3-1 9z',
+  travel: 'M3 14h18l-3 5H6zM7 14V9h8l3 5M11 9V5',
+  item: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.5',
+  news: 'M5 5h12v14H5zM17 8h2v9a2 2 0 0 1-2 2M8 9h6M8 12h6M8 15h4',
 }
 
 export function LocalNodeGlyph({ kind }: { kind: LocalNodeKind }) {
-  const filled = kind === 'gym' || kind === 'encounter' || kind === 'heal' || kind === 'dialogue' || kind === 'shop'
+  const filled = kind === 'gym' || kind === 'encounter' || kind === 'heal' || kind === 'dialogue' || kind === 'shop' || kind === 'league'
   return <svg viewBox="0 0 24 24" className="local-map-node-glyph" aria-hidden="true">
     <path d={GLYPHS[kind]} fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={filled ? 1.2 : 2} strokeLinecap="round" strokeLinejoin="round" />
   </svg>

@@ -66,7 +66,7 @@ export function AdminRoadBlockEditor() {
   }
   const unlock = draft.unlock
   const prerequisites = interactions.filter((entry) => !entry.repeatable && entry.action.kind !== 'shop')
-  const permanent = !unlock.league && !unlock.gymIds.length && !unlock.completedInteractions.length
+  const permanent = !unlock.league && !unlock.gymIds.length && !unlock.completedInteractions.length && !unlock.anyCompletedInteractions?.length
   return <section className="interaction-editor" aria-label="Editor delle strade bloccate">
     <h2>Strade bloccate</h2>
     <p>Una strada bloccata resta disegnata ma non si percorre. Si riapre quando il giocatore che si muove soddisfa tutte le condizioni indicate; senza condizioni resta chiusa finché non la disattivi.</p>

@@ -2753,6 +2753,68 @@
   }
  },
  {
+  "id": "doc-leggendario-percorso-3-voider",
+  "mapId": "Leggendario_Percorso_3",
+  "nodeId": "n18",
+  "title": "Voider, l’Alieno delle Stelle",
+  "dialogue": "In cima al sentiero l’aria vibra e le bussole girano a vuoto. Fra le rocce si apre un bagliore viola: Voider, il guardiano venuto dalle stelle che secoli fa fermò il conquistatore diretto oltre le Alpi, ti osserva in silenzio.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "encounter",
+   "speciesId": 110,
+   "level": 55
+  },
+  "outcome": "Il bagliore viola si spegne: la vetta torna silenziosa."
+ },
+ {
+  "id": "doc-leggendario-percorso-11-oniros",
+  "mapId": "Leggendario_Percorso_11",
+  "nodeId": "n18",
+  "title": "Oniros, l’entità onirica",
+  "dialogue": "Il sentiero dimenticato sembra vuoto: solo cespugli e una nebbia che sa di sogno. In fondo, dove la nebbia è più fitta, qualcosa si desta: Oniros, l’entità che dorme finché i campioni non raggiungono la vetta.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "encounter",
+   "speciesId": 109,
+   "level": 55
+  },
+  "outcome": "La nebbia si dirada: il sentiero torna quieto."
+ },
+ {
   "id": "doc-percorso-4-enrico",
   "mapId": "Percorso_4",
   "nodeId": "n47",
@@ -8509,13 +8571,14 @@
   "reward": {
    "coins": 0,
    "items": {
-    "abbonamento-spostamenti": 1
+    "abbonamento-spostamenti": 1,
+    "masterball": 1
    }
   },
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
+  "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento). AnimeeTopi aggiunge anche un Sacchettino Supremo: cattura garantita."
  },
  {
   "id": "doc-nascondiglio-team-towers-chiamata-sigilli",
@@ -13395,6 +13458,94 @@
   "action": {
    "kind": "bush",
    "bush": "P"
+  }
+ },
+ {
+  "id": "doc-roma-fine-via-vittoria",
+  "mapId": "Roma",
+  "nodeId": "n1",
+  "title": "Fine della Via Vittoria",
+  "dialogue": "Il telefono vibra appena varchi le porte di Roma: è il Prof. Arkamon. «Hai percorso tutta la Via Vittoria! Mi arrivano strane letture dai Percorsi 3 e 11: le porte dei luoghi leggendari si sono aperte. Lassù ti aspettano Voider e Oniros.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "trigger": "arrival"
+ },
+ {
+  "id": "doc-roma-fine-via-vittoria-42",
+  "mapId": "Roma",
+  "nodeId": "n2",
+  "title": "Fine della Via Vittoria",
+  "dialogue": "Il telefono vibra appena varchi le porte di Roma: è il Prof. Arkamon. «Hai percorso tutta la Via Vittoria! Mi arrivano strane letture dai Percorsi 3 e 11: le porte dei luoghi leggendari si sono aperte. Lassù ti aspettano Voider e Oniros.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "trigger": "arrival"
+ },
+ {
+  "id": "doc-roma-ingresso-lega",
+  "mapId": "Roma",
+  "nodeId": "n39",
+  "title": "Ingresso della Lega",
+  "dialogue": "Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»; lì «Entra nella Lega» apre la sfida ai Superquattro: quattro incontri consecutivi nello stesso turno.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": true,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
   }
  },
  {

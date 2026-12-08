@@ -1,0 +1,36 @@
+{
+  "id": 184,
+  "name": "Sparfly",
+  "type": "Fuoco",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/184.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/184-sparfly.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/184-sparfly.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 821206,
+  "sha256": "12ae55816648e4402fd737629f7699483f38324b65d5b0e48fb00cfbb7c5f5be",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

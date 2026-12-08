@@ -134,8 +134,9 @@ export function validateRoadBlock(value: unknown, interactions: readonly Interac
   const u = value.unlock
   if (!object(u) || typeof u.league !== 'boolean' || !Array.isArray(u.gymIds)
     || !u.gymIds.every((id) => integer(id) && ALLENATORI.some((trainer) => trainer.id === id && trainer.tipo === 'Capopalestra'))
-    || !Array.isArray(u.completedInteractions) || !u.completedInteractions.every(validId)) return 'Condizioni di riapertura non valide.'
-  for (const id of u.completedInteractions as string[]) {
+    || !Array.isArray(u.completedInteractions) || !u.completedInteractions.every(validId)
+    || (u.anyCompletedInteractions !== undefined && (!Array.isArray(u.anyCompletedInteractions) || !u.anyCompletedInteractions.every(validId)))) return 'Condizioni di riapertura non valide.'
+  for (const id of [...u.completedInteractions as string[], ...(u.anyCompletedInteractions as string[] | undefined ?? [])]) {
     const entry = interactions.find((candidate) => candidate.id === id)
     if (!entry) return `La riapertura di «${value.title}» richiede un’interazione assente dal catalogo.`
     if (entry.repeatable || entry.action.kind === 'shop') return `La riapertura di «${value.title}» richiede un’attività che non registra il completamento.`

@@ -1,0 +1,36 @@
+{
+  "id": 135,
+  "name": "Deephion (luce)",
+  "type": "Acqua",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/135.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/135-deephion-luce.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/135-deephion-luce.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 771992,
+  "sha256": "98bd37b5a7cab5408427ec5e96485ff8fcf599df73dc0f51855855499ce7a695",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

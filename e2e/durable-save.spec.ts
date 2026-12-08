@@ -221,7 +221,7 @@ test('both player names remain pending and the starter choice appears only after
   expect(await snapshot(page)).toEqual(before)
   await expect(nameOne).toBeVisible()
   await expect(nameTwo).toBeVisible()
-  const starterPrompt = page.getByText('Ada durable, scegli il tuo Starter.', { exact: true })
+  const starterPrompt = page.getByText('Testa o croce: chi sceglie per primo?', { exact: true })
   await expect(starterPrompt).toHaveCount(0)
   await failure.getByRole('button', { name: 'Riprova salvataggio', exact: true }).click()
   expect(await snapshot(page)).toEqual(before)

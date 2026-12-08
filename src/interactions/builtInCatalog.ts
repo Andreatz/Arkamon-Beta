@@ -64,7 +64,7 @@ export function withBuiltInContent<T extends { interactions: InteractionDefiniti
  */
 export function withRequiredBuiltIns(interactions: InteractionDefinition[], roadBlocks: readonly RoadBlockDefinition[]): InteractionDefinition[] {
   const present = new Set(interactions.map((entry) => entry.id))
-  const needed = new Set(roadBlocks.flatMap((block) => block.unlock.completedInteractions))
+  const needed = new Set(roadBlocks.flatMap((block) => [...block.unlock.completedInteractions, ...(block.unlock.anyCompletedInteractions ?? [])]))
   const missing = BUILT_IN_INTERACTIONS.filter((entry) => needed.has(entry.id) && !present.has(entry.id))
   return missing.length ? [...interactions, ...structuredClone(missing)] : interactions
 }
@@ -82,6 +82,8 @@ export interface DocumentContent {
   updates: readonly { before: InteractionDefinition; after: InteractionDefinition }[]
   /** Voci tolte dal gioco: spariscono dai cataloghi salvati solo se identiche alla versione pubblicata. */
   removals?: readonly InteractionDefinition[]
+  /** Strade bloccate del gioco da aggiornare se identiche alla versione precedente (8 dicembre 2026). */
+  roadBlockUpdates?: readonly { before: RoadBlockDefinition; after: RoadBlockDefinition }[]
   /**
    * Azzeramento (4 dicembre 2026, decisione dell'utente): un catalogo salvato con revisione inferiore a `below` riparte
    * dai soli contenuti del gioco, ognuno sul suo pallino; voci aggiunte, modificate o eliminate dalla regia si perdono.
@@ -97,9 +99,13 @@ export function mergeDocumentContent<T extends { interactions: InteractionDefini
     const update = content.updates.find((candidate) => candidate.before.id === entry.id && same(entry, candidate.before))
     return update ? structuredClone(update.after) : entry
   })
+  const blocks = catalog.roadBlocks.map((entry) => {
+    const update = content.roadBlockUpdates?.find((candidate) => candidate.before.id === entry.id && same(entry, candidate.before))
+    return update ? structuredClone(update.after) : entry
+  })
   return {
     ...catalog,
     interactions: [...updated, ...structuredClone(content.interactions.filter((entry) => !interactionIds.has(entry.id)))],
-    roadBlocks: [...catalog.roadBlocks, ...structuredClone(content.roadBlocks.filter((entry) => !blockIds.has(entry.id)))],
+    roadBlocks: [...blocks, ...structuredClone(content.roadBlocks.filter((entry) => !blockIds.has(entry.id)))],
   }
 }

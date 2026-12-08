@@ -1,0 +1,36 @@
+{
+  "id": 195,
+  "name": "Flastorm",
+  "type": "Acqua",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/195.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/195-flastorm.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/195-flastorm.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 703034,
+  "sha256": "b209ded0a246459b60da48e66d2777f8db0e5fcf28db8d7a252b14fa143dabd9",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

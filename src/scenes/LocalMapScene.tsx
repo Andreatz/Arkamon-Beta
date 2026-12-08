@@ -54,6 +54,8 @@ const KIND_LINES: Record<LocalNodeKind, string> = {
   gym: 'La palestra ti aspetta.', trainer: 'Un allenatore cerca una sfida.', grass: 'Un incontro ti attende.',
   encounter: 'Qualcosa si muove qui vicino.', heal: 'Un posto dove far riposare la squadra.', shop: 'L’Arkastore è aperto.',
   dialogue: 'Qualcuno ha qualcosa da dirti.',
+  league: 'Le porte della Lega di Roma.', travel: 'Da qui si parte per un viaggio.', item: 'Qualcosa luccica a terra.',
+  news: 'L’edicola ha i giornali di oggi.',
 }
 
 /** Ritratto del giocatore (lotto 1), con l'avatar come riserva. */

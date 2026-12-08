@@ -19,10 +19,12 @@ export const roadKey = (a: string, b: string) => a < b ? `${a}|${b}` : `${b}|${a
 export function isRoadBlockActive(block: RoadBlockDefinition, context: RoadBlockContext): boolean {
   if (!block.enabled) return false
   const unlock = block.unlock
-  if (!unlock.league && !unlock.gymIds.length && !unlock.completedInteractions.length) return true
+  const any = unlock.anyCompletedInteractions ?? []
+  if (!unlock.league && !unlock.gymIds.length && !unlock.completedInteractions.length && !any.length) return true
   const open = (!unlock.league || context.leagueWon)
     && unlock.gymIds.every((id) => context.gymIds.has(id))
     && unlock.completedInteractions.every((id) => context.isCompleted(id))
+    && (!any.length || any.some((id) => context.isCompleted(id)))
   return !open
 }
 

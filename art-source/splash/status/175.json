@@ -1,0 +1,36 @@
+{
+  "id": 175,
+  "name": "Toxicamp",
+  "type": "Oscurità",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/175.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/175-toxicamp.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/175-toxicamp.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 715932,
+  "sha256": "20462a17d7129b31cd5cb845bd33868ca7dde3b6a04050c7e0f4860b100c3cbb",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

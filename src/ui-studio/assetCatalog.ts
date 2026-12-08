@@ -774,6 +774,678 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:backgrounds/arkamon-splash/111-cinderon.webp",
+    "name": "111 cinderon",
+    "source": "/backgrounds/arkamon-splash/111-cinderon.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/112-cinderon.webp",
+    "name": "112 cinderon",
+    "source": "/backgrounds/arkamon-splash/112-cinderon.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/113-cinderon.webp",
+    "name": "113 cinderon",
+    "source": "/backgrounds/arkamon-splash/113-cinderon.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/114-watthawk.webp",
+    "name": "114 watthawk",
+    "source": "/backgrounds/arkamon-splash/114-watthawk.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/115-watthawk.webp",
+    "name": "115 watthawk",
+    "source": "/backgrounds/arkamon-splash/115-watthawk.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/116-watthawk.webp",
+    "name": "116 watthawk",
+    "source": "/backgrounds/arkamon-splash/116-watthawk.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/117-majestice.webp",
+    "name": "117 majestice",
+    "source": "/backgrounds/arkamon-splash/117-majestice.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/118-majestice.webp",
+    "name": "118 majestice",
+    "source": "/backgrounds/arkamon-splash/118-majestice.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/119-miasmard.webp",
+    "name": "119 miasmard",
+    "source": "/backgrounds/arkamon-splash/119-miasmard.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/120-brimshell.webp",
+    "name": "120 brimshell",
+    "source": "/backgrounds/arkamon-splash/120-brimshell.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/121-brimshell.webp",
+    "name": "121 brimshell",
+    "source": "/backgrounds/arkamon-splash/121-brimshell.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/122-volturn.webp",
+    "name": "122 volturn",
+    "source": "/backgrounds/arkamon-splash/122-volturn.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/123-galvastein.webp",
+    "name": "123 galvastein",
+    "source": "/backgrounds/arkamon-splash/123-galvastein.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/124-galvastein.webp",
+    "name": "124 galvastein",
+    "source": "/backgrounds/arkamon-splash/124-galvastein.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/125-frostpaw.webp",
+    "name": "125 frostpaw",
+    "source": "/backgrounds/arkamon-splash/125-frostpaw.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/126-frostpaw.webp",
+    "name": "126 frostpaw",
+    "source": "/backgrounds/arkamon-splash/126-frostpaw.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/127-lilydea.webp",
+    "name": "127 lilydea",
+    "source": "/backgrounds/arkamon-splash/127-lilydea.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/128-nyxclaw.webp",
+    "name": "128 nyxclaw",
+    "source": "/backgrounds/arkamon-splash/128-nyxclaw.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/129-nyxclaw.webp",
+    "name": "129 nyxclaw",
+    "source": "/backgrounds/arkamon-splash/129-nyxclaw.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/130-axolux.webp",
+    "name": "130 axolux",
+    "source": "/backgrounds/arkamon-splash/130-axolux.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/131-nyxclaw-luce.webp",
+    "name": "131 nyxclaw luce",
+    "source": "/backgrounds/arkamon-splash/131-nyxclaw-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/132-ampereel-luce.webp",
+    "name": "132 ampereel luce",
+    "source": "/backgrounds/arkamon-splash/132-ampereel-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/133-crawgoyle-luce.webp",
+    "name": "133 crawgoyle luce",
+    "source": "/backgrounds/arkamon-splash/133-crawgoyle-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/134-cerebron-luce.webp",
+    "name": "134 cerebron luce",
+    "source": "/backgrounds/arkamon-splash/134-cerebron-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/135-deephion-luce.webp",
+    "name": "135 deephion luce",
+    "source": "/backgrounds/arkamon-splash/135-deephion-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/136-silvard-luce.webp",
+    "name": "136 silvard luce",
+    "source": "/backgrounds/arkamon-splash/136-silvard-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/137-blazion-luce.webp",
+    "name": "137 blazion luce",
+    "source": "/backgrounds/arkamon-splash/137-blazion-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/138-fluffet-luce.webp",
+    "name": "138 fluffet luce",
+    "source": "/backgrounds/arkamon-splash/138-fluffet-luce.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/139-bulldoyle.webp",
+    "name": "139 bulldoyle",
+    "source": "/backgrounds/arkamon-splash/139-bulldoyle.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/140-meridias.webp",
+    "name": "140 meridias",
+    "source": "/backgrounds/arkamon-splash/140-meridias.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/141-tecton.webp",
+    "name": "141 tecton",
+    "source": "/backgrounds/arkamon-splash/141-tecton.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/142-tecton.webp",
+    "name": "142 tecton",
+    "source": "/backgrounds/arkamon-splash/142-tecton.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/143-stacklay.webp",
+    "name": "143 stacklay",
+    "source": "/backgrounds/arkamon-splash/143-stacklay.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/144-stacklay.webp",
+    "name": "144 stacklay",
+    "source": "/backgrounds/arkamon-splash/144-stacklay.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/145-stacklay.webp",
+    "name": "145 stacklay",
+    "source": "/backgrounds/arkamon-splash/145-stacklay.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/146-geomit.webp",
+    "name": "146 geomit",
+    "source": "/backgrounds/arkamon-splash/146-geomit.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/147-geomit.webp",
+    "name": "147 geomit",
+    "source": "/backgrounds/arkamon-splash/147-geomit.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/148-geomit.webp",
+    "name": "148 geomit",
+    "source": "/backgrounds/arkamon-splash/148-geomit.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/149-vitreoth.webp",
+    "name": "149 vitreoth",
+    "source": "/backgrounds/arkamon-splash/149-vitreoth.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/150-vitreoth.webp",
+    "name": "150 vitreoth",
+    "source": "/backgrounds/arkamon-splash/150-vitreoth.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/151-banshoof.webp",
+    "name": "151 banshoof",
+    "source": "/backgrounds/arkamon-splash/151-banshoof.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/152-banshoof.webp",
+    "name": "152 banshoof",
+    "source": "/backgrounds/arkamon-splash/152-banshoof.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/153-ghospell.webp",
+    "name": "153 ghospell",
+    "source": "/backgrounds/arkamon-splash/153-ghospell.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/154-ghospell.webp",
+    "name": "154 ghospell",
+    "source": "/backgrounds/arkamon-splash/154-ghospell.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/155-ghospell.webp",
+    "name": "155 ghospell",
+    "source": "/backgrounds/arkamon-splash/155-ghospell.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/156-hypnote.webp",
+    "name": "156 hypnote",
+    "source": "/backgrounds/arkamon-splash/156-hypnote.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/157-hypnote.webp",
+    "name": "157 hypnote",
+    "source": "/backgrounds/arkamon-splash/157-hypnote.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/158-hypnote.webp",
+    "name": "158 hypnote",
+    "source": "/backgrounds/arkamon-splash/158-hypnote.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/159-mumpox.webp",
+    "name": "159 mumpox",
+    "source": "/backgrounds/arkamon-splash/159-mumpox.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/160-fulvibe.webp",
+    "name": "160 fulvibe",
+    "source": "/backgrounds/arkamon-splash/160-fulvibe.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/161-fulvibe.webp",
+    "name": "161 fulvibe",
+    "source": "/backgrounds/arkamon-splash/161-fulvibe.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/162-fulvibe.webp",
+    "name": "162 fulvibe",
+    "source": "/backgrounds/arkamon-splash/162-fulvibe.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/163-phyllodillo.webp",
+    "name": "163 phyllodillo",
+    "source": "/backgrounds/arkamon-splash/163-phyllodillo.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/164-phyllodillo.webp",
+    "name": "164 phyllodillo",
+    "source": "/backgrounds/arkamon-splash/164-phyllodillo.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/165-phyllodillo.webp",
+    "name": "165 phyllodillo",
+    "source": "/backgrounds/arkamon-splash/165-phyllodillo.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/166-bogfly.webp",
+    "name": "166 bogfly",
+    "source": "/backgrounds/arkamon-splash/166-bogfly.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/167-bogfly.webp",
+    "name": "167 bogfly",
+    "source": "/backgrounds/arkamon-splash/167-bogfly.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/168-bogfly.webp",
+    "name": "168 bogfly",
+    "source": "/backgrounds/arkamon-splash/168-bogfly.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/169-masquifowl.webp",
+    "name": "169 masquifowl",
+    "source": "/backgrounds/arkamon-splash/169-masquifowl.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/170-masquifowl.webp",
+    "name": "170 masquifowl",
+    "source": "/backgrounds/arkamon-splash/170-masquifowl.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/171-nightmare.webp",
+    "name": "171 nightmare",
+    "source": "/backgrounds/arkamon-splash/171-nightmare.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/172-nightmare.webp",
+    "name": "172 nightmare",
+    "source": "/backgrounds/arkamon-splash/172-nightmare.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/173-nightmare.webp",
+    "name": "173 nightmare",
+    "source": "/backgrounds/arkamon-splash/173-nightmare.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/174-toxicamp.webp",
+    "name": "174 toxicamp",
+    "source": "/backgrounds/arkamon-splash/174-toxicamp.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/175-toxicamp.webp",
+    "name": "175 toxicamp",
+    "source": "/backgrounds/arkamon-splash/175-toxicamp.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/176-toxicamp.webp",
+    "name": "176 toxicamp",
+    "source": "/backgrounds/arkamon-splash/176-toxicamp.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/177-grimbird.webp",
+    "name": "177 grimbird",
+    "source": "/backgrounds/arkamon-splash/177-grimbird.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/178-grimbird.webp",
+    "name": "178 grimbird",
+    "source": "/backgrounds/arkamon-splash/178-grimbird.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/179-sulphurix.webp",
+    "name": "179 sulphurix",
+    "source": "/backgrounds/arkamon-splash/179-sulphurix.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/180-sulphurix.webp",
+    "name": "180 sulphurix",
+    "source": "/backgrounds/arkamon-splash/180-sulphurix.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/181-sulphurix.webp",
+    "name": "181 sulphurix",
+    "source": "/backgrounds/arkamon-splash/181-sulphurix.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/182-steambull.webp",
+    "name": "182 steambull",
+    "source": "/backgrounds/arkamon-splash/182-steambull.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/183-steambull.webp",
+    "name": "183 steambull",
+    "source": "/backgrounds/arkamon-splash/183-steambull.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/184-sparfly.webp",
+    "name": "184 sparfly",
+    "source": "/backgrounds/arkamon-splash/184-sparfly.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/185-avalusk.webp",
+    "name": "185 avalusk",
+    "source": "/backgrounds/arkamon-splash/185-avalusk.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/186-avalusk.webp",
+    "name": "186 avalusk",
+    "source": "/backgrounds/arkamon-splash/186-avalusk.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/187-avalusk.webp",
+    "name": "187 avalusk",
+    "source": "/backgrounds/arkamon-splash/187-avalusk.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/188-goblivius.webp",
+    "name": "188 goblivius",
+    "source": "/backgrounds/arkamon-splash/188-goblivius.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/189-goblivius.webp",
+    "name": "189 goblivius",
+    "source": "/backgrounds/arkamon-splash/189-goblivius.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/190-goblivius.webp",
+    "name": "190 goblivius",
+    "source": "/backgrounds/arkamon-splash/190-goblivius.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/191-weafur.webp",
+    "name": "191 weafur",
+    "source": "/backgrounds/arkamon-splash/191-weafur.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/192-weafur.webp",
+    "name": "192 weafur",
+    "source": "/backgrounds/arkamon-splash/192-weafur.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/193-tinkring.webp",
+    "name": "193 tinkring",
+    "source": "/backgrounds/arkamon-splash/193-tinkring.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/194-flastorm.webp",
+    "name": "194 flastorm",
+    "source": "/backgrounds/arkamon-splash/194-flastorm.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/195-flastorm.webp",
+    "name": "195 flastorm",
+    "source": "/backgrounds/arkamon-splash/195-flastorm.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/196-spilldrain.webp",
+    "name": "196 spilldrain",
+    "source": "/backgrounds/arkamon-splash/196-spilldrain.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/197-spilldrain.webp",
+    "name": "197 spilldrain",
+    "source": "/backgrounds/arkamon-splash/197-spilldrain.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/198-spilldrain.webp",
+    "name": "198 spilldrain",
+    "source": "/backgrounds/arkamon-splash/198-spilldrain.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/199-blowcheek.webp",
+    "name": "199 blowcheek",
+    "source": "/backgrounds/arkamon-splash/199-blowcheek.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/200-blowcheek.webp",
+    "name": "200 blowcheek",
+    "source": "/backgrounds/arkamon-splash/200-blowcheek.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/201-kelpsteed.webp",
+    "name": "201 kelpsteed",
+    "source": "/backgrounds/arkamon-splash/201-kelpsteed.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/202-kelpsteed.webp",
+    "name": "202 kelpsteed",
+    "source": "/backgrounds/arkamon-splash/202-kelpsteed.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/203-redkorg.webp",
+    "name": "203 redkorg",
+    "source": "/backgrounds/arkamon-splash/203-redkorg.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/204-bluewing.webp",
+    "name": "204 bluewing",
+    "source": "/backgrounds/arkamon-splash/204-bluewing.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/205-gildbird.webp",
+    "name": "205 gildbird",
+    "source": "/backgrounds/arkamon-splash/205-gildbird.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/arkamon-splash/206-trinitron.webp",
+    "name": "206 trinitron",
+    "source": "/backgrounds/arkamon-splash/206-trinitron.webp",
+    "category": "Splash Arkamon",
+    "kind": "image"
+  },
+  {
     "id": "builtin:backgrounds/battle_forest.jpg",
     "name": "battle_forest",
     "source": "/backgrounds/battle_forest.jpg",

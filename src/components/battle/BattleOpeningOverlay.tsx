@@ -10,10 +10,12 @@ import './battleCoin.css'
 /** Faccia della moneta: l'Arkamon del lato che vince il lancio. */
 export interface CoinFace { nome: string; specieId: number }
 
-export function BattleOpeningOverlay({ kind, value, title, result, onContinue, coinFaces }: {
+export function BattleOpeningOverlay({ kind, value, title, result, onContinue, coinFaces, coinLegend }: {
   kind: 'coin' | 'die'; value: number; title: string; result: string; onContinue: () => void
   /** Testa = lato A, Croce = lato B. */
   coinFaces?: { heads: CoinFace; tails: CoinFace }
+  /** Legenda senza immagini (8 dicembre 2026: la moneta del laboratorio, Testa = giocatore 1). */
+  coinLegend?: { heads: string; tails: string }
 }) {
   const { reducedMotion: reduced, speed } = useGameMotionPreferences()
   const [ready, setReady] = useState(Boolean(reduced && kind === 'coin'))
@@ -106,7 +108,7 @@ export function BattleOpeningOverlay({ kind, value, title, result, onContinue, c
           </span>
         </motion.div>
         <span className="battle-coin-shadow" aria-hidden="true" />
-        {coinFaces && <div className="battle-coin-legend" aria-hidden="true"><span>Testa · {coinFaces.heads.nome}</span><span>Croce · {coinFaces.tails.nome}</span></div>}
+        {(coinFaces || coinLegend) && <div className="battle-coin-legend" aria-hidden="true"><span>Testa · {coinFaces?.heads.nome ?? coinLegend?.heads}</span><span>Croce · {coinFaces?.tails.nome ?? coinLegend?.tails}</span></div>}
       </div> : <div className="w-32"><BattleDie value={value} forceFallback={false} onVisible={() => setReady(true)} /></div>}
       <p role="status" className="battle-opening-result min-h-8">{ready ? result : kind === 'coin' ? 'La moneta sta girando…' : 'Lancio del dado…'}</p>
       <button ref={continueRef} type="button" disabled={!ready} onClick={continueOnce} className="battle-opening-continue">Continua</button>

@@ -13,6 +13,7 @@ import { LABORATORY_BG } from '@data/backgrounds'
 import { assetUrl } from '@/utils/assetUrl'
 import { getOwnedPokemon, hasOwnedPokemon } from '@/engine/pokemonOwnership'
 import { professorAfterChoice, professorIntro, professorLine, type ProfessorMoment } from './laboratoryLines'
+import { BattleOpeningOverlay } from '@/components/battle/BattleOpeningOverlay'
 import { LabDialogue } from './LabDialogue'
 import { playSfx } from '@/utils/soundManager'
 
@@ -60,6 +61,9 @@ export function LaboratorioScene() {
   // 5 dicembre 2026: dialogo del Prof. Arkamon prima della scelta (ripasso delle regole) e dopo (Poggio e la sfida).
   const [introStep, setIntroStep] = useState<number | null>(g1HaStarter || g2HaStarter ? null : 0)
   const [afterStep, setAfterStep] = useState(0)
+  // 8 dicembre 2026 (richiesta dell'utente): testa o croce decide chi sceglie per primo. Testa = giocatore 1.
+  const [moneta, setMoneta] = useState<{ value: 0 | 1; primo: 1 | 2 } | null>(null)
+  const [monetaInAria, setMonetaInAria] = useState(false)
 
   useEffect(() => {
     if (sceneRef.current) sceneRef.current.scrollTop = 0
@@ -71,7 +75,15 @@ export function LaboratorioScene() {
   }, [confermaRichiesta, giocatore1.nome, giocatore2.nome, nomeGiocatore1, nomeGiocatore2])
 
   const tuttiHannoStarter = g1HaStarter && g2HaStarter
-  const giocatoreAttivo = g1HaStarter ? 2 : 1
+  const nessunoHaScelto = !g1HaStarter && !g2HaStarter
+  const giocatoreAttivo: 1 | 2 = g1HaStarter ? 2 : g2HaStarter ? 1 : moneta?.primo ?? 1
+  const attesaMoneta = nessunoHaScelto && (!moneta || monetaInAria)
+  const lanciaMoneta = () => {
+    if (moneta) return
+    const value: 0 | 1 = Math.random() < 0.5 ? 0 : 1
+    setMoneta({ value, primo: value === 0 ? 1 : 2 })
+    setMonetaInAria(true)
+  }
   const starterScelti = [...getOwnedPokemon(giocatore1), ...getOwnedPokemon(giocatore2)].map((pokemon) => pokemon.specieId)
   const nomeGiocatoreAttivo = giocatoreAttivo === 1 ? giocatore1.nome : giocatore2.nome
   const battuta = professorLine(tuttiHannoStarter ? { kind: 'done' } : momento)
@@ -84,7 +96,7 @@ export function LaboratorioScene() {
 
   const scegli = (id: number, nome: string) => {
     const player = nomeGiocatoreAttivo
-    if (!scegliStarter(id)) return
+    if (attesaMoneta || !scegliStarter(id, moneta?.primo ?? 1)) return
     playSfx('jingle.starter')
     setAppenaScelto(id)
     setMomento({ kind: 'chosen', player, name: nome })
@@ -156,17 +168,21 @@ export function LaboratorioScene() {
         </form>
       ) : (
         <>
-      <p className="live-laboratory-prompt" aria-live="polite">
+      <p className="live-laboratory-prompt" aria-live="polite" data-lab-first={moneta && !monetaInAria ? moneta.primo : undefined}>
         {tuttiHannoStarter
           ? 'Tutti hanno scelto! Si parte!'
+          : attesaMoneta ? 'Testa o croce: chi sceglie per primo?'
           : `${nomeGiocatoreAttivo}, scegli il tuo Starter.`}
       </p>
+      {nessunoHaScelto && !moneta && introStep === null && (
+        <StudioCommand type="button" selected className="live-laboratory-confirm" data-lab-coin onClick={lanciaMoneta}>Lancia la moneta</StudioCommand>
+      )}
 
       <SpatialNavigation columns={3} selectOnFocus={false} className="live-laboratory-capsules">
         {STARTER_IDS.map((id, index) => {
           const specie = getPokemon(id)
           if (!specie) return null
-          const disponibile = !tuttiHannoStarter && !starterScelti.includes(id)
+          const disponibile = !tuttiHannoStarter && !attesaMoneta && !starterScelti.includes(id)
           const preso = starterScelti.includes(id)
           const indica = () => { if (!tuttiHannoStarter && appenaScelto === null) setMomento({ kind: 'hover', name: specie.nome, type: specie.tipo, taken: preso }) }
 
@@ -210,6 +226,14 @@ export function LaboratorioScene() {
         <LabDialogue lines={intro} index={introStep} doneLabel="Scegliamo!"
           onNext={() => setIntroStep((step) => step === null || step >= intro.length - 1 ? null : step + 1)}
           onSkip={() => setIntroStep(null)} />
+      )}
+      {moneta && monetaInAria && (
+        <div className="fixed inset-0 z-[900]">
+          <BattleOpeningOverlay kind="coin" value={moneta.value} title="Chi sceglie per primo?"
+            coinLegend={{ heads: nomi[0], tails: nomi[1] }}
+            result={`${moneta.value === 0 ? 'Testa' : 'Croce'}! Sceglie per primo ${nomi[moneta.primo - 1]}.`}
+            onContinue={() => setMonetaInAria(false)} />
+        </div>
       )}
       {tuttiHannoStarter && (
         <LabDialogue lines={dopoScelta} index={afterStep} doneLabel="Inizia la sfida"

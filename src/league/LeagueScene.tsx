@@ -7,7 +7,7 @@ import { CreaturePortrait, HealthBar, KitIcon, KitPanel } from '@/player-ui/kit'
 import { getShopItem } from '@/shop/catalog'
 import { hasUnlockedSecretLocation } from '@/data/secretLocation'
 import { useGameMotionPreferences } from '@/settings/gamePreferences'
-import { leagueConfigurationProblems, leagueOpponents } from './leagueModel'
+import { leagueConfigurationOrDefault, leagueConfigurationProblems, leagueOpponents } from './leagueModel'
 import type { OggettoId } from '@/types'
 import './league.css'
 
@@ -24,8 +24,11 @@ export function LeagueScene() {
   const { reducedMotion } = useGameMotionPreferences()
   const shownPlayerId = league.winner?.playerId ?? (payloadPlayer === 1 || payloadPlayer === 2 ? payloadPlayer : currentPlayerId)
   const player = shownPlayerId === 1 ? player1 : player2, progress = league.players[shownPlayerId]
-  const configurationProblems = leagueConfigurationProblems(league.config)
-  const opponents = league.config ? leagueOpponents(league.config, shownPlayerId) : []
+  const rivaleStarterId = useGameStore((s) => s.rivaleStarterId)
+  // 8 dicembre 2026: senza configurazione dell'Admin si mostra (e si usa all'ingresso) la Lega del Database.
+  const config = leagueConfigurationOrDefault(league.config, rivaleStarterId)
+  const configurationProblems = leagueConfigurationProblems(config)
+  const opponents = config ? leagueOpponents(config, shownPlayerId) : []
   const winner = league.winner
   const running = progress.status === 'running'
   const runAction = (action: () => { ok: boolean; message: string }) => { const result = action(); setMessage(result.message) }
@@ -45,14 +48,14 @@ export function LeagueScene() {
             <img className="league-stage-emblem" src={assetUrl(`/ui/studio/progression/league-${index + 1}.svg`)} alt="" /><span className="league-stage-number">{complete ? '✓' : String(index + 1).padStart(2, '0')}</span><div><strong>{opponent?.name || `Superquattro ${index + 1}`}</strong><small>{complete ? 'Sconfitto' : active ? 'Prossimo incontro' : opponent?.team.length ? `${opponent.team.length} Arkamon` : 'Da configurare'}</small></div>
           </li>
         })}</ol>
-        <p className="league-rule-note">{league.config?.defeat === 'restart' ? 'Una sconfitta richiede un nuovo tentativo dal primo incontro.' : league.config?.defeat === 'retry-stage' ? 'Dopo una sconfitta puoi riprendere dall’incontro raggiunto.' : 'Regola della sconfitta da confermare.'}</p>
+        <p className="league-rule-note">{config?.defeat === 'restart' ? 'Una sconfitta richiede un nuovo tentativo dal primo incontro.' : config?.defeat === 'retry-stage' ? 'Dopo una sconfitta puoi riprendere dall’incontro raggiunto.' : 'Regola della sconfitta da confermare.'}</p>
       </KitPanel>
       <KitPanel className="league-team"><h2>{winner ? 'La squadra del Campione' : 'La tua squadra'}</h2>
         <div className="league-team-grid">{team.map((pokemon) => <div key={pokemon.istanzaId} className="league-team-member"><CreaturePortrait pokemon={pokemon} /><div><strong title={pokemon.nome}>{pokemon.nome}</strong><span>Lv. {pokemon.livello}{pokemon.hp <= 0 ? ' · KO' : pokemon.stato ? ` · ${pokemon.stato.tipo}` : ''}</span><HealthBar pokemon={pokemon} /></div></div>)}</div>
         {winner ? <p className="league-announcement" role="status">{winner.name} vince la corsa alla Lega. La campagna e il registro restano disponibili.</p>
           : configurationProblems.length ? <div className="league-notice"><strong>Lega da completare</strong><ul>{configurationProblems.map((problem) => <li key={problem}>{problem}</li>)}</ul><p>Livio può configurarla nella sezione Lega dell’Admin.</p></div>
           : running ? <div className="league-intermission"><strong>Incontro {progress.nextStage + 1} di {opponents.length}</strong><p>La squadra è stata curata dopo l’incontro. Il turno è ancora di {player.nome}.</p>
-            {league.config?.betweenBattleItems ? <div className="league-item-use">
+            {config?.betweenBattleItems ? <div className="league-item-use">
               <label>Oggetto<select aria-label="Oggetto fra gli incontri della Lega" value={itemId} onChange={(event) => setItemId(event.target.value as OggettoId)}>{ownedItems.map(([id, quantity]) => <option key={id} value={id}>{getShopItem(id)?.name} ×{quantity}</option>)}{!ownedItems.some(([id]) => id === itemId) && <option value={itemId}>{getShopItem(itemId)?.name} · esaurito</option>}</select></label>
               <label>Arkamon<select aria-label="Arkamon da curare nella Lega" value={instanceId} onChange={(event) => setInstanceId(event.target.value)}><option value="">Scegli un Arkamon</option>{player.squadra.map((p) => <option key={p.istanzaId} value={p.istanzaId}>{p.nome} · {p.hp} HP</option>)}</select></label>
               <GameButton disabled={!instanceId || !(player.inventario[itemId] ?? 0)} onClick={() => runAction(() => useGameStore.getState().usaOggettoLega(itemId, instanceId))}>Usa oggetto</GameButton>

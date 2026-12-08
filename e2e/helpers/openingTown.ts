@@ -25,8 +25,13 @@ export async function walkToLaboratory(page: Page) {
  */
 export async function chooseStarters(page: Page, first: RegExp, second: RegExp) {
   await page.getByRole('button', { name: 'Salta', exact: true }).click()
-  await page.getByRole('button', { name: first }).click()
-  await page.getByRole('button', { name: second }).click()
+  // 8 dicembre 2026: la moneta decide chi sceglie per primo; `first` resta comunque lo starter del giocatore 1.
+  await page.getByRole('button', { name: 'Lancia la moneta', exact: true }).click()
+  await page.getByRole('dialog', { name: 'Chi sceglie per primo?' }).getByRole('button', { name: 'Continua', exact: true }).click()
+  const opener = await page.locator('[data-lab-first]').getAttribute('data-lab-first')
+  const order = opener === '2' ? [second, first] : [first, second]
+  await page.getByRole('button', { name: order[0] }).click()
+  await page.getByRole('button', { name: order[1] }).click()
 }
 
 /** Battute dopo la scelta fino alla prima sfida fra i giocatori, che si apre in battaglia. */

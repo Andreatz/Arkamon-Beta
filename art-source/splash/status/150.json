@@ -1,0 +1,36 @@
+{
+  "id": 150,
+  "name": "Vitreoth",
+  "type": "Psico",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/150.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/150-vitreoth.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/150-vitreoth.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 815312,
+  "sha256": "8d455a591d2a99e83ed87198de6c7e514d94564052ca95782b076f028ab2fa37",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

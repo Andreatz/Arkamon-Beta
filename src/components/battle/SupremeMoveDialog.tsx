@@ -109,7 +109,7 @@ export function SupremeMoveDialog({ moves, level, recoil, pokemonName, onChoose,
       footer={<ArkaButton onClick={dismiss}>Annulla</ArkaButton>}
     >
       <p className="arka-ds-note text-center">
-        Se il bersaglio va KO, {pokemonName} guadagna prima esperienza e livelli. Il contraccolpo si calcola poi sugli HP massimi aggiornati.
+        Se il bersaglio va KO, {pokemonName} guadagna prima esperienza e livelli. Il contraccolpo resta quello indicato, calcolato sugli HP massimi di prima della mossa.
       </p>
       <div className="arka-ds-modal-actions">
         {attacks.map(({ mossa, idx }) => (

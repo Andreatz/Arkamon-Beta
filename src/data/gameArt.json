@@ -387,11 +387,32 @@
       "source": "inbox/node-markers.jpg#4"
     },
     {
+      "id": "node-item",
+      "file": "node-item.webp",
+      "width": 242,
+      "height": 242,
+      "source": "inbox/node-ground-item.png"
+    },
+    {
+      "id": "node-league",
+      "file": "node-league.webp",
+      "width": 256,
+      "height": 256,
+      "source": "inbox/node-lega.jpg"
+    },
+    {
       "id": "node-locked",
       "file": "node-locked.webp",
       "width": 255,
       "height": 256,
       "source": "inbox/node-markers.jpg#7"
+    },
+    {
+      "id": "node-news",
+      "file": "node-news.webp",
+      "width": 242,
+      "height": 242,
+      "source": "inbox/node-newsstand.png"
     },
     {
       "id": "node-shop",
@@ -406,6 +427,13 @@
       "width": 256,
       "height": 218,
       "source": "inbox/node-markers.jpg#1"
+    },
+    {
+      "id": "node-travel",
+      "file": "node-travel.webp",
+      "width": 242,
+      "height": 242,
+      "source": "inbox/node-ferry.png"
     },
     {
       "id": "pawn-player-1-idle",

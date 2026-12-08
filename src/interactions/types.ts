@@ -130,6 +130,8 @@ export interface RoadBlockUnlock {
   league: boolean
   gymIds: number[]
   completedInteractions: string[]
+  /** Basta una di queste interazioni (8 dicembre 2026): l'arrivo a Roma dalla Via Vittoria, un pallino per giocatore. */
+  anyCompletedInteractions?: string[]
 }
 /**
  * Strada bloccata (24 novembre 2026). Sulla mappa principale `roads` collega due luoghi; nelle mappe

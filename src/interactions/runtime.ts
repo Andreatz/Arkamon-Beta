@@ -367,6 +367,9 @@ export function resolveConfiguredInteraction(state: InteractionRuntimeState, def
  * 1° dicembre 2026: monete in più o in meno degli allenatori del documento, premi delle sfide fra i
  * giocatori ed eventi «dopo una vittoria» sullo stesso pallino.
  */
+/** Monete che lo sconfitto di una sfida fra i giocatori paga al vincitore (8 dicembre 2026), come un allenatore normale. */
+export const DUEL_STAKE = 200
+
 export function finalizeConfiguredBattle(state: InteractionRuntimeState, interactions: readonly InteractionDefinition[] = []): InteractionPatch & { notices?: InteractionNotice[] } {
   const pending = state.interactionProgress.pendingBattle
   if (!pending) return {}
@@ -403,6 +406,13 @@ export function finalizeConfiguredBattle(state: InteractionRuntimeState, interac
     }
     const winner = success ? player.nome : opponent.nome
     extra.push(`${winner} vince la sfida.`)
+    // 8 dicembre 2026 (richiesta dell'utente): chi vince la sfida prende le monete dallo sconfitto, fino a quelle che ha.
+    const stake = Math.min(DUEL_STAKE, success ? opponent.monete : player.monete)
+    if (stake > 0) {
+      if (success) { player = { ...player, monete: player.monete + stake }; opponent = { ...opponent, monete: opponent.monete - stake } }
+      else { player = { ...player, monete: player.monete - stake }; opponent = { ...opponent, monete: opponent.monete + stake } }
+      extra.push(`${success ? opponent.nome : player.nome} paga ${stake} monete a ${winner}.`)
+    }
     progress = appendLog(progress, pending.duel.opponentId, { interactionId: pending.interactionId, title: pending.title, mapId: pending.mapId, nodeId: pending.nodeId, message: `${winner} vince la sfida.` })
     patch = { [opponentKey]: opponent }
   }

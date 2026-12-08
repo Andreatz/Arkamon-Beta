@@ -1,0 +1,36 @@
+{
+  "id": 127,
+  "name": "Lilydea",
+  "type": "Erba",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/127.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/127-lilydea.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/127-lilydea.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 772126,
+  "sha256": "95ec8663ac027c3b519c37c9243c432fe2a3228f006bf6447f871211b3c10379",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

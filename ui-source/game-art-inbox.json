@@ -210,6 +210,22 @@
         "type-psico"
       ],
       "maxSide": 256
+    },
+    "node-lega.png": {
+      "id": "node-league",
+      "maxSide": 256
+    },
+    "node-ferry.png": {
+      "id": "node-travel",
+      "maxSide": 256
+    },
+    "node-ground-item.png": {
+      "id": "node-item",
+      "maxSide": 256
+    },
+    "node-newsstand.png": {
+      "id": "node-news",
+      "maxSide": 256
     }
   },
   "patterns": [

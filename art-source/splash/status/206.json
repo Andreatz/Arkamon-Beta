@@ -1,0 +1,36 @@
+{
+  "id": 206,
+  "name": "Trinitron",
+  "type": "Normale",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/206.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/206-trinitron.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/206-trinitron.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 940406,
+  "sha256": "357aeed0bc942a7abe0c0b6f8d086a6fcb1be8b721ccca7a8b8773d250ded2fd",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

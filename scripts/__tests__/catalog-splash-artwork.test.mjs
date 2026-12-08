@@ -318,7 +318,7 @@ test('rejects out-of-catalog IDs and mismatched or escaped runtime paths', async
   await f.writeStatus({ ...record, runtimePath: '/backgrounds/arkamon-splash/001-vyrath.webp' })
   await assert.rejects(buildSplashArtworkCatalog({ root: f.root }), /runtimePath must match/)
   await f.writeStatus({ ...record, status: 'generated-needs-ui-review' })
-  await f.writeStatus({ ...record, id: 111 })
+  await f.writeStatus({ ...record, id: 207 })
   await assert.rejects(buildSplashArtworkCatalog({ root: f.root }), /playable catalog form/)
 })
 

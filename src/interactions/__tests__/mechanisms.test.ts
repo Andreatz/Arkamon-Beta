@@ -49,7 +49,7 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     useInteractionStore.setState({ interactions: [], roadBlocks: [] })
   })
 
-  it('la sfida libera richiede l’altro giocatore sul pallino e non assegna premi', () => {
+  it('la sfida libera richiede l’altro giocatore sul pallino; il vincitore prende le monete dello sconfitto', () => {
     useGameStore.setState({ posizioniLocali2: { [map.id]: 'n1' } })
     expect(store().sfidaGiocatore(1)).toMatchObject({ ok: false, message: 'Serve anche l’altro giocatore su questo pallino.' })
     useGameStore.setState({ posizioniLocali2: { [map.id]: map.startNode } })
@@ -60,8 +60,9 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(battle.squadraB?.[0].specieId).toBe(5)
     expect(store().turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })
     expect(finish('vittoria').ok).toBe(true)
-    expect(store().giocatore1.monete).toBe(300)
-    expect(store().giocatore2.monete).toBe(100)
+    // 8 dicembre 2026: il vincitore prende fino a 200 monete dallo sconfitto (Melia ne ha solo 100).
+    expect(store().giocatore1.monete).toBe(400)
+    expect(store().giocatore2.monete).toBe(0)
     expect(store().giocatore2.squadra[0].istanzaId).toBe(useGameStore.getState().giocatore2.squadra[0].istanzaId)
     expect(store().interactionProgress.completed1).toEqual([])
     expect(store().interactionProgress.log2.slice(-1)[0]?.message).toBe('Maggi vince la sfida.')
@@ -97,8 +98,9 @@ describe('meccanismi del documento (1° dicembre 2026)', () => {
     expect(finish('sconfitta').ok).toBe(true)
     expect(store().giocatore1.inventario.bicycle).toBe(1)
     expect(store().giocatore2.inventario.scooter).toBe(1)
-    expect(store().giocatore2.monete).toBe(150)
-    expect(store().giocatore1.monete).toBe(300)
+    // 8 dicembre 2026: oltre al premio del vincitore (50), lo sconfitto paga 200 monete.
+    expect(store().giocatore2.monete).toBe(350)
+    expect(store().giocatore1.monete).toBe(100)
     expect(store().interactionProgress.completedShared).toContain('fontana')
     useGameStore.setState({ giocatoreAttivo: 1, turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 }, scenaCorrente: { scena: 'citta', payload: { luogo: map.id } } })
     expect(store().eseguiInterazioneConfigurata(1, 'fontana')).toMatchObject({ ok: false })
