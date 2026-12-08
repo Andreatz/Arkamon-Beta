@@ -54,7 +54,8 @@ export function validateInteraction(value: unknown): string | null {
     || !r.gymIds.every((id) => integer(id) && ALLENATORI.some((trainer) => trainer.id === id && trainer.tipo === 'Capopalestra'))
     || !Array.isArray(r.completedInteractions) || !r.completedInteractions.every(validId)
     || r.completedInteractions.includes(value.id) || !validResources({ coins: 0, items: r.items })
-    || (r.withOtherPlayer !== undefined && typeof r.withOtherPlayer !== 'boolean') || (r.playerId !== undefined && r.playerId !== 1 && r.playerId !== 2)) return 'Requisiti non validi: controlla livelli, medaglie, oggetti e tappe precedenti.'
+    || (r.withOtherPlayer !== undefined && typeof r.withOtherPlayer !== 'boolean') || (r.playerId !== undefined && r.playerId !== 1 && r.playerId !== 2)
+    || (r.minGyms !== undefined && !integer(r.minGyms, 8))) return 'Requisiti non validi: controlla livelli, medaglie, oggetti e tappe precedenti.'
   if (!validResources(value.cost) || !validResources(value.reward)) return 'Costi o ricompense non validi.'
   const a = value.action
   if (!object(a) || !ACTION_KINDS.includes(String(a.kind))) return 'Scegli un’attività valida.'
@@ -68,7 +69,10 @@ export function validateInteraction(value: unknown): string | null {
   if (a.kind === 'travel') {
     const destination = typeof a.mapId === 'string' ? getLocalMap(a.mapId) : undefined
     if (!destination || destination.id === map.id || !destination.nodes.some((node) => node.id === a.nodeId)) return 'Scegli come destinazione del viaggio un pallino di un altro luogo.'
-    if (getHiddenLocation(destination.id) || destination.id === OPENING_TOWN_ID || !MAIN_MAP_LOCATIONS.has(destination.id)) return 'Il viaggio porta solo a luoghi della mappa principale, non a luoghi nascosti o all’apertura.'
+    // 7 dicembre 2026: i teletrasporti dell'Etna portano anche nei luoghi nascosti (Nascondiglio, luogo leggendario del Vesuvio);
+    // restano esclusi quelli che richiedono le otto medaglie (Lega) e l'apertura.
+    const hidden = getHiddenLocation(destination.id)
+    if (hidden?.requiresAllGyms || destination.id === OPENING_TOWN_ID || (!hidden && !MAIN_MAP_LOCATIONS.has(destination.id))) return 'Il viaggio porta solo a luoghi della mappa principale o a luoghi nascosti liberi, non alla Lega o all’apertura.'
     if (a.ticket !== undefined && !isShopItemId(String(a.ticket))) return 'Il biglietto del viaggio deve essere un oggetto del gioco.'
   }
   if (a.kind === 'penalty' && (!validLoss(a.loss) || lossIsEmpty(a.loss))) return 'Indica che cosa perde il giocatore: monete, una percentuale delle monete o oggetti.'
@@ -99,6 +103,7 @@ export function validateInteraction(value: unknown): string | null {
   }
   if (a.kind === 'bush' && (typeof a.bush !== 'string' || !getIncontri(contentPlaceOf(map.id), a.bush).length)) return 'Il cespuglio scelto non ha incontri definiti in questo luogo.'
   if (a.kind === 'encounter' && (!integer(a.speciesId) || !getPokemon(a.speciesId) || !integer(a.level, 100) || a.level < 5)) return 'Seleziona una specie esistente e un livello fra 5 e 100.'
+  if (a.kind === 'encounter' && a.noCapture !== undefined && typeof a.noCapture !== 'boolean') return 'L’incontro senza cattura non è valido.'
   if (value.repeatable && !REPEATABLE_KINDS.includes(String(a.kind))) return 'Battaglie, cespugli e incontri non possono essere ripetibili.'
   if (value.repeatable && (value.reward.coins > 0 || Object.values(value.reward.items).some((q) => Number(q) > 0))) return 'Le attività ripetibili non possono assegnare ricompense.'
   return null

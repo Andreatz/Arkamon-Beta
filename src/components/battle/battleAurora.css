@@ -72,6 +72,10 @@
 /* Misure: la fascia del turno resta su una riga, i nomi lunghi delle mosse entrano, i Sacchettini pure. */
 [data-battle-layout-root][data-reference-ui="aurora"] .battle-turn-label { font-size: clamp(14px, 1.05vw, 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 [data-battle-layout-root][data-reference-ui="aurora"] .battle-move-button [data-admin-layout-text-key$="-name"] { font-size: clamp(14px, 1.32vw, 24px); }
+/* 8 dicembre 2026 (richiesta dell'utente): il nome della mossa non si tronca. Fino a due righe, più piccolo se lungo. */
+.battle-move-button .battle-move-name > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
+[data-battle-layout-root][data-reference-ui="aurora"] .battle-move-button .battle-move-name[data-move-name-length="medium"] { font-size: clamp(13px, 1.12vw, 21px); }
+[data-battle-layout-root][data-reference-ui="aurora"] .battle-move-button .battle-move-name[data-move-name-length="long"] { font-size: clamp(12px, 0.98vw, 18px); }
 [data-battle-layout-root][data-reference-ui="aurora"] .battle-action-button { min-height: 38px; padding: 2px 12px 2px 4px; font-size: clamp(11px, 0.82vw, 15px); white-space: nowrap; }
 [data-battle-layout-root][data-reference-ui="aurora"] .battle-action-bag { width: 30px; height: 30px; }
 

@@ -75,7 +75,7 @@ FILES = {
     'npc-ranger-flavio': 'npc-ranger-flavio.png', 'npc-guardiano-silvano': 'npc-guardiano-silvano.png',
     'npc-istruttore-corrado': 'npc-istruttore-corrado.png', 'npc-araldo-ottavio': 'npc-araldo-ottavio.png',
     'npc-evion': 'npc-evion2.png',
-    # Lotto 3 (consegnato il 4 dicembre 2026). Il vecchio `trainer-edo.png` era Poggio: Edo resta senza immagine.
+    # Lotto 3 (consegnato il 4 dicembre 2026). Il vecchio `trainer-edo.png` era Poggio; dal 7 dicembre Edo usa Poggio (è il rivale).
     'trainer-poggio': 'trainer-poggio.png', 'npc-poky': 'npc-poky.png', 'npc-manlio': 'npc-manlio.png',
     'npc-lempo': 'npc-lempo.png', 'npc-carmen': 'npc-carmen.png', 'npc-cloirid': 'npc-cloirid.png', 'npc-tommaso': 'npc-tommaso.png',
     'trainer-damiano': 'trainer-damiano.png', 'trainer-fedeasc': 'trainer-fedeasc.png', 'trainer-ceccio': 'trainer-ceccio.png',
@@ -157,7 +157,8 @@ NPC = {
     'Ranger Flavio': 'npc-ranger-flavio', 'Guardiano Silvano': 'npc-guardiano-silvano',
     'Istruttore Corrado': 'npc-istruttore-corrado', 'Araldo Ottavio': 'npc-araldo-ottavio',
     'Evion': 'npc-evion',
-    'Poggio (rivale)': 'trainer-poggio', 'Poky (guardiano di Redkorg)': 'npc-poky', 'Manlio (venditore truffatore)': 'npc-manlio',
+    # 7 dicembre 2026 (precisazione dell'utente «Edo/Poggio/Rivale»): Edo è il rivale, lo stesso personaggio di Poggio.
+    'Edo': 'trainer-poggio', 'Poggio (rivale)': 'trainer-poggio', 'Poky (guardiano di Redkorg)': 'npc-poky', 'Manlio (venditore truffatore)': 'npc-manlio',
     'Lempo (centurione)': 'npc-lempo', 'Carmen (centurione)': 'npc-carmen', 'Cloirid': 'npc-cloirid', 'Tommaso': 'npc-tommaso',
     'AnimeeTopi (Superquattro)': 'trainer-anime-e-topi', 'I Fan (Blink)': 'npc-fan-blink', 'The Man': 'npc-the-man',
     'Bagarino sospetto': 'npc-bagarino', 'Asciugamano (ricettatore)': 'npc-asciugamano',
@@ -175,5 +176,5 @@ TRAINERS = {
 
 # NPC del gioco ancora senza immagine (nomi come in spec.py), per l'elenco consegnato all'utente.
 WITHOUT_IMAGE_OK = {
-    'Passante del Safari', 'Mamma', 'Passante dell’edicola', 'Passante', 'Passante milanese snob', 'Cittadino interessato al volantino',
+    'Passante del Safari', 'Mamma', 'Vecchio alpinista', 'Passante dell’edicola', 'Passante', 'Passante milanese snob', 'Cittadino interessato al volantino',
 }

@@ -435,6 +435,9 @@
 .local-map-exit[data-side='ovest'] { left: 115%; transform: translateY(-50%); }
 .local-map-exit[data-side='nord'] { top: 120%; left: 50%; transform: translateX(-50%); }
 .local-map-exit[data-side='sud'] { top: auto; bottom: 120%; left: 50%; transform: translateX(-50%); }
+/* 7 dicembre 2026: sotto o sopra un'uscita laterale il cartiglio parte dal pallino verso l'interno della mappa. */
+.local-map-exit[data-side='nord'][data-align='start'], .local-map-exit[data-side='sud'][data-align='start'] { left: 0; transform: none; }
+.local-map-exit[data-side='nord'][data-align='end'], .local-map-exit[data-side='sud'][data-align='end'] { left: auto; right: 0; transform: none; flex-direction: row-reverse; }
 .local-map-board--stage .local-map-node[data-exit] .local-map-node-stone { box-shadow: 0 0 0 max(1.5px, 0.12cqw) rgb(91 63 29), 0 0 0 max(3px, 0.24cqw) var(--arka-ui-cyan, rgb(109 241 255)), 0 max(4px, 0.4cqw) max(6px, 0.5cqw) rgb(0 0 0 / 0.5); }
 
 /* Anteprima della strada verso un pallino lontano: tratteggio luminoso e fumetto con i turni. */

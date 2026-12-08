@@ -160,6 +160,8 @@ export type OggettoId = 'potion' | 'super-potion' | 'hyper-potion' | 'max-potion
   /** Meccanismi del documento INTERAZIONI (1° dicembre 2026). */
   | 'abbonamento-spostamenti' | 'verbale-bicicletta' | 'verbale-monopattino' | 'cornetto-capobranco' | 'maglia-lazio' | 'libro-chrollo'
   | 'biglietto-traghetto'
+  /** 7 dicembre 2026 (sera): chi perde all'Arena di Pescara sfida Poggio sul Percorso 15. */
+  | 'sfida-poggio'
 
 /** Stato di un singolo giocatore */
 export interface StatoGiocatore {
@@ -195,7 +197,8 @@ export interface StatoBattaglia {
    * Sfida 1 contro 1 fra i giocatori (1° dicembre 2026): lato A è lo sfidante, lato B una copia della squadra
    * dell'altro giocatore, che sceglie le sue mosse. Niente EXP e niente monete; a fine lotta entrambe le squadre sono in forma.
    */
-  duello?: { sfidante: 1 | 2; avversario: 1 | 2 }
+  /** `origini` (8 dicembre 2026): id degli Arkamon dello sfidato copiati nella squadra B, nello stesso ordine; servono a riportargli i livelli guadagnati. */
+  duello?: { sfidante: 1 | 2; avversario: 1 | 2; origini?: string[] }
   /** Lato A = giocatore principale, lato B = avversario */
   pokemonA: PokemonIstanza
   pokemonB: PokemonIstanza
@@ -219,8 +222,12 @@ export interface StatoBattaglia {
   checkpoint?: BattleCheckpoint
   /** Reward settlement is idempotent even if the game reloads before leaving the scene. */
   ricompenseApplicate?: boolean
+  /** Selvatico che non si può catturare (7 dicembre 2026, Draghi Leggendari dell'Etna). */
+  catturaVietata?: boolean
   /** Usi delle mosse limitate in questa lotta: istanzaId → id mossa → usi già fatti. */
   usiMosse?: UsiMosse
+  /** EXP condivisa: id dell'avversario → tuoi Arkamon che lo hanno attaccato, dal meno al più recente. */
+  attaccanti?: Record<string, string[]>
 }
 
 /** Contatore degli usi delle mosse con limite per lotta (es. 3 per «Ripristina tanti HP»). */

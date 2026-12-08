@@ -7,7 +7,7 @@ import type { LocalMapDefinition, LocalMapNode, LocalMapPoint } from '@/data/loc
 import { getReachableLocalMapNodes, getLocalTravelPath, getLocalRoadPath, getLocalShortestRoute, getLocalRoutePath, routeEffort } from '@/engine/localMapMovement'
 import { placeLabel } from '@/utils/placeLabel'
 import { CONSUMED_LABELS, type ConsumedMark } from './consumedPoints'
-import { exitDirection } from './pointNames'
+import { exitDirection, exitLabelPlacement } from './pointNames'
 import { assetUrl } from '@/utils/assetUrl'
 import { GameArt, gameArtAspect, hasGameArt } from '@/ui-system/GameArt'
 import './localMapBoard.css'
@@ -567,9 +567,9 @@ export function LocalMapBoard({
               {mark && <span className="local-map-node-done" data-consumed={mark} aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </span>}
-              {exit && <span className="local-map-exit" data-side={exitDirection(node).word.replace('a ', '')} aria-hidden="true">
+              {exit && (() => { const placement = exitLabelPlacement(node, map.nodes, placeLabel(exit)); return <span className="local-map-exit" data-side={placement.side} data-align={placement.align} aria-hidden="true">
                 <span className="local-map-exit-arrow">{exitDirection(node).arrow}</span>{placeLabel(exit)}
-              </span>}
+              </span> })()}
             </button>
           )
         })}

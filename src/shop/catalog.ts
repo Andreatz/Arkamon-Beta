@@ -13,6 +13,8 @@ export const SHOP_ITEM_IDS = [
   'cornetto-capobranco', 'maglia-lazio', 'libro-chrollo',
   // 7 dicembre 2026: il biglietto del traghetto di Civitavecchia vale per sempre.
   'biglietto-traghetto',
+  // 7 dicembre 2026 (sera): chi perde all'Arena di Pescara è l'unico che Poggio aspetta sul Percorso 15.
+  'sfida-poggio',
 ] as const
 export type ShopItemId = typeof SHOP_ITEM_IDS[number]
 export type ShopInventory = Partial<Record<ShopItemId, number>>
@@ -77,6 +79,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'maglia-lazio', name: 'Maglia della Lazio', description: 'Pezzo unico di Moda e Meme.', price: null, sinceCity: null, icon: '👕', effect: { kind: 'quest' } },
   { id: 'libro-chrollo', name: 'Libro di Chrollo', description: 'Pezzo unico di Moda e Meme.', price: null, sinceCity: null, icon: '📕', effect: { kind: 'quest' } },
   { id: 'biglietto-traghetto', name: 'Biglietto del traghetto', description: 'Abbonamento al traghetto di Civitavecchia: si viaggia gratis per sempre.', price: null, sinceCity: null, icon: '⛴️', effect: { kind: 'quest' } },
+  { id: 'sfida-poggio', name: 'Appuntamento con Poggio', description: 'Hai perso all’Arena di Pescara: Poggio ti aspetta all’inizio del Percorso 15.', price: null, sinceCity: null, icon: '🥊', effect: { kind: 'quest' } },
 ]
 
 /** Ordine dei comandi di cattura in battaglia. */

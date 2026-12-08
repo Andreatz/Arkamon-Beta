@@ -29,8 +29,9 @@ import { UiPreviewViewContext } from '@/ui-studio/UiPreviewViewContext'
 import { BattleLayoutProvider, useResolvedBattleLayout } from '@/ui-studio/battleLayout'
 import { useRegiaStore } from '@/regia/regiaStore'
 import { usePublicPresentation } from '@/regia/publicPresentation'
-import { teamProgressionLimit } from '@/engine/teamLevelCap'
-import { condividiEsperienza } from '@/engine/sharedExperience'
+import { canJoinTeam, teamProgressionLimit } from '@/engine/teamLevelCap'
+import { tiroObbedienza } from '@/engine/fusion'
+import { condividiEsperienza, esperienzaDaCattura, registraAttaccante, ultimiAttaccanti } from '@/engine/sharedExperience'
 import { nextSeededRandom } from '@/challenges/seededRandom'
 import { exitChallenge } from '@/challenges/challengeRuntime'
 import { BattleItemDialog } from '@/shop/BattleItemDialog'
@@ -166,8 +167,13 @@ export function BattagliaScene() {
   const aggiornaBattaglia = useGameStore((s) => s.aggiornaBattaglia)
   /** Usi delle mosse limitate in questa lotta; si salvano con il checkpoint del turno concluso. */
   const moveUses = useRef(battaglia?.usiMosse)
+  /** Per ogni avversario, i tuoi Arkamon che lo hanno attaccato (dal meno al più recente): si salvano con il checkpoint. */
+  const attaccantiPerAvversario = useRef<Record<string, string[]>>({ ...(battaglia?.attaccanti ?? {}) })
+  /** Livello guadagnato con la cattura, mostrato quando la scena della cattura finisce. */
+  const catturaGuadagno = useRef<ReturnType<typeof esperienzaDaCattura>['guadagno']>(null)
   const saveSettled = useCallback((patch: Partial<NonNullable<typeof battaglia>>) => {
-    aggiornaBattaglia({ ...patch, ...(moveUses.current ? { usiMosse: moveUses.current } : {}), ...(randomState.current ? { seeded: { ...randomState.current }, challengeActionCount: challengeActions.current } : {}) })
+    aggiornaBattaglia({ ...patch, ...(moveUses.current ? { usiMosse: moveUses.current } : {}),
+      ...(Object.keys(attaccantiPerAvversario.current).length ? { attaccanti: { ...attaccantiPerAvversario.current } } : {}), ...(randomState.current ? { seeded: { ...randomState.current }, challengeActionCount: challengeActions.current } : {}) })
   }, [aggiornaBattaglia])
   const concludiCattura = useGameStore((s) => s.concludiCattura)
   const giocatoreAttivo = useGameStore((s) => s.giocatoreAttivo)
@@ -222,6 +228,10 @@ export function BattagliaScene() {
   const [pkmnA, updatePkmnA] = useState<PokemonIstanza | null>(null)
   const [pkmnB, updatePkmnB] = useState<PokemonIstanza | null>(null)
   const [squadraA, setSquadraA] = useState<PokemonIstanza[]>([])
+  /** Sfida fra i giocatori (8 dicembre 2026): anche lo sfidato sceglie chi mandare in campo quando un suo Arkamon va KO. */
+  const [scambioB, setScambioB] = useState<{ squadra: PokemonIstanza[]; koId: string; motivo: string; continua: (scelto: PokemonIstanza) => void } | null>(null)
+  const [bagOpenB, setBagOpenB] = useState(false)
+  const avversarioDuello = useGameStore((s) => s.battaglia?.duello ? (s.battaglia.duello.avversario === 1 ? s.giocatore1 : s.giocatore2) : null)
   const [squadraB, setSquadraB] = useState<PokemonIstanza[]>([])
   const [infoBoxMessaggi, setInfoBoxMessaggi] = useState<string[]>([])
   // Riga sopra le mosse (29 novembre 2026): cosa fa la mossa puntata, senza l'efficacia.
@@ -355,7 +365,7 @@ export function BattagliaScene() {
   // 5 dicembre 2026 (richiesta dell'utente): l'evoluzione avvenuta in battaglia ha la sua animazione, sopra la battaglia.
   const [evoluzioniInScena, setEvoluzioniInScena] = useState<BattleEvolution[]>([])
   // 7 dicembre 2026: chi ha attaccato ciascun avversario (id avversario → id dei tuoi Arkamon), per l'EXP condivisa.
-  const attaccantiPerAvversario = useRef(new Map<string, Set<string>>())
+  // Attaccanti di ogni avversario, dal meno al più recente: l'EXP del KO va agli ultimi due (7 dicembre 2026).
   const annunciaEvoluzione = (prima: PokemonIstanza, dopo: PokemonIstanza) => {
     if (prima.specieId === dopo.specieId) return
     setEvoluzioniInScena((coda) => [...coda, { key: `${dopo.istanzaId}:${dopo.specieId}`, oldSpecieId: prima.specieId, newSpecieId: dopo.specieId, nome: prima.nome, nuovoNome: dopo.nome, livello: dopo.livello }])
@@ -458,7 +468,7 @@ export function BattagliaScene() {
   // Native media and private damage stay outside persisted control points.
   useSettledBattleCheckpoint({
     available: Boolean(battaglia),
-    busy: coinOpen || Boolean(statusRoll) || azioneInCorso || actionInProgressRef.current || Boolean(moveVfx) || Boolean(diceRoll) || Boolean(pendingHealth),
+    busy: coinOpen || Boolean(statusRoll) || azioneInCorso || actionInProgressRef.current || Boolean(moveVfx) || Boolean(diceRoll) || Boolean(pendingHealth) || Boolean(scambioB),
     pokemonA: pkmnA, pokemonB: pkmnB, squadA: squadraA, squadB: squadraB,
     messages: infoBoxMessaggi, chronicle, onSettled: saveSettled,
     control: {
@@ -990,6 +1000,8 @@ export function BattagliaScene() {
     setMostraMoseB(false)
     const messaggiIniziali = messaggiTurnoBRef.current
     messaggiTurnoBRef.current = []
+    // Nella sfida fra i giocatori anche l'altro giocatore comanda: la forma «(luce)» può non obbedire.
+    if (isDuel && !disobbedisce(pkmnB, 'B', messaggiIniziali)) return
     eseguiMossaB(pkmnB, calcolaHPMax(pkmnB), numeroMossa, messaggiIniziali, suprema)
   }
 
@@ -1102,12 +1114,55 @@ export function BattagliaScene() {
     sconfittoPrima: PokemonIstanza,
     sconfittoDopo: PokemonIstanza
   ): PokemonIstanza => {
-    // Sfida fra i giocatori: nessuno guadagna EXP.
-    if (isDuel) return attivo
+    // 8 dicembre 2026 (richiesta dell'utente): anche nelle sfide fra i giocatori si guadagna EXP.
     const xpRes = applicaXPDopoKO(attivo, sconfittoPrima, sconfittoDopo, teamProgressionLimit(squadraA, attivo.istanzaId))
     appendChronicle(xpEvent(attivo, xpRes, 'A', `${beginAction()}:xp`))
     if (xpRes.xpAssegnata) presentaPremioXP(attivo, xpRes)
     return xpRes.istanza
+  }
+
+  /**
+   * EXP condivisa (7 dicembre 2026): al KO di `sconfitto` l'EXP va agli ultimi due tuoi Arkamon che lo hanno
+   * attaccato, anche se nel frattempo sono andati KO. `giaPremiato` l'ha già ricevuta dal colpo o dal KO.
+   */
+  const condividiAlKO = (squadra: PokemonIstanza[], sconfitto: PokemonIstanza, giaPremiato: string): PokemonIstanza[] => {
+    const condivisa = condividiEsperienza(squadra, ultimiAttaccanti(attaccantiPerAvversario.current[sconfitto.istanzaId] ?? []), giaPremiato, sconfitto)
+    if (!condivisa.guadagni.length) return squadra
+    playSfx('jingle.levelup', { delayMs: 500 })
+    mostraMessaggi(condivisa.guadagni.flatMap((gain) => [`${gain.prima.nome} riceve l’EXP condivisa e sale al livello ${gain.dopo.livello}!`,
+      ...(gain.evoluta ? [messaggioEvoluzione(gain.prima.nome, gain.dopo.nome)] : [])]))
+    condivisa.guadagni.filter((gain) => gain.evoluta).forEach((gain) => annunciaEvoluzione(gain.prima, gain.dopo))
+    return condivisa.squadra
+  }
+
+  /**
+   * Rimpiazzo dell'Arkamon KO del lato B. Contro gli NPC entra il primo in piedi; nella sfida fra i giocatori (8 dicembre
+   * 2026, richiesta dell'utente) lo sceglie lo sfidato, come lo sfidante.
+   */
+  const scegliRimpiazzoB = (squadra: PokemonIstanza[], ko: PokemonIstanza, continua: (scelto: PokemonIstanza) => void) => {
+    const vivi = squadra.filter((pokemon) => pokemon.istanzaId !== ko.istanzaId && pokemon.hp > 0)
+    if (!isDuel || vivi.length <= 1) { continua(vivi[0]); return }
+    mostraMessaggi([`${duelOpponentName ?? 'L’avversario'} sceglie chi mandare in campo.`])
+    setScambioB({ squadra, koId: ko.istanzaId, motivo: `${ko.nome} non può continuare. ${duelOpponentName ?? 'L’avversario'}, scegli il prossimo Arkamon.`, continua })
+  }
+
+  /**
+   * Obbedienza delle forme «(luce)» (7 dicembre 2026, sera): prima della mossa si tira un d6, con 5–6 l'Arkamon
+   * esegue il comando, altrimenti il turno passa. Restituisce vero se la mossa può partire.
+   */
+  const disobbedisce = (pokemon: PokemonIstanza, side: Lato, messaggi: string[]): boolean => {
+    const obbedienza = tiroObbedienza(pokemon.specieId, battleRng)
+    if (obbedienza.obbedisce) {
+      if (obbedienza.tiro !== null) mostraMessaggi([`d6: ${obbedienza.tiro}. ${pokemon.nome} ascolta il comando!`])
+      return true
+    }
+    const testo = `d6: ${obbedienza.tiro}. ${pokemon.nome} ignora il comando!`
+    appendChronicle([{ id: `${beginAction()}:obedience`, kind: 'status', side, title: `${pokemon.nome} non obbedisce`, messages: [testo],
+      actor: logPokemon(pokemon), dice: [obbedienza.tiro!], diceSum: obbedienza.tiro! }])
+    mostraMessaggi([...messaggi, testo])
+    if (side === 'A') passaTurnoAaB(latestPokemon.current.B ?? pkmnB!, 1200)
+    else passaTurnoBaA()
+    return false
   }
 
   const premiaRivaleConXP = (
@@ -1115,8 +1170,8 @@ export function BattagliaScene() {
     sconfittoPrima: PokemonIstanza,
     sconfittoDopo: PokemonIstanza
   ): PokemonIstanza => {
-    // Gli Arkamon degli NPC non salgono di livello: niente EXP né voce in cronaca.
-    if (!isChallenge) return rivale
+    // Gli Arkamon degli NPC non salgono di livello: niente EXP né voce in cronaca. Nelle sfide fra i giocatori sì (8 dicembre 2026).
+    if (!isChallenge && !isDuel) return rivale
     const xpRes = applicaXPDopoKO(rivale, sconfittoPrima, sconfittoDopo, teamProgressionLimit(squadraB, rivale.istanzaId))
     appendChronicle(xpEvent(rivale, xpRes, 'B', `${beginAction()}:xp`))
     annunciaEvoluzione(rivale, xpRes.istanza)
@@ -1157,7 +1212,7 @@ export function BattagliaScene() {
         const aggiornatoB = premiaRivaleConXP(pkmnB, pkmnA, pkmnAEffettivo)
         appendChronicle([{ id: `${beginAction()}:winner`, kind: 'winner', side: 'B', winnerSide: 'B', title: `${aggiornatoB.nome} vince lo scontro`, messages: [], actor: logPokemon(aggiornatoB) }])
         setPkmnB(aggiornatoB)
-        setSquadraB((sq) => updateInSquadra(sq, aggiornatoB))
+        setSquadraB(isDuel ? condividiAlKO(updateInSquadra(squadraB, aggiornatoB), pkmnA, aggiornatoB.istanzaId) : (sq) => updateInSquadra(sq, aggiornatoB))
         const nextA = squadraA.find(
           (p) => p.istanzaId !== pkmnAEffettivo.istanzaId && p.hp > 0
         )
@@ -1198,6 +1253,8 @@ export function BattagliaScene() {
       : null
     if (mossaScelta && èMossaEsaurita(mossaScelta, moveUses.current, pkmnA.istanzaId)) return
     preparaTurnoGiocatore((pkmnAEffettivo, statusMessages) => {
+    // Le forme «(luce)» rispondono al comando una volta su tre (d6: 5–6).
+    if (!disobbedisce(pkmnAEffettivo, 'A', statusMessages)) return
     if (mossaScelta && !suprema) moveUses.current = registraUsoMossa(moveUses.current, pkmnAEffettivo.istanzaId, mossaScelta)
     if (mossaScelta && èMossaCura(mossaScelta)) {
       if (suprema) return
@@ -1220,10 +1277,9 @@ export function BattagliaScene() {
     const ris = risultatoBase && useGameStore.getState().battaglia?.boost?.danno ? applyDamageBoost(risultatoBase) : risultatoBase
     if (!ris) return
 
-    const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge, !isDuel)
-    const attaccanti = attaccantiPerAvversario.current.get(pkmnB.istanzaId) ?? new Set<string>()
-    attaccanti.add(pkmnAEffettivo.istanzaId)
-    attaccantiPerAvversario.current.set(pkmnB.istanzaId, attaccanti)
+    const settlement = resolveBattleAttack(ris, 'A', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnAEffettivo.istanzaId), isChallenge || isDuel ? teamProgressionLimit(squadraB, pkmnB.istanzaId) : 100, isChallenge || isDuel)
+    attaccantiPerAvversario.current = { ...attaccantiPerAvversario.current,
+      [pkmnB.istanzaId]: registraAttaccante(attaccantiPerAvversario.current[pkmnB.istanzaId] ?? [], pkmnAEffettivo.istanzaId) }
     let nuovoB = settlement.defenderAfterImpact
     let nuovaSquadraB = updateInSquadra(squadraB, nuovoB)
     eseguiSequenzaOffensiva(
@@ -1237,19 +1293,12 @@ export function BattagliaScene() {
       (actionId) => {
       const risoluzione = settlement.attackerProgression
       const aggiornatoA = settlement.attacker
-      // EXP condivisa: anche gli altri tuoi Arkamon che hanno attaccato questo avversario salgono di livello.
-      const condivisa = !isDuel && pkmnB.hp > 0 && settlement.defenderAfterImpact.hp <= 0
-        ? condividiEsperienza(settlement.squadA, attaccanti, pkmnAEffettivo.istanzaId, pkmnB) : null
-      const nuovaSquadraA = condivisa?.squadra ?? settlement.squadA
       appendChronicle(settledAttackEvents(ris, settlement, 'A', actionId))
       mostraMessaggi([...statusMessages, ...risoluzione.messaggi])
       if (risoluzione.xpAssegnata) presentaPremioXP(pkmnAEffettivo, risoluzione, false)
-      if (condivisa?.guadagni.length) {
-        playSfx('jingle.levelup', { delayMs: 500 })
-        mostraMessaggi(condivisa.guadagni.flatMap((gain) => [`${gain.prima.nome} riceve l’EXP condivisa e sale al livello ${gain.dopo.livello}!`,
-          ...(gain.evoluta ? [messaggioEvoluzione(gain.prima.nome, gain.dopo.nome)] : [])]))
-        condivisa.guadagni.filter((gain) => gain.evoluta).forEach((gain) => annunciaEvoluzione(gain.prima, gain.dopo))
-      }
+      // EXP condivisa: anche l'altro dei due ultimi attaccanti di questo avversario sale di livello.
+      const nuovaSquadraA = pkmnB.hp > 0 && settlement.defenderAfterImpact.hp <= 0
+        ? condividiAlKO(settlement.squadA, pkmnB, pkmnAEffettivo.istanzaId) : settlement.squadA
       setPkmnA(aggiornatoA)
       setSquadraA(nuovaSquadraA)
       if (nuovoB.hp <= 0 || aggiornatoA.hp <= 0) playSfx('battle.ko', { pan: panForSide(nuovoB.hp <= 0 ? 'B' : 'A') })
@@ -1273,31 +1322,35 @@ export function BattagliaScene() {
         return
       }
 
-      const prossimoB = nuovoB.hp <= 0
-        ? nuovaSquadraB.find((p) => p.istanzaId !== nuovoB.istanzaId && p.hp > 0)!
-        : nuovoB
-      if (nuovoB.hp <= 0) {
-        mostraMessaggi([`L'avversario manda in campo ${prossimoB.nome}!`])
-        appendChronicle([{ id: `${actionId}:switch-b`, kind: 'switch', side: 'B', title: `${prossimoB.nome} entra in campo`, messages: [], actor: logPokemon(prossimoB) }])
-        setPkmnB(prossimoB)
+      const continua = (prossimoB: PokemonIstanza) => {
+        if (nuovoB.hp <= 0) {
+          mostraMessaggi([`${duelOpponentName ?? 'L\'avversario'} manda in campo ${prossimoB.nome}!`])
+          appendChronicle([{ id: `${actionId}:switch-b`, kind: 'switch', side: 'B', title: `${prossimoB.nome} entra in campo`, messages: [], actor: logPokemon(prossimoB) }])
+          setPkmnB(prossimoB)
+        }
+        if (aggiornatoA.hp <= 0) {
+          mostraMessaggi([`${aggiornatoA.nome} è esausto!`])
+          apriScambio({
+            motivo: `${aggiornatoA.nome} non può continuare.`,
+            prossimoPasso: 'passaAB',
+            pendingB: prossimoB,
+          })
+          return
+        }
+        passaTurnoAaB(prossimoB, nuovoB.hp <= 0 ? 800 : 1500)
       }
-      if (aggiornatoA.hp <= 0) {
-        mostraMessaggi([`${aggiornatoA.nome} è esausto!`])
-        apriScambio({
-          motivo: `${aggiornatoA.nome} non può continuare.`,
-          prossimoPasso: 'passaAB',
-          pendingB: prossimoB,
-        })
-        return
-      }
-      passaTurnoAaB(prossimoB, nuovoB.hp <= 0 ? 800 : 1500)
+      if (nuovoB.hp <= 0) scegliRimpiazzoB(nuovaSquadraB, nuovoB, continua)
+      else continua(nuovoB)
     })
     }, undefined, !mossaScelta || !èMossaCura(mossaScelta), priorita)
   }
 
   // Porting di: EseguiAzioneCattura da old_files/Mod_Battle_Engine.txt
   const salvaCatturaConclusa = (itemId: CaptureItemId) => {
-    const currentA = latestPokemon.current.A ?? pkmnA
+    const inCampo = latestPokemon.current.A ?? pkmnA
+    // 7 dicembre 2026 (sera): l'Arkamon in campo sale di un livello con la cattura.
+    const livello = esperienzaDaCattura(updateInSquadra(squadraA, inCampo), inCampo.istanzaId, pkmnB, canJoinTeam(giocatore.squadra, pkmnB))
+    const currentA = livello.guadagno?.dopo ?? inCampo
     const checkpoint = settledBattleCheckpoint({
       initialPriority: battlePriority(),
       actedThisRound: actedThisRound.current,
@@ -1309,10 +1362,10 @@ export function BattagliaScene() {
       evolutions: evoluzioniInAttesa,
       rivalMessages: [],
     })
-    return concludiCattura(giocatoreAttivo, pkmnB, {
+    const salvata = concludiCattura(giocatoreAttivo, pkmnB, {
       pokemonA: currentA,
       pokemonB: pkmnB,
-      squadraA: updateInSquadra(squadraA, currentA),
+      squadraA: livello.squadra,
       squadraB,
       hpMaxA: calcolaHPMax(currentA),
       hpMaxB,
@@ -1320,6 +1373,11 @@ export function BattagliaScene() {
       checkpoint,
       cronaca: chronicleRef.current,
     }, itemId)
+    if (salvata) {
+      catturaGuadagno.current = livello.guadagno
+      if (livello.guadagno) { setPkmnA(currentA); setSquadraA(livello.squadra) }
+    }
+    return salvata
   }
 
   const segnalaCatturaNonSalvata = (itemId: CaptureItemId) => {
@@ -1332,6 +1390,14 @@ export function BattagliaScene() {
   const mostraCatturaConclusa = () => {
     setPendingCaptureSave(null)
     setAzioneInCorso(false)
+    const guadagno = catturaGuadagno.current
+    catturaGuadagno.current = null
+    if (guadagno) {
+      playSfx('jingle.levelup', { delayMs: 600 })
+      mostraMessaggi([`${guadagno.prima.nome} sale al livello ${guadagno.dopo.livello} con la cattura!`,
+        ...(guadagno.evoluta ? [messaggioEvoluzione(guadagno.prima.nome, guadagno.dopo.nome)] : [])])
+      if (guadagno.evoluta) annunciaEvoluzione(guadagno.prima, guadagno.dopo)
+    }
     // La fanfara della cattura l'ha già suonata la regia: niente fanfara di vittoria sopra.
     outcomeSoundRef.current = 'capture'
     setEsito('vittoria')
@@ -1373,6 +1439,7 @@ export function BattagliaScene() {
 
   /** Cattura con un Sacchettino della borsa: il sacchetto si consuma sempre, insieme all'esito salvato. */
   const eseguiCattura = (itemId: CaptureItemId) => {
+    if (battaglia?.catturaVietata) return
     if (!haSpazioPokemon(giocatore, pkmnB)) {
       mostraMessaggi(['Nessun posto disponibile per questo Arkamon: libera uno slot nel deposito o una posizione compatibile in squadra.'])
       return
@@ -1467,6 +1534,44 @@ export function BattagliaScene() {
     return { ok: true, message: 'Uso dell’oggetto avviato.' }
   }
 
+  /**
+   * Borsa dello sfidato (8 dicembre 2026, richiesta dell'utente): nella sfida fra i giocatori anche chi è sfidato usa i suoi
+   * oggetti al posto della mossa, sui suoi Arkamon. Il turno passa come dopo una mossa.
+   */
+  const eseguiOggettoB = (itemId: ShopItemId, instanceId: string): { ok: boolean; message: string } => {
+    const duello = battaglia?.duello
+    if (!duello || !avversarioDuello || !mostraMoseB || terminata || azioneInCorso || actionInProgressRef.current || coinOpen || statusRoll || scambioRichiesto || scambioB)
+      return { ok: false, message: 'Attendi il tuo turno.' }
+    if (getShopItem(itemId)?.effect.kind === 'boost') return { ok: false, message: boostBlockedReason(battaglia) ?? 'I Boost li usa solo chi lancia la sfida.' }
+    const target = squadraB.find((pokemon) => pokemon.istanzaId === instanceId)
+    const preview = target && resolveItemEffect(target, itemId)
+    if (!target || !preview?.ok) return { ok: false, message: preview?.message ?? 'Scegli un Arkamon della squadra.' }
+    if ((avversarioDuello.inventario[itemId] ?? 0) < 1) return { ok: false, message: 'Questo oggetto non è nella borsa.' }
+    const effect = resolveItemEffect(target, itemId, battleRng)
+    if (!effect.ok || !effect.pokemon) return { ok: false, message: effect.message }
+    const nextSquad = updateInSquadra(squadraB, effect.pokemon)
+    const nextB = instanceId === pkmnB!.istanzaId ? effect.pokemon : pkmnB!
+    const acted = new Set(actedThisRound.current)
+    const side = nextBattleSide(acted, 'B', battlePriority(), pkmnA!.stato?.tipo, nextB.stato?.tipo)
+    const checkpoint = settledBattleCheckpoint({ initialPriority: battlePriority(), actedThisRound: acted,
+      turnA: side === 'A', pvp: isPvP, chooseRivalMove: false, passDirection: isPvP ? (side === 'A' ? 'B→A' : 'A→B') : undefined,
+      outcome: null, openingComplete: true, evolutions: evoluzioniInAttesa, rivalMessages: [], audienceBattleId: audienceBattleId.current, opponentTurnNumber: opponentTurnNumber.current + 1 })
+    const event = { id: `${chronicleRef.current.battleId}:${chronicleRef.current.nextSequence}:item`, kind: 'heal' as const, side: 'B' as const,
+      title: `${getShopItem(itemId)!.name} su ${effect.pokemon.nome}`, messages: [effect.message], actor: logPokemon(effect.pokemon), hpBefore: target.hp, hpAfter: effect.pokemon.hp }
+    const candidate = appendBattleEvents({ ...chronicleRef.current, nextSequence: chronicleRef.current.nextSequence + 1 }, [event])
+    const messages = [...messaggiTurnoBRef.current, effect.message]
+    const committed = useGameStore.getState().usaOggetto(duello.avversario, itemId, { pokemonA: pkmnA!, squadraA, pokemonB: nextB, squadraB: nextSquad,
+      turnoCorrente: side, checkpoint, cronaca: candidate, log: messages })
+    if (!committed) return { ok: false, message: 'Oggetto non usato: il browser non può salvare la partita.' }
+    messaggiTurnoBRef.current = []
+    setMostraMoseB(false)
+    beginAction(); appendChronicle([event])
+    playSfx('battle.item')
+    if (effect.pokemon.hp > target.hp) playSfx('battle.heal', { delayMs: 220, pan: panForSide('B') })
+    setPkmnB(nextB); setSquadraB(nextSquad); mostraMessaggi(messages); passaTurnoBaA(pkmnA!, nextB)
+    return { ok: true, message: 'Oggetto usato.' }
+  }
+
   const turnoAvversario = (statoBcorrente: PokemonIstanza, resolvedStatus?: ReturnType<typeof risolviStatoInizioTurno>) => {
     if (coinOpen || statusPending.current) return
     if (terminata || actionInProgressRef.current || azioneInCorso || scambioRichiesto) return
@@ -1491,15 +1596,17 @@ export function BattagliaScene() {
         const aggiornatoA = premiaConXP(pkmnA, statoBcorrente, bEffettivo)
         appendChronicle([{ id: `${beginAction()}:winner`, kind: 'winner', side: 'A', winnerSide: 'A', title: `${aggiornatoA.nome} vince lo scontro`, messages: [], actor: logPokemon(aggiornatoA) }])
         setPkmnA(aggiornatoA)
-        setSquadraA((sq) => updateInSquadra(sq, aggiornatoA))
+        setSquadraA(condividiAlKO(updateInSquadra(squadraA, aggiornatoA), statoBcorrente, aggiornatoA.istanzaId))
         const nextB = squadraB.find(
           (p) => p.istanzaId !== bEffettivo.istanzaId && p.hp > 0
         )
         if (nextB && !isSelvatico) {
-          mostraMessaggi([`L'avversario manda in campo ${nextB.nome}!`])
-          appendChronicle([{ id: `${beginAction()}:switch-b`, kind: 'switch', side: 'B', title: `${nextB.nome} entra in campo`, messages: [], actor: logPokemon(nextB) }])
-          setPkmnB(nextB)
-          passaTurnoBaA(aggiornatoA, nextB)
+          scegliRimpiazzoB(squadraB, bEffettivo, (scelto) => {
+            mostraMessaggi([`${duelOpponentName ?? 'L\'avversario'} manda in campo ${scelto.nome}!`])
+            appendChronicle([{ id: `${beginAction()}:switch-b`, kind: 'switch', side: 'B', title: `${scelto.nome} entra in campo`, messages: [], actor: logPokemon(scelto) }])
+            setPkmnB(scelto)
+            passaTurnoBaA(aggiornatoA, scelto)
+          })
           return
         }
         mostraMessaggi(['Hai vinto la battaglia!'])
@@ -1599,7 +1706,10 @@ export function BattagliaScene() {
       passaTurnoBaA()
       return
     }
-    const settlement = resolveBattleAttack(ris, 'B', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnA.istanzaId), isChallenge ? teamProgressionLimit(squadraB, bEffettivo.istanzaId) : 100, isChallenge, !isDuel)
+    const settlement = resolveBattleAttack(ris, 'B', squadraA, squadraB, teamProgressionLimit(squadraA, pkmnA.istanzaId), isChallenge || isDuel ? teamProgressionLimit(squadraB, bEffettivo.istanzaId) : 100, isChallenge || isDuel)
+    // Sfida fra i giocatori (8 dicembre 2026): anche gli attaccanti dello sfidato si contano per l'EXP condivisa.
+    if (isDuel) attaccantiPerAvversario.current = { ...attaccantiPerAvversario.current,
+      [pkmnA.istanzaId]: registraAttaccante(attaccantiPerAvversario.current[pkmnA.istanzaId] ?? [], bEffettivo.istanzaId) }
     const nuovoA = settlement.defenderAfterImpact
     const nuovaSquadraA = updateInSquadra(squadraA, nuovoA)
     eseguiSequenzaOffensiva(
@@ -1619,7 +1729,8 @@ export function BattagliaScene() {
       annunciaEvoluzione(ris.attaccante, risoluzione.istanzaPrimaDelContraccolpo)
       // La squadra B resta nella battaglia; la coda evoluzioni appartiene ad A.
       setPkmnB(bDopoAutodanno)
-      const nuovaSquadraB = settlement.squadB
+      const nuovaSquadraB = isDuel && pkmnA.hp > 0 && nuovoA.hp <= 0
+        ? condividiAlKO(settlement.squadB, pkmnA, bDopoAutodanno.istanzaId) : settlement.squadB
       setSquadraB(nuovaSquadraB)
       if (nuovoA.hp <= 0 || bDopoAutodanno.hp <= 0) playSfx('battle.ko', { pan: panForSide(nuovoA.hp <= 0 ? 'A' : 'B') })
 
@@ -1628,7 +1739,8 @@ export function BattagliaScene() {
       const aggiornatoA = settlement.defender
       if (settlement.defenderProgression?.xpAssegnata) presentaPremioXP(nuovoA, settlement.defenderProgression)
       setPkmnA(aggiornatoA)
-      setSquadraA(settlement.squadA)
+      setSquadraA(settlement.defenderProgression?.xpAssegnata && bDopoAutodanno.hp <= 0
+        ? condividiAlKO(settlement.squadA, bEffettivo, aggiornatoA.istanzaId) : settlement.squadA)
       const esitoDopoMossa = settlement.outcome
       if (esitoDopoMossa) {
         const vittoria = esitoDopoMossa === 'vittoria'
@@ -1638,23 +1750,24 @@ export function BattagliaScene() {
         return
       }
 
-      const prossimoB = bDopoAutodanno.hp <= 0
-        ? nuovaSquadraB.find((p) => p.istanzaId !== bDopoAutodanno.istanzaId && p.hp > 0)!
-        : bDopoAutodanno
-      if (bDopoAutodanno.hp <= 0) {
-        mostraMessaggi([`${bDopoAutodanno.nome} è esausto! L'avversario manda in campo ${prossimoB.nome}!`])
-        appendChronicle([{ id: `${actionId}:switch-b`, kind: 'switch', side: 'B', title: `${prossimoB.nome} entra in campo`, messages: [], actor: logPokemon(prossimoB) }])
-        setPkmnB(prossimoB)
+      const continua = (prossimoB: PokemonIstanza) => {
+        if (bDopoAutodanno.hp <= 0) {
+          mostraMessaggi([`${bDopoAutodanno.nome} è esausto! ${duelOpponentName ?? 'L\'avversario'} manda in campo ${prossimoB.nome}!`])
+          appendChronicle([{ id: `${actionId}:switch-b`, kind: 'switch', side: 'B', title: `${prossimoB.nome} entra in campo`, messages: [], actor: logPokemon(prossimoB) }])
+          setPkmnB(prossimoB)
+        }
+        if (nuovoA.hp <= 0) {
+          mostraMessaggi([`${nuovoA.nome} è KO!`])
+          apriScambio({
+            motivo: `${nuovoA.nome} è KO.`,
+            prossimoPasso: 'passaAdA',
+          })
+          return
+        }
+        passaTurnoBaA(aggiornatoA, prossimoB)
       }
-      if (nuovoA.hp <= 0) {
-        mostraMessaggi([`${nuovoA.nome} è KO!`])
-        apriScambio({
-          motivo: `${nuovoA.nome} è KO.`,
-          prossimoPasso: 'passaAdA',
-        })
-        return
-      }
-      passaTurnoBaA(aggiornatoA, prossimoB)
+      if (bDopoAutodanno.hp <= 0) scegliRimpiazzoB(nuovaSquadraB, bDopoAutodanno, continua)
+      else continua(bDopoAutodanno)
     })
   }
 
@@ -1727,8 +1840,11 @@ export function BattagliaScene() {
       <BattleLogPanel chronicle={chronicle} busy={azioneInCorso || coinOpen || !!statusRoll} />
       {previewView === 'dice' && <DiceRollOverlay staticPreview roll={{ id: -1, side: 'A', moveName: 'Attacco di esempio', rolls: [2, 4, 6], increment: 2, damage: 14 }} />}
       {previewView === 'bag' && <BattleItemDialog squad={squadraA} inventory={giocatore.inventario} onUse={() => ({ ok: false, message: 'Anteprima del layout: nessun oggetto usato.' })} onClose={() => {}} />}
-      {!terminata && <button type="button" data-battle-bag-command="" className="absolute bottom-3 right-3 z-[var(--battle-z-command)] rounded border border-violet-300 bg-slate-950 px-3 py-2 text-sm text-white" disabled={!turnoA || azioneInCorso || coinOpen || !!statusRoll || !!attesaAvversario || !!attesaPassaggio || !!scambioRichiesto || !!mostraMoseB} onClick={() => setBagOpen(true)}>Borsa</button>}
+      {!terminata && <button type="button" data-battle-bag-command="" className="absolute bottom-3 right-3 z-[var(--battle-z-command)] rounded border border-violet-300 bg-slate-950 px-3 py-2 text-sm text-white" disabled={!turnoA || azioneInCorso || coinOpen || !!statusRoll || !!attesaAvversario || !!attesaPassaggio || !!scambioRichiesto || !!scambioB || !!mostraMoseB} onClick={() => setBagOpen(true)}>Borsa</button>}
       {bagOpen && <BattleItemDialog squad={squadraA} inventory={giocatore.inventario} onUse={eseguiOggetto} onClose={() => setBagOpen(false)} boostBlocked={boostBlockedReason(battaglia)} activeBoosts={battaglia?.boost} />}
+      {/* 8 dicembre 2026: la borsa dello sfidato, nel suo turno della sfida fra i giocatori. */}
+      {!terminata && isDuel && mostraMoseB && !scambioRichiesto && !scambioB && avversarioDuello && <button type="button" data-battle-bag-command="B" className="absolute bottom-3 left-3 z-[var(--battle-z-command)] rounded border border-violet-300 bg-slate-950 px-3 py-2 text-sm text-white" disabled={azioneInCorso || coinOpen || !!statusRoll} onClick={() => setBagOpenB(true)}>Borsa di {avversarioDuello.nome || `Giocatore ${avversarioDuello.id}`}</button>}
+      {bagOpenB && avversarioDuello && <BattleItemDialog squad={squadraB} inventory={avversarioDuello.inventario} onUse={eseguiOggettoB} onClose={() => setBagOpenB(false)} boostBlocked={boostBlockedReason(battaglia)} activeBoosts={undefined} />}
       {audienceChoice && !terminata && <BattleAudienceOverlay
         request={audienceChoice.request} round={audienceVote.round} status={audienceVote.status}
         remainingMs={audienceVote.remainingMs} error={audienceVote.error}
@@ -1951,7 +2067,7 @@ export function BattagliaScene() {
         </div>
       )}
 
-      {!terminata && !mostraMoseB && !attesaPassaggio && !attesaAvversario && !scambioRichiesto && (
+      {!terminata && !mostraMoseB && !attesaPassaggio && !attesaAvversario && !scambioRichiesto && !scambioB && (
         <BattleLayoutItem
           layoutKey="playerMoves"
           label="Mosse giocatore"
@@ -1979,7 +2095,7 @@ export function BattagliaScene() {
               ))}
             </div>
 
-            {isSelvatico && battaglia && (
+            {isSelvatico && battaglia && !battaglia.catturaVietata && (
               <div className="mt-3 flex justify-end gap-2">
                 {pendingCaptureSave && (
                   <ActionButton disabled={false} onClick={() => {
@@ -2003,7 +2119,7 @@ export function BattagliaScene() {
         </BattleLayoutItem>
       )}
 
-      {!terminata && !mostraMoseB && !attesaPassaggio && !attesaAvversario && !scambioRichiesto && (
+      {!terminata && !mostraMoseB && !attesaPassaggio && !attesaAvversario && !scambioRichiesto && !scambioB && (
         <BattleLayoutItem
           layoutKey="playerSupreme"
           label="Suprema giocatore"
@@ -2021,7 +2137,7 @@ export function BattagliaScene() {
         </BattleLayoutItem>
       )}
 
-      {(isPvP || audienceChannelForBattle(battaglia) === 'boss') && mostraMoseB && !terminata && !scambioRichiesto && (
+      {(isPvP || audienceChannelForBattle(battaglia) === 'boss') && mostraMoseB && !terminata && !scambioRichiesto && !scambioB && (
         <BattleLayoutItem
           layoutKey="enemyMoves"
           label="Mosse rivale"
@@ -2052,7 +2168,7 @@ export function BattagliaScene() {
         </BattleLayoutItem>
       )}
 
-      {isPvP && mostraMoseB && !terminata && !scambioRichiesto && (
+      {isPvP && mostraMoseB && !terminata && !scambioRichiesto && !scambioB && (
         <BattleLayoutItem
           layoutKey="enemySupreme"
           label="Suprema rivale"
@@ -2130,6 +2246,20 @@ export function BattagliaScene() {
         </span>
         </div>
       </BattleLayoutItem>
+
+      {scambioB && !scambioRichiesto && (
+        <ScambioModal
+          squadra={scambioB.squadra}
+          attivoId={scambioB.koId}
+          motivo={scambioB.motivo}
+          onSelect={(scelto) => {
+            if (scelto.hp <= 0 || scelto.istanzaId === scambioB.koId) return
+            const richiesta = scambioB
+            setScambioB(null)
+            richiesta.continua(scelto)
+          }}
+        />
+      )}
 
       {scambioRichiesto && (
         <ScambioModal

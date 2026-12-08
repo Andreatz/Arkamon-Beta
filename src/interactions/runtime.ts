@@ -1,4 +1,5 @@
 import { ALLENATORI, getAllenatore, getIncontri, getPokemon, squadraAllenatore } from '@/data'
+import { placeLabel } from '@/utils/placeLabel'
 import { getLocalMap } from '@/data/localMaps'
 import { SECRET_LOCATION_ID, canAccessSecretLocation } from '@/data/secretLocation'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
@@ -61,6 +62,11 @@ export function interactionRequirementMessage(
   const r = definition.requirements
   const missingGyms = r.gymIds.filter((id) => !player.allenatoriSconfitti.has(id))
   if (missingGyms.length) return `Richiede le medaglie di: ${missingGyms.map((id) => getAllenatore(id)?.luogo ?? id).join(', ')}.`
+  if (r.minGyms) {
+    const other = state[playerId === 1 ? 'giocatore2' : 'giocatore1']
+    if (countGymBadges(player) < r.minGyms) return `Servono almeno ${r.minGyms} medaglie.`
+    if (definition.action.kind === 'duel' && countGymBadges(other) < r.minGyms) return `Anche ${other.nome || 'l’altro giocatore'} deve avere almeno ${r.minGyms} medaglie.`
+  }
   if (r.minLevel && !player.squadra.some((pokemon) => pokemon.livello >= r.minLevel)) return `Serve almeno un Arkamon in squadra di livello ${r.minLevel}.`
   const ticketHeld = definition.action.kind === 'travel' && !!definition.action.ticket && (player.inventario[definition.action.ticket] ?? 0) > 0
   const coinsNeeded = Math.max(r.minCoins, ticketHeld ? 0 : definition.cost.coins)
@@ -78,6 +84,27 @@ export function interactionRequirementMessage(
   }
   if ((r.withOtherPlayer || definition.action.kind === 'duel') && !otherPlayerOnPoint(state, playerId, definition.mapId, definition.nodeId)) return 'Serve anche l’altro giocatore su questo pallino.'
   return null
+}
+/**
+ * Sfida fra i giocatori (8 dicembre 2026, richiesta dell'utente): livelli ed evoluzioni guadagnati dalla squadra B tornano
+ * agli Arkamon dello sfidato, a HP pieni e senza status come ogni squadra che ha combattuto.
+ */
+function withDuelProgress(opponent: StatoGiocatore, battle: StatoBattaglia | null | undefined, prefix: string): StatoGiocatore {
+  const origins = battle?.duello?.origini
+  if (!origins?.length) return opponent
+  const squadra = opponent.squadra.map((pokemon) => {
+    const index = origins.indexOf(pokemon.istanzaId)
+    const fought = index < 0 ? undefined : battle?.squadraB?.find((entry) => entry.istanzaId === `${prefix}-${index}`)
+    if (!fought || (fought.livello <= pokemon.livello && fought.specieId === pokemon.specieId)) return pokemon
+    const { stato: _status, immunitaStati: _immunity, ...rest } = pokemon
+    const grown = { ...rest, livello: fought.livello, specieId: fought.specieId, nome: fought.nome, xp: 0 }
+    return { ...grown, hp: calcolaHPMax(grown) }
+  })
+  return { ...opponent, squadra }
+}
+/** Medaglie ottenute: capipalestra sconfitti. */
+function countGymBadges(player: StatoGiocatore): number {
+  return [...player.allenatoriSconfitti].filter((id) => getAllenatore(id)?.tipo === 'Capopalestra').length
 }
 function changeResources(player: StatoGiocatore, resources: InteractionResources, sign: 1 | -1): StatoGiocatore {
   const inventory = { ...player.inventario }
@@ -134,12 +161,13 @@ function makeBattle(state: InteractionRuntimeState, definition: InteractionDefin
     // Sfida 1 contro 1 (1° dicembre 2026): la squadra B è una copia di quella dell'altro giocatore, guidata da lui.
     const opponentId = player.id === 1 ? 2 : 1
     const opponent = state[opponentId === 1 ? 'giocatore1' : 'giocatore2']
-    opponents = opponent.squadra.filter((pokemon) => pokemon.hp > 0).map((pokemon, index) => ({ ...structuredClone(pokemon), istanzaId: `interaction-${definition.id}-${player.id}-${index}` }))
+    const fielded = opponent.squadra.filter((pokemon) => pokemon.hp > 0)
+    opponents = fielded.map((pokemon, index) => ({ ...structuredClone(pokemon), istanzaId: `interaction-${definition.id}-${player.id}-${index}` }))
     type = 'PVP'; intro = `${opponent.nome} accetta la sfida di ${player.nome}!`
     if (!opponents.length) return null
     const pokemonB = opponents[0]
     return {
-      tipo: type, pokemonA, pokemonB, squadraA: player.squadra, squadraB: opponents, duello: { sfidante: player.id, avversario: opponentId },
+      tipo: type, pokemonA, pokemonB, squadraA: player.squadra, squadraB: opponents, duello: { sfidante: player.id, avversario: opponentId, origini: fielded.map((pokemon) => pokemon.istanzaId) },
       hpMaxA: calcolaHPMax(pokemonA), hpMaxB: calcolaHPMax(pokemonB),
       turnoCorrente: determinaIniziativa(pokemonA.livello, pokemonB.livello, rng, pokemonA.stato?.tipo, pokemonB.stato?.tipo),
       luogoRitorno: definition.mapId, log: [intro], evoluzioneInAttesa: null,
@@ -162,6 +190,7 @@ function makeBattle(state: InteractionRuntimeState, definition: InteractionDefin
   const pokemonB = opponents[0]
   return {
     tipo: type, pokemonA, pokemonB, squadraA: player.squadra, ...(trainerId !== undefined ? { squadraB: opponents, allenatoreId: trainerId } : {}),
+    ...(a.kind === 'encounter' && a.noCapture ? { catturaVietata: true } : {}),
     hpMaxA: calcolaHPMax(pokemonA), hpMaxB: calcolaHPMax(pokemonB),
     turnoCorrente: determinaIniziativa(pokemonA.livello, pokemonB.livello, rng, pokemonA.stato?.tipo, pokemonB.stato?.tipo),
     luogoRitorno: definition.mapId, log: [intro], evoluzioneInAttesa: null,
@@ -201,9 +230,8 @@ function resolveSpecialAction(definition: InteractionDefinition, player: StatoGi
     return { player: loss.player, progress, message: join(lead, loss.text), endsTurn: false, rewarded: true }
   }
   if (a.kind === 'travel') {
-    const destination = getLocalMap(a.mapId)
-    const node = destination?.nodes.find((entry) => entry.id === a.nodeId)
-    return { player, progress, message: join(lead, `Arrivi a ${a.mapId.replace(/_/g, ' ')}${node ? ` · ${node.label}` : ''}.`), endsTurn: true, travel: { mapId: a.mapId, nodeId: a.nodeId }, rewarded: true }
+    // 7 dicembre 2026: il nome del luogo, mai «Punto N».
+    return { player, progress, message: join(lead, `Arrivi a ${placeLabel(a.mapId)}.`), endsTurn: true, travel: { mapId: a.mapId, nodeId: a.nodeId }, rewarded: true }
   }
   if (a.kind === 'check') {
     const roll = 1 + Math.floor(Math.min(.99999999, Math.max(0, rng())) * a.die)
@@ -366,7 +394,7 @@ export function finalizeConfiguredBattle(state: InteractionRuntimeState, interac
   if (belongsToBattle && outcome && pending.duel) {
     // Le sfide fra i giocatori si completano comunque finiscano: premi per esito e per ruolo.
     const opponentKey = pending.duel.opponentId === 1 ? 'giocatore1' : 'giocatore2'
-    let opponent = state[opponentKey]
+    let opponent = withDuelProgress(state[opponentKey], state.battaglia, `interaction-${pending.interactionId}-${pending.playerId}`)
     const r = pending.duel.rewards
     if (!completed) {
       if (!success && !pending.repeatable) progress = complete(progress, pending)

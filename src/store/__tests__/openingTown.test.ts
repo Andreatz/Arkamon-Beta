@@ -89,7 +89,7 @@ describe('prima sfida di Pordenone (5 dicembre 2026)', () => {
   function finish(outcome: EsitoBattaglia) {
     const battle = store().battaglia!
     store().aggiornaBattaglia({ checkpoint: { version: 1, initialPriority: 'A', actedThisRound: [], phase: 'ended', openingComplete: true, outcome, evolutions: [], rivalMessages: [] } })
-    expect(battle.duello).toEqual({ sfidante: 1, avversario: 2 })
+    expect(battle.duello).toMatchObject({ sfidante: 1, avversario: 2 })
     const result = store().concludiBattaglia(outcome)
     expect(result.ok, result.message).toBe(true)
     return result

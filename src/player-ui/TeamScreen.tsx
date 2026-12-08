@@ -13,6 +13,7 @@ import { useGameStore } from '@store/gameStore'
 import { canManagePlayerTeam } from '@/store/game/commandPolicy'
 export { canManagePlayerTeam } from '@/store/game/commandPolicy'
 import { liveOwnedPokemon } from './currentRoster'
+import { usePointerSwap } from '@/components/usePointerSwap'
 export { liveOwnedPokemon } from './currentRoster'
 import { StudioCommand, StudioSurface } from '@/components/ui/StudioArtwork'
 import { CreaturePortrait, HealthBar, KitIcon, PokemonMoves, TypeBadge } from './kit'
@@ -41,6 +42,14 @@ function PlayerTeamScreen({ playerId, onAnalyse, onBag, onDeposit }: TeamScreenP
   const [selectedId, setSelectedId] = usePlayerUiMemory<string | null>(playerId, 'team.instance', null)
   const [movingId, setMovingId] = useState<string | null>(null)
   const [message, setMessage] = useState('')
+  // 7 dicembre 2026 (sera): i compagni si riordinano anche trascinandoli, come sulla mappa locale.
+  const swap = usePointerSwap(mayManage && player.squadra.length > 1, (sourceIndex, index) => {
+    const state = useGameStore.getState()
+    if (!canManagePlayerTeam(state, playerId)) { setMessage('La squadra è in consultazione. Potrai riordinarla durante il tuo turno.'); return }
+    const result = state.scambiaSlot(playerId, { tipo: 'squadra', indice: sourceIndex }, { tipo: 'squadra', indice: index })
+    setMovingId(null)
+    setMessage(result.ok ? 'Ordine della squadra aggiornato.' : result.message)
+  })
   const [referenceTab, setReferenceTab] = useState<'riepilogo' | 'mosse' | 'statistiche' | 'dettagli'>('riepilogo')
   const selected = player.squadra.find((pokemon) => pokemon.istanzaId === selectedId) ?? player.squadra[0]
   const current = selected ? liveOwnedPokemon(selected, battle) : undefined
@@ -98,7 +107,7 @@ function PlayerTeamScreen({ playerId, onAnalyse, onBag, onDeposit }: TeamScreenP
               return <button data-rpg-item key={index} type="button"
                 className={`pu-team-slot${selectedSlot ? ' is-selected' : ''}${movingId && mayManage && pokemon ? ' is-move-target' : ''}`}
                 aria-label={`Squadra, posto ${index + 1}: ${pokemon ? `${pokemon.nome}, livello ${pokemon.livello}` : 'vuoto'}`}
-                aria-pressed={selectedSlot} disabled={!pokemon} onClick={() => chooseSlot(index)}>
+                aria-pressed={selectedSlot} disabled={!pokemon} {...(pokemon ? swap.handlers(index) : {})} onClick={() => chooseSlot(index)}>
                 <span className="pu-slot-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <span className="pu-live-team-slot-art" aria-hidden="true">{pokemon ? <CreaturePortrait pokemon={pokemon} selected={selectedSlot} /> : <span className="pu-reference-slot-empty">+</span>}</span>
                 {pokemon ? <span className="pu-team-slot-content">
@@ -241,6 +250,7 @@ function PlayerTeamScreen({ playerId, onAnalyse, onBag, onDeposit }: TeamScreenP
                 aria-label={`Squadra, posto ${index + 1}: ${pokemon ? `${pokemon.nome}, livello ${pokemon.livello}` : 'vuoto'}`}
                 aria-pressed={!!pokemon && pokemon.istanzaId === current?.istanzaId}
                 disabled={!pokemon}
+                {...(pokemon ? swap.handlers(index) : {})}
                 onClick={() => chooseSlot(index)}>
                 <span className="pu-live-team-slot-art" aria-hidden="true">
                   {pokemon && <CreaturePortrait pokemon={pokemon} selected={pokemon.istanzaId === current?.istanzaId} />}

@@ -544,7 +544,7 @@ export const useGameStore = create<GameState>()(
         const battle = state.battaglia
         const key = giocatoreId === 1 ? 'giocatore1' : 'giocatore2'
         const player = state[key]
-        if (!battle || battle.tipo !== 'Selvatico' || battle.checkpoint?.phase === 'ended'
+        if (!battle || battle.tipo !== 'Selvatico' || battle.catturaVietata || battle.checkpoint?.phase === 'ended'
           || battle.pokemonB.istanzaId !== istanza.istanzaId || !haSpazioPokemon(player, istanza)
           || battle.pokemonB.hp <= 0 || patch.checkpoint?.phase !== 'ended' || patch.checkpoint.outcome !== 'vittoria'
           || (itemId && (player.inventario[itemId] ?? 0) <= 0)) return false
@@ -628,7 +628,9 @@ export const useGameStore = create<GameState>()(
         const chiaveG = giocatoreId === 1 ? 'giocatore1' : 'giocatore2'
         const g = state[chiaveG]
         const q = g.inventario[oggettoId] ?? 0
-        if (battlePatch && (!state.battaglia || state.battaglia.checkpoint?.outcome || state.giocatoreAttivo !== giocatoreId)) return false
+        // 8 dicembre 2026: nella sfida fra i giocatori anche lo sfidato usa la sua borsa.
+        if (battlePatch && (!state.battaglia || state.battaglia.checkpoint?.outcome
+          || (state.giocatoreAttivo !== giocatoreId && state.battaglia.duello?.avversario !== giocatoreId))) return false
         if (q <= 0) return false
         const written = commitDurable({
           ...(battlePatch ? { battaglia: { ...state.battaglia!, ...battlePatch } } : {}),

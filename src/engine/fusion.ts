@@ -1,6 +1,6 @@
 import { getPokemon, POKEMON_BASE } from '@data/index'
 import type { PokemonIstanza, StatoGiocatore } from '@/types'
-import { calcolaHPMax } from './battleEngine'
+import { calcolaHPMax, rollD6 } from './battleEngine'
 
 /**
  * Fusione di Axolux (decisione del 18 novembre 2026).
@@ -23,6 +23,22 @@ export const FUSIONI_AXOLUX: ReadonlyMap<number, number> = (() => {
     .filter(species => !species.nome.endsWith(LUCE_SUFFIX) && luceByBaseName.has(species.nome))
     .map(species => [species.id, luceByBaseName.get(species.nome)!] as const))
 })()
+
+/** Vero per le forme «(luce)» nate dalla fusione con Axolux. */
+export function èFormaLuce(specieId: number): boolean {
+  return getPokemon(specieId)?.nome.endsWith(LUCE_SUFFIX) ?? false
+}
+
+/**
+ * Obbedienza delle forme «(luce)» (7 dicembre 2026, sera, richiesta dell'utente): rispondono ai comandi dei
+ * giocatori una volta su tre. Si tira un d6: con 5 o 6 l'Arkamon esegue la mossa, altrimenti perde il turno.
+ * Gli altri Arkamon obbediscono sempre e non tirano.
+ */
+export function tiroObbedienza(specieId: number, rng: () => number = Math.random): { obbedisce: boolean; tiro: number | null } {
+  if (!èFormaLuce(specieId)) return { obbedisce: true, tiro: null }
+  const tiro = rollD6(1, rng)
+  return { obbedisce: tiro >= 5, tiro }
+}
 
 export function èCompatibileConAxolux(specieId: number): boolean {
   return FUSIONI_AXOLUX.has(specieId)

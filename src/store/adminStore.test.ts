@@ -338,7 +338,7 @@ describe('adminStore', () => {
     legacy.colors.primary = '#123456'
     legacy.layouts.battle.playerMoves = {
       x: 40, y: 68, w: 42, h: 24,
-      contentOffsets: { 'move-0-name': { x: 6, y: -4 } },
+      contentOffsets: { 'move-0-type': { x: 6, y: -4 } },
     }
     legacy.layouts.battle.enemyMoves = { x: 2, y: 14, w: 48, h: 21 }
 

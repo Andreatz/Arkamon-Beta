@@ -11,6 +11,11 @@ export interface InteractionRequirements {
   withOtherPlayer?: boolean
   /** 5 dicembre 2026: solo per questo giocatore (il passante snob di Milano ha una battuta per ciascuno). Per l'altro non compare. */
   playerId?: 1 | 2
+  /**
+   * 7 dicembre 2026 (sera): numero minimo di medaglie, di qualunque palestra (Arena di Pescara: almeno 5). In una sfida fra
+   * i giocatori vale per entrambi.
+   */
+  minGyms?: number
 }
 export interface InteractionResources {
   coins: number
@@ -33,7 +38,9 @@ export type InteractionAction =
    */
   | { kind: 'trainer'; trainerId: number; coins?: TrainerCoinAdjustment }
   | { kind: 'bush'; bush: string }
-  | { kind: 'encounter'; speciesId: number; level: number }
+  | { kind: 'encounter'; speciesId: number; level: number
+    /** Battaglia senza cattura (7 dicembre 2026, Draghi Leggendari dell'Etna): l'Arkamon si sconfigge, non si cattura. */
+    noCapture?: boolean }
   // 29 novembre 2026: azioni per i contenuti del documento «Interazioni».
   /** Fermo (carcere di Torino): il giocatore salta i prossimi `turns` turni. */
   | { kind: 'hold'; turns: number }

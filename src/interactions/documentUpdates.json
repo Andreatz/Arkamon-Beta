@@ -131,6 +131,71 @@
   },
   {
    "before": {
+    "id": "doc-piacenza-gildbird",
+    "mapId": "Piacenza",
+    "nodeId": "n52",
+    "title": "Torre sigillata · Gildbird",
+    "dialogue": "La vecchia torre ferroviaria è chiusa da un lucchetto dorato ossidato su cui nessuno riesce a intervenire.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-risveglio"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "«Io sono Giovi, il guardiano designato di Gildbird, e custodisco il primo dei tre frammenti di Triniton. Le antiche scritture parlano di quattro Leggendari: due Draghi figli della terra e delle tempeste, e due Alieni giunti da oltre le stelle. Quando i Draghi si scontrarono, un antico allenatore intrecciò la luce dell’alba, il calore della terra e il respiro del mare e diede vita a Triniton, il Custode dell’Equilibrio. Prima di scomparire Triniton si divise in tre frammenti: Gildbird qui a Piacenza, Redkorg a Civitavecchia con Poky, Bluewing a Reggio Calabria con Fabio. Gildbird non risponde alla forza bruta: risolvete tre indovinelli.\n1. Sono una parola di sei lettere che descrive la lucentezza delle ali di Gildbird. Se mi togli la prima lettera divento un pesce; se togli anche la seconda divento ciò che paga chi compra a credito. Che parola sono?\n2. Tre scrigni: solo uno contiene una Piuma d’Oro. Sul primo: «La Piuma d’Oro è qui». Sul secondo: «La Piuma d’Oro NON è qui». Sul terzo: «La Piuma d’Oro non è nel primo scrigno». Una sola frase è vera: dove si trova la Piuma?\n3. Più ne perdi e più ne guadagni; nessuno può trattenermi ma tutti provano a misurarmi; trasformo la pietra in polvere e i giovani in vecchi, ma davanti ai leggendari sembro fermarmi. Cosa sono?»\n\n«Avete dimostrato una mente degna! Il sigillo d’oro si è spezzato… Gildbird si leva in volo verso le nuvole! Attenderà lassù che i suoi fratelli siano liberi.»"
+   },
+   "after": {
+    "id": "doc-piacenza-gildbird",
+    "mapId": "Piacenza",
+    "nodeId": "n52",
+    "title": "Torre sigillata · Gildbird",
+    "dialogue": "La vecchia torre ferroviaria è chiusa da un lucchetto dorato ossidato su cui nessuno riesce a intervenire.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-piacenza-fausto-sveglio",
+      "doc-nascondiglio-team-towers-chiamata-sigilli"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "«Io sono Giovi, il guardiano designato di Gildbird, e custodisco il primo dei tre frammenti di Triniton. Le antiche scritture parlano di quattro Leggendari: due Draghi figli della terra e delle tempeste, e due Alieni giunti da oltre le stelle. Quando i Draghi si scontrarono, un antico allenatore intrecciò la luce dell’alba, il calore della terra e il respiro del mare e diede vita a Triniton, il Custode dell’Equilibrio. Prima di scomparire Triniton si divise in tre frammenti: Gildbird qui a Piacenza, Redkorg a Civitavecchia con Poky, Bluewing a Reggio Calabria con Fabio. Gildbird non risponde alla forza bruta: risolvete tre indovinelli.\n1. Sono una parola di sei lettere che descrive la lucentezza delle ali di Gildbird. Se mi togli la prima lettera divento un pesce; se togli anche la seconda divento ciò che paga chi compra a credito. Che parola sono?\n2. Tre scrigni: solo uno contiene una Piuma d’Oro. Sul primo: «La Piuma d’Oro è qui». Sul secondo: «La Piuma d’Oro NON è qui». Sul terzo: «La Piuma d’Oro non è nel primo scrigno». Una sola frase è vera: dove si trova la Piuma?\n3. Più ne perdi e più ne guadagni; nessuno può trattenermi ma tutti provano a misurarmi; trasformo la pietra in polvere e i giovani in vecchi, ma davanti ai leggendari sembro fermarmi. Cosa sono?»\n\n«Avete dimostrato una mente degna! Il sigillo d’oro si è spezzato… Gildbird si leva in volo verso le nuvole! Attenderà lassù che i suoi fratelli siano liberi.»"
+   }
+  },
+  {
+   "before": {
     "id": "doc-milano-salvatore",
     "mapId": "Milano",
     "nodeId": "n25",
@@ -1181,6 +1246,70 @@
   },
   {
    "before": {
+    "id": "doc-civitavecchia-redkorg",
+    "mapId": "Civitavecchia",
+    "nodeId": "n21",
+    "title": "Altare sigillato · Redkorg",
+    "dialogue": "L’altare di pietra rossa è spento e inaccessibile.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-risveglio"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "«Io sono Poky, il guardiano designato di Redkorg, il Segugio Scarlatto. Redkorg è uno dei tre pezzi di Triniton: il suo scopo resterà incompiuto finché non avrete risvegliato anche Gildbird a Piacenza con Giovi e Bluewing a Reggio Calabria con Fabio. Superate le sue tre prove:\n1. Letta da sinistra a destra sono la celebre città verso cui portano tutte le strade, anche quando sono bloccate; letta al contrario, in latino, divento la forza che lega un guardiano fedele al proprio compagno. Quale parola sono?\n2. Quattro statue (Fuoco, Terra, Acqua, Vento) in fila dalla posizione 1 alla 4. La Terra è esattamente al centro tra il Fuoco e l’Acqua (tutti e tre vicini); il Vento è immediatamente a sinistra dell’Acqua; il Fuoco è a una delle due estremità. In che ordine sono?\n3. Se mi nutri con legno e carta cresco e ruggisco come una belva scarlatta; ma se mi offri da bere, svanisco all’istante in un sospiro bianco. Cosa sono?»\n\n«Impressionante. La pietra si è frantumata e Redkorg è libero: corre lungo le correnti sotterranee verso il luogo dell’unione finale…»"
+   },
+   "after": {
+    "id": "doc-civitavecchia-redkorg",
+    "mapId": "Civitavecchia",
+    "nodeId": "n21",
+    "title": "Altare sigillato · Redkorg",
+    "dialogue": "L’altare di pietra rossa è spento e inaccessibile.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-chiamata-sigilli"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "«Io sono Poky, il guardiano designato di Redkorg, il Segugio Scarlatto. Redkorg è uno dei tre pezzi di Triniton: il suo scopo resterà incompiuto finché non avrete risvegliato anche Gildbird a Piacenza con Giovi e Bluewing a Reggio Calabria con Fabio. Superate le sue tre prove:\n1. Letta da sinistra a destra sono la celebre città verso cui portano tutte le strade, anche quando sono bloccate; letta al contrario, in latino, divento la forza che lega un guardiano fedele al proprio compagno. Quale parola sono?\n2. Quattro statue (Fuoco, Terra, Acqua, Vento) in fila dalla posizione 1 alla 4. La Terra è esattamente al centro tra il Fuoco e l’Acqua (tutti e tre vicini); il Vento è immediatamente a sinistra dell’Acqua; il Fuoco è a una delle due estremità. In che ordine sono?\n3. Se mi nutri con legno e carta cresco e ruggisco come una belva scarlatta; ma se mi offri da bere, svanisco all’istante in un sospiro bianco. Cosa sono?»\n\n«Impressionante. La pietra si è frantumata e Redkorg è libero: corre lungo le correnti sotterranee verso il luogo dell’unione finale…»"
+   }
+  },
+  {
+   "before": {
     "id": "doc-civitavecchia-traghetto",
     "mapId": "Civitavecchia",
     "nodeId": "n6",
@@ -1664,6 +1793,136 @@
   },
   {
    "before": {
+    "id": "doc-reggiocalabria-bluewing",
+    "mapId": "ReggioCalabria",
+    "nodeId": "n46",
+    "title": "Osservatorio sullo Stretto · Bluewing",
+    "dialogue": "Un antico osservatorio affacciato sullo Stretto, ancora dormiente.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-risveglio"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "«Benvenuti sullo Stretto. Il boato dei Draghi sull’Etna ha risvegliato ciò che custodisco: sono Fabio, il guardiano di Bluewing, il terzo frammento di Triniton. Bluewing è leggero come l’aria e sfuggente come l’acqua: risolvete questi tre indovinelli.\n1. Con le mie quattro lettere formo la distesa azzurra che bagna questa terra; se mescoli le lettere divento il metallo lucente di molti fili, oppure il comando che dai a chi guida una barca con i remi. Che parola sono?\n2. Due navi partono nello stesso istante dalle sponde opposte dello Stretto: l’Azzurra da Reggio verso la Sicilia a 30 km/h, la Dorata dalla Sicilia verso Reggio a 60 km/h. Quando si incrociano, quale delle due è più vicina a Reggio Calabria?\n3. Non ho bocca né polmoni, eppure parlo tutte le lingue di chi grida verso le scogliere; vivo finché ascolti la tua voce tornare indietro, e muoio quando torna il silenzio. Cosa sono?»\n\n«Magnifico! Ora tutti i sigilli sono caduti! Bluewing solca il cielo per raggiungere gli altri due. Tornate dal vostro Professore a Pordenone: molto presto assisterete al ritorno di Triniton!»"
+   },
+   "after": {
+    "id": "doc-reggiocalabria-bluewing",
+    "mapId": "ReggioCalabria",
+    "nodeId": "n46",
+    "title": "Osservatorio sullo Stretto · Bluewing",
+    "dialogue": "Un antico osservatorio affacciato sullo Stretto, ancora dormiente.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-chiamata-sigilli"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "«Benvenuti sullo Stretto. Il boato dei Draghi sull’Etna ha risvegliato ciò che custodisco: sono Fabio, il guardiano di Bluewing, il terzo frammento di Triniton. Bluewing è leggero come l’aria e sfuggente come l’acqua: risolvete questi tre indovinelli.\n1. Con le mie quattro lettere formo la distesa azzurra che bagna questa terra; se mescoli le lettere divento il metallo lucente di molti fili, oppure il comando che dai a chi guida una barca con i remi. Che parola sono?\n2. Due navi partono nello stesso istante dalle sponde opposte dello Stretto: l’Azzurra da Reggio verso la Sicilia a 30 km/h, la Dorata dalla Sicilia verso Reggio a 60 km/h. Quando si incrociano, quale delle due è più vicina a Reggio Calabria?\n3. Non ho bocca né polmoni, eppure parlo tutte le lingue di chi grida verso le scogliere; vivo finché ascolti la tua voce tornare indietro, e muoio quando torna il silenzio. Cosa sono?»\n\n«Magnifico! Ora tutti i sigilli sono caduti! Bluewing solca il cielo per raggiungere gli altri due. Tornate dal vostro Professore a Pordenone: molto presto assisterete al ritorno di Triniton!»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-nascondiglio-team-towers-risveglio",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n72",
+    "title": "Il risveglio dei Draghi",
+    "dialogue": "Luca cade in ginocchio. Sul terminale centrale compaiono ordini di spedizione per mezzo milione di scatole…",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-luca",
+      "doc-nascondiglio-team-towers-matteo"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Matteo alza le spalle: «Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia?» In quel momento le macchine liberano i due Draghi Leggendari. Melia e Maggi li calmano, dimostrando di non volerli usare: i Draghi si placano e volano verso il Mulinello e il Vesuvio. «Risponderemo alla vostra chiamata nel momento del vostro massimo bisogno.» All’uscita il Team Towers viene arrestato e la capopalestra di Grosseto è libera. AnimeeTopi della Lega vi consegna l’Abbonamento a Vita sugli Spostamenti."
+   },
+   "after": {
+    "id": "doc-nascondiglio-team-towers-risveglio",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n72",
+    "title": "Il risveglio dei Draghi",
+    "dialogue": "Luca cade in ginocchio. Sul terminale centrale compaiono ordini di spedizione per mezzo milione di scatole…",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-luca",
+      "doc-nascondiglio-team-towers-matteo"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Luca: «Matteo… cos’è quel file sul terminale centrale?! Perché ci sono ordini di spedizione per mezzo milione di scatole con il nostro simbolo?!» Matteo alza le spalle: «Suvvia, Luca! Secondo te avevo finanziato questa base dentro un vulcano per pura filosofia? A nessuno interessa se le lotte sono veloci o lente… a meno che non siano così complicate da costringere tutti i ragazzini d’Italia a comprare il mio gioco TOWERS! E ora che i Draghi sono quasi svegli—» In quel momento le macchine lasciate attive da Matteo liberano i due Draghi Leggendari, che emergono furiosi dal sonno millenario e fuggono: uno verso il Mulinello, l’altro verso il Vesuvio. Le piattaforme di teletrasporto ai lati della Sala dei Bottoni si accendono sulle loro tracce: Maggi raggiunge il Mulinello, Melia il Vesuvio."
+   }
+  },
+  {
+   "before": {
     "id": "doc-foggia-volantino-1",
     "mapId": "Foggia",
     "nodeId": "n42",
@@ -1799,6 +2058,66 @@
      "kind": "manual",
      "successText": "Il cittadino prende il volantino e ti lascia una ricevuta del negozio.",
      "failureText": "Il cittadino non si fida e rifiuta il volantino, che resta a te."
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-foggia-questura",
+    "mapId": "Foggia",
+    "nodeId": "n15",
+    "title": "Questura",
+    "dialogue": "L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   },
+   "after": {
+    "id": "doc-foggia-questura",
+    "mapId": "Foggia",
+    "nodeId": "n15",
+    "title": "Questura",
+    "dialogue": "L’ispettore sbuffa guardando i monitor: «Anche stavolta davanti alla palestra? È sicuramente quel ricettatore Asciugamano che bazzica vicino al Negozio Bici/Monopattino! Se andate a incastrarlo davanti al negozio vi diamo mandato pieno!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [
+      287
+     ],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
     }
    }
   },
@@ -1910,7 +2229,8 @@
      "minLevel": 0,
      "minCoins": 0,
      "items": {},
-     "completedInteractions": []
+     "completedInteractions": [],
+     "minGyms": 5
     },
     "cost": {
      "coins": 0,
@@ -1929,7 +2249,9 @@
       },
       "loser": {
        "coins": 0,
-       "items": {}
+       "items": {
+        "sfida-poggio": 1
+       }
       },
       "challenger": {
        "coins": 0,
@@ -2008,6 +2330,70 @@
      "turns": 1
     },
     "outcome": "Resti travolto dallo show fino al bis finale tra coriandoli rosa e neri; all’uscita trovi sugli spalti un Boost velocità."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-percorso-15-poggio",
+    "mapId": "Percorso_15",
+    "nodeId": "n33",
+    "title": "Poggio",
+    "dialogue": "Poggio ti aspetta con le braccia conserte: «Guarda un po’ chi si rivede… e pure da solo, perché hai perso all’arena, vero? Sempre il solito poraccio. Vuoi davvero andare alla Lega? Prima vediamo se riesci a reggere!» (sfida per chi ha perso all’Arena)",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 313
+    },
+    "outcome": "Comunque vada, Poggio richiama Triniton e sparisce nel nulla, lasciando libero il passaggio."
+   },
+   "after": {
+    "id": "doc-percorso-15-poggio",
+    "mapId": "Percorso_15",
+    "nodeId": "n33",
+    "title": "Poggio",
+    "dialogue": "Poggio ti aspetta con le braccia conserte: «Guarda un po’ chi si rivede… e pure da solo, perché hai perso all’arena, vero? Sempre il solito poraccio. Vuoi davvero andare alla Lega? Prima vediamo se riesci a reggere!» (sfida per chi ha perso all’Arena)",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {
+      "sfida-poggio": 1
+     },
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "trainer",
+     "trainerId": 313
+    },
+    "outcome": "Comunque vada, Poggio richiama Triniton e sparisce nel nulla, lasciando libero il passaggio."
    }
   },
   {
@@ -2252,6 +2638,313 @@
     "action": {
      "kind": "dialogue"
     }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-nascondiglio-team-towers-abbonamento",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n72",
+    "title": "Abbonamento a Vita sugli Spostamenti",
+    "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme: ecco il premio riservato ai migliori.»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-risveglio"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "abbonamento-spostamenti": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Ricevi l’Abbonamento a Vita sugli Spostamenti: dalla mappa principale puoi teletrasportarti in un luogo già visitato, al costo di un movimento."
+   },
+   "after": {
+    "id": "doc-nascondiglio-team-towers-abbonamento",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n1",
+    "title": "Abbonamento a Vita sugli Spostamenti",
+    "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme. Come riconoscimento ufficiale per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-epilogo-arresto"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "abbonamento-spostamenti": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-foggia-recupero-bicicletta",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera la Bicicletta",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-bicicletta": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "bicycle": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona la Bicicletta sul marciapiede. In Questura ti premiano con 300 monete."
+   },
+   "after": {
+    "id": "doc-foggia-recupero-bicicletta",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera la Bicicletta",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere la tua Bicicletta come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [
+      287
+     ],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-bicicletta": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "bicycle": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona la Bicicletta sul marciapiede. In Questura ti premiano con 300 monete."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-foggia-recupero-monopattino",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera il Monopattino",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-monopattino": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "scooter": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete."
+   },
+   "after": {
+    "id": "doc-foggia-recupero-monopattino",
+    "mapId": "Foggia",
+    "nodeId": "n23",
+    "title": "Asciugamano · recupera il Monopattino",
+    "dialogue": "Un tipo col cappuccio cerca di rivendere il tuo Monopattino come «usato garantito da collezione». Mostragli il verbale della Questura.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [
+      287
+     ],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {
+      "verbale-monopattino": 1
+     }
+    },
+    "reward": {
+     "coins": 300,
+     "items": {
+      "scooter": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete."
+   }
+  },
+  {
+   "before": {
+    "id": "doc-pescara-arena",
+    "mapId": "Pescara",
+    "nodeId": "n17",
+    "title": "Arena di Pescara",
+    "dialogue": "«I migliori sfidanti si sfideranno nell’Arena!» Non c’è un capopalestra: Melia e Maggi si affrontano 1 contro 1. Il vincitore entra nel Percorso 15 dalla corsia prioritaria, il perdente dall’uscita secondaria… dove lo aspetta Poggio.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "duel",
+     "rewards": {
+      "winner": {
+       "coins": 0,
+       "items": {}
+      },
+      "loser": {
+       "coins": 0,
+       "items": {}
+      },
+      "challenger": {
+       "coins": 0,
+       "items": {}
+      },
+      "opponent": {
+       "coins": 0,
+       "items": {}
+      }
+     }
+    },
+    "outcome": "La sfida dell’Arena è conclusa: il Safari della città è aperto."
+   },
+   "after": {
+    "id": "doc-pescara-arena",
+    "mapId": "Pescara",
+    "nodeId": "n17",
+    "title": "Arena di Pescara",
+    "dialogue": "«I migliori sfidanti si sfideranno nell’Arena!» Non c’è un capopalestra: Melia e Maggi si affrontano 1 contro 1. Il vincitore entra nel Percorso 15 dalla corsia prioritaria, il perdente dall’uscita secondaria… dove lo aspetta Poggio.",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [],
+     "minGyms": 5
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "duel",
+     "rewards": {
+      "winner": {
+       "coins": 0,
+       "items": {}
+      },
+      "loser": {
+       "coins": 0,
+       "items": {
+        "sfida-poggio": 1
+       }
+      },
+      "challenger": {
+       "coins": 0,
+       "items": {}
+      },
+      "opponent": {
+       "coins": 0,
+       "items": {}
+      }
+     }
+    },
+    "outcome": "La sfida dell’Arena è conclusa: il Safari della città è aperto."
    }
   }
  ],

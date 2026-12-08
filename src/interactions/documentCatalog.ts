@@ -15,7 +15,7 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 11
+export const DOCUMENT_REVISION = 14
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.
@@ -29,6 +29,14 @@ export const DOCUMENT_REVISION = 11
 // Revisione 11 (7 dicembre 2026, richieste dell'utente): volantini con la prova «Affare o Fuffa?» giocata fuori dal gioco (Successo o
 // Fallimento, il pallino va al primo che arriva); la Casa di Asso vale per entrambi; il biglietto del traghetto vale per sempre;
 // i ritratti di Eddy e Paz erano invertiti; Percorso 5 chiuso fino ad Asso, Percorso 8 chiuso fino al risveglio dell'Etna.
+// Revisione 12 (7 dicembre 2026, sera, richiesta dell'utente): dopo Luca e Matteo i teletrasporti dell'Etna portano ai Draghi del
+// Mulinello (Percorso 8) e del Vesuvio (luogo leggendario del Percorso 12), da sconfiggere senza cattura; poi il ritorno all'uscita
+// dell'Etna con l'epilogo (Sara, Vik, Ben) e l'Abbonamento di AnimeeTopi.
+// Revisione 13 (7 dicembre 2026, notte, richiesta dell'utente «risolvi i problemi delle interazioni»): telefonata del Prof. dopo
+// l'Abbonamento, Fausto a Piacenza e i tre sigilli dopo la telefonata, rito di fusione a Pordenone (Poggio ruba Triniton); Arena con
+// 5 medaglie e Poggio solo per chi perde; Percorso 3 chiuso fino all'arresto del Team Towers, con l'Alpinista; nave per Palermo dopo
+// Ettore e Marco Cugia; Superpozione al 23 del Percorso 5.
+// Revisione 14 (8 dicembre 2026, richiesta dell'utente): Questura e Asciugamano di Foggia solo dopo la palestra di Foggia.
 
 const changes = documentChanges as { updates: { before: InteractionDefinition; after: InteractionDefinition }[]; removals: InteractionDefinition[] }
 
@@ -38,6 +46,7 @@ const BENIAMINO = 'doc-reggiocalabria-beniamino'
 
 const ASSO = 233
 const RISVEGLIO_ETNA = 'doc-nascondiglio-team-towers-risveglio'
+const ARRESTO_TEAM_TOWERS = 'doc-nascondiglio-team-towers-epilogo-arresto'
 
 const roadBlocks: RoadBlockDefinition[] = [
   // 7 dicembre 2026 (richiesta dell'utente): il Percorso 5 è chiuso finché il giocatore non batte Asso a Torino; dal Percorso 4
@@ -51,6 +60,14 @@ const roadBlocks: RoadBlockDefinition[] = [
     message: 'Il Percorso 8 è chiuso: fra Cagliari e Palermo si viaggia in nave. Si riapre dopo gli eventi dell’Etna.',
     roads: [['Cagliari', 'Percorso_8'], ['Percorso_8', 'Palermo']], nodes: [],
     unlock: { league: false, gymIds: [], completedInteractions: [RISVEGLIO_ETNA] } },
+  // 7 dicembre 2026 (notte): «PERCORSO 3: chiuso — Torna più tardi!»; il giornale di Pescara lo dà riaperto dopo l'arresto del Team Towers.
+  { id: 'doc-percorso-3-chiuso-fino-all-arresto', mapId: MAIN_MAP_BLOCK_ID, title: 'Percorso 3 chiuso', enabled: true,
+    message: '«Torna più tardi!» I sentieri alpini sopra Milano sono sbarrati: si riaprono dopo l’arresto del Team Towers.',
+    roads: [['Milano', 'Percorso_3']], nodes: [], unlock: { league: false, gymIds: [], completedInteractions: [ARRESTO_TEAM_TOWERS] } },
+  // 7 dicembre 2026 (notte): il molo 24 di Cagliari è libero solo dopo aver battuto Ettore e Marco Cugia.
+  { id: 'doc-nave-palermo-dopo-ettore-e-marco', mapId: MAIN_MAP_BLOCK_ID, title: 'Molo presidiato', enabled: true,
+    message: 'Il molo è presidiato: la nave per Palermo parte solo dopo che Ettore e Marco Cugia sono stati battuti.',
+    roads: [['Cagliari', 'Palermo']], nodes: [], unlock: { league: false, gymIds: [], completedInteractions: ['doc-cagliari-ettore', 'doc-cagliari-marco-cugia'] } },
   // «Le uscite 22–20 sono sbarrate» finché il sindaco non confessa: il Punto 22 è `n1`; il 20 è l'ingresso della mappa.
   { id: 'doc-reggio-uscita-sbarrata', mapId: 'ReggioCalabria', title: 'Uscita sbarrata', enabled: true,
     message: 'Le pattuglie hanno sigillato la città: nessuno esce fino a nuovo ordine.', roads: [], nodes: ['n1'],

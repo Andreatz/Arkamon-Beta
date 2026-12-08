@@ -25,11 +25,21 @@ test('the local map squad panel reorders companions by dragging their image', as
   await expect(page.locator('[data-presented-scene]')).toHaveAttribute('aria-busy', 'false')
   const squad = page.getByLabel('Squadra di Allenatore Uno', { exact: true })
   await expect(squad.locator('[data-squad-index]')).toHaveCount(3)
-  await expect(squad.locator('[data-squad-index="0"]')).toHaveAttribute('draggable', 'true')
-  await squad.locator('[data-squad-index="0"]').dragTo(squad.locator('[data-squad-index="2"]'))
+  await expect(squad.locator('[data-squad-index="0"]')).toHaveAttribute('data-reorderable', 'true')
+  // Trascinamento con il puntatore: il trascinamento nativo non arriva alla pagina nella versione desktop.
+  const from = (await squad.locator('[data-squad-index="0"]').boundingBox())!
+  const to = (await squad.locator('[data-squad-index="2"]').boundingBox())!
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(from.x + from.width / 2 + 20, from.y + from.height / 2, { steps: 4 })
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 })
+  await expect(squad.locator('[data-squad-index="2"]')).toHaveAttribute('data-drop-target', 'true')
+  await page.mouse.up()
   await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.giocatore1.squadra.map((p: { istanzaId: string }) => p.istanzaId)))
     .toEqual(['third', 'second', 'first'])
   await expect(squad.locator('[data-squad-index="0"] strong')).toHaveText('Terzo')
+  // Il trascinamento non apre la scheda della squadra; un clic semplice sì.
+  await expect(page.locator('.pu-team-screen')).toHaveCount(0)
   const turn = await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.turnoOverworld)
   expect(turn).toEqual({ giocatoreAttivo: 1, azioniRimaste: 2 })
 })
