@@ -8979,13 +8979,14 @@
     "reward": {
      "coins": 0,
      "items": {
-      "abbonamento-spostamenti": 1
+      "abbonamento-spostamenti": 1,
+      "masterball": 1
      }
     },
     "action": {
      "kind": "dialogue"
     },
-    "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
+    "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento). AnimeeTopi aggiunge anche un Sacchettino Supremo: cattura garantita."
    }
   },
   {
@@ -9411,6 +9412,75 @@
      "trainerId": 327
     },
     "outcome": "«Dopo FedeAsc, che ha Arkamon di tipo Fuoco e Terra, ti troverai davanti Paradox, che ha almeno un Arkamon di tipo Elettro.»"
+   }
+  },
+  {
+   "before": {
+    "id": "doc-nascondiglio-team-towers-abbonamento",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n1",
+    "title": "Abbonamento a Vita sugli Spostamenti",
+    "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme. Come riconoscimento ufficiale per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-epilogo-arresto"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "abbonamento-spostamenti": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento)."
+   },
+   "after": {
+    "id": "doc-nascondiglio-team-towers-abbonamento",
+    "mapId": "Nascondiglio_Team_Towers",
+    "nodeId": "n1",
+    "title": "Abbonamento a Vita sugli Spostamenti",
+    "dialogue": "AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme. Come riconoscimento ufficiale per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": [
+      "doc-nascondiglio-team-towers-epilogo-arresto"
+     ]
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "abbonamento-spostamenti": 1,
+      "masterball": 1
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto (un movimento). AnimeeTopi aggiunge anche un Sacchettino Supremo: cattura garantita."
    }
   }
  ],

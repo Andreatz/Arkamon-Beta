@@ -1,4 +1,4 @@
-import { getPokemon } from '@/data'
+import { ALLENATORI, getPokemon, squadraAllenatore } from '@/data'
 import { calcolaHPMax, determinaIniziativa } from '@/engine/battleEngine'
 import type { AllenatoreDef, PokemonIstanza, StatoBattaglia } from '@/types'
 
@@ -70,6 +70,24 @@ function leagueName(name: string): string {
 }
 
 /** Partial configuration is kept as a draft and can never start a campaign run. */
+/**
+ * Lega pronta dal Database (8 dicembre 2026, segnalazione dell'utente «è impossibile entrare alla Lega»): se la regia non ha
+ * salvato una configurazione, al primo ingresso si usano i Superquattro del Database (separati per giocatore), il rivale come
+ * Campione quando ha già lo starter scartato, la ripartenza dal primo incontro dopo una sconfitta e gli oggetti fra gli incontri.
+ * Una configurazione salvata dall'Admin ha sempre la precedenza.
+ */
+export function defaultLeagueConfiguration(database: DatabaseLeague | null): LeagueConfiguration | null {
+  if (!database) return null
+  return { version: 1, opponents: structuredClone(database.players[1]), opponents2: structuredClone(database.players[2]),
+    champion: database.champion ? structuredClone(database.champion) : null, defeat: 'restart', betweenBattleItems: true,
+    championEnabled: !!database.champion }
+}
+
+/** La configurazione salvata, oppure quella del Database se l'Admin non ne ha salvata una. */
+export function leagueConfigurationOrDefault(config: LeagueConfiguration | null, rivaleStarterId: number | null): LeagueConfiguration | null {
+  return config ?? defaultLeagueConfiguration(leagueFromDatabase(ALLENATORI, rivaleStarterId, (trainer, starter) => squadraAllenatore(trainer, starter)))
+}
+
 export function normalizeLeagueConfiguration(value: unknown): LeagueConfiguration | null {
   if (!record(value) || value.version !== 1 || !Array.isArray(value.opponents) || value.opponents.length !== 4) return null
   const draft = (v: unknown): LeagueOpponent => {

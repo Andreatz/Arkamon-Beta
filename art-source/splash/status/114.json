@@ -1,0 +1,36 @@
+{
+  "id": 114,
+  "name": "Watthawk",
+  "type": "Elettro",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/114.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/114-watthawk.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/114-watthawk.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 714924,
+  "sha256": "94b477012ec18a586c564f4456b71381275164e28eb24a03744f83a598c394ab",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

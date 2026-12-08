@@ -1,0 +1,36 @@
+{
+  "id": 170,
+  "name": "Masquifowl",
+  "type": "Erba",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/170.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/170-masquifowl.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/170-masquifowl.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 865938,
+  "sha256": "364fbf72b29273b2e29b4779f05270c2eb42b7865322a6b97f33af8611c021b4",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

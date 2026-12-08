@@ -167,7 +167,8 @@ export interface GameState extends GameSaveState {
   impostaNomeGiocatore: (giocatoreId: 1 | 2, nome: string) => void
 
   /** Assegna uno starter disponibile al prossimo giocatore che deve sceglierlo. */
-  scegliStarter: (specieId: number) => boolean
+  /** `primo`: chi sceglie per primo, deciso dal lancio della moneta del laboratorio (8 dicembre 2026). */
+  scegliStarter: (specieId: number, primo?: 1 | 2) => boolean
 
   /** Aggiunge un pokemon alla squadra (se piena va in deposito). */
   aggiungiPokemon: (giocatoreId: 1 | 2, istanza: PokemonIstanza) => void
@@ -499,11 +500,12 @@ export const useGameStore = create<GameState>()(
           } as Partial<GameState>
         }),
 
-      scegliStarter: (specieId) => {
+      scegliStarter: (specieId, primo = 1) => {
         const state = get()
-        const giocatoreId = !hasOwnedPokemon(state.giocatore1)
-          ? 1
-          : !hasOwnedPokemon(state.giocatore2) ? 2 : null
+        // 8 dicembre 2026: la moneta del laboratorio decide chi sceglie per primo; poi tocca all'altro.
+        const secondo = primo === 1 ? 2 : 1
+        const ha = (id: 1 | 2) => hasOwnedPokemon(id === 1 ? state.giocatore1 : state.giocatore2)
+        const giocatoreId = !ha(primo) && !ha(secondo) ? primo : !ha(1) ? 1 : !ha(2) ? 2 : null
         const scelti = [...getOwnedPokemon(state.giocatore1), ...getOwnedPokemon(state.giocatore2)]
           .map((pokemon) => pokemon.specieId)
         if (!giocatoreId || !STARTER_IDS.some((id) => id === specieId) || scelti.includes(specieId)) {
@@ -513,10 +515,12 @@ export const useGameStore = create<GameState>()(
         if (!istanza) return false
         const chiaveG = giocatoreId === 1 ? 'giocatore1' : 'giocatore2'
         const rimanenti = STARTER_IDS.filter((id) => id !== specieId && !scelti.includes(id))
+        const altro = giocatoreId === 1 ? 2 : 1
+        const ultimo = ha(altro)
         return set({
           [chiaveG]: { ...state[chiaveG], squadra: [istanza] },
-          giocatoreAttivo: giocatoreId === 1 ? 2 : state.turnoOverworld.giocatoreAttivo,
-          ...(giocatoreId === 2 && rimanenti.length === 1 ? { rivaleStarterId: rimanenti[0] } : {}),
+          giocatoreAttivo: ultimo ? state.turnoOverworld.giocatoreAttivo : altro,
+          ...(ultimo && rimanenti.length === 1 ? { rivaleStarterId: rimanenti[0] } : {}),
         } as Partial<GameState>)
       },
 

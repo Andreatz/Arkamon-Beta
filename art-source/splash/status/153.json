@@ -1,0 +1,36 @@
+{
+  "id": 153,
+  "name": "Ghospell",
+  "type": "Psico",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/153.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/153-ghospell.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/153-ghospell.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 678768,
+  "sha256": "3fc9c0befb0498cc34fee5474576b43cca1a87bc0c49bf195863cf65ec00e440",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

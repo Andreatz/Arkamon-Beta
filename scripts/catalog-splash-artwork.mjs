@@ -8,6 +8,7 @@ const defaultRoot = fileURLToPath(new URL('..', import.meta.url))
 const approvedStatuses = new Set(['approved-visual', 'ui-validated', 'ui-validated-v2'])
 const safeZone = { left: .35, top: .18, right: .65, bottom: .82 }
 const focusSafeZone = { left: .31, top: .23, right: .65, bottom: .80 }
+export const MAX_SPLASH_ID = 206
 const sha256 = value => createHash('sha256').update(value).digest('hex')
 
 function requireValue(condition, message, context) {
@@ -88,7 +89,8 @@ export async function buildSplashArtworkCatalog({ root = defaultRoot, check = fa
       skipped.push({ id: record.id, status: record.status ?? 'unreviewed' })
       continue
     }
-    requireValue(Number.isInteger(record.id) && record.id >= 1 && record.id <= 110, 'id must identify a playable catalog form (1–110)', context)
+    // Dall'8 dicembre 2026 le illustrazioni coprono tutte le 206 specie giocabili.
+    requireValue(Number.isInteger(record.id) && record.id >= 1 && record.id <= MAX_SPLASH_ID, `id must identify a playable catalog form (1–${MAX_SPLASH_ID})`, context)
     requireValue(!ids.has(record.id), `duplicate approved form ${record.id}`, context)
     ids.add(record.id)
     requireValue(filename === `${String(record.id).padStart(3, '0')}.json`, 'status filename must match the form ID', context)

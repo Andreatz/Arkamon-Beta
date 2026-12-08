@@ -1,0 +1,36 @@
+{
+  "id": 167,
+  "name": "Bogfly",
+  "type": "Erba",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/167.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/167-bogfly.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/167-bogfly.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 720298,
+  "sha256": "8c80be9003d3a7386392bd5da67ab9960ff5c314edfdd7e31d7a7f38b2e58289",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

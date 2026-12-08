@@ -335,7 +335,7 @@ describe('damage and KO after the visible dice result', () => {
         const resolved = risolviAttaccanteDopoMossa(attack)
         expect(resolved.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13, specieId: 2 })
         expect(calcolaHPMax(resolved.istanzaPrimaDelContraccolpo)).toBe(27)
-        expect(resolved.autodanno).toBe(13)
+        expect(resolved.autodanno).toBe(12)
         visibleAttacker = resolved.istanza
         events.push('XP then recoil')
         outcome = esitoSquadre(

@@ -1,0 +1,36 @@
+{
+  "id": 186,
+  "name": "Avalusk",
+  "type": "Normale",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/186.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/186-avalusk.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/186-avalusk.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 813738,
+  "sha256": "6a20c60361a96058fe3bf85551814cc6ad64dd003ae77aac67f340787daa3e88",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

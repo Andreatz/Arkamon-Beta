@@ -25,7 +25,7 @@ describe('clean species splash artwork', () => {
     for (const artwork of generatedCatalog) expect(getSplashArtwork(artwork.speciesId)).toEqual(artwork)
     // Painting bounds change when the source is repainted; identity and catalog mapping stay stable.
     expect(getSplashArtwork(5)).toMatchObject({ speciesId: 5, src: '/backgrounds/arkamon-splash/005-darklaw.webp', label: 'Illustrazione di Darklaw', objectPosition: '50% 50%', aspectRatio: '16 / 9' })
-    for (const id of [undefined, 0, 111, -1, NaN]) expect(getSplashArtwork(id)).toBeUndefined()
+    for (const id of [undefined, 0, 207, -1, NaN]) expect(getSplashArtwork(id)).toBeUndefined()
   })
 
   it('changes backgrounds only in Squadra and Arkadex after a ready artwork is supplied', () => {
@@ -44,15 +44,15 @@ describe('clean species splash artwork', () => {
   it('follows each player’s existing species selection without publishing a selection of its own', () => {
     const session = usePlayerUiSession.getState()
     session.select(1, { instanceId: 'darklaw-one', speciesId: 5 })
-    session.select(2, { instanceId: 'unsupported-two', speciesId: 111 })
+    session.select(2, { instanceId: 'unsupported-two', speciesId: 207 })
     const selected = (playerId: 1 | 2) => getSplashArtwork(usePlayerUiSession.getState().selection[playerId]?.speciesId)
     expect(selected(1)?.speciesId).toBe(5)
     expect(selected(2)).toBeUndefined()
-    session.select(1, { instanceId: 'unsupported-one', speciesId: 111 })
+    session.select(1, { instanceId: 'unsupported-one', speciesId: 207 })
     expect(selected(1)).toBeUndefined()
     session.select(2, { instanceId: 'darklaw-two', speciesId: 5 })
     expect(selected(2)?.speciesId).toBe(5)
-    expect(usePlayerUiSession.getState().selection).toEqual({ 1: { instanceId: 'unsupported-one', speciesId: 111 }, 2: { instanceId: 'darklaw-two', speciesId: 5 } })
+    expect(usePlayerUiSession.getState().selection).toEqual({ 1: { instanceId: 'unsupported-one', speciesId: 207 }, 2: { instanceId: 'darklaw-two', speciesId: 5 } })
   })
 
   it('keeps the fallback while decoding and only publishes a complete image', async () => {

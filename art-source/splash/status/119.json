@@ -1,0 +1,36 @@
+{
+  "id": 119,
+  "name": "Miasmard",
+  "type": "Oscurità",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/119.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/119-miasmard.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/119-miasmard.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 673840,
+  "sha256": "8f4fe28bcc2866d4eb6a48509795f47f44316cb35474b5e024e4b4c9efb66386",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

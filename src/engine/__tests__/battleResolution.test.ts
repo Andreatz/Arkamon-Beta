@@ -15,7 +15,7 @@ describe('risoluzione comune ai due lati', () => {
     const resolved = resolveBattleAttack(result, side, a, b)
     // Livello 15: gli HP attuali crescono con i massimi (11 → 13) e l'evoluzione è immediata.
     expect(resolved.attackerProgression.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13, specieId: 2 })
-    expect(resolved.attackerProgression.autodanno).toBe(13)
+    expect(resolved.attackerProgression.autodanno).toBe(12)
     expect(resolved.attacker).toMatchObject({ livello: 15, hp: 0 })
     expect(resolved.defender.hp).toBe(0)
     expect(resolved.defenderProgression).toBeUndefined()

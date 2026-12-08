@@ -1,0 +1,36 @@
+{
+  "id": 152,
+  "name": "Banshoof",
+  "type": "Psico",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/152.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/152-banshoof.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/152-banshoof.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 798776,
+  "sha256": "88321e15982c81f286c5c7eb08e46e20deca261004c8be6b1e05236c732f1193",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

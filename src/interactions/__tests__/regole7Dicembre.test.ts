@@ -209,11 +209,11 @@ describe('strade del 7 dicembre', () => {
   it('fra Cagliari e Palermo si va in nave; il Percorso 8 si riapre dopo il risveglio dell’Etna', () => {
     expect(isMainMapSeaRoute('Palermo', 'Cagliari')).toBe(true)
     expect(getAdjacentMainMapNodes('Cagliari')).toContain('Palermo')
-    // Notte del 7 dicembre: la nave parte solo dopo Ettore e Marco Cugia.
-    expect(mainRoadBlock(blocks, context(), 'Cagliari', 'Palermo', MAIN_MAP_BLOCK_ID)?.id).toBe('doc-nave-palermo-dopo-ettore-e-marco')
-    expect(mainRoadBlock(blocks, context({ completed: ['doc-cagliari-ettore', 'doc-cagliari-marco-cugia'] }), 'Cagliari', 'Palermo', MAIN_MAP_BLOCK_ID)).toBeUndefined()
+    // Notte del 7 dicembre: la nave parte solo dopo Ettore e Marco Cugia (e, dall'8 dicembre, dopo la palestra di Cagliari).
+    expect(mainRoadBlock(blocks, context({ gyms: [253] }), 'Cagliari', 'Palermo', MAIN_MAP_BLOCK_ID)?.id).toBe('doc-nave-palermo-dopo-ettore-e-marco')
+    expect(mainRoadBlock(blocks, context({ gyms: [253], completed: ['doc-cagliari-ettore', 'doc-cagliari-marco-cugia'] }), 'Cagliari', 'Palermo', MAIN_MAP_BLOCK_ID)).toBeUndefined()
     expect(mainRoadBlock(blocks, context(), 'Cagliari', 'Percorso_8', MAIN_MAP_BLOCK_ID)?.id).toBe('doc-percorso-8-chiuso-fino-all-etna')
-    expect(mainRoadBlock(blocks, context({ completed: ['doc-nascondiglio-team-towers-risveglio'] }), 'Palermo', 'Percorso_8', MAIN_MAP_BLOCK_ID)).toBeUndefined()
+    expect(mainRoadBlock(blocks, context({ gyms: [253], completed: ['doc-nascondiglio-team-towers-risveglio'] }), 'Palermo', 'Percorso_8', MAIN_MAP_BLOCK_ID)).toBeUndefined()
     const cagliari = getLocalMap('Cagliari')!, palermo = getLocalMap('Palermo')!
     expect(Object.values(builtInExits(cagliari))).toContain('Palermo')
     expect(Object.values(builtInExits(palermo))).toContain('Cagliari')

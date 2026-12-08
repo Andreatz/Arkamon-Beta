@@ -103,6 +103,20 @@
   color: var(--battle-gold-bright);
   text-shadow: 0 2px 3px #000c;
 }
+/* 8 dicembre 2026: con il tipo noto il medaglione mostra il suo emblema al posto della scritta «HP». */
+[data-battle-layout-root][data-reference-ui="aurora"] .battle-hp-medallion[data-medallion-type]::after { content: none; }
+[data-battle-layout-root][data-reference-ui="aurora"] .battle-hp-medallion-type {
+  position: absolute;
+  left: -1.5%;
+  top: 50%;
+  z-index: 3;
+  height: 108%;
+  aspect-ratio: 396 / 400;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+}
+[data-battle-layout-root][data-reference-ui="aurora"] .battle-hp-medallion-type > .battle-type-emblem { width: 58%; height: 58%; margin: 0; }
 [data-battle-layout-root][data-reference-ui="aurora"] [data-battle-framed] [data-ui-hp-track] { border-radius: 999px; background: rgb(3 12 24 / 0.88); }
 [data-battle-layout-root][data-reference-ui="aurora"] [data-battle-framed] .battle-hp-track-frame { inset: -36% -3.5%; }
 /* 5 dicembre 2026: nome e livello al centro della fascia scura della targa (alta il 60% del riquadro), fra il

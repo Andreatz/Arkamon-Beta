@@ -1,0 +1,36 @@
+{
+  "id": 157,
+  "name": "Hypnote",
+  "type": "Psico",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/157.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/157-hypnote.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/157-hypnote.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 814620,
+  "sha256": "ed4fc08a35a6d1e0cb213edd8f8ed2424665987b93ad90162849d29201571a37",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

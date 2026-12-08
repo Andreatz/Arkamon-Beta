@@ -161,7 +161,7 @@ describe('costoSuprema per la UI', () => {
 })
 
 describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
-  it('assegna il livello (gli HP attuali crescono con i massimi) prima del costo nuovo, anche se il contraccolpo manda KO', () => {
+  it('assegna il livello (gli HP attuali crescono con i massimi) prima del costo mostrato, anche se il contraccolpo manda KO', () => {
     const att = mkIstanza(1, 6, 5)
     const dif = mkIstanza(13, 5, 1)
     const ris = calcolaAzioneSuprema(att, dif, 0, () => 0)!
@@ -174,18 +174,19 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
     // 5 dicembre 2026: HP massimi 13 → 15, gli attuali 5 → 7.
     expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 7, xp: 0, hp: 7 })
     expect(calcolaHPMax(risolto.istanzaPrimaDelContraccolpo)).toBe(15)
-    expect(risolto.autodanno).toBe(7)
+    // 8 dicembre 2026: il costo resta quello mostrato prima della mossa (metà di 13), non quello del livello nuovo.
+    expect(risolto.autodanno).toBe(6)
     expect(risolto.istanza).toMatchObject({ livello: 7, xp: 0, hp: 0 })
     expect(risolto.evoluzionePendente).toBeNull()
     const messaggioKO = `${dif.nome} non può più combattere!`
     const messaggioLivello = `${att.nome} è salito al livello 7!`
-    const messaggioCosto = `${att.nome} si scarica e perde 7 HP!`
+    const messaggioCosto = `${att.nome} si scarica e perde 6 HP!`
     expect(risolto.messaggi.indexOf(messaggioKO)).toBeLessThan(risolto.messaggi.indexOf(messaggioLivello))
     expect(risolto.messaggi.indexOf(messaggioLivello)).toBeLessThan(risolto.messaggi.indexOf(messaggioCosto))
     expect(risolto.messaggi.filter((messaggio) => messaggio.includes('si scarica'))).toEqual([messaggioCosto])
   })
 
-  it('evolve subito dopo XP e KO; il costo usa il massimo della nuova forma', () => {
+  it('evolve subito dopo XP e KO; il costo resta quello della forma di prima', () => {
     const att = mkIstanza(1, 14, 11)
     const ris = calcolaAzioneSuprema(att, mkIstanza(13, 5, 1), 0, () => 0)!
     expect(calcolaHPMax(att)).toBe(25)
@@ -194,7 +195,7 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
     const risolto = risolviAttaccanteDopoMossa(ris)
     expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ specieId: 2, livello: 15, hp: 13 })
     expect(calcolaHPMax(risolto.istanzaPrimaDelContraccolpo)).toBe(27)
-    expect(risolto.autodanno).toBe(13)
+    expect(risolto.autodanno).toBe(12)
     expect(risolto.istanza).toMatchObject({ specieId: 2, livello: 15, hp: 0 })
     expect(risolto.evoluzionePendente).toEqual({ nuovaSpecieId: 2 })
     expect(risolto.messaggi.some((messaggio) => messaggio.includes('evolvendo'))).toBe(true)
@@ -206,11 +207,11 @@ describe('KO del bersaglio, XP e contraccolpo Suprema', () => {
     const ris = calcolaAzioneSuprema(att, mkIstanza(13, 5, 1), 0, () => 0)!
     const risolto = risolviAttaccanteDopoMossa(ris)
     expect(risolto.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 7, hp: 8 })
-    expect(risolto.autodanno).toBe(7)
+    expect(risolto.autodanno).toBe(6)
     expect(risolto.istanza).toMatchObject({ livello: 7, hp: 0 })
     // Con HP sufficienti sopravvive e tiene gli HP del livello.
     const sano = risolviAttaccanteDopoMossa(calcolaAzioneSuprema(mkIstanza(1, 6, 13), mkIstanza(13, 5, 1), 0, () => 0)!)
-    expect(sano.istanza).toMatchObject({ livello: 7, hp: 8 })
+    expect(sano.istanza).toMatchObject({ livello: 7, hp: 9 })
   })
 
   it('senza KO del bersaglio mantiene il livello, azzera XP legacy e applica soltanto il costo corrente', () => {

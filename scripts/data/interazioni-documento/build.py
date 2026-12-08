@@ -134,6 +134,9 @@ for m, entries in R.items():
         elif k == 'bike_reward':
             d['cost']['items'] = {'volantino-consegnato': 5}; d['reward']['items'] = {e['item']: 1}
             d['dialogue'] = 'Consegna le 5 ricevute dei volantini e ritira il mezzo gratis.'
+        elif k == 'legendary':
+            # 8 dicembre 2026: Voider e Oniros nei luoghi leggendari dei Percorsi 3 e 11, catturabili.
+            d['action'] = {'kind': 'encounter', 'speciesId': e['species'], 'level': e['level']}
         elif k == 'dragon':
             # 7 dicembre 2026: Draghi Leggendari dell'Etna, da sconfiggere senza cattura.
             d['action'] = {'kind': 'encounter', 'speciesId': e['species'], 'level': e['level'], 'noCapture': True}
@@ -177,10 +180,10 @@ text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
 # Le voci cambiate rispetto a una revisione precedente si aggiornano nei cataloghi salvati soltanto se la regia
 # non le ha modificate; le voci tolte (REMOVED_IDS di spec.py) si tolgono alla stessa condizione. Il confronto
-# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json, revision-11.json, revision-12.json, revision-13.json e revision-14.json.
+# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json, revision-11.json, revision-12.json, revision-13.json, revision-14.json e revision-15.json.
 current = {d['id']: d for d in out}
 updates, removals = [], []
-for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json', 'revision-12.json', 'revision-13.json', 'revision-14.json'):
+for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json', 'revision-12.json', 'revision-13.json', 'revision-14.json', 'revision-15.json'):
     for before in json.loads((HERE / name).read_text()):
         if before['id'] in current:
             if before != current[before['id']] and all(u['before'] != before for u in updates):

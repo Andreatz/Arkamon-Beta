@@ -558,11 +558,13 @@ export function HpBar({
     >
       {painted && <>
         <BattleFrame kind="hp-banner" className="battle-hp-banner-frame" />
-        <span className="battle-hp-medallion" data-ui-asset-decoration="" aria-hidden="true"><GameArt id="battle-hp-medallion" /></span>
+        <span className="battle-hp-medallion" data-ui-asset-decoration="" data-medallion-type={tipo ? '' : undefined} aria-hidden="true"><GameArt id="battle-hp-medallion" /></span>
+        {/* 8 dicembre 2026 (richiesta dell'utente): l'emblema del tipo prende il posto della scritta «HP» nel medaglione. */}
+        {tipo && <span className="battle-hp-medallion-type"><BattleTypeEmblem tipo={tipo} /></span>}
       </>}
       {stato && <span className="absolute bottom-full left-0 z-30 -translate-x-1/4 sm:mb-1"><StatusToken stato={stato} compact /></span>}
       <div data-ui-hp-labels="" className="absolute left-[13.5%] right-[6.5%] top-[15%] flex items-center justify-between gap-3">
-        {tipo && <BattleTypeEmblem tipo={tipo} />}
+        {tipo && !painted && <BattleTypeEmblem tipo={tipo} />}
         <span
           data-admin-layout-text-key="pokemon-name"
           title={nome}
@@ -669,7 +671,7 @@ export function SupremeButton({ disabled, recoil, onClick }: {
       type="button"
       aria-label="Mossa Suprema"
       data-ui-asset-surface=""
-      title={`Scegli un attacco: danno doppio, contraccolpo ${recoil} HP al livello attuale; 50% degli HP massimi dopo eventuale salita di livello`}
+      title={`Scegli un attacco: danno doppio, contraccolpo ${recoil} HP (50% degli HP massimi attuali, anche se l'Arkamon sale di livello)`}
       disabled={disabled}
       onClick={onClick}
       data-battle-framed={hasBattleFrame('supreme') || undefined}

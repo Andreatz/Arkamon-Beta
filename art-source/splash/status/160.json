@@ -1,0 +1,36 @@
+{
+  "id": 160,
+  "name": "Fulvibe",
+  "type": "Elettro",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/160.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/160-fulvibe.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/160-fulvibe.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 762856,
+  "sha256": "a946be7a2295fcfa21876b304b84341e280bcd230f2705add534b973da0fd355",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

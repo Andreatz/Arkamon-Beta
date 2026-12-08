@@ -2308,5 +2308,2021 @@
       "right": 0.623,
       "bottom": 0.779
     }
+  },
+  {
+    "speciesId": 111,
+    "src": "/backgrounds/arkamon-splash/111-cinderon.webp",
+    "sha256": "9c0a639839e2ea0d2343e7e4d17bdc397b68332d5d0d75b145eb05b8cd82c534",
+    "label": "Illustrazione di Cinderon",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 112,
+    "src": "/backgrounds/arkamon-splash/112-cinderon.webp",
+    "sha256": "143f877c38345127282bf39823af29c842f7c2d24277e8e5190b2085bb825215",
+    "label": "Illustrazione di Cinderon",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 113,
+    "src": "/backgrounds/arkamon-splash/113-cinderon.webp",
+    "sha256": "c6bff3a06290b01a24957c60816f25b4c3567907c5d8665ec1c06134d6032902",
+    "label": "Illustrazione di Cinderon",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 114,
+    "src": "/backgrounds/arkamon-splash/114-watthawk.webp",
+    "sha256": "94b477012ec18a586c564f4456b71381275164e28eb24a03744f83a598c394ab",
+    "label": "Illustrazione di Watthawk",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 115,
+    "src": "/backgrounds/arkamon-splash/115-watthawk.webp",
+    "sha256": "ce8c290616633ef384ede5b9a559ccc74fa8e0d628abf57936b08cbe569c07e9",
+    "label": "Illustrazione di Watthawk",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 116,
+    "src": "/backgrounds/arkamon-splash/116-watthawk.webp",
+    "sha256": "29cffbb64993b142e7395640e9f37e7f99700b21b64a02df6abfd810b2d9a2d2",
+    "label": "Illustrazione di Watthawk",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 117,
+    "src": "/backgrounds/arkamon-splash/117-majestice.webp",
+    "sha256": "e1850a6f93da4bf7ca3eba184d9c7fa5acdc284557df878fb70b8bc7d513ffce",
+    "label": "Illustrazione di Majestice",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 118,
+    "src": "/backgrounds/arkamon-splash/118-majestice.webp",
+    "sha256": "a0d706b976436b50670b8444114438b31af5a961e3eab2a281bae42196021b67",
+    "label": "Illustrazione di Majestice",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 119,
+    "src": "/backgrounds/arkamon-splash/119-miasmard.webp",
+    "sha256": "8f4fe28bcc2866d4eb6a48509795f47f44316cb35474b5e024e4b4c9efb66386",
+    "label": "Illustrazione di Miasmard",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 120,
+    "src": "/backgrounds/arkamon-splash/120-brimshell.webp",
+    "sha256": "41e5cfc30585c57abf10a8b2c631f28444f7341fd5ad5d755efffc1ba7bafcde",
+    "label": "Illustrazione di Brimshell",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 121,
+    "src": "/backgrounds/arkamon-splash/121-brimshell.webp",
+    "sha256": "6e9717e86acb75bd8f3aa4ec88bcc0dd566527aa14fc35e30e6e7cd37d0e711d",
+    "label": "Illustrazione di Brimshell",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 122,
+    "src": "/backgrounds/arkamon-splash/122-volturn.webp",
+    "sha256": "2864a30481b19c9c5f689b5483742b94d1ab21e61391a6948915643140bc582f",
+    "label": "Illustrazione di Volturn",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 123,
+    "src": "/backgrounds/arkamon-splash/123-galvastein.webp",
+    "sha256": "e9b839997982dd97f925791d37fcf5a00c79583db803ee91f66b17e4bc2c4efe",
+    "label": "Illustrazione di Galvastein",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 124,
+    "src": "/backgrounds/arkamon-splash/124-galvastein.webp",
+    "sha256": "e51513eb4948c354cf67e7731bd7d600eddc9ed705b2e973fee91b0cb9943ec3",
+    "label": "Illustrazione di Galvastein",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 125,
+    "src": "/backgrounds/arkamon-splash/125-frostpaw.webp",
+    "sha256": "9b62f998c6f25478aaddfae924609d17195a85658e7755fecd6b6914755a5eb6",
+    "label": "Illustrazione di Frostpaw",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 126,
+    "src": "/backgrounds/arkamon-splash/126-frostpaw.webp",
+    "sha256": "d636fbbd301597e307f2c01e28a94fba3651132aa8ba2ea8e59e6968835db48b",
+    "label": "Illustrazione di Frostpaw",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 127,
+    "src": "/backgrounds/arkamon-splash/127-lilydea.webp",
+    "sha256": "95ec8663ac027c3b519c37c9243c432fe2a3228f006bf6447f871211b3c10379",
+    "label": "Illustrazione di Lilydea",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 128,
+    "src": "/backgrounds/arkamon-splash/128-nyxclaw.webp",
+    "sha256": "3480182919ff97f48a875f092abb9de66241e5abc62700a36b1aab3878637256",
+    "label": "Illustrazione di Nyxclaw",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 129,
+    "src": "/backgrounds/arkamon-splash/129-nyxclaw.webp",
+    "sha256": "d88a6ae60466f910037a5ba1aecd495322ac583022c25176becc52c849d54714",
+    "label": "Illustrazione di Nyxclaw",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 130,
+    "src": "/backgrounds/arkamon-splash/130-axolux.webp",
+    "sha256": "e046cd0986beaede622a88a2e713d6e9bfbe8d07a42649f8bc910afff33320be",
+    "label": "Illustrazione di Axolux",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 131,
+    "src": "/backgrounds/arkamon-splash/131-nyxclaw-luce.webp",
+    "sha256": "1127729bbd6a4cf798f54b69792b142f3ac27fdf46e38eb407439fe2eb263936",
+    "label": "Illustrazione di Nyxclaw (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 132,
+    "src": "/backgrounds/arkamon-splash/132-ampereel-luce.webp",
+    "sha256": "faf5462d8741953c99514f493a1bc8334871af5a49b8dd27a9cb8065354e40d5",
+    "label": "Illustrazione di Ampereel (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 133,
+    "src": "/backgrounds/arkamon-splash/133-crawgoyle-luce.webp",
+    "sha256": "6251b2cab960212ecf03f786557854fe1ef99b8b363904ee96e95341e2eca84e",
+    "label": "Illustrazione di Crawgoyle (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 134,
+    "src": "/backgrounds/arkamon-splash/134-cerebron-luce.webp",
+    "sha256": "c19ca07858b44c6d7ddf214358b9919b54f215cf3c55bac1c0f9afc96507a810",
+    "label": "Illustrazione di Cerebron (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 135,
+    "src": "/backgrounds/arkamon-splash/135-deephion-luce.webp",
+    "sha256": "98bd37b5a7cab5408427ec5e96485ff8fcf599df73dc0f51855855499ce7a695",
+    "label": "Illustrazione di Deephion (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 136,
+    "src": "/backgrounds/arkamon-splash/136-silvard-luce.webp",
+    "sha256": "67ff612427800b83316de307ec50858714d566dca852bcc07b9ae3bd31fd4c9a",
+    "label": "Illustrazione di Silvard (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 137,
+    "src": "/backgrounds/arkamon-splash/137-blazion-luce.webp",
+    "sha256": "61ef7ac5d761cc44e7542285548012277b26cde38fe8fb4a40191fdca1e80ae0",
+    "label": "Illustrazione di Blazion (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 138,
+    "src": "/backgrounds/arkamon-splash/138-fluffet-luce.webp",
+    "sha256": "e57f3c67267b59566cc9dcf64cf8ea1aa262702a10e1b8ee99cee182ef22b8f7",
+    "label": "Illustrazione di Fluffet (luce)",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 139,
+    "src": "/backgrounds/arkamon-splash/139-bulldoyle.webp",
+    "sha256": "49ffb18d6f8be03257f6177f400db3b84145e01edb90ccfb163f6fd543955ead",
+    "label": "Illustrazione di Bulldoyle",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 140,
+    "src": "/backgrounds/arkamon-splash/140-meridias.webp",
+    "sha256": "e6fe527c22193b926f9f8ee7980b59d3151dc1ab28445e618d57c70bcad0ccbd",
+    "label": "Illustrazione di Meridias",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 141,
+    "src": "/backgrounds/arkamon-splash/141-tecton.webp",
+    "sha256": "eccd8ebb320693ea3b5d582d31f62c0b82613aa6226f87c46a8a9abdce29542a",
+    "label": "Illustrazione di Tecton",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 142,
+    "src": "/backgrounds/arkamon-splash/142-tecton.webp",
+    "sha256": "cdade8a065c4797e7263dc9cd1a75f73dec37dd8cfd71549053cc27ee3b2842b",
+    "label": "Illustrazione di Tecton",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 143,
+    "src": "/backgrounds/arkamon-splash/143-stacklay.webp",
+    "sha256": "d9275638a757956a393559c3684840478375a499630c7eab41fa5696f295c213",
+    "label": "Illustrazione di Stacklay",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 144,
+    "src": "/backgrounds/arkamon-splash/144-stacklay.webp",
+    "sha256": "ac62086c7a069717c44768496e40678372a41937ad7a160eef5b2ea3b9638503",
+    "label": "Illustrazione di Stacklay",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 145,
+    "src": "/backgrounds/arkamon-splash/145-stacklay.webp",
+    "sha256": "cd892a4f1955b8cfb2f7739621b3ef2d5a1aeadbe06d90160df2c3f1b47e65ba",
+    "label": "Illustrazione di Stacklay",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 146,
+    "src": "/backgrounds/arkamon-splash/146-geomit.webp",
+    "sha256": "73a46bd1f9773791ad213d23e194d892be78731e532ed3c220b237eae3e730bf",
+    "label": "Illustrazione di Geomit",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 147,
+    "src": "/backgrounds/arkamon-splash/147-geomit.webp",
+    "sha256": "92900edc213904fd4e20789eee045b489a14c4051dcf544e65aa5848a4f83f04",
+    "label": "Illustrazione di Geomit",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 148,
+    "src": "/backgrounds/arkamon-splash/148-geomit.webp",
+    "sha256": "493e3165947b41e0f1b2ae1065a49ae395bfddb0fc935e333115963d67078091",
+    "label": "Illustrazione di Geomit",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 149,
+    "src": "/backgrounds/arkamon-splash/149-vitreoth.webp",
+    "sha256": "0672d3800bf2020eb50cf07d4fa1c49afc968b4d348e3c589bff15ee2b165608",
+    "label": "Illustrazione di Vitreoth",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 150,
+    "src": "/backgrounds/arkamon-splash/150-vitreoth.webp",
+    "sha256": "8d455a591d2a99e83ed87198de6c7e514d94564052ca95782b076f028ab2fa37",
+    "label": "Illustrazione di Vitreoth",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 151,
+    "src": "/backgrounds/arkamon-splash/151-banshoof.webp",
+    "sha256": "0fd81d34f4895dcdc4cd04b575133003502992dd0833ea92497d14d0b5bfc9ca",
+    "label": "Illustrazione di Banshoof",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 152,
+    "src": "/backgrounds/arkamon-splash/152-banshoof.webp",
+    "sha256": "88321e15982c81f286c5c7eb08e46e20deca261004c8be6b1e05236c732f1193",
+    "label": "Illustrazione di Banshoof",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 153,
+    "src": "/backgrounds/arkamon-splash/153-ghospell.webp",
+    "sha256": "3fc9c0befb0498cc34fee5474576b43cca1a87bc0c49bf195863cf65ec00e440",
+    "label": "Illustrazione di Ghospell",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 154,
+    "src": "/backgrounds/arkamon-splash/154-ghospell.webp",
+    "sha256": "a421d98187a03324817fc507361c3718756fef18ab7fa99821ca181050a0cd3e",
+    "label": "Illustrazione di Ghospell",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 155,
+    "src": "/backgrounds/arkamon-splash/155-ghospell.webp",
+    "sha256": "42f44c49e5ec246b5ccc9b0c3d400a9361d13b8c24a3fd36c86a349af8e2edb4",
+    "label": "Illustrazione di Ghospell",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 156,
+    "src": "/backgrounds/arkamon-splash/156-hypnote.webp",
+    "sha256": "3ba307d0158348b1fa5776a065c740bbb529c3286644a91e4c4fec0090670933",
+    "label": "Illustrazione di Hypnote",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 157,
+    "src": "/backgrounds/arkamon-splash/157-hypnote.webp",
+    "sha256": "ed4fc08a35a6d1e0cb213edd8f8ed2424665987b93ad90162849d29201571a37",
+    "label": "Illustrazione di Hypnote",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 158,
+    "src": "/backgrounds/arkamon-splash/158-hypnote.webp",
+    "sha256": "efc53de72ee76f93a4f8bd317ac9d39406c4282e9fc33d49668d6db0114c74eb",
+    "label": "Illustrazione di Hypnote",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 159,
+    "src": "/backgrounds/arkamon-splash/159-mumpox.webp",
+    "sha256": "b3274747ceb5d94190e12ee227d9e75852c8bc839e06e2b248dc59490d8fc7e2",
+    "label": "Illustrazione di Mumpox",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 160,
+    "src": "/backgrounds/arkamon-splash/160-fulvibe.webp",
+    "sha256": "a946be7a2295fcfa21876b304b84341e280bcd230f2705add534b973da0fd355",
+    "label": "Illustrazione di Fulvibe",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 161,
+    "src": "/backgrounds/arkamon-splash/161-fulvibe.webp",
+    "sha256": "95f9e703362e76fb36c5557cb02b9307664b4e3888c7d0e02987e52d683b6da7",
+    "label": "Illustrazione di Fulvibe",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 162,
+    "src": "/backgrounds/arkamon-splash/162-fulvibe.webp",
+    "sha256": "93ba21bea729631b27c7615f690f9a8ba01281cf6f2fe0413d15725f7a0e892a",
+    "label": "Illustrazione di Fulvibe",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 163,
+    "src": "/backgrounds/arkamon-splash/163-phyllodillo.webp",
+    "sha256": "1b3825821c5f2f37de31ee01809cbd0ecf033c201be686b8bf34ec957d6db1c3",
+    "label": "Illustrazione di Phyllodillo",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 164,
+    "src": "/backgrounds/arkamon-splash/164-phyllodillo.webp",
+    "sha256": "26d8cd968901ddf37120ea123547f42c356a7ce711c3d12223c99e47b1c6aa32",
+    "label": "Illustrazione di Phyllodillo",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 165,
+    "src": "/backgrounds/arkamon-splash/165-phyllodillo.webp",
+    "sha256": "25346d2f979e3f085c041617fe488f4661fb253699b67c6d35a0deb9a20c8ee1",
+    "label": "Illustrazione di Phyllodillo",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 166,
+    "src": "/backgrounds/arkamon-splash/166-bogfly.webp",
+    "sha256": "fc8037537d0553756fc779cafb882a9d4c4c7738e29e131abe7521349681223d",
+    "label": "Illustrazione di Bogfly",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 167,
+    "src": "/backgrounds/arkamon-splash/167-bogfly.webp",
+    "sha256": "8c80be9003d3a7386392bd5da67ab9960ff5c314edfdd7e31d7a7f38b2e58289",
+    "label": "Illustrazione di Bogfly",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 168,
+    "src": "/backgrounds/arkamon-splash/168-bogfly.webp",
+    "sha256": "6735eb67d56be460ca60c09a14cebe8c145365bfa74468833994bc8faa8ec256",
+    "label": "Illustrazione di Bogfly",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 169,
+    "src": "/backgrounds/arkamon-splash/169-masquifowl.webp",
+    "sha256": "cb145086113b3f282a38831fc8e2ef256abf22c6e772a60b803de8c5ebe43567",
+    "label": "Illustrazione di Masquifowl",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 170,
+    "src": "/backgrounds/arkamon-splash/170-masquifowl.webp",
+    "sha256": "364fbf72b29273b2e29b4779f05270c2eb42b7865322a6b97f33af8611c021b4",
+    "label": "Illustrazione di Masquifowl",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 171,
+    "src": "/backgrounds/arkamon-splash/171-nightmare.webp",
+    "sha256": "95aa08b7d0cf57e3a02015e98c00c8e189f6d9fb5a0d4d0ba2e120fb52405f2f",
+    "label": "Illustrazione di Nightmare",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 172,
+    "src": "/backgrounds/arkamon-splash/172-nightmare.webp",
+    "sha256": "fa51413ac2ac38eb2f0a9b226a25e5098f33b79a59163bfced90b0c2538a20d0",
+    "label": "Illustrazione di Nightmare",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 173,
+    "src": "/backgrounds/arkamon-splash/173-nightmare.webp",
+    "sha256": "c085856cbcf56b5782dab1868355352bc5e5ae59c1ec46af2dd8ed102d3deaaa",
+    "label": "Illustrazione di Nightmare",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 174,
+    "src": "/backgrounds/arkamon-splash/174-toxicamp.webp",
+    "sha256": "5b62acc7df0f4de6ef600bd8c1b9ec13f9779b30f9a089177b40138a6224235a",
+    "label": "Illustrazione di Toxicamp",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 175,
+    "src": "/backgrounds/arkamon-splash/175-toxicamp.webp",
+    "sha256": "20462a17d7129b31cd5cb845bd33868ca7dde3b6a04050c7e0f4860b100c3cbb",
+    "label": "Illustrazione di Toxicamp",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 176,
+    "src": "/backgrounds/arkamon-splash/176-toxicamp.webp",
+    "sha256": "e3acddb8dceff3d3309fdedcb0fb157cc73c048140bf2597f08234b2224f0df2",
+    "label": "Illustrazione di Toxicamp",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 177,
+    "src": "/backgrounds/arkamon-splash/177-grimbird.webp",
+    "sha256": "45132af4f3cd0697700647972b7c8245db575e0ad4792253730affbcc01b4295",
+    "label": "Illustrazione di Grimbird",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 178,
+    "src": "/backgrounds/arkamon-splash/178-grimbird.webp",
+    "sha256": "263fbef4e1b064114be15103ee129b3c576bcaa8d25e3c89eff6cb4dca3f6666",
+    "label": "Illustrazione di Grimbird",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 179,
+    "src": "/backgrounds/arkamon-splash/179-sulphurix.webp",
+    "sha256": "f5719d5d3244875a94140df6c0a4b1096fac8b92e88fbd88d478ad2b6cce45c1",
+    "label": "Illustrazione di Sulphurix",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 180,
+    "src": "/backgrounds/arkamon-splash/180-sulphurix.webp",
+    "sha256": "195c5837cd385cab1d65bcad98e3d5a5cdef0603a9cb2b64fc58dacdc7611ebe",
+    "label": "Illustrazione di Sulphurix",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 181,
+    "src": "/backgrounds/arkamon-splash/181-sulphurix.webp",
+    "sha256": "0a524a9cd9982c1ba0d17d4b37ca7a069984db5acea6632c11da7f9c019ae964",
+    "label": "Illustrazione di Sulphurix",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 182,
+    "src": "/backgrounds/arkamon-splash/182-steambull.webp",
+    "sha256": "0f7951b87b5a9ec0c8c3ba69ae17f775d4d5137c81f15f9eb5755ec9f78aff90",
+    "label": "Illustrazione di Steambull",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 183,
+    "src": "/backgrounds/arkamon-splash/183-steambull.webp",
+    "sha256": "99ffd032308f2e7cedcc360d59a24bc4295a81a1b3930caad4e0c06c4cc6a57b",
+    "label": "Illustrazione di Steambull",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 184,
+    "src": "/backgrounds/arkamon-splash/184-sparfly.webp",
+    "sha256": "12ae55816648e4402fd737629f7699483f38324b65d5b0e48fb00cfbb7c5f5be",
+    "label": "Illustrazione di Sparfly",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 185,
+    "src": "/backgrounds/arkamon-splash/185-avalusk.webp",
+    "sha256": "f010ab62cd552cab10581b3b1045f9689aab9e27067ab4cffa2da71d6e5b42e9",
+    "label": "Illustrazione di Avalusk",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 186,
+    "src": "/backgrounds/arkamon-splash/186-avalusk.webp",
+    "sha256": "6a20c60361a96058fe3bf85551814cc6ad64dd003ae77aac67f340787daa3e88",
+    "label": "Illustrazione di Avalusk",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 187,
+    "src": "/backgrounds/arkamon-splash/187-avalusk.webp",
+    "sha256": "0727fb3d361eae45ab0ff93781a90946b0a69296b2bb899049c244cff9736224",
+    "label": "Illustrazione di Avalusk",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 188,
+    "src": "/backgrounds/arkamon-splash/188-goblivius.webp",
+    "sha256": "e44c16d6c08cf29f7f6eeab556bc01ceb4d39c471b6f7f8e930b5a3899a51596",
+    "label": "Illustrazione di Goblivius",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 189,
+    "src": "/backgrounds/arkamon-splash/189-goblivius.webp",
+    "sha256": "21da7b360b640e89d56d1e357e3e24f5d7ad60c2ea428327727abf8260b31c4c",
+    "label": "Illustrazione di Goblivius",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 190,
+    "src": "/backgrounds/arkamon-splash/190-goblivius.webp",
+    "sha256": "62bfa2378254bef64832f9b936fccd477a9b0b92371a9d482d7ec3affc597403",
+    "label": "Illustrazione di Goblivius",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 191,
+    "src": "/backgrounds/arkamon-splash/191-weafur.webp",
+    "sha256": "3f6f8edce932ce8be7869b8642392b2c3934eb0623a16305a547ade6db38cd6b",
+    "label": "Illustrazione di Weafur",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 192,
+    "src": "/backgrounds/arkamon-splash/192-weafur.webp",
+    "sha256": "addf3eb074adb7ae66c5ff24054fec093901b9c9a180d302f3c7701381b91869",
+    "label": "Illustrazione di Weafur",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 193,
+    "src": "/backgrounds/arkamon-splash/193-tinkring.webp",
+    "sha256": "04feb29a46c1d8ffa0aabf2157c35a74332e79ee30305f5d0afd79acc4d60ee6",
+    "label": "Illustrazione di Tinkring",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 194,
+    "src": "/backgrounds/arkamon-splash/194-flastorm.webp",
+    "sha256": "15d463aa3da7c44d5e67b256e7cac318b524ae54bdc2a7a87011a8266b999f48",
+    "label": "Illustrazione di Flastorm",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 195,
+    "src": "/backgrounds/arkamon-splash/195-flastorm.webp",
+    "sha256": "b209ded0a246459b60da48e66d2777f8db0e5fcf28db8d7a252b14fa143dabd9",
+    "label": "Illustrazione di Flastorm",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 196,
+    "src": "/backgrounds/arkamon-splash/196-spilldrain.webp",
+    "sha256": "eea769dbc225edbb0320ba071c1f7aa2327e0004f5cd811b5748b754c3dc3a01",
+    "label": "Illustrazione di Spilldrain",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 197,
+    "src": "/backgrounds/arkamon-splash/197-spilldrain.webp",
+    "sha256": "357227c4ecdee387d45ca743480b15aa80af4e20f3ba6a231c7c51d02777fbea",
+    "label": "Illustrazione di Spilldrain",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 198,
+    "src": "/backgrounds/arkamon-splash/198-spilldrain.webp",
+    "sha256": "ed23d9f40bf664c011cc1a07eda28970f28b66040d2458677c8500cfefe0fe2f",
+    "label": "Illustrazione di Spilldrain",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 199,
+    "src": "/backgrounds/arkamon-splash/199-blowcheek.webp",
+    "sha256": "6a2a4a54b66d929e9e8d7bb50a62c1ccf4366a5d04a3ac0415480f1b0479e2fa",
+    "label": "Illustrazione di Blowcheek",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 200,
+    "src": "/backgrounds/arkamon-splash/200-blowcheek.webp",
+    "sha256": "b6e0fe59aaf9b611fba4ece0c7558acf827280c5c7b13cc87d3ab257e9c7cdd6",
+    "label": "Illustrazione di Blowcheek",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 201,
+    "src": "/backgrounds/arkamon-splash/201-kelpsteed.webp",
+    "sha256": "4db19ea3331bc37935792a2ffc7e7de9781553fd876656171edbf0ee68ab4417",
+    "label": "Illustrazione di Kelpsteed",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 202,
+    "src": "/backgrounds/arkamon-splash/202-kelpsteed.webp",
+    "sha256": "cba9795c838088fdd8b45a57d1af4c156454125b5f506ca97843bea5266900ea",
+    "label": "Illustrazione di Kelpsteed",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 203,
+    "src": "/backgrounds/arkamon-splash/203-redkorg.webp",
+    "sha256": "d833495e666403b9394e0ff4a83b12fab87ac2b86f220f3e3143c5227f9b4f00",
+    "label": "Illustrazione di Redkorg",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 204,
+    "src": "/backgrounds/arkamon-splash/204-bluewing.webp",
+    "sha256": "3d0d5a6629471b4fad61cee16780b5b360f4ebe1a7ea892290f2e6a41eb06dba",
+    "label": "Illustrazione di Bluewing",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 205,
+    "src": "/backgrounds/arkamon-splash/205-gildbird.webp",
+    "sha256": "8ddefdd82c209a25ada89135f347c65850ff7a4c99265fa3a33f6fac1083d951",
+    "label": "Illustrazione di Gildbird",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
+  },
+  {
+    "speciesId": 206,
+    "src": "/backgrounds/arkamon-splash/206-trinitron.webp",
+    "sha256": "357aeed0bc942a7abe0c0b6f8d086a6fcb1be8b721ccca7a8b8773d250ded2fd",
+    "label": "Illustrazione di Trinitron",
+    "objectPosition": "50% 50%",
+    "aspectRatio": "16 / 9",
+    "subjectBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "compositionPolicy": "full-canvas-focus",
+    "focusBounds": {
+      "left": 0.31,
+      "top": 0.25,
+      "right": 0.62,
+      "bottom": 0.796
+    }
   }
 ]

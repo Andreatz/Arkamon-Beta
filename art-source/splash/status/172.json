@@ -1,0 +1,36 @@
+{
+  "id": 172,
+  "name": "Nightmare",
+  "type": "Oscurità",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/172.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/172-nightmare.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/172-nightmare.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 779150,
+  "sha256": "fa51413ac2ac38eb2f0a9b226a25e5098f33b79a59163bfced90b0c2538a20d0",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

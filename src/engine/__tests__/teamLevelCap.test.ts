@@ -99,7 +99,7 @@ describe('cap di dieci livelli fra tutti gli Arkamon in squadra (5 dicembre 2026
     const resolved = resolveBattleAttack(attack, 'A', [attacker, teammate], [target], teamProgressionLimit([attacker, teammate], attacker.istanzaId))
     // Livello 15: sale di 2 HP (25 → 27) ed evolve subito nella specie 2.
     expect(resolved.attackerProgression.istanzaPrimaDelContraccolpo).toMatchObject({ livello: 15, hp: 13, xp: 0, specieId: 2 })
-    expect(resolved.attackerProgression.autodanno).toBe(13)
+    expect(resolved.attackerProgression.autodanno).toBe(12)
     expect(resolved.attacker.hp).toBe(0)
     expect(resolved.winnerSide).toBe('A')
   })

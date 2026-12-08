@@ -293,8 +293,26 @@ R['Percorso_3'] = [
             'veniva dalle stelle: Voider. Da quando hanno riaperto i sentieri le bussole impazziscono e in cima c’è un bagliore viola… ve lo dico io: '
             'il guardiano venuto dalle stelle si è ridestato.»')),
 ]
-NOTES['Percorso_3'] = ['Chiuso dalla mappa principale fino all’arresto del Team Towers sull’Etna (giornale di Pescara: «riaperto il Percorso 3»). La porta del leggendario resta chiusa fino alla Lega.',
-                       'Alpinista al pallino 2: battuta mia, ricavata dal documento e dal giornale. Voider (18 della mappa leggendaria) resta da definire: nessun livello nel documento.']
+NOTES['Percorso_3'] = ['Chiuso dalla mappa principale fino all’arresto del Team Towers sull’Etna (giornale di Pescara: «riaperto il Percorso 3»). La porta del leggendario si apre dopo la Via Vittoria (8 dicembre 2026).',
+                       'Alpinista al pallino 2: battuta mia, ricavata dal documento e dal giornale. Voider al 18 della mappa leggendaria (8 dicembre 2026).']
+
+# LUOGHI LEGGENDARI DEI PERCORSI 3 E 11 (8 dicembre 2026, richiesta dell'utente): dopo la Via Vittoria si aprono e i leggendari si
+# catturano. Livello 55 come i Draghi (scelta mia da confermare); una battaglia per giocatore.
+R['Leggendario_Percorso_3'] = [
+    E(p=18, k='legendary', slug='voider', title='Voider, l’Alieno delle Stelle', species=110, level=55,
+      text=('In cima al sentiero l’aria vibra e le bussole girano a vuoto. Fra le rocce si apre un bagliore viola: Voider, il guardiano '
+            'venuto dalle stelle che secoli fa fermò il conquistatore diretto oltre le Alpi, ti osserva in silenzio.'),
+      outcome='Il bagliore viola si spegne: la vetta torna silenziosa.'),
+]
+NOTES['Leggendario_Percorso_3'] = ['8 dicembre 2026: al 18 Voider (livello 55, catturabile), una battaglia per giocatore.']
+
+R['Leggendario_Percorso_11'] = [
+    E(p=18, k='legendary', slug='oniros', title='Oniros, l’entità onirica', species=109, level=55,
+      text=('Il sentiero dimenticato sembra vuoto: solo cespugli e una nebbia che sa di sogno. In fondo, dove la nebbia è più fitta, qualcosa '
+            'si desta: Oniros, l’entità che dorme finché i campioni non raggiungono la vetta.'),
+      outcome='La nebbia si dirada: il sentiero torna quieto.'),
+]
+NOTES['Leggendario_Percorso_11'] = ['8 dicembre 2026: in fondo al sentiero (18, il pallino più lontano dall’ingresso) Oniros (livello 55, catturabile), una battaglia per giocatore.']
 
 # PERCORSO 4
 R['Percorso_4'] = [
@@ -710,11 +728,12 @@ R['Nascondiglio_Team_Towers'] = [
       text=('Ben: «Ex sindaco, ormai. Mi sono dimesso dopo lo scandalo: un sindaco che si fa ingannare così non merita la fascia. Ma almeno '
              'una cosa giusta l’ho fatta, avvisare le palestre. Il resto l’avete fatto voi.»')),
     E(p=1, k='place', slug='abbonamento', title='Abbonamento a Vita sugli Spostamenti', npc='AnimeeTopi (Superquattro)', req=['epilogo-arresto'],
-      reward={'abbonamento-spostamenti': 1},
+      # 8 dicembre 2026 (richiesta dell'utente): anche un Sacchettino Supremo a testa.
+      reward={'abbonamento-spostamenti': 1, 'masterball': 1},
       text=('AnimeeTopi: «Avete salvato la nazione da una crisi senza precedenti! La Lega vi deve un favore enorme. Come riconoscimento ufficiale '
             'per ciò che avete fatto, vi consegniamo un premio riservato solo ai migliori: l’Abbonamento a Vita sugli Spostamenti!»'),
       outcome=('Teletrasporto sbloccato: sulla mappa principale clicca una città o un percorso già visitato e conferma il teletrasporto '
-               '(un movimento).')),
+               '(un movimento). AnimeeTopi aggiunge anche un Sacchettino Supremo: cattura garantita.')),
     # 7 dicembre 2026 (sera): «Subito dopo aver ricevuto il Teletrasporto, il Prof. Arkamon li chiama segnalando i 3 sigilli risvegliati
     # dalle scosse dei Draghi» (ponte con la quest di Triniton). Battuta mia, dal riassunto del documento.
     E(p=1, k='npc', slug='chiamata-sigilli', title='Telefonata del Prof. Arkamon', npc='Prof. Arkamon', scope='shared', req=['abbonamento'],
@@ -999,6 +1018,16 @@ NOTES['Via_Vittoria_3'] = ['Il documento elenca il 15 due volte (Mirko e un cesp
 
 # ROMA
 R['Roma'] = [
+    # 8 dicembre 2026 (richiesta dell'utente): «dopo la Via Vittoria si sbloccano i percorsi 3 e 11». L'arrivo a Roma dal Percorso 15
+    # (ingresso 37 per il giocatore 1, 42 per il giocatore 2) apre le porte dei leggendari a quel giocatore.
+    *[E(p=p, k='event', slug='fine-via-vittoria', title='Fine della Via Vittoria', npc='Prof. Arkamon', player=player,
+        text=('Il telefono vibra appena varchi le porte di Roma: è il Prof. Arkamon. «Hai percorso tutta la Via Vittoria! Mi arrivano strane '
+              'letture dai Percorsi 3 e 11: le porte dei luoghi leggendari si sono aperte. Lassù ti aspettano Voider e Oniros.»'))
+      for p, player in ((37, 1), (42, 2))],
+    # 8 dicembre 2026: l'ingresso della Lega (14 della foto) con il segnalino consegnato dall'utente.
+    E(p=14, k='place', slug='ingresso-lega', title='Ingresso della Lega', repeatable=True,
+      text=('Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»; lì «Entra nella Lega» apre la sfida ai '
+            'Superquattro: quattro incontri consecutivi nello stesso turno.')),
     item(13, 'Pozione Max', {'max-potion': 1}), item(19, 'Pozione Max', {'max-potion': 1}),
     market(4),
     E(p=28, k='trainer', tid=330, slug='lempo', title='Centurione Lempo', npc='Lempo (centurione)',

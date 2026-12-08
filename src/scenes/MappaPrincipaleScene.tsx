@@ -14,7 +14,7 @@ import { TurnSummary } from '@/journal/TurnSummary'
 import { useAdminStore } from '@store/adminStore'
 import { MAPPE } from '@data/index'
 import { getLocalMap } from '@/data/localMaps'
-import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, hasUnlockedSecretLocation, hiddenLocationFrom, isHiddenLocation, isSecretLocationPosition } from '@/data/secretLocation'
+import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, hasUnlockedSecretLocation, hiddenLocationFrom, isHiddenLocation, isSecretLocationPosition, SECRET_LOCATION_ID } from '@/data/secretLocation'
 import { mainRoadBlock } from '@/engine/roadBlocks'
 import { roadBlockContextFor } from '@/interactions/roadBlockRuntime'
 import { useInteractionStore } from '@/interactions/interactionStore'
@@ -553,6 +553,7 @@ export function MappaPrincipaleScene() {
   if (hiddenHere) {
     const access = canAccessSecretLocation(giocatore, activePosition)
     const painted = !!getLocalMap(hiddenHere.id)
+    const league = access && hiddenHere.id === SECRET_LOCATION_ID
     return <section className="local-map-scene" aria-label="Passaggio di ritorno">
       <header className="local-map-toolbar">
         <div className="local-map-heading"><h1>{access ? placeLabel(hiddenHere.id) : 'Luogo non disponibile'}</h1><span>G{giocatoreAttivo} · {giocatore.nome}</span></div>
@@ -564,12 +565,15 @@ export function MappaPrincipaleScene() {
               if (state.apriMappaLocale(giocatoreAttivo, hiddenHere.id, entryNodeFor(state, giocatoreAttivo, hiddenHere.id, useInteractionStore.getState().roadBlocks))) vaiAScena('percorso', { luogo: hiddenHere.id })
             })
           }}>Riapri {placeLabel(hiddenHere.id)}</GameButton>}
-          <GameButton tone="primary" disabled={!movimentoDisponibile} onClick={() => attraversaPassaggioSegreto(giocatoreAttivo)}>Torna a {placeLabel(hiddenHere.origin)} · 1 movimento</GameButton>
+          {/* 8 dicembre 2026 (segnalazione dell'utente): dalla Lega di Roma si entra nella Lega; prima il luogo era vuoto. */}
+          {league && <GameButton tone="primary" data-league-entry onClick={() => vaiAScena('lega')}>Entra nella Lega</GameButton>}
+          <GameButton tone={league ? undefined : 'primary'} disabled={!movimentoDisponibile} onClick={() => attraversaPassaggioSegreto(giocatoreAttivo)}>Torna a {placeLabel(hiddenHere.origin)} · 1 movimento</GameButton>
         </>}
         <GameButton onClick={passaTurnoOverworld}>Passa turno</GameButton>
       </header>
       <p>Il passaggio conduce a {placeLabel(hiddenHere.origin)}. Tornare indietro consuma un movimento.</p>
-      {access && !painted && <p role="status">La mappa di questo luogo è in preparazione: contenuti e punti verranno aggiunti in seguito.</p>}
+      {league ? <p role="status">Qui si affrontano i Superquattro: quattro incontri consecutivi nello stesso turno.</p>
+        : access && !painted && <p role="status">La mappa di questo luogo è in preparazione: contenuti e punti verranno aggiunti in seguito.</p>}
     </section>
   }
   // Passaggio verso un luogo nascosto da un luogo senza mappa dipinta (dove c'è il disegno, il

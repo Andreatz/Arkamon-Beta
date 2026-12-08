@@ -7,7 +7,7 @@ import type { InteractionCatalog, InteractionDefinition, RoadBlockDefinition } f
 import { GAME_DATA_VERSION } from '@/data/trainerMigration'
 import { BATTLE_ARCHIVE_STORAGE_KEY, useBattleArchiveStore } from '@/components/battle/battleArchiveStore'
 import { isCampaignWritable, sessionOwnershipMessage } from '@/session/sessionOwnership'
-import { backupRestoreStorage, prepareBackupRestore, finishBackupRestore, rollbackBackupRestore, useBackupRestoreRecoveryStatus, type RestoreEntry } from './restoreJournal'
+import { BACKUP_RESTORE_JOURNAL_KEY, backupRestoreStorage, prepareBackupRestore, finishBackupRestore, rollbackBackupRestore, useBackupRestoreRecoveryStatus, type RestoreEntry } from './restoreJournal'
 import { cancelPendingRecoveryCopy } from './durableWrites'
 import { isUiStudioPreview } from '@/ui-studio/previewMode'
 import { interactionRecoveryMessage, useInteractionRecoveryStatus } from '@/interactions/interactionRecovery'
@@ -40,24 +40,48 @@ export function restoreGameBackup(preview: GameBackupPreview, storage?: BackupSt
   const archive = revalidated.preview.battleArchive
   const state = useGameStore.getState()
   restored.audioMuted = state.audioMuted
-  let previousBackup: string
-  try { previousBackup = serializeGameBackup(state, new Date(), useInteractionStore.getState().interactions, useBattleArchiveStore.getState(), useInteractionStore.getState().roadBlocks) }
-  catch (cause) { return { ok: false, error: cause instanceof Error ? `Impossibile conservare la partita precedente: ${cause.message}` : 'Impossibile conservare la partita precedente. Nessun dato è stato sostituito.' } }
   const target = backupRestoreStorage(storage)
-  let entries: RestoreEntry[] | null = null
   cancelPendingRecoveryCopy()
-  try {
-    entries = prepareBackupRestore(target, [
-      { key: PREVIOUS_BACKUP_STORAGE_KEY, after: previousBackup },
-      ...(catalog ? [{ key: INTERACTION_STORAGE_KEY, after: JSON.stringify({ state: { ...catalog, dataVersion: GAME_DATA_VERSION, builtInRevision: BUILT_IN_REVISION }, version: 0 }) }] : []),
-      ...(archive ? [{ key: BATTLE_ARCHIVE_STORAGE_KEY, after: JSON.stringify({ state: archive, version: 1 }) }] : []),
-      { key: GAME_SAVE_STORAGE_KEY, after: JSON.stringify({ state: serializeGameState(restored), version: 0 }) },
-    ])
-    for (const entry of entries) target.setItem(entry.key, entry.after)
-  } catch {
-    try { if (entries) rollbackBackupRestore(target, entries) } catch {
-      useBackupRestoreRecoveryStatus.setState({ error: 'Ripristino interrotto: rileggi la sessione per recuperare il journal prima di proseguire.' })
+  // 8 dicembre 2026 (segnalazione dell'utente: «Spazio di salvataggio non disponibile» caricando uno slot). Il ripristino scrive
+  // in localStorage la partita sostituita, il catalogo, l'archivio delle battaglie e il journal con i valori di prima e di dopo:
+  // con un archivio lungo si supera il limite del browser. Se lo spazio manca si riprova più leggeri: prima la partita
+  // sostituita senza archivio delle battaglie, poi anche senza sostituire l'archivio (restano le battaglie della partita attuale).
+  const attempts = [{ previousArchive: true, restoreArchive: true }, { previousArchive: false, restoreArchive: true }, ...(archive ? [{ previousArchive: false, restoreArchive: false }] : [])]
+  let previousBackup = ''
+  let entries: RestoreEntry[] | null = null
+  let written = false
+  let restoredArchive = false
+  for (const attempt of attempts) {
+    try {
+      previousBackup = serializeGameBackup(state, new Date(), useInteractionStore.getState().interactions,
+        attempt.previousArchive ? useBattleArchiveStore.getState() : undefined, useInteractionStore.getState().roadBlocks)
+    } catch (cause) { return { ok: false, error: cause instanceof Error ? `Impossibile conservare la partita precedente: ${cause.message}` : 'Impossibile conservare la partita precedente. Nessun dato è stato sostituito.' } }
+    const withArchive = !!archive && attempt.restoreArchive
+    entries = null
+    try {
+      entries = prepareBackupRestore(target, [
+        { key: PREVIOUS_BACKUP_STORAGE_KEY, after: previousBackup },
+        ...(catalog ? [{ key: INTERACTION_STORAGE_KEY, after: JSON.stringify({ state: { ...catalog, dataVersion: GAME_DATA_VERSION, builtInRevision: BUILT_IN_REVISION }, version: 0 }) }] : []),
+        ...(withArchive ? [{ key: BATTLE_ARCHIVE_STORAGE_KEY, after: JSON.stringify({ state: archive, version: 1 }) }] : []),
+        { key: GAME_SAVE_STORAGE_KEY, after: JSON.stringify({ state: serializeGameState(restored), version: 0 }) },
+      ])
+      for (const entry of entries) target.setItem(entry.key, entry.after)
+      written = true
+      restoredArchive = withArchive
+      break
+    } catch {
+      // Senza voci il journal non è stato scritto: se ne esiste già uno da recuperare non si riprova, altrimenti mancava lo spazio.
+      if (!entries) {
+        if (target.getItem(BACKUP_RESTORE_JOURNAL_KEY)) return { ok: false, error: 'Un caricamento precedente è rimasto a metà: riapri il gioco per completarlo, poi riprova. La partita attuale non è stata sostituita.' }
+        continue
+      }
+      try { rollbackBackupRestore(target, entries) } catch {
+        useBackupRestoreRecoveryStatus.setState({ error: 'Ripristino interrotto: rileggi la sessione per recuperare il journal prima di proseguire.' })
+        return { ok: false, error: 'Spazio di salvataggio non disponibile. La partita attuale non è stata sostituita; libera spazio o scarica prima un backup.' }
+      }
     }
+  }
+  if (!written || !entries) {
     return { ok: false, error: 'Spazio di salvataggio non disponibile. La partita attuale non è stata sostituita; libera spazio o scarica prima un backup.' }
   }
   try { finishBackupRestore(target, entries) } catch {
@@ -74,15 +98,15 @@ export function restoreGameBackup(preview: GameBackupPreview, storage?: BackupSt
     useGameStore.persist.setOptions({ storage: { ...persistence, setItem: () => undefined } })
   }
   if (catalog && interactionPersistence) useInteractionStore.persist.setOptions({ storage: { ...interactionPersistence, setItem: () => undefined } })
-  if (archive && archivePersistence) useBattleArchiveStore.persist.setOptions({ storage: { ...archivePersistence, setItem: () => undefined } })
+  if (restoredArchive && archivePersistence) useBattleArchiveStore.persist.setOptions({ storage: { ...archivePersistence, setItem: () => undefined } })
   try {
     if (catalog) useInteractionStore.setState({ interactions: catalog.interactions, roadBlocks: catalog.roadBlocks })
-    if (archive) useBattleArchiveStore.setState({ ...archive, storageWarning: null })
+    if (restoredArchive) useBattleArchiveStore.setState({ ...archive!, storageWarning: null })
     useGameStore.setState({ ...restored, campaignRevision: state.campaignRevision + 1, saveRecoveryWarnings: [...preview.warnings] })
   } finally {
     if (persistence) useGameStore.persist.setOptions({ storage: persistence })
     if (catalog && interactionPersistence) useInteractionStore.persist.setOptions({ storage: interactionPersistence })
-    if (archive && archivePersistence) useBattleArchiveStore.persist.setOptions({ storage: archivePersistence })
+    if (restoredArchive && archivePersistence) useBattleArchiveStore.persist.setOptions({ storage: archivePersistence })
   }
   return { ok: true, previousBackup }
 }

@@ -1,0 +1,36 @@
+{
+  "id": 131,
+  "name": "Nyxclaw (luce)",
+  "type": "Oscurità",
+  "version": "approved-2026-11-15",
+  "sourceKind": "approved-release",
+  "sourceRelease": {
+    "file": "art-source/splash/releases/2026-11-15-approved.json",
+    "tag": "arkamon-splash-art-206-2026-11-15",
+    "member": "immagini/131.webp"
+  },
+  "outputFile": "public/backgrounds/arkamon-splash/131-nyxclaw-luce.webp",
+  "runtimePath": "/backgrounds/arkamon-splash/131-nyxclaw-luce.webp",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 923772,
+  "sha256": "1127729bbd6a4cf798f54b69792b142f3ac27fdf46e38eb407439fe2eb263936",
+  "status": "approved-visual",
+  "compositionPolicy": "full-canvas-focus",
+  "subjectBounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1,
+    "bottom": 1
+  },
+  "focusBounds": {
+    "left": 0.31,
+    "top": 0.25,
+    "right": 0.62,
+    "bottom": 0.796
+  },
+  "framingReview": {
+    "policy": "cover-only-v2",
+    "basis": "median-focus-2026-12-08"
+  }
+}

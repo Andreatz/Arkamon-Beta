@@ -46,9 +46,10 @@ function finish(outcome: 'vittoria' | 'sconfitta', team = useGameStore.getState(
 
 describe('Lega: sequenza, checkpoint e campagna', () => {
   beforeEach(() => { vi.restoreAllMocks(); localStorage.clear(); useSaveWriteStatus.getState().clear(); ready() })
-  it('does not invent opponents, rules, or a championship when Roma is reached', () => {
+  // 8 dicembre 2026: senza configurazione si usa la Lega del Database (vedi sera8Dicembre.test.ts); una bozza salvata
+  // dall'Admin ha la precedenza e, incompleta, non si avvia.
+  it('does not start an incomplete Admin draft when Roma is reached', () => {
     expect(useGameStore.getState().league.winner).toBeNull()
-    expect(useGameStore.getState().iniziaLega().ok).toBe(false)
     const draft = draftLeagueConfiguration()
     expect(leagueConfigurationProblems(draft)).toHaveLength(6)
     expect(draft.betweenBattleItems).toBe(true)

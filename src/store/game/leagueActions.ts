@@ -6,8 +6,8 @@ import { isTeamWithinLevelCap, teamCapMessage } from '@/engine/teamLevelCap'
 import { resolveItemEffect } from '@/shop/itemEffects'
 import { isShopItemId } from '@/shop/catalog'
 import { appendMatchEvent } from '@/match/matchLog'
-import { hasUnlockedSecretLocation } from '@/data/secretLocation'
-import { emptyLeagueProgress, isLeagueTurnLocked, leagueConfigurationProblems, leagueOpponents, makeLeagueBattle, normalizeLeagueConfiguration } from '@/league/leagueModel'
+import { hasUnlockedSecretLocation, SECRET_LOCATION_ID } from '@/data/secretLocation'
+import { emptyLeagueProgress, leagueConfigurationOrDefault, isLeagueTurnLocked, leagueConfigurationProblems, leagueOpponents, makeLeagueBattle, normalizeLeagueConfiguration } from '@/league/leagueModel'
 
 type LeagueActions = Pick<GameState, 'configuraLega' | 'iniziaLega' | 'prossimoIncontroLega' | 'concludiBattagliaLega' | 'usaOggettoLega' | 'abbandonaLega'>
 
@@ -26,14 +26,18 @@ export function createLeagueActions(get: () => GameState, set: (patch: Partial<G
         return { ok: written, message: written ? (leagueConfigurationProblems(config).length ? 'Bozza della Lega salvata: completa i dati mancanti prima di iniziare.' : 'Lega configurata: quattro incontri consecutivi nello stesso turno.') : 'Configurazione non salvata: libera spazio nel browser.' }
       },
       iniziaLega: () => {
-        const state = get(), playerId = state.giocatoreAttivo, key = playerId === 1 ? 'giocatore1' : 'giocatore2', player = state[key]
+        const current = get(), playerId = current.giocatoreAttivo, key = playerId === 1 ? 'giocatore1' : 'giocatore2', player = current[key]
+        // 8 dicembre 2026: senza configurazione dell'Admin la Lega usa quella del Database.
+        const fallback = current.league.config ? null : leagueConfigurationOrDefault(null, current.rivaleStarterId)
+        const state = fallback ? { ...current, league: { ...current.league, config: fallback } } : current
         const problems = leagueConfigurationProblems(state.league.config)
         if (state.challengeContext || state.battaglia || state.interactionProgress.pendingBattle) return { ok: false, message: 'Concludi l’attività in corso prima della Lega.' }
         if (state.league.winner) return { ok: false, message: `${state.league.winner.name} ha già vinto la Lega.` }
         if (state.league.players[1].status === 'running' || state.league.players[2].status === 'running') return { ok: false, message: 'Un tentativo della Lega è già in corso.' }
         if (problems.length) return { ok: false, message: problems.join(' ') }
         const position = state[playerId === 1 ? 'posizione1' : 'posizione2']
-        if (position.mappaId !== 'mappa-principale' || position.luogo !== 'Roma' || !hasUnlockedSecretLocation(player))
+        // Dalla mappa di Roma o dalla Lega di Roma (il luogo nascosto raggiunto da Roma con le otto medaglie).
+        if (position.mappaId !== 'mappa-principale' || (position.luogo !== 'Roma' && position.luogo !== SECRET_LOCATION_ID) || !hasUnlockedSecretLocation(player))
           return { ok: false, message: 'Raggiungi Roma e conquista tutte le otto medaglie per entrare nella Lega.' }
         if (state.turnoOverworld.giocatoreAttivo !== playerId || state.turnoOverworld.azioniRimaste < 1) return { ok: false, message: 'Il turno di questo giocatore è concluso.' }
         if (!isTeamWithinLevelCap(player.squadra)) return { ok: false, message: teamCapMessage(player.squadra) }

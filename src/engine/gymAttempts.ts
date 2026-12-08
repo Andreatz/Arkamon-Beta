@@ -27,4 +27,19 @@ export function recordGymLoss<T extends GymPlayer>(player: T, trainerId: number)
   return { ...player, sconfittePalestra: { ...player.sconfittePalestra, [trainerId]: gymLosses(player, trainerId) + 1 } }
 }
 
+/**
+ * Palestra completata (8 dicembre 2026, richiesta dell'utente): vinta, oppure persa due volte. Le strade che aspettano una
+ * palestra si aprono in entrambi i casi, così chi ha esaurito i tentativi non resta bloccato.
+ */
+export function gymCompleted(player: GymPlayer, trainerId: number): boolean {
+  return player.allenatoriSconfitti.has(trainerId) || gymLosses(player, trainerId) >= GYM_ATTEMPTS
+}
+
+/** Allenatori battuti più le palestre perse due volte: le condizioni «palestra» delle strade bloccate. */
+export function completedTrainerIds(player: GymPlayer): ReadonlySet<number> {
+  const exhausted = Object.entries(player.sconfittePalestra ?? {}).filter(([, losses]) => losses >= GYM_ATTEMPTS).map(([id]) => Number(id))
+  if (!exhausted.length) return player.allenatoriSconfitti
+  return new Set([...player.allenatoriSconfitti, ...exhausted])
+}
+
 export const GYM_EXHAUSTED_MESSAGE = 'Hai già usato i due tentativi per la medaglia di questa palestra.'
