@@ -13,10 +13,10 @@ describe('Studio assets follow the shipped artwork', () => {
     expect(UI_BUILTIN_ASSETS.every(asset => existsSync(resolve('public', asset.source.slice(1))))).toBe(true)
   })
 
-  // 7 dicembre 2026: le vecchie grafiche di battaglia (hp-bar-enemy.svg, move_button.png…) sono state tolte dalla repo
-  // il 6 dicembre; la pelle delle barre HP usa i modelli in src/ui-studio/templates, quindi il catalogo non le offre più.
-  it('does not offer the battle artwork removed on 6 December', () => {
-    expect(UI_BUILTIN_ASSETS.some(asset => asset.source === '/ui/studio/Comuni/hp-bar-enemy.svg')).toBe(false)
-    expect(UI_BUILTIN_ASSETS.some(asset => asset.source === '/ui/move_button.png')).toBe(false)
+  // 8 dicembre 2026: la pulizia del 6 dicembre aveva tolto anche grafiche ancora usate dal gioco e dai flussi dello studio
+  // (font Norwester, cornici di battaglia, icone della mappa, pelle delle barre HP…). Sono tornate: il catalogo le offre.
+  it('offers again the artwork still used by the game and the studio', () => {
+    for (const source of ['/ui/studio/Comuni/hp-bar-enemy.svg', '/ui/studio/Comuni/hp-bar.svg', '/ui/aurora/hp-plate.svg', '/ui/cities.png', '/ui/route.png'])
+      expect(UI_BUILTIN_ASSETS.some(asset => asset.source === source), source).toBe(true)
   })
 })

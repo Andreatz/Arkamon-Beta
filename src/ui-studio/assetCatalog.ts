@@ -1236,6 +1236,48 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:ui/aurora/hp-plate.svg",
+    "name": "hp plate",
+    "source": "/ui/aurora/hp-plate.svg",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/aurora/infobox.svg",
+    "name": "infobox",
+    "source": "/ui/aurora/infobox.svg",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/aurora/move-frame.svg",
+    "name": "move frame",
+    "source": "/ui/aurora/move-frame.svg",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/box_deposit.png",
+    "name": "box_deposit",
+    "source": "/ui/box_deposit.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/cities.png",
+    "name": "cities",
+    "source": "/ui/cities.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/countries.png",
+    "name": "countries",
+    "source": "/ui/countries.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
     "id": "builtin:ui/dialog/frame.webp",
     "name": "frame",
     "source": "/ui/dialog/frame.webp",
@@ -1267,6 +1309,13 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "id": "builtin:ui/frames/tab-frame-plain.webp",
     "name": "tab frame plain",
     "source": "/ui/frames/tab-frame-plain.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/freccia.png",
+    "name": "freccia",
+    "source": "/ui/freccia.png",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -1831,6 +1880,20 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:ui/general_button.png",
+    "name": "general_button",
+    "source": "/ui/general_button.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/hp_bar.png",
+    "name": "hp_bar",
+    "source": "/ui/hp_bar.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
     "id": "builtin:ui/icone/Senza titolo-8.png",
     "name": "Senza titolo 8",
     "source": "/ui/icone/Senza titolo-8.png",
@@ -1841,6 +1904,34 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "id": "builtin:ui/icone/Senza titolo-9.png",
     "name": "Senza titolo 9",
     "source": "/ui/icone/Senza titolo-9.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/infobox.png",
+    "name": "infobox",
+    "source": "/ui/infobox.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/logo_arkamon.png",
+    "name": "logo_arkamon",
+    "source": "/ui/logo_arkamon.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/move_button.png",
+    "name": "move_button",
+    "source": "/ui/move_button.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/moves_box.png",
+    "name": "moves_box",
+    "source": "/ui/moves_box.png",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -4463,6 +4554,13 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:ui/reference-assets/coin.webp",
+    "name": "coin",
+    "source": "/ui/reference-assets/coin.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
     "id": "builtin:ui/reference-png/back-control.webp",
     "name": "back control",
     "source": "/ui/reference-png/back-control.webp",
@@ -5727,6 +5825,76 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "name": "warning",
     "source": "/ui/reference-png/warning.webp",
     "category": "UI PNG fornita",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/route.png",
+    "name": "route",
+    "source": "/ui/route.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/start_button.png",
+    "name": "start_button",
+    "source": "/ui/start_button.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/start_location.png",
+    "name": "start_location",
+    "source": "/ui/start_location.png",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/studio/Comuni/hp-bar-enemy.svg",
+    "name": "hp bar enemy",
+    "source": "/ui/studio/Comuni/hp-bar-enemy.svg",
+    "category": "Comuni",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/studio/Comuni/hp-bar.svg",
+    "name": "hp bar",
+    "source": "/ui/studio/Comuni/hp-bar.svg",
+    "category": "Comuni",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/studio/Comuni/infobox.svg",
+    "name": "infobox",
+    "source": "/ui/studio/Comuni/infobox.svg",
+    "category": "Comuni",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/studio/Scuro/box-1.svg",
+    "name": "box 1",
+    "source": "/ui/studio/Scuro/box-1.svg",
+    "category": "Scuro",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/studio/Scuro/box-2.svg",
+    "name": "box 2",
+    "source": "/ui/studio/Scuro/box-2.svg",
+    "category": "Scuro",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/studio/Scuro/box-inventario.svg",
+    "name": "box inventario",
+    "source": "/ui/studio/Scuro/box-inventario.svg",
+    "category": "Scuro",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/studio/Scuro/dialogo-scuro.svg",
+    "name": "dialogo scuro",
+    "source": "/ui/studio/Scuro/dialogo-scuro.svg",
+    "category": "Scuro",
     "kind": "image"
   },
   {

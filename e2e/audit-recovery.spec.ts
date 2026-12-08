@@ -118,9 +118,11 @@ test('a rejected capture save consumes nothing and retries the same action once'
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.giocatore1)).toEqual(captured.giocatore1)
   await page.getByRole('button', { name: 'Prosegui', exact: true }).click()
   await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
-  // Fine battaglia: HP pieni e nessuno status per la squadra che ha combattuto (regola del 21 novembre 2026).
+  // Fine battaglia: HP pieni e nessuno status per la squadra che ha combattuto (regola del 21 novembre 2026). Con la cattura
+  // l'Arkamon in campo è salito al livello 11 (7 dicembre 2026), quindi gli HP pieni sono 21.
   const healed = await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.giocatore1.squadra[0])
-  expect(healed.hp).toBe(19)
+  expect(healed.livello).toBe(11)
+  expect(healed.hp).toBe(21)
   expect(healed.stato).toBeUndefined()
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('arkamon-save')!).state.giocatore2)).toEqual(before.giocatore2)
   expect(errors).toEqual([])

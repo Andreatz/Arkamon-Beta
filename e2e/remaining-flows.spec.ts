@@ -228,8 +228,9 @@ test('healing moves show their real effect in team, analysis and Arkadex without
     if (screen === 'Squadra') await dialog.getByRole('tab', { name: 'Mosse', exact: true }).click()
     else await dialog.getByRole('button', { name: 'Mosse', exact: true }).click()
     const move = dialog.locator('.pu-move').filter({ hasText: 'Tocco Risanante' })
-    await expect(move.locator('.pu-dice')).toHaveText('Cura 25% HP')
-    await expect(move.locator('.pu-dice')).toHaveAttribute('aria-label', 'Cura 25% HP. Rimuove veleno e paralisi; conserva sonno e confusione. Nessun tiro offensivo.')
+    // 7 dicembre 2026: Tocco Risanante è «Cura veleno e hp» (CURA_VELENO): toglie il veleno e ridà 1/6 degli HP massimi.
+    await expect(move.locator('.pu-dice')).toHaveText('Cura veleno · 1/6 HP')
+    await expect(move.locator('.pu-dice')).toHaveAttribute('aria-label', 'Rimuove il veleno e recupera 1/6 degli HP massimi. Nessun tiro offensivo.')
     await expect(move).not.toContainText(/\d+d6/)
     const geometry = await move.evaluate(element => ({ width: element.scrollWidth, viewport: element.clientWidth }))
     expect(geometry.width).toBeLessThanOrEqual(geometry.viewport + 1)
