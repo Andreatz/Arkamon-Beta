@@ -4,7 +4,7 @@ import { useGameMotionPreferences } from '@/settings/gamePreferences'
 import { resolveDuration } from '@/motion/tokens'
 import { assetUrl } from '@/utils/assetUrl'
 import { getSplashArtwork } from '@/player-ui/reference/splashArtwork'
-import { splashFocusPosition } from './splashFocus'
+import { splashFacePosition } from './splashFocus'
 import './supremeCutIn.css'
 
 export interface SupremeCutInDisplay {
@@ -63,9 +63,10 @@ function SupremeCutInBody({ display, enter }: { display: SupremeCutInDisplay; en
           src={source}
           alt=""
           draggable={false}
-          style={{ objectPosition: splashFocusPosition(artwork) }}
-          initial={{ scale: 1.18, x: fromLeft ? '-4%' : '4%' }}
-          animate={{ scale: 1.04, x: fromLeft ? '3%' : '-3%' }}
+          // 8 dicembre 2026: inquadratura sul volto, ingrandita attorno al muso.
+          style={{ objectPosition: splashFacePosition(artwork), transformOrigin: artwork ? splashFacePosition(artwork) : undefined }}
+          initial={{ scale: artwork ? 1.75 : 1.18, x: fromLeft ? '-4%' : '4%' }}
+          animate={{ scale: artwork ? 1.55 : 1.04, x: fromLeft ? '3%' : '-3%' }}
           transition={{ duration: enter * 4.2, ease: 'linear' }}
         />
       </motion.div>

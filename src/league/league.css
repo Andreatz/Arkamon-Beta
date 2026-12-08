@@ -42,3 +42,11 @@
   .league-item-use { grid-template-columns:1fr; gap:6px; }.league-notice,.league-intermission { font-size:12px; }.league-announcement { font-size:15px; padding:8px; }
   .league-footer { flex-direction:column; align-items:stretch; gap:6px; }.league-footer p { font-size:11px; margin:0; }.league-actions { justify-content:stretch; }.league-actions button { flex:1; font-size:11px; min-height:38px; }
 }
+/* 8 dicembre 2026: le sale dei Superquattro sulla pittura Lega-2. */
+.league-rooms { position:relative; margin:0; flex:none; border:2px solid var(--arka-border); border-radius:10px; overflow:hidden; aspect-ratio:1619/972; }
+.league-rooms > img { display:block; width:100%; height:100%; object-fit:cover; }
+.league-room { position:absolute; display:grid; place-items:center; width:clamp(22px,2.1vw,34px); aspect-ratio:1; translate:-50% -50%; border-radius:50%; border:2px solid var(--arka-border); background:var(--arka-surface); color:var(--arka-text); font:400 clamp(12px,1vw,17px)/1 var(--arka-ui-font-display); box-shadow:0 2px 6px rgb(0 0 0 / .6); }
+.league-room[data-state='done'] { background:var(--arka-primary); color:var(--arka-bg); }
+.league-room[data-state='current'] { outline:3px solid var(--arka-primary); outline-offset:2px; animation:league-room-pulse 1.4s ease-in-out infinite; }
+@keyframes league-room-pulse { 50% { outline-offset:6px; } }
+@media (prefers-reduced-motion: reduce) { .league-room[data-state='current'] { animation:none; } }

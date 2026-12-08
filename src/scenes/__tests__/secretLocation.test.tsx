@@ -81,7 +81,8 @@ describe('interfaccia del passaggio verso la Lega di Roma', () => {
     // 8 dicembre 2026: dalla Lega di Roma si entra nella Lega.
     expect(markup).toContain('Entra nella Lega')
     expect(markup).not.toContain('in preparazione')
-    expect(markup).not.toContain('Riapri')
+    // 8 dicembre 2026: la Lega di Roma ha la mappa dell'arena, che si può riaprire.
+    expect(markup).toContain('Riapri Lega di Roma')
     expect(markup).not.toContain('/maps/Mappa-Finale.jpg')
     expect(useGameStore.getState()).toBe(before)
     expect(before.posizione1.luogo).toBe('Lega_Roma')

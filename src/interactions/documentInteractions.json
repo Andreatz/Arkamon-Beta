@@ -2753,6 +2753,34 @@
   }
  },
  {
+  "id": "doc-lega-roma-arena",
+  "mapId": "Lega_Roma",
+  "nodeId": "n2",
+  "title": "Ingresso della Lega",
+  "dialogue": "Il centro dell’arena della Lega: le tribune ruggiscono. Con «Entra nella Lega» si sale alle otto sale dei Superquattro: quattro incontri consecutivi nello stesso turno.",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": true,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  }
+ },
+ {
   "id": "doc-leggendario-percorso-3-voider",
   "mapId": "Leggendario_Percorso_3",
   "nodeId": "n18",
@@ -2779,7 +2807,7 @@
   "action": {
    "kind": "encounter",
    "speciesId": 110,
-   "level": 55
+   "level": 78
   },
   "outcome": "Il bagliore viola si spegne: la vetta torna silenziosa."
  },
@@ -2810,7 +2838,7 @@
   "action": {
    "kind": "encounter",
    "speciesId": 109,
-   "level": 55
+   "level": 78
   },
   "outcome": "La nebbia si dirada: il sentiero torna quieto."
  },
@@ -8612,41 +8640,11 @@
   "outcome": "Prof. Arkamon: «Melia, Maggi! Le scosse dei Draghi hanno risvegliato i tre sigilli di Triniton: la vecchia torre ferroviaria di Piacenza, l’altare rosso di Civitavecchia e l’osservatorio sullo Stretto di Reggio Calabria. Usate l’Abbonamento: a Piacenza svegliate Fausto, vi porterà dal primo guardiano. Quando tutti e tre i sigilli saranno caduti, raggiungetemi al laboratorio di Pordenone per il rito di fusione!»"
  },
  {
-  "id": "doc-percorso-10-telefonata-prof",
-  "mapId": "Percorso_10",
-  "nodeId": "n1",
-  "title": "Telefonata del Prof. Arkamon",
-  "dialogue": "Squillano i telefoni di entrambi: «Melia, Maggi! La nascita di Triniton ha generato un’eco naturale in tutto il Sud: sono state avvistate vere e proprie Fusioni selvatiche nei dintorni di Foggia e Napoli! Facciamo una gara amichevole: il primo che ne cattura una avrà una ricompensa speciale. State attenti: sono molto più forti del normale!»",
-  "scope": "shared",
-  "enabled": true,
-  "repeatable": false,
-  "requirements": {
-   "gymIds": [],
-   "minLevel": 0,
-   "minCoins": 0,
-   "items": {},
-   "completedInteractions": []
-  },
-  "cost": {
-   "coins": 0,
-   "items": {}
-  },
-  "reward": {
-   "coins": 0,
-   "items": {}
-  },
-  "action": {
-   "kind": "dialogue"
-  },
-  "trigger": "arrival",
-  "arrivalNeedsBothPlayers": true
- },
- {
   "id": "doc-percorso-10-gara-fusioni",
   "mapId": "Percorso_10",
   "nodeId": "n1",
   "title": "Gara del Prof · la prima Fusione",
-  "dialogue": "Il primo dei due che cattura (o ottiene) una Fusione «(luce)» vince la gara del Prof. Arkamon.",
+  "dialogue": "Hai catturato (o ottenuto) una Fusione «(luce)» prima dell’altro giocatore: hai vinto la gara del Prof. Arkamon.",
   "scope": "shared",
   "enabled": true,
   "repeatable": false,
@@ -8656,7 +8654,7 @@
    "minCoins": 0,
    "items": {},
    "completedInteractions": [
-    "doc-percorso-10-telefonata-prof"
+    "doc-percorso-12-telefonata-prof"
    ]
   },
   "cost": {
@@ -9798,9 +9796,7 @@
   },
   "reward": {
    "coins": 0,
-   "items": {
-    "verbale-bicicletta": 1
-   }
+   "items": {}
   },
   "action": {
    "kind": "penalty",
@@ -9812,7 +9808,7 @@
     }
    }
   },
-  "outcome": "Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.",
+  "outcome": "Ti hanno rubato la Bicicletta! Vai subito in Questura a sporgere denuncia.",
   "trigger": "victory"
  },
  {
@@ -9839,9 +9835,7 @@
   },
   "reward": {
    "coins": 0,
-   "items": {
-    "verbale-monopattino": 1
-   }
+   "items": {}
   },
   "action": {
    "kind": "penalty",
@@ -9853,7 +9847,7 @@
     }
    }
   },
-  "outcome": "Sporgi denuncia: ricevi il verbale. Il ricettatore bazzica vicino al Negozio Bici/Monopattino.",
+  "outcome": "Ti hanno rubato il Monopattino! Vai subito in Questura a sporgere denuncia.",
   "trigger": "victory"
  },
  {
@@ -9927,6 +9921,72 @@
   "outcome": "Il ladruncolo scappa terrorizzato e abbandona il Monopattino sul marciapiede. In Questura ti premiano con 300 monete."
  },
  {
+  "id": "doc-foggia-denuncia-bicicletta",
+  "mapId": "Foggia",
+  "nodeId": "n15",
+  "title": "Questura · denuncia il furto della Bicicletta",
+  "dialogue": "L’ispettore ascolta il racconto del furto della Bicicletta davanti alla palestra e compila la denuncia.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-foggia-furto-bicicletta"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "verbale-bicicletta": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Ecco il verbale. «È sicuramente quel ricettatore Asciugamano che bazzica vicino al Negozio Bici/Monopattino: mostragli il verbale e restituirà il mezzo.»"
+ },
+ {
+  "id": "doc-foggia-denuncia-monopattino",
+  "mapId": "Foggia",
+  "nodeId": "n15",
+  "title": "Questura · denuncia il furto del Monopattino",
+  "dialogue": "L’ispettore ascolta il racconto del furto del Monopattino davanti alla palestra e compila la denuncia.",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-foggia-furto-monopattino"
+   ]
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {
+    "verbale-monopattino": 1
+   }
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "outcome": "Ecco il verbale. «È sicuramente quel ricettatore Asciugamano che bazzica vicino al Negozio Bici/Monopattino: mostragli il verbale e restituirà il mezzo.»"
+ },
+ {
   "id": "doc-foggia-questura",
   "mapId": "Foggia",
   "nodeId": "n15",
@@ -9955,6 +10015,35 @@
   "action": {
    "kind": "dialogue"
   }
+ },
+ {
+  "id": "doc-percorso-12-telefonata-prof",
+  "mapId": "Percorso_12",
+  "nodeId": "n39",
+  "title": "Telefonata del Prof. Arkamon · la gara delle Fusioni",
+  "dialogue": "Squillano i telefoni di entrambi: «Melia, Maggi! La nascita di Triniton ha generato un’eco naturale in tutto il Sud: sono state avvistate vere e proprie Fusioni selvatiche nei dintorni di Foggia e Napoli! Facciamo una gara amichevole: il primo che ne cattura una avrà una ricompensa speciale. State attenti: sono molto più forti del normale!»",
+  "scope": "shared",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": []
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "dialogue"
+  },
+  "trigger": "arrival"
  },
  {
   "id": "doc-percorso-12-cespuglio-a",

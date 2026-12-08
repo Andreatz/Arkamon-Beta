@@ -173,7 +173,10 @@ export function BattagliaScene() {
   /** Per ogni avversario, i tuoi Arkamon che lo hanno attaccato (dal meno al più recente): si salvano con il checkpoint. */
   const attaccantiPerAvversario = useRef<Record<string, string[]>>({ ...(battaglia?.attaccanti ?? {}) })
   /** Livello guadagnato con la cattura, mostrato quando la scena della cattura finisce. */
-  const catturaGuadagno = useRef<ReturnType<typeof esperienzaDaCattura>['guadagno']>(null)
+  const catturaGuadagno = useRef<{ guadagno: ReturnType<typeof esperienzaDaCattura>['guadagno']; squadra: PokemonIstanza[] } | null>(null)
+  // 8 dicembre 2026 (notte, richiesta dell'utente): durante la scena della cattura il Sacchettino accanto al nome resta com'era
+  // prima del lancio, così non anticipa l'esito; compare dopo l'animazione.
+  const [marcaDuranteCattura, setMarcaDuranteCattura] = useState<boolean | null>(null)
   const saveSettled = useCallback((patch: Partial<NonNullable<typeof battaglia>>) => {
     aggiornaBattaglia({ ...patch, ...(moveUses.current ? { usiMosse: moveUses.current } : {}),
       ...(Object.keys(attaccantiPerAvversario.current).length ? { attaccanti: { ...attaccantiPerAvversario.current } } : {}), ...(randomState.current ? { seeded: { ...randomState.current }, challengeActionCount: challengeActions.current } : {}) })
@@ -1349,6 +1352,7 @@ export function BattagliaScene() {
   // Porting di: EseguiAzioneCattura da old_files/Mod_Battle_Engine.txt
   const salvaCatturaConclusa = (itemId: CaptureItemId) => {
     const inCampo = latestPokemon.current.A ?? pkmnA
+    const marcaPrimaDelLancio = specieGiaCatturata
     // 7 dicembre 2026 (sera): l'Arkamon in campo sale di un livello con la cattura.
     const livello = esperienzaDaCattura(updateInSquadra(squadraA, inCampo), inCampo.istanzaId, pkmnB, canJoinTeam(giocatore.squadra, pkmnB))
     const currentA = livello.guadagno?.dopo ?? inCampo
@@ -1375,8 +1379,9 @@ export function BattagliaScene() {
       cronaca: chronicleRef.current,
     }, itemId)
     if (salvata) {
-      catturaGuadagno.current = livello.guadagno
-      if (livello.guadagno) { setPkmnA(currentA); setSquadraA(livello.squadra) }
+      // Il livello della cattura si mostra solo dopo l'animazione (mostraCatturaConclusa): prima svelerebbe l'esito.
+      catturaGuadagno.current = { guadagno: livello.guadagno, squadra: livello.squadra }
+      setMarcaDuranteCattura(marcaPrimaDelLancio)
     }
     return salvata
   }
@@ -1391,8 +1396,11 @@ export function BattagliaScene() {
   const mostraCatturaConclusa = () => {
     setPendingCaptureSave(null)
     setAzioneInCorso(false)
-    const guadagno = catturaGuadagno.current
+    const pendente = catturaGuadagno.current
     catturaGuadagno.current = null
+    setMarcaDuranteCattura(null)
+    const guadagno = pendente?.guadagno ?? null
+    if (guadagno && pendente) { setPkmnA(guadagno.dopo); setSquadraA(pendente.squadra) }
     if (guadagno) {
       playSfx('jingle.levelup', { delayMs: 600 })
       mostraMessaggi([`${guadagno.prima.nome} sale al livello ${guadagno.dopo.livello} con la cattura!`,
@@ -2021,7 +2029,7 @@ export function BattagliaScene() {
           stato={pkmnB.stato}
           side="enemy"
           tipo={getPokemon(pkmnB.specieId)?.tipo}
-          giaCatturato={isSelvatico && specieGiaCatturata}
+          giaCatturato={isSelvatico && (marcaDuranteCattura ?? specieGiaCatturata)}
         />
       </BattleLayoutItem>
 

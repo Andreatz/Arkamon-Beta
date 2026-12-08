@@ -536,57 +536,57 @@
     {
       "id": "type-acqua",
       "file": "type-acqua.webp",
-      "width": 233,
-      "height": 256,
+      "width": 255,
+      "height": 255,
       "source": "inbox/type-emblems.png#4"
     },
     {
       "id": "type-elettro",
       "file": "type-elettro.webp",
-      "width": 244,
-      "height": 256,
+      "width": 255,
+      "height": 255,
       "source": "inbox/type-emblems.png#1"
     },
     {
       "id": "type-erba",
       "file": "type-erba.webp",
-      "width": 256,
-      "height": 256,
+      "width": 254,
+      "height": 254,
       "source": "inbox/type-emblems.png#5"
     },
     {
       "id": "type-fuoco",
       "file": "type-fuoco.webp",
-      "width": 248,
-      "height": 256,
+      "width": 255,
+      "height": 255,
       "source": "inbox/type-emblems.png#2"
     },
     {
       "id": "type-normale",
       "file": "type-normale.webp",
-      "width": 222,
-      "height": 256,
+      "width": 255,
+      "height": 255,
       "source": "inbox/type-emblems.png#0"
     },
     {
       "id": "type-oscurita",
       "file": "type-oscurita.webp",
-      "width": 256,
-      "height": 252,
+      "width": 251,
+      "height": 251,
       "source": "inbox/type-emblems.png#6"
     },
     {
       "id": "type-psico",
       "file": "type-psico.webp",
-      "width": 233,
-      "height": 256,
+      "width": 255,
+      "height": 255,
       "source": "inbox/type-emblems.png#7"
     },
     {
       "id": "type-terra",
       "file": "type-terra.webp",
-      "width": 222,
-      "height": 256,
+      "width": 255,
+      "height": 255,
       "source": "inbox/type-emblems.png#3"
     }
   ]

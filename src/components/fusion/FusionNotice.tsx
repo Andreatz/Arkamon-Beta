@@ -18,10 +18,10 @@ export function FusionNotice() {
     <section role="alertdialog" aria-modal="true" aria-labelledby="fusion-notice-title" className="fusion-notice">
       <h2 id="fusion-notice-title">Fusione di luce</h2>
       <div className="fusion-notice-stage" aria-hidden="true">
-        <span className="fusion-notice-creature is-axolux"><CreaturePortrait pokemon={notice.axolux} large /></span>
-        <span className="fusion-notice-creature is-partner"><CreaturePortrait pokemon={notice.prima} large /></span>
+        <span className="fusion-notice-creature is-axolux"><CreaturePortrait pokemon={notice.axolux} /></span>
+        <span className="fusion-notice-creature is-partner"><CreaturePortrait pokemon={notice.prima} /></span>
         <span className="fusion-notice-burst" />
-        <span className="fusion-notice-creature is-result"><CreaturePortrait pokemon={notice.dopo} large /></span>
+        <span className="fusion-notice-creature is-result"><CreaturePortrait pokemon={notice.dopo} /></span>
       </div>
       <p>{notice.messaggio}</p>
       <GameButton tone="primary" onClick={next} autoFocus>{notices!.length > 1 ? 'Avanti' : 'Fantastico!'}</GameButton>

@@ -11,3 +11,14 @@ export function splashFocusPosition(artwork: Pick<SplashArtwork, 'objectPosition
   const clamp = (value: number) => Math.min(100, Math.max(0, Math.round(value * 1000) / 10))
   return `${clamp((bounds.left + bounds.right) / 2)}% ${clamp((bounds.top + bounds.bottom) / 2)}%`
 }
+
+/**
+ * Punto del volto (8 dicembre 2026, richiesta dell'utente: nello stacco della Suprema si vede il volto, non il corpo): al centro
+ * orizzontale del soggetto, nel quarto alto del riquadro del soggetto, dove stanno testa e muso.
+ */
+export function splashFacePosition(artwork: Pick<SplashArtwork, 'objectPosition' | 'focusBounds'> | undefined): string {
+  const bounds = artwork?.focusBounds
+  if (!bounds) return '50% 30%'
+  const clamp = (value: number) => Math.min(100, Math.max(0, Math.round(value * 1000) / 10))
+  return `${clamp((bounds.left + bounds.right) / 2)}% ${clamp(bounds.top + (bounds.bottom - bounds.top) * 0.22)}%`
+}
