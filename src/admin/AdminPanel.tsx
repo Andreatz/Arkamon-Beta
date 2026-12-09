@@ -15,11 +15,10 @@ import { VisualRecoveryNotice } from '@/presentation/VisualRecoveryNotice'
 
 const ADMIN_MODE_MARKER = 'ARKAMON_ADMIN_MODE_V1_THEME_EDITOR'
 const AdminInteractionEditor = lazy(() => import('@/interactions/AdminInteractionEditor').then((module) => ({ default: module.AdminInteractionEditor })))
-const AdminLeaguePanel = lazy(() => import('@/league/AdminLeaguePanel').then((module) => ({ default: module.AdminLeaguePanel })))
 const AdminGodModePanel = lazy(() => import('./AdminGodModePanel').then((module) => ({ default: module.AdminGodModePanel })))
 const AdminSessionPanel = lazy(() => import('@/readiness/AdminSessionPanel').then((module) => ({ default: module.AdminSessionPanel })))
 
-type AdminTab = 'god' | 'session' | 'project' | 'colors' | 'ui' | 'layout' | 'assets' | 'sprites' | 'vfx' | 'presets' | 'json' | 'audience' | 'interactions' | 'league'
+type AdminTab = 'god' | 'session' | 'project' | 'colors' | 'ui' | 'layout' | 'assets' | 'sprites' | 'vfx' | 'presets' | 'json' | 'audience' | 'interactions'
 
 const tabs: { id: AdminTab; label: string }[] = [
   { id: 'session', label: 'Regia' },
@@ -35,7 +34,6 @@ const tabs: { id: AdminTab; label: string }[] = [
   { id: 'json', label: 'Import/Export' },
   { id: 'audience', label: 'Pubblico' },
   { id: 'interactions', label: 'Interazioni' },
-  { id: 'league', label: 'Lega' },
 ]
 
 export function AdminPanel() {
@@ -112,7 +110,6 @@ export function AdminPanel() {
         {activeTab === 'json' ? <AdminImportExport /> : null}
         {activeTab === 'audience' ? <AdminAudiencePanel /> : null}
         {activeTab === 'interactions' ? <Suspense fallback={<p role="status">Caricamento interazioni…</p>}><AdminInteractionEditor /></Suspense> : null}
-        {activeTab === 'league' ? <Suspense fallback={<p role="status">Caricamento Lega…</p>}><AdminLeaguePanel /></Suspense> : null}
       </div>
     </section>
   )

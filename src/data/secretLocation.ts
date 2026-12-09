@@ -28,6 +28,8 @@ export const HIDDEN_LOCATIONS: readonly HiddenLocation[] = [
   { id: 'Leggendario_Percorso_12', origin: 'Percorso_12', requiresAllGyms: false },
   // 1° dicembre 2026: la Parte 2 del Percorso 15 (documento INTERAZIONI) si raggiunge dalla Parte 1.
   { id: 'Via_Vittoria_3', origin: 'Percorso_15', requiresAllGyms: false },
+  // 9 dicembre 2026 (richiesta dell'utente): la Lega è una mappa normale. Dall'arena (pallino 2) si sale alle Sale della Lega.
+  { id: 'Lega_2', origin: 'Lega_Roma', requiresAllGyms: true },
 ]
 
 /** Luogo della Lega di Roma (era il luogo segreto «Percorso_15» fino al 18 novembre 2026). */

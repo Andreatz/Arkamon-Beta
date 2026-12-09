@@ -7,6 +7,7 @@ import { finalizeConfiguredBattle, resolveAutomaticInteractions, type Interactio
 import { useInteractionStore } from '@/interactions/interactionStore'
 import { applicaFusioniAxolux, messaggioFusione } from '@/engine/fusion'
 import { levelUpTeamAfterGym } from '@/engine/gymVictory'
+import { hasWonLeague, leagueTrainerIds } from '@/engine/leagueVictory'
 import { OPENING_DUEL_ID, OPENING_DUEL_LEVEL, OPENING_DUEL_PROFESSOR, professorAfterDuel, raiseToOpeningLevel } from '@/interactions/openingDuel'
 import { recordArkadex } from '@/arkadex/arkadexModel'
 import type { GameState } from '../gameStore'
@@ -133,7 +134,20 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
     const next = resolveAutomaticInteractions(base, useInteractionStore.getState().interactions, playerId, { trigger: 'capture', speciesId: entry.dopo.specieId })
     fusionEvents = { patch: { ...fusionEvents.patch, ...next.patch } as Partial<GameState>, notices: [...fusionEvents.notices, ...next.notices] }
   }
+  // Lega come mappa normale (9 dicembre 2026): chi batte l'ultimo dei suoi Superquattro vince la Lega; il Campione è facoltativo.
+  const champion = { ...players, [key]: fusion.giocatore, ...fusionEvents.patch }[key] as StatoGiocatore
+  const leagueWon = outcome === 'vittoria' && battle.allenatoreId !== undefined && leagueTrainerIds(playerId).includes(battle.allenatoreId)
+    && state.league.players[playerId].status !== 'completed' && hasWonLeague(champion, playerId)
+  const league = leagueWon ? {
+    ...state.league,
+    players: { ...state.league.players, [playerId]: { ...state.league.players[playerId], status: 'completed' as const, nextStage: 4, completedStages: [0, 1, 2, 3], stageCompleted: true } },
+    winner: state.league.winner ?? { playerId, name: champion.nome, team: champion.squadra.map((pokemon) => ({ ...pokemon })), runId: `lega-mappa-${playerId}`, completedAt: new Date().toISOString() },
+  } : null
   const allNotices = [...(notices ?? []), ...fusionEvents.notices,
+    ...(league ? [{ playerId, title: 'Campione della Lega', kicker: 'Sale della Lega',
+      message: league.winner.playerId === playerId
+        ? `${champion.nome} ha battuto i suoi quattro Superquattro e vince la Lega! In cima alle sale il Campione aspetta: la sfida è facoltativa.`
+        : `${champion.nome} ha battuto i suoi quattro Superquattro. In cima alle sale il Campione aspetta: la sfida è facoltativa.` }] : []),
     // Prof. Arkamon dopo la prima sfida (5 dicembre 2026): gli Appunti sugli Arkamon e la vacanza.
     ...(openingDuel ? [{ playerId: 1 as const, ...OPENING_DUEL_PROFESSOR, kicker: 'Laboratorio di Pordenone', message: professorAfterDuel() }] : [])]
   const settledPlayers = { ...players, [key]: fusion.giocatore, ...fusionEvents.patch } as Pick<GameState, 'giocatore1' | 'giocatore2'>
@@ -148,6 +162,7 @@ export function resolveBattleConclusion(state: GameState, outcome: EsitoBattagli
   return { result: commandApplied(message), patch: {
     ...final, battaglia: null,
     ...players, [key]: fusion.giocatore, ...fusionEvents.patch, ...opening,
+    ...(league ? { league } : {}),
     ...(fusion.fusioni.length ? { arkadex, avvisoFusione: fusion.fusioni.map(entry => ({ playerId, ...entry, messaggio: messaggioFusione(entry) })) } : {}),
     ...(allNotices.length ? { avvisoInterazione: [...(state.avvisoInterazione ?? []), ...allNotices] } : {}),
     scenaPrecedente: state.scenaCorrente, scenaCorrente: destination,

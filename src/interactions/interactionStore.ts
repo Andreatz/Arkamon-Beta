@@ -9,6 +9,7 @@ import { validateCatalog, validateInteraction, validateRoadBlock } from './schem
 import { BUILT_IN_INTERACTIONS, BUILT_IN_REVISION, BUILT_IN_ROAD_BLOCKS, mergeDocumentContent, withBuiltInContent, withRequiredBuiltIns, type DocumentContent } from './builtInCatalog'
 import { isCampaignWritable, readCampaignCheckpoint, removeCampaignCheckpoint, sessionOwnershipMessage, whenCampaignWritable, writeCampaignCheckpoint } from '@/session/sessionOwnership'
 import { interactionRecoveryMessage, useInteractionRecoveryStatus } from './interactionRecovery'
+import { registerSharedInteractions } from './sharedCompletion'
 
 export const INTERACTION_STORAGE_KEY = 'arkamon-interactions-v1'
 interface InteractionState {
@@ -189,6 +190,10 @@ export const useInteractionStore = create<InteractionState>()(persist((set, get)
     return { ...current, interactions: catalog.interactions, roadBlocks: catalog.roadBlocks, builtInRevision: Math.max(revision, BUILT_IN_REVISION) }
   },
 }))
+
+// Interazioni condivise: il completamento di uno dei due giocatori vale per entrambi, anche nelle partite precedenti.
+registerSharedInteractions(useInteractionStore.getState().interactions)
+useInteractionStore.subscribe((state, previous) => { if (state.interactions !== previous.interactions) registerSharedInteractions(state.interactions) })
 
 /**
  * Contenuti del documento INTERAZIONI (1° dicembre 2026): un pezzo separato, per non pesare

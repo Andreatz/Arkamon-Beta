@@ -167,7 +167,8 @@ describe('Lega: sequenza, checkpoint e campagna', () => {
     expect(useGameStore.getState().giocatoreAttivo).toBe(2)
     const backup = validateGameBackup(serializeGameBackup(useGameStore.getState()))
     expect(backup.ok).toBe(true)
-    if (backup.ok) expect(stateFromValidatedBackup(backup.preview)?.scenaCorrente).toEqual({ scena: 'lega', payload: { playerId: 1 } })
+    // 9 dicembre 2026: la Lega è una mappa normale; senza un tentativo in corso il ripristino torna alla mappa principale.
+    if (backup.ok) expect(stateFromValidatedBackup(backup.preview)?.scenaCorrente).toEqual({ scena: 'mappa-principale' })
   })
   it('does not publish league progress when the durable write fails', () => {
     useGameStore.getState().configuraLega(config()); useGameStore.getState().iniziaLega()

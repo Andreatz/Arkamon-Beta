@@ -71,7 +71,6 @@ jobs:
           # Risorse cambiate dalla versione di partenza: stesse cartelle di dist-desktop-resources.
           # 8 dicembre 2026: `git diff` invece dell'API «compare», che elenca al massimo 300 file: le splash art dalla 164
           # in poi e i segnalini nuovi restavano fuori dalla patch.
-          $compare = "repos/${{ github.repository }}/compare/$env:BASE...${{ github.sha }}"
           $files = git -c core.quotepath=off diff --name-only --diff-filter=d $env:BASE ${{ github.sha }} -- public/
           if ($LASTEXITCODE -ne 0) { throw "git diff con $env:BASE non riuscito" }
           $copied = 0
@@ -84,7 +83,9 @@ jobs:
             Copy-Item $source $target
             $copied++
           }
-          $log = gh api $compare --jq '.commits[].commit.message | split("\n")[0] | "- " + .'
+          # 9 dicembre 2026: anche l'elenco delle modifiche viene da git; l'API «compare» rifiuta i confronti troppo grandi (HTTP 422).
+          $log = git -c core.quotepath=off log --no-merges --format='- %s' "$env:BASE..${{ github.sha }}"
+          if ($LASTEXITCODE -ne 0) { throw "git log con $env:BASE non riuscito" }
           @("Versione: ${{ github.sha }}", "Parte da: $env:BASE", "Risorse aggiornate: $copied", '', 'Ultime modifiche:') + $log | Set-Content (Join-Path $patch 'versione.txt') -Encoding utf8
           Write-Host "Risorse nella patch: $copied"
           Get-ChildItem $patch -Recurse | Select-Object FullName, Length | Format-Table -AutoSize

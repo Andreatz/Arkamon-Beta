@@ -43,6 +43,9 @@ CORREZIONI = {
     'tipo': {130: 'Normale'},
     # Il Superquattro 333 si chiama FedeAsc (decisione dell'utente del 4 dicembre 2026); il foglio dell'8 dicembre scrive «Fedeasc».
     'nome_allenatore': {333: 'FedeAsc'},
+    # Il foglio del 9 dicembre 2026 lascia vuote le specie del Rivale della Lega (340): l'utente conferma che la squadra
+    # è quella di prima (0 = starter scartato). Vale solo se la riga non ha nessuna specie; i livelli restano quelli del foglio.
+    'squadra_allenatore': {340: [206, 202, 50, 0, 162, 152]},
 }
 
 # Testo della colonna Status → regola in src/data/statusMoveRules.json.
@@ -305,9 +308,14 @@ def main() -> int:
         else:
             kind = 'NPC'
         team = []
+        fallback = CORREZIONI['squadra_allenatore'].get(tid)
+        if fallback and any(number(r.get(f'ID_Pokémon_{k}')) is not None for k in range(1, 7)):
+            fallback = None
         for k in range(1, 7):
             level = number(r.get(f'Livello_Pokémon_{k}'))
             pid = number(r.get(f'ID_Pokémon_{k}'))
+            if fallback:
+                pid = fallback[k - 1] if k <= len(fallback) else None
             if level is None:
                 continue
             if rival and (pid is None or pid in starter_lines):

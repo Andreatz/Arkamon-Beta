@@ -1,6 +1,6 @@
 import { ALLENATORI, MAPPE, POKEMON_BASE } from '@/data'
 import { LOCAL_MAPS } from '@/data/localMaps'
-import { leagueConfigurationProblems, leagueOpponents } from '@/league/leagueModel'
+import { leagueTrainerIds } from '@/engine/leagueVictory'
 import { validateCatalog } from '@/interactions/schema'
 import { SHOP_LOCATIONS } from '@/shop/catalog'
 import type { GameSaveState } from '@/save/gamePersistence'
@@ -8,7 +8,7 @@ import type { InteractionDefinition } from '@/interactions/types'
 import type { AudienceConnectionStatus } from '@/audience/useAudienceStore'
 import type { AudienceHostSnapshot } from '@/audience/types'
 
-export type ReadinessDestination = 'interactions' | 'league' | 'audience' | 'assets'
+export type ReadinessDestination = 'interactions' | 'audience' | 'assets'
 export interface ReadinessCheck {
   id: string
   level: 'ok' | 'warning' | 'error' | 'info'
@@ -30,7 +30,7 @@ export interface ReadinessReport {
 }
 
 /** A configuration diagnostic, never a validator of the GM's unwritten story. */
-export function buildReadinessReport(game: GameSaveState, interactions: readonly InteractionDefinition[], connection: ConnectionReadiness, now = Date.now(), catalogRecoveryError?: string | null): ReadinessReport {
+export function buildReadinessReport(_game: GameSaveState, interactions: readonly InteractionDefinition[], connection: ConnectionReadiness, now = Date.now(), catalogRecoveryError?: string | null): ReadinessReport {
   const checks: ReadinessCheck[] = []
   if (catalogRecoveryError) checks.push({ id: 'interaction-recovery', level: 'error', title: 'Catalogo salvato da recuperare', message: `${catalogRecoveryError} L’originale è conservato nell’editor; le interazioni restano sospese.`, destination: 'interactions' })
   const validation = validateCatalog({ version: 1, interactions }, { allowLegacyRepeatableRequirements: true })
@@ -46,9 +46,11 @@ export function buildReadinessReport(game: GameSaveState, interactions: readonly
   const shops = enabled.filter(entry => entry.action.kind === 'shop')
   checks.push({ id: 'shop-access', level: shops.length ? 'ok' : 'warning', title: 'Accessi agli Arkastore',
     message: shops.length ? `${shops.length} accessi ai negozi in ${new Set(shops.map(entry => entry.mapId)).size} città. Il negozio si apre solo dal pallino configurato.` : `Nessun accesso al negozio configurato. ${SHOP_LOCATIONS.length} luoghi supportano un Arkastore; aggiungi i punti necessari prima di usarli in live.`, destination: 'interactions' })
-  const leagueProblems = leagueConfigurationProblems(game.league.config)
-  checks.push({ id: 'league', level: leagueProblems.length ? (game.league.players[1].status === 'running' || game.league.players[2].status === 'running' ? 'error' : 'warning') : 'ok', title: 'Preparazione della Lega',
-    message: leagueProblems.length ? leagueProblems.join(' ') : 'Quattro Superquattro e regole confermate. I tentativi restano consecutivi nello stesso turno.', destination: 'league' })
+  // 9 dicembre 2026: la Lega è la mappa delle Sale della Lega, con i Superquattro del Database come allenatori in sequenza.
+  const leagueReady = [1, 2].every((id) => leagueTrainerIds(id as 1 | 2).length === 4)
+  checks.push({ id: 'league', level: leagueReady ? 'ok' : 'warning', title: 'Sale della Lega',
+    message: leagueReady ? 'Quattro Superquattro per giocatore dal Database, da battere in sequenza nelle Sale della Lega. Il Campione è facoltativo.'
+      : 'Il Database non ha otto Superquattro con luogo «Lega»: le Sale della Lega restano incomplete.', destination: 'interactions' })
   const wantsConnection = connection.enabled || connection.guestEnabled
   const fresh = !!connection.snapshot && connection.snapshot.expiresAt > now && now - connection.snapshot.serverNow < 45_000
   checks.push({ id: 'connection', level: wantsConnection && (connection.connectionStatus !== 'connected' || !fresh) ? 'warning' : connection.connectionStatus === 'connected' && fresh ? 'ok' : 'info', title: 'Ospiti e pubblico',
@@ -67,6 +69,6 @@ export function currentRaceProgress(game: GameSaveState) {
     const progress = game.league.players[id]
     return { id, name: player.nome, place: position.luogo ?? position.mappaId, team: player.squadra.length,
       badges: gyms.filter(gym => player.allenatoriSconfitti.has(gym.id)).length, totalBadges: gyms.length,
-      leagueStages: progress.completedStages.length, leagueTotal: game.league.config ? leagueOpponents(game.league.config, id).length : 4, leagueStatus: progress.status }
+      leagueStages: Math.max(progress.completedStages.length, leagueTrainerIds(id).filter(trainer => player.allenatoriSconfitti.has(trainer)).length), leagueTotal: 4, leagueStatus: progress.status }
   })
 }

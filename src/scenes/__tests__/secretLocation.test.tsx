@@ -70,7 +70,7 @@ describe('interfaccia del passaggio verso la Lega di Roma', () => {
     expect(markup).toContain('Luogo non disponibile')
   })
 
-  it('dopo l’ingresso la mappa principale mostra l’ingresso nella Lega e il ritorno a Roma, senza cambiare lo stato', () => {
+  it('dopo l’ingresso la mappa principale mostra la mappa dell’arena e il ritorno a Roma, senza cambiare lo stato', () => {
     unlock(1)
     expect(useGameStore.getState().attraversaPassaggioSegreto(1)).toBe(true)
     const before = useGameStore.getState()
@@ -78,8 +78,8 @@ describe('interfaccia del passaggio verso la Lega di Roma', () => {
     expect(markup).toContain('Passaggio di ritorno')
     expect(markup).toContain('Lega di Roma')
     expect(markup).toContain('Torna a Roma · 1 movimento')
-    // 8 dicembre 2026: dalla Lega di Roma si entra nella Lega.
-    expect(markup).toContain('Entra nella Lega')
+    // 9 dicembre 2026: la Lega è una mappa normale, senza la schermata «Entra nella Lega».
+    expect(markup).not.toContain('Entra nella Lega')
     expect(markup).not.toContain('in preparazione')
     // 8 dicembre 2026: la Lega di Roma ha la mappa dell'arena, che si può riaprire.
     expect(markup).toContain('Riapri Lega di Roma')

@@ -63,7 +63,9 @@ export const LOCAL_MAP_ACCESS: Readonly<Record<string, readonly LocalMapAccess[]
   Roma: [a('Percorso_15', [37, 42], true, ['Via_Vittoria_3']), a('Civitavecchia', [33])],
   Leggendario_Percorso_3: [a('Percorso_3', [34, 1], true)],
   // 8 dicembre 2026: la Lega di Roma si lascia dall'ingresso in basso dell'arena.
-  Lega_Roma: [a('Roma', [1], true)],
+  // 9 dicembre 2026: dall'arena (2) si sale alle Sale della Lega; dalle Sale si torna all'arena dall'ingresso (9).
+  Lega_Roma: [a('Roma', [1], true), a('Lega_2', [2])],
+  Lega_2: [a('Lega_Roma', [9], true)],
   Nascondiglio_Team_Towers: [a('Percorso_9', [1], true)],
 }
 

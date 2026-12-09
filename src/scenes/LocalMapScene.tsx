@@ -5,7 +5,7 @@ import { isRouteLocation } from '@/data/routeLocation'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { LocalMapBoard, type LocalMapPlayer } from '@/components/map/LocalMapBoard'
 import { getLocalMap, type LocalMapDefinition } from '@/data/localMaps'
-import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, hiddenLocationFrom, SECRET_LOCATION_ID } from '@/data/secretLocation'
+import { canAccessSecretLocation, canEnterHiddenLocation, getHiddenLocation, hiddenLocationFrom } from '@/data/secretLocation'
 import { placeLabel } from '@/utils/placeLabel'
 import { getAdjacentLocalMapNodes, getReachableLocalMapNodes, getLocalMapNode } from '@/engine/localMapMovement'
 import { applyLocalRoadBlocks, localBlockFor, localRoadBlocks, mainRoadBlock } from '@/engine/roadBlocks'
@@ -289,8 +289,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
     {hiddenHere ? `Torna a ${placeLabel(hiddenHere.origin)} · 1 movimento` : passageBlock ? passageBlock.title : `Verso ${placeLabel(hiddenFromHere?.id ?? '')} · 1 movimento`}
   </GameButton>
   // 8 dicembre 2026: nella Lega di Roma, dall'arena (pallino 2) si entra nella Lega; le sale dei Superquattro sono nella sua schermata.
-  const leagueEntry = map.id === SECRET_LOCATION_ID && secretAccess && currentNode?.id === 'n2'
-    && <GameButton tone="primary" data-league-entry disabled={blocked || activitiesOpen || interactionOpen} onClick={() => navigate('lega')}>Entra nella Lega</GameButton>
   // Uscite percorribili (4 dicembre 2026): dal pallino d'uscita si va nel luogo scritto, con un movimento.
   const exitWritten = currentNode ? pointSettings.exits[currentNode.id] : undefined
   // Con una deviazione attiva l'uscita mostra il luogo in cui porta davvero (Percorso 4 → Percorso 6).
@@ -395,7 +393,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
           {/* 7 dicembre 2026 (richiesta dell'utente): le monete di ciascun giocatore anche sulla mappa locale. */}
           <b className="ref-local-coins" data-player-coins={owner.id} aria-label={`${owner.monete} monete`}>₳ <AnimatedNumber value={owner.monete} /></b></span></span>)}</div>}
       {passage}
-      {leagueEntry}
       <div className="ref-local-turn-buttons">
         {undo}
         <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
@@ -405,7 +402,6 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       <div className="local-map-heading"><h1>{placeName}</h1><span>G{actor} · {player.nome}</span></div>
       {budget}
       {passage}
-      {leagueEntry}
       {undo}
       <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
     </header>}

@@ -2756,8 +2756,8 @@
   "id": "doc-lega-roma-arena",
   "mapId": "Lega_Roma",
   "nodeId": "n2",
-  "title": "Ingresso della Lega",
-  "dialogue": "Il centro dell’arena della Lega: le tribune ruggiscono. Con «Entra nella Lega» si sale alle otto sale dei Superquattro: quattro incontri consecutivi nello stesso turno.",
+  "title": "Centro dell’arena",
+  "dialogue": "Il centro dell’arena della Lega: le tribune ruggiscono. Da qui si sale alle Sale della Lega, dove i quattro Superquattro ti aspettano uno dopo l’altro.",
   "scope": "player",
   "enabled": true,
   "repeatable": true,
@@ -2778,6 +2778,322 @@
   },
   "action": {
    "kind": "dialogue"
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-1-1",
+  "mapId": "Lega_2",
+  "nodeId": "n1",
+  "title": "Superquattro · Damiano",
+  "dialogue": "Superquattro 1 di 4. Damiano ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 332
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-1-2",
+  "mapId": "Lega_2",
+  "nodeId": "n2",
+  "title": "Superquattro · Ceccio",
+  "dialogue": "Superquattro 2 di 4. Ceccio ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-1-1"
+   ],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 334
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-1-3",
+  "mapId": "Lega_2",
+  "nodeId": "n3",
+  "title": "Superquattro · Anime e Topi",
+  "dialogue": "Superquattro 3 di 4. Anime e Topi ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-1-2"
+   ],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 336
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-1-4",
+  "mapId": "Lega_2",
+  "nodeId": "n4",
+  "title": "Superquattro · Massmediologo",
+  "dialogue": "Superquattro 4 di 4. Massmediologo ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-1-3"
+   ],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 338
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-2-1",
+  "mapId": "Lega_2",
+  "nodeId": "n5",
+  "title": "Superquattro · FedeAsc",
+  "dialogue": "Superquattro 1 di 4. FedeAsc ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 333
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-2-2",
+  "mapId": "Lega_2",
+  "nodeId": "n6",
+  "title": "Superquattro · Paradox",
+  "dialogue": "Superquattro 2 di 4. Paradox ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-2-1"
+   ],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 335
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-2-3",
+  "mapId": "Lega_2",
+  "nodeId": "n7",
+  "title": "Superquattro · Daniele",
+  "dialogue": "Superquattro 3 di 4. Daniele ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-2-2"
+   ],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 337
+  }
+ },
+ {
+  "id": "doc-lega-2-superquattro-2-4",
+  "mapId": "Lega_2",
+  "nodeId": "n8",
+  "title": "Superquattro · Giorgia Falci",
+  "dialogue": "Superquattro 4 di 4. Giorgia Falci ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-2-3"
+   ],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 339
+  }
+ },
+ {
+  "id": "doc-lega-2-campione-1",
+  "mapId": "Lega_2",
+  "nodeId": "n10",
+  "title": "Il Campione · Rivale",
+  "dialogue": "Il Rivale ti aspetta nella sala del Campione: «Hai battuto i Superquattro… ma la Lega non è finita finché non batti me. Se te la senti, ovviamente.» (sfida facoltativa)",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-1-4"
+   ],
+   "playerId": 1
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 340
+  }
+ },
+ {
+  "id": "doc-lega-2-campione-2",
+  "mapId": "Lega_2",
+  "nodeId": "n10",
+  "title": "Il Campione · Rivale",
+  "dialogue": "Il Rivale ti aspetta nella sala del Campione: «Hai battuto i Superquattro… ma la Lega non è finita finché non batti me. Se te la senti, ovviamente.» (sfida facoltativa)",
+  "scope": "player",
+  "enabled": true,
+  "repeatable": false,
+  "requirements": {
+   "gymIds": [],
+   "minLevel": 0,
+   "minCoins": 0,
+   "items": {},
+   "completedInteractions": [
+    "doc-lega-2-superquattro-2-4"
+   ],
+   "playerId": 2
+  },
+  "cost": {
+   "coins": 0,
+   "items": {}
+  },
+  "reward": {
+   "coins": 0,
+   "items": {}
+  },
+  "action": {
+   "kind": "trainer",
+   "trainerId": 340
   }
  },
  {
@@ -13614,7 +13930,7 @@
   "mapId": "Roma",
   "nodeId": "n39",
   "title": "Ingresso della Lega",
-  "dialogue": "Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»; lì «Entra nella Lega» apre la sfida ai Superquattro: quattro incontri consecutivi nello stesso turno.",
+  "dialogue": "Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»: dall’arena si sale alle Sale della Lega, dove i Superquattro si sfidano uno dopo l’altro.",
   "scope": "player",
   "enabled": true,
   "repeatable": true,

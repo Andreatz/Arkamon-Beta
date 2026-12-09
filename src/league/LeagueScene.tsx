@@ -71,8 +71,8 @@ export function LeagueScene() {
       <div className="league-actions">{running ? <><GameButton disabled={confirmAbandon} onClick={() => runAction(() => useGameStore.getState().prossimoIncontroLega())}>Affronta il prossimo incontro</GameButton>
         <GameButton onClick={() => setConfirmAbandon(!confirmAbandon)}>{confirmAbandon ? 'Mantieni il tentativo' : 'Termina il tentativo'}</GameButton>
         {confirmAbandon && <GameButton onClick={() => runAction(() => useGameStore.getState().abbandonaLega())}>Conferma fine tentativo</GameButton>}</>
-        : <>{!winner && <GameButton disabled={configurationProblems.length > 0 || shownPlayerId !== currentPlayerId} onClick={() => runAction(() => useGameStore.getState().iniziaLega())}>{progress.status === 'defeated' ? 'Nuovo tentativo' : 'Entra nella Lega'}</GameButton>}
-          <GameButton onClick={() => {
+        // 9 dicembre 2026: la Lega è la mappa delle Sale della Lega. Questa schermata serve solo a chiudere un vecchio tentativo.
+        : <><GameButton onClick={() => {
             // 8 dicembre 2026: dalla Lega si torna all'arena della Lega di Roma (o alla mappa in cui si trova il giocatore).
             const state = useGameStore.getState(), world = state.giocatoreAttivo === 1 ? state.posizione1 : state.posizione2
             const local = world.mappaId === 'mappa-principale' ? getLocalMap(world.luogo ?? '') : undefined
