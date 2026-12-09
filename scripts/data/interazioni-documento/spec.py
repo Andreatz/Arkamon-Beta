@@ -300,13 +300,40 @@ NOTES['Percorso_3'] = ['Chiuso dalla mappa principale fino all’arresto del Tea
 
 # LUOGHI LEGGENDARI DEI PERCORSI 3 E 11 (8 dicembre 2026, richiesta dell'utente): dopo la Via Vittoria si aprono e i leggendari si
 # catturano al livello 78 (8 dicembre 2026, notte, decisione dell'utente); una battaglia per giocatore.
-# LEGA DI ROMA (8 dicembre 2026, notte): la mappa dell'arena. Dal pallino 2 «Entra nella Lega» apre la schermata con le sale.
+# LEGA DI ROMA (8 dicembre 2026, notte): la mappa dell'arena. 9 dicembre 2026 (richiesta dell'utente): la Lega è una mappa
+# normale. Dall'arena (pallino 2) si sale alle Sale della Lega (Lega_2), dove i Superquattro sono allenatori sui pallini.
 R['Lega_Roma'] = [
-    E(p=2, k='place', slug='arena', title='Ingresso della Lega', repeatable=True,
-      text=('Il centro dell’arena della Lega: le tribune ruggiscono. Con «Entra nella Lega» si sale alle otto sale dei Superquattro: '
-            'quattro incontri consecutivi nello stesso turno.')),
+    E(p=2, k='place', slug='arena', title='Centro dell’arena', repeatable=True,
+      text=('Il centro dell’arena della Lega: le tribune ruggiscono. Da qui si sale alle Sale della Lega, dove i quattro Superquattro '
+            'ti aspettano uno dopo l’altro.')),
 ]
-NOTES['Lega_Roma'] = ['8 dicembre 2026: mappa dell’arena (Lega-1). Al 2 l’ingresso della Lega; le sale dei Superquattro (Lega-2) sono nella schermata della Lega.']
+NOTES['Lega_Roma'] = ['8 dicembre 2026: mappa dell’arena (Lega-1). 9 dicembre 2026: dal 2 si sale alle Sale della Lega (Lega_2).']
+
+# SALE DELLA LEGA (9 dicembre 2026, richiesta dell'utente): una mappa normale. I Superquattro del Database si accoppiano per id
+# (332–333, 334–335, …): il primo di ogni coppia è del giocatore 1 (pallini 1–4, lato sinistro), il secondo del giocatore 2
+# (pallini 5–8, lato destro). Ognuno si sfida solo dopo aver battuto il precedente; chi batte i suoi quattro vince la Lega
+# (src/engine/leagueVictory.ts). Il Rivale (340) è il Campione al pallino 10, in cima: facoltativo.
+SUPERQUATTRO = {1: (332, 334, 336, 338), 2: (333, 335, 337, 339)}
+def superquattro(player):
+    entries = []
+    for stage, tid in enumerate(SUPERQUATTRO[player]):
+        punto = stage + 1 if player == 1 else stage + 5
+        name = {332: 'Damiano', 333: 'FedeAsc', 334: 'Ceccio', 335: 'Paradox', 336: 'Anime e Topi', 337: 'Daniele',
+                338: 'Massmediologo', 339: 'Giorgia Falci'}[tid]
+        entries.append(E(p=punto, k='trainer', tid=tid, slug=f'superquattro-{player}-{stage + 1}', title=f'Superquattro · {name}',
+                         npc=f'{name} (Superquattro)', player=player, req=[f'superquattro-{player}-{stage}'] if stage else [],
+                         text=f'Superquattro {stage + 1} di 4. {name} ti aspetta al centro della sala: «Sei arrivato fin qui con otto medaglie. Vediamo quanto valgono.»'))
+    return entries
+R['Lega_2'] = [
+    *superquattro(1), *superquattro(2),
+    *[E(p=10, k='trainer', tid=340, slug=f'campione-{player}', title='Il Campione · Rivale', npc='Rivale (Campione)', player=player,
+        req=[f'superquattro-{player}-4'],
+        text=('Il Rivale ti aspetta nella sala del Campione: «Hai battuto i Superquattro… ma la Lega non è finita finché non batti me. '
+              'Se te la senti, ovviamente.» (sfida facoltativa)'))
+      for player in (1, 2)],
+]
+NOTES['Lega_2'] = ['9 dicembre 2026: Superquattro del giocatore 1 ai pallini 1–4 (Damiano, Ceccio, Anime e Topi, Massmediologo), del giocatore 2 ai 5–8 '
+                   '(FedeAsc, Paradox, Daniele, Giorgia Falci), in sequenza. Campione facoltativo al 10. Battute dei Superquattro e del Rivale scritte da Claude.']
 
 R['Leggendario_Percorso_3'] = [
     E(p=18, k='legendary', slug='voider', title='Voider, l’Alieno delle Stelle', species=110, level=78,
@@ -1048,8 +1075,8 @@ R['Roma'] = [
       for p, player in ((37, 1), (42, 2))],
     # 8 dicembre 2026: l'ingresso della Lega (14 della foto) con il segnalino consegnato dall'utente.
     E(p=14, k='place', slug='ingresso-lega', title='Ingresso della Lega', repeatable=True,
-      text=('Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»; lì «Entra nella Lega» apre la sfida ai '
-            'Superquattro: quattro incontri consecutivi nello stesso turno.')),
+      text=('Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»: dall’arena si sale alle Sale della Lega, '
+            'dove i Superquattro si sfidano uno dopo l’altro.')),
     item(13, 'Pozione Max', {'max-potion': 1}), item(19, 'Pozione Max', {'max-potion': 1}),
     market(4),
     E(p=28, k='trainer', tid=330, slug='lempo', title='Centurione Lempo', npc='Lempo (centurione)',
@@ -1112,4 +1139,4 @@ R['Pordenone'] = [
 NOTES['Pordenone'] = ['Apertura del gioco: case 1 e 2 e laboratorio 5 già nel gioco. La casa chiusa di Poggio non ha un pallino indicato. Non inserita.',
                       'La mamma (6 dicembre 2026, richiesta dell’utente) al pallino 9: 1.000 monete a ciascun giocatore, una volta sola.',
                       'Rito di fusione (5, 7 dicembre 2026): dopo i tre sigilli Poggio ruba Triniton. Battute mie, dal riassunto del documento.']
-NOTES['Lega'] = ['La Lega resta la sequenza di battaglie da Roma: Superquattro dal Database (lato sinistro: Damiano, Ceccio, Anime e Topi, Giorgia Falci; lato destro: FedeAsc, Paradox, Daniele, Massmediologo). Testa o croce sul lato e scontro finale fra i due giocatori o contro Poggio restano al Master.']
+NOTES['Lega'] = ['9 dicembre 2026: la Lega è la mappa delle Sale della Lega (Lega_2), con i Superquattro in sequenza e il Campione facoltativo. Vedi NOTES[\'Lega_2\'].']

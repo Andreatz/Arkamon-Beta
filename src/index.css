@@ -168,6 +168,9 @@ html, body {
 }
 
 button, input, select, textarea { font-family: var(--arka-font-body); }
+
+/* Le immagini non si trascinano: un clic un po' mosso non deve diventare un trascinamento (vedi nativeDragGuard.ts). */
+img { -webkit-user-drag: none; }
 button { font-family: var(--arka-font-button); }
 h1, h2, h3 { font-family: var(--arka-font-heading); }
 .pu-shell button { font-family: var(--arka-font-button); }

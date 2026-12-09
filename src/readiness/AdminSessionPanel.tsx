@@ -94,7 +94,7 @@ export function AdminSessionPanel({ onNavigate }: { onNavigate: (tab: ReadinessD
     <section aria-label="Controllo preparazione"><h4 className="font-bold">Pronto per la sessione</h4><p>{report.counts.errors} errori · {report.counts.warnings} punti da verificare. Le tappe narrative vuote non bloccano la partita.</p>
       <ul className="arka-session-checks">{report.checks.map(check => <li key={check.id} data-readiness-level={check.level}>
         <strong>{check.level === 'ok' ? '✓' : check.level === 'error' ? '!' : check.level === 'warning' ? '△' : 'i'} {check.title}</strong><p>{check.message}</p>
-        {check.destination && <button type="button" className="arka-session-link" onClick={() => onNavigate(check.destination!)}>{check.destination === 'audience' ? 'Apri connessioni' : check.destination === 'league' ? 'Apri Lega' : check.destination === 'assets' ? 'Apri asset' : 'Apri interazioni'}</button>}
+        {check.destination && <button type="button" className="arka-session-link" onClick={() => onNavigate(check.destination!)}>{check.destination === 'audience' ? 'Apri connessioni' : check.destination === 'assets' ? 'Apri asset' : 'Apri interazioni'}</button>}
       </li>)}</ul>
       <details><summary>Copertura delle mappe a pallini</summary><table><thead><tr><th>Mappa</th><th>Pallini</th><th>Interazioni</th><th>Negozi</th></tr></thead><tbody>{report.maps.map(map => <tr key={map.id}><th>{map.id.replace(/_/g, ' ')}</th><td>{map.points}</td><td>{map.configured}</td><td>{map.shops}</td></tr>)}</tbody></table></details>
       <button type="button" className="arka-session-button" disabled={checking} onClick={() => void checkImages()}>{checking ? 'Verifica immagini…' : 'Verifica immagini correnti'}</button><p role="status">{mediaStatus}</p>

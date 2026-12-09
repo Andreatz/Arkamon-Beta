@@ -15,7 +15,10 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 17
+export const DOCUMENT_REVISION = 18
+// Revisione 18 (9 dicembre 2026, richieste dell'utente): la Lega è una mappa normale. Nelle Sale della Lega (Lega_2) i Superquattro
+// sono allenatori in sequenza (1–4 del giocatore 1, 5–8 del giocatore 2) e il Rivale è il Campione facoltativo al pallino 10;
+// l'arena non ha più «Entra nella Lega».
 // Revisione 4 (3 dicembre 2026, decisione dell'utente): nei Percorsi 1, 2, 6, 7, 9 e 13 non si incontrano più i personaggi senza nome.
 // Revisione 5 (4 dicembre 2026, decisione dell'utente): i sei «scappati di casa» sono individui (Zeccarossa, Six, Juddepi, Ggino,
 // Vincent, Aut); allo Stadio di Pescara compaiono I Fan, The Man, W4kk0 e il Bagarino sospetto.

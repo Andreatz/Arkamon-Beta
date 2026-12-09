@@ -164,6 +164,10 @@ NPC = {
     'Bagarino sospetto': 'npc-bagarino', 'Asciugamano (ricettatore)': 'npc-asciugamano',
     'Ispettore della Questura': 'npc-ispettore-questura', 'Commesso di Moda & Meme': 'npc-commesso-moda-meme',
     'Tifoso della Lazio': 'npc-tifoso-lazio', 'Cicciogamer': 'npc-cicciogamer', 'Vincent': 'npc-vincent',
+    # 9 dicembre 2026: i Superquattro e il Campione sui pallini delle Sale della Lega.
+    'Damiano (Superquattro)': 'trainer-damiano', 'FedeAsc (Superquattro)': 'trainer-fedeasc', 'Ceccio (Superquattro)': 'trainer-ceccio',
+    'Paradox (Superquattro)': 'trainer-paradox', 'Anime e Topi (Superquattro)': 'trainer-anime-e-topi', 'Daniele (Superquattro)': 'trainer-daniele',
+    'Massmediologo (Superquattro)': 'trainer-massmediologo', 'Giorgia Falci (Superquattro)': 'trainer-giorgia-falci', 'Rivale (Campione)': 'trainer-poggio',
 }
 
 # Allenatori del Database senza un'interazione del documento: Lega, Superquattro, Rivale e il PvP di Civitavecchia.

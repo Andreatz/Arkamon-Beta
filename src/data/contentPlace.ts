@@ -6,6 +6,8 @@
 const CONTENT_PLACES: Readonly<Record<string, string>> = {
   Via_Vittoria_3: 'Percorso_15',
   Nascondiglio_Team_Towers: 'Nascondiglio',
+  // 9 dicembre 2026: i Superquattro e il Campione del Database (luogo «Lega») stanno nelle Sale della Lega.
+  Lega_2: 'Lega',
 }
 
 export function contentPlaceOf(mapId: string): string {

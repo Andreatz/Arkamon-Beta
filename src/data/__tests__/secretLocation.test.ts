@@ -49,9 +49,10 @@ describe('luoghi nascosti dei Percorsi 3, 9, 11 e 12', () => {
     expect(canAccessSecretLocation({ allenatoriSconfitti: new Set() }, { mappaId: 'mappa-principale', luogo: id, x: 0, y: 0, direzione: 'S' })).toBe(true)
   })
 
-  it('soltanto la Lega richiede le otto medaglie', () => {
-    expect(HIDDEN_LOCATIONS.filter((entry) => entry.requiresAllGyms).map((entry) => entry.id)).toEqual(['Lega_Roma'])
+  it('soltanto la Lega (arena e Sale della Lega) richiede le otto medaglie', () => {
+    expect(HIDDEN_LOCATIONS.filter((entry) => entry.requiresAllGyms).map((entry) => entry.id)).toEqual(['Lega_Roma', 'Lega_2'])
     expect(canEnterHiddenLocation({ allenatoriSconfitti: new Set() }, 'Lega_Roma')).toBe(false)
+    expect(canEnterHiddenLocation({ allenatoriSconfitti: new Set() }, 'Lega_2')).toBe(false)
   })
 
   it('nessun contenuto inventato: niente allenatori né passaggi da altri luoghi', () => {

@@ -423,9 +423,16 @@ export function normalizeGameSave(persisted: unknown, fallback: GameSaveState = 
     }
     state.giocatoreAttivo = runningPlayer
     state.turnoOverworld = { giocatoreAttivo: runningPlayer, azioniRimaste: 0 }
-    if (!state.battaglia && state.scenaCorrente.scena !== 'evoluzione') state.scenaCorrente = { scena: 'lega' }
+    // 9 dicembre 2026: la Lega è una mappa normale. Un vecchio tentativo fermo fra due incontri si chiude; quello con una
+    // battaglia in corso si conclude come prima.
+    if (!state.battaglia?.leagueBattle) {
+      state.league.players[runningPlayer] = { ...state.league.players[runningPlayer], status: 'defeated' }
+      warn('La Lega ora è la mappa delle Sale della Lega: il vecchio tentativo è stato chiuso.')
+    }
   }
-  if (state.league.winner && state.scenaCorrente.scena !== 'evoluzione') state.scenaCorrente = { scena: 'lega' }
+  // La vecchia schermata della Lega resta solo per concludere una battaglia della Lega salvata prima del 9 dicembre 2026.
+  if (state.scenaCorrente.scena === 'lega' && !state.battaglia?.leagueBattle && state.league.players[state.giocatoreAttivo].status !== 'running')
+    state.scenaCorrente = { scena: 'mappa-principale' }
   for (const player of [state.giocatore1, state.giocatore2]) {
     if (!isTeamWithinLevelCap(player.squadra)) warn(`Giocatore ${player.id}: ${teamCapMessage(player.squadra)} Livelli e HP sono stati conservati.`)
   }

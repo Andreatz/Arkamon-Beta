@@ -3415,116 +3415,14 @@
     "squadra": [
       {
         "pokemonId": 113,
-        "livello": 80
+        "livello": 82
       },
       {
         "pokemonId": 94,
-        "livello": 80
+        "livello": 82
       },
       {
         "pokemonId": 76,
-        "livello": 80
-      },
-      {
-        "pokemonId": 15,
-        "livello": 81
-      },
-      {
-        "pokemonId": 148,
-        "livello": 81
-      },
-      {
-        "pokemonId": 133,
-        "livello": 81
-      }
-    ],
-    "guadagno": 24150,
-    "perdita": 12075
-  },
-  {
-    "id": 333,
-    "nome": "FedeAsc",
-    "luogo": "Lega",
-    "tipo": "Superquattro",
-    "squadra": [
-      {
-        "pokemonId": 51,
-        "livello": 80
-      },
-      {
-        "pokemonId": 183,
-        "livello": 80
-      },
-      {
-        "pokemonId": 137,
-        "livello": 80
-      },
-      {
-        "pokemonId": 35,
-        "livello": 81
-      },
-      {
-        "pokemonId": 142,
-        "livello": 81
-      },
-      {
-        "pokemonId": 19,
-        "livello": 81
-      }
-    ],
-    "guadagno": 24150,
-    "perdita": 12075
-  },
-  {
-    "id": 334,
-    "nome": "Ceccio",
-    "luogo": "Lega",
-    "tipo": "Superquattro",
-    "squadra": [
-      {
-        "pokemonId": 60,
-        "livello": 82
-      },
-      {
-        "pokemonId": 73,
-        "livello": 82
-      },
-      {
-        "pokemonId": 135,
-        "livello": 82
-      },
-      {
-        "pokemonId": 88,
-        "livello": 83
-      },
-      {
-        "pokemonId": 116,
-        "livello": 83
-      },
-      {
-        "pokemonId": 122,
-        "livello": 83
-      }
-    ],
-    "guadagno": 24750,
-    "perdita": 12375
-  },
-  {
-    "id": 335,
-    "nome": "Paradox",
-    "luogo": "Lega",
-    "tipo": "Superquattro",
-    "squadra": [
-      {
-        "pokemonId": 126,
-        "livello": 82
-      },
-      {
-        "pokemonId": 198,
-        "livello": 82
-      },
-      {
-        "pokemonId": 204,
         "livello": 82
       },
       {
@@ -3540,6 +3438,108 @@
         "livello": 83
       }
     ],
+    "guadagno": 24150,
+    "perdita": 12075
+  },
+  {
+    "id": 333,
+    "nome": "FedeAsc",
+    "luogo": "Lega",
+    "tipo": "Superquattro",
+    "squadra": [
+      {
+        "pokemonId": 88,
+        "livello": 82
+      },
+      {
+        "pokemonId": 116,
+        "livello": 82
+      },
+      {
+        "pokemonId": 122,
+        "livello": 82
+      },
+      {
+        "pokemonId": 51,
+        "livello": 83
+      },
+      {
+        "pokemonId": 183,
+        "livello": 83
+      },
+      {
+        "pokemonId": 137,
+        "livello": 83
+      }
+    ],
+    "guadagno": 24150,
+    "perdita": 12075
+  },
+  {
+    "id": 334,
+    "nome": "Ceccio",
+    "luogo": "Lega",
+    "tipo": "Superquattro",
+    "squadra": [
+      {
+        "pokemonId": 15,
+        "livello": 84
+      },
+      {
+        "pokemonId": 148,
+        "livello": 84
+      },
+      {
+        "pokemonId": 133,
+        "livello": 84
+      },
+      {
+        "pokemonId": 126,
+        "livello": 85
+      },
+      {
+        "pokemonId": 198,
+        "livello": 85
+      },
+      {
+        "pokemonId": 195,
+        "livello": 85
+      }
+    ],
+    "guadagno": 24750,
+    "perdita": 12375
+  },
+  {
+    "id": 335,
+    "nome": "Paradox",
+    "luogo": "Lega",
+    "tipo": "Superquattro",
+    "squadra": [
+      {
+        "pokemonId": 60,
+        "livello": 84
+      },
+      {
+        "pokemonId": 73,
+        "livello": 84
+      },
+      {
+        "pokemonId": 135,
+        "livello": 84
+      },
+      {
+        "pokemonId": 35,
+        "livello": 85
+      },
+      {
+        "pokemonId": 142,
+        "livello": 85
+      },
+      {
+        "pokemonId": 19,
+        "livello": 85
+      }
+    ],
     "guadagno": 24750,
     "perdita": 12375
   },
@@ -3551,27 +3551,27 @@
     "squadra": [
       {
         "pokemonId": 54,
-        "livello": 84
+        "livello": 86
       },
       {
         "pokemonId": 97,
-        "livello": 84
+        "livello": 86
       },
       {
         "pokemonId": 168,
-        "livello": 84
+        "livello": 86
       },
       {
         "pokemonId": 155,
-        "livello": 85
+        "livello": 87
       },
       {
         "pokemonId": 91,
-        "livello": 85
+        "livello": 87
       },
       {
         "pokemonId": 134,
-        "livello": 85
+        "livello": 87
       }
     ],
     "guadagno": 25350,
@@ -3584,28 +3584,28 @@
     "tipo": "Superquattro",
     "squadra": [
       {
-        "pokemonId": 170,
-        "livello": 84
-      },
-      {
-        "pokemonId": 78,
-        "livello": 84
-      },
-      {
-        "pokemonId": 136,
-        "livello": 84
-      },
-      {
         "pokemonId": 85,
-        "livello": 85
+        "livello": 86
       },
       {
         "pokemonId": 150,
-        "livello": 85
+        "livello": 86
       },
       {
         "pokemonId": 152,
-        "livello": 85
+        "livello": 86
+      },
+      {
+        "pokemonId": 170,
+        "livello": 87
+      },
+      {
+        "pokemonId": 78,
+        "livello": 87
+      },
+      {
+        "pokemonId": 136,
+        "livello": 87
       }
     ],
     "guadagno": 25350,
@@ -3619,27 +3619,27 @@
     "squadra": [
       {
         "pokemonId": 173,
-        "livello": 86
+        "livello": 88
       },
       {
         "pokemonId": 81,
-        "livello": 86
+        "livello": 88
       },
       {
         "pokemonId": 131,
-        "livello": 86
+        "livello": 88
       },
       {
         "pokemonId": 187,
-        "livello": 87
+        "livello": 89
       },
       {
         "pokemonId": 192,
-        "livello": 87
+        "livello": 89
       },
       {
         "pokemonId": 41,
-        "livello": 87
+        "livello": 89
       }
     ],
     "guadagno": 25950,
@@ -3652,28 +3652,28 @@
     "tipo": "Superquattro",
     "squadra": [
       {
-        "pokemonId": 102,
-        "livello": 86
-      },
-      {
-        "pokemonId": 119,
-        "livello": 86
-      },
-      {
-        "pokemonId": 46,
-        "livello": 86
-      },
-      {
         "pokemonId": 66,
-        "livello": 87
+        "livello": 88
       },
       {
         "pokemonId": 193,
-        "livello": 87
+        "livello": 88
       },
       {
         "pokemonId": 138,
-        "livello": 87
+        "livello": 88
+      },
+      {
+        "pokemonId": 102,
+        "livello": 89
+      },
+      {
+        "pokemonId": 119,
+        "livello": 89
+      },
+      {
+        "pokemonId": 46,
+        "livello": 89
       }
     ],
     "guadagno": 25950,
@@ -3687,27 +3687,27 @@
     "squadra": [
       {
         "pokemonId": 206,
-        "livello": 89
+        "livello": 90
       },
       {
         "pokemonId": 202,
-        "livello": 89
+        "livello": 90
       },
       {
         "pokemonId": 50,
-        "livello": 89
+        "livello": 90
       },
       {
         "pokemonId": 0,
-        "livello": 90
+        "livello": 91
       },
       {
         "pokemonId": 162,
-        "livello": 90
+        "livello": 91
       },
       {
         "pokemonId": 152,
-        "livello": 90
+        "livello": 91
       }
     ],
     "guadagno": 32200,

@@ -9860,6 +9860,122 @@
     },
     "outcome": "La nebbia si dirada: il sentiero torna quieto."
    }
+  },
+  {
+   "before": {
+    "id": "doc-roma-ingresso-lega",
+    "mapId": "Roma",
+    "nodeId": "n39",
+    "title": "Ingresso della Lega",
+    "dialogue": "Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»; lì «Entra nella Lega» apre la sfida ai Superquattro: quattro incontri consecutivi nello stesso turno.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   },
+   "after": {
+    "id": "doc-roma-ingresso-lega",
+    "mapId": "Roma",
+    "nodeId": "n39",
+    "title": "Ingresso della Lega",
+    "dialogue": "Le porte della Lega di Roma. Con le otto medaglie si passa da «Verso Lega di Roma»: dall’arena si sale alle Sale della Lega, dove i Superquattro si sfidano uno dopo l’altro.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   }
+  },
+  {
+   "before": {
+    "id": "doc-lega-roma-arena",
+    "mapId": "Lega_Roma",
+    "nodeId": "n2",
+    "title": "Ingresso della Lega",
+    "dialogue": "Il centro dell’arena della Lega: le tribune ruggiscono. Con «Entra nella Lega» si sale alle otto sale dei Superquattro: quattro incontri consecutivi nello stesso turno.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   },
+   "after": {
+    "id": "doc-lega-roma-arena",
+    "mapId": "Lega_Roma",
+    "nodeId": "n2",
+    "title": "Centro dell’arena",
+    "dialogue": "Il centro dell’arena della Lega: le tribune ruggiscono. Da qui si sale alle Sale della Lega, dove i quattro Superquattro ti aspettano uno dopo l’altro.",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": true,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {}
+    },
+    "action": {
+     "kind": "dialogue"
+    }
+   }
   }
  ],
  "removals": [

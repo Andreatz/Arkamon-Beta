@@ -28,10 +28,13 @@ describe('contenuti del documento INTERAZIONI (1° dicembre 2026)', () => {
 
   it('mette ogni allenatore del Database sulla sua mappa, tranne quelli senza posto nel documento', () => {
     const placed = DOCUMENT_CONTENT.interactions.flatMap((entry) => entry.action.kind === 'trainer' ? [entry.action.trainerId] : [])
-    expect(new Set(placed).size).toBe(placed.length)
+    // Il Campione (Rivale 340) ha un pallino per ciascun giocatore nelle Sale della Lega (9 dicembre 2026).
+    expect(placed.filter((id) => id === 340)).toHaveLength(2)
+    const others = placed.filter((id) => id !== 340)
+    expect(new Set(others).size).toBe(others.length)
     const missing = ALLENATORI.filter((trainer) => !placed.includes(trainer.id)).map((trainer) => trainer.id)
-    // Trono e Veronica (Civitavecchia) non compaiono nel documento; i Superquattro e il Campione sono nella Lega.
-    expect(missing).toEqual([243, 244, 332, 333, 334, 335, 336, 337, 338, 339, 340])
+    // Trono e Veronica (Civitavecchia) non compaiono nel documento; dal 9 dicembre i Superquattro sono nelle Sale della Lega.
+    expect(missing).toEqual([243, 244])
   })
 
   it('la seconda parte del Percorso 15 e il Nascondiglio usano allenatori e cespugli del Database', () => {

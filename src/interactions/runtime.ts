@@ -14,6 +14,7 @@ import { isRouteLocation } from '@/data/routeLocation'
 import { getShopItem } from '@/shop/catalog'
 import { contentPlaceOf } from '@/data/contentPlace'
 import type { OggettoId } from '@/types'
+import { isSharedInteraction } from './sharedCompletion'
 
 /** Structural input lets the game store commit all changes in a single persisted update. */
 export interface InteractionRuntimeState {
@@ -43,8 +44,10 @@ export function interactionMessage(definition: Pick<InteractionDefinition, 'dial
   return text || fallback
 }
 export function isInteractionComplete(progress: InteractionProgress, definition: Pick<InteractionDefinition, 'id' | 'scope'>, playerId: 1 | 2): boolean {
-  return progress.completedShared.includes(definition.id)
-    || progress[playerId === 1 ? 'completed1' : 'completed2'].includes(definition.id)
+  if (progress.completedShared.includes(definition.id) || progress[playerId === 1 ? 'completed1' : 'completed2'].includes(definition.id)) return true
+  // Un'interazione condivisa completata dall'altro giocatore vale anche per questo (vedi sharedCompletion.ts).
+  return (definition.scope === 'shared' || isSharedInteraction(definition.id))
+    && progress[playerId === 1 ? 'completed2' : 'completed1'].includes(definition.id)
 }
 /** L'altro giocatore si trova sullo stesso pallino della mappa locale (sfide 1 contro 1, Mercato Nero). */
 export function otherPlayerOnPoint(state: Partial<Pick<InteractionRuntimeState, 'posizione1' | 'posizione2' | 'posizioniLocali1' | 'posizioniLocali2'>>, playerId: 1 | 2, mapId: string, nodeId: string): boolean {

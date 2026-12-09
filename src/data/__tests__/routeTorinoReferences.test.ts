@@ -173,13 +173,14 @@ describe('precisazioni Torino e Percorso 15', () => {
     expect(newest.reduce((total, map) => total + map.roads.length, 0)).toBe(605)
     expect(newest.flatMap((map) => map.nodes.filter((node) => node.drawMarker).map((node) => `${map.id}/${node.id}`))).toEqual(['Pescara/n54'])
     // Reti del 28 novembre 2026: 42 punti e 43 collegamenti, tre pallini disegnati dal gioco; dal 4 dicembre 2026
-    // la pittura di Pordenone è pulita e il gioco disegna anche i suoi dodici pallini.
+    // la pittura di Pordenone è pulita e il gioco disegna anche i suoi dodici pallini. Il 9 dicembre 2026 le Sale della Lega
+    // ricevono la sala del Campione (n10, disegnato dal gioco): 43 punti e 44 collegamenti.
     const lastMaps = new Set(['Percorso_3', 'Percorso_11', 'Pordenone', 'Lega_2'])
     const last = Object.values(LOCAL_MAPS).filter((map) => lastMaps.has(map.id))
-    expect(last.reduce((total, map) => total + map.nodes.length, 0)).toBe(42)
-    expect(last.reduce((total, map) => total + map.roads.length, 0)).toBe(43)
+    expect(last.reduce((total, map) => total + map.nodes.length, 0)).toBe(43)
+    expect(last.reduce((total, map) => total + map.roads.length, 0)).toBe(44)
     expect(last.flatMap((map) => map.nodes.filter((node) => node.drawMarker).map((node) => `${map.id}/${node.id}`)).sort())
-      .toEqual(['Lega_2/n9', 'Percorso_11/n9', 'Percorso_3/n12', ...Array.from({ length: 12 }, (_, index) => `Pordenone/n${index + 1}`)].sort())
+      .toEqual(['Lega_2/n10', 'Lega_2/n9', 'Percorso_11/n9', 'Percorso_3/n12', ...Array.from({ length: 12 }, (_, index) => `Pordenone/n${index + 1}`)].sort())
     // 8 dicembre 2026: l'arena della Lega di Roma non fa parte di queste reti.
     const maps = Object.values(LOCAL_MAPS).filter((map) => !added.has(map.id) && !latest.has(map.id) && !lastMaps.has(map.id) && map.id !== 'Lega_Roma')
     expect(maps).toHaveLength(16)

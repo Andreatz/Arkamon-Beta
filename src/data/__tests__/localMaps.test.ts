@@ -13,7 +13,7 @@ const sourceName = (image: string) => image.replace('/maps/', '').replace(/\.web
 const mapDefinitions = Object.values(LOCAL_MAPS)
 const LIGHT_MARKER_MAPS = new Set(['Leggendario_Percorso_3', 'Leggendario_Percorso_11', 'Nascondiglio_Team_Towers', 'Pescara'])
 /** Pallini che le foto aggiungono e il gioco disegna: non sono nella pittura. */
-const GAME_DRAWN_MARKERS = new Set(['Pescara/n54', 'Percorso_3/n12', 'Percorso_11/n9', 'Lega_2/n9', 'Lega_Roma/n1'])
+const GAME_DRAWN_MARKERS = new Set(['Pescara/n54', 'Percorso_3/n12', 'Percorso_11/n9', 'Lega_2/n9', 'Lega_2/n10', 'Lega_Roma/n1'])
 /** Pitture pulite, senza pallini dipinti: li disegna il gioco (Pordenone, 4 dicembre 2026). */
 const CLEAN_PAINTINGS = new Set(['Pordenone'])
 
@@ -67,7 +67,7 @@ describe('mappe locali disegnate', () => {
       // Foto del 24 novembre 2026.
       Percorso_9: 127, Percorso_10: 120, Percorso_12: 120, Pescara: 54, Via_Vittoria_3: 55,
       // Foto del 28 novembre 2026.
-      Percorso_3: 12, Percorso_11: 9, Pordenone: 12, Lega_2: 9,
+      Percorso_3: 12, Percorso_11: 9, Pordenone: 12, Lega_2: 10,
       // 8 dicembre 2026: arena della Lega di Roma (ingresso disegnato dal gioco e pallino dipinto).
       Lega_Roma: 2,
     })

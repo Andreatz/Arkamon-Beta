@@ -180,10 +180,10 @@ text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 target = ROOT / 'src/interactions/documentInteractions.json'
 # Le voci cambiate rispetto a una revisione precedente si aggiornano nei cataloghi salvati soltanto se la regia
 # non le ha modificate; le voci tolte (REMOVED_IDS di spec.py) si tolgono alla stessa condizione. Il confronto
-# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json, revision-11.json, revision-12.json, revision-13.json, revision-14.json, revision-15.json e revision-16.json.
+# usa le copie delle revisioni pubblicate: revision-2.json, revision-3.json, revision-4.json, revision-6.json, revision-10.json, revision-11.json, revision-12.json, revision-13.json, revision-14.json, revision-15.json, revision-16.json e revision-17.json.
 current = {d['id']: d for d in out}
 updates, removals = [], []
-for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json', 'revision-12.json', 'revision-13.json', 'revision-14.json', 'revision-15.json', 'revision-16.json'):
+for name in ('revision-2.json', 'revision-3.json', 'revision-4.json', 'revision-6.json', 'revision-10.json', 'revision-11.json', 'revision-12.json', 'revision-13.json', 'revision-14.json', 'revision-15.json', 'revision-16.json', 'revision-17.json'):
     for before in json.loads((HERE / name).read_text()):
         if before['id'] in current:
             if before != current[before['id']] and all(u['before'] != before for u in updates):

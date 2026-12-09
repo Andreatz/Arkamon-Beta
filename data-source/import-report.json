@@ -32,6 +32,16 @@
     },
     "nome_allenatore": {
       "333": "FedeAsc"
+    },
+    "squadra_allenatore": {
+      "340": [
+        206,
+        202,
+        50,
+        0,
+        162,
+        152
+      ]
     }
   },
   "avvisi": []

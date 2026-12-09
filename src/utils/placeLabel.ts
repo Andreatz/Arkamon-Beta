@@ -4,6 +4,8 @@ const PLACE_LABELS: Readonly<Record<string, string>> = {
   // 1° dicembre 2026: il Percorso 15 ha due parti (documento INTERAZIONI).
   Via_Vittoria_3: 'Percorso 15 · Via Vittoria, seconda parte',
   Lega_Roma: 'Lega di Roma',
+  // 9 dicembre 2026: le sale dei Superquattro sono una mappa normale, raggiunta dall'arena.
+  Lega_2: 'Sale della Lega',
   Leggendario_Percorso_3: 'Luogo leggendario del Percorso 3',
   Leggendario_Percorso_11: 'Luogo leggendario del Percorso 11',
   Leggendario_Percorso_12: 'Luogo leggendario del Percorso 12',
