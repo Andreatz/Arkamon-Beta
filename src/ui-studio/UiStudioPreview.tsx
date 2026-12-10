@@ -57,6 +57,7 @@ export function UiStudioPreview() {
     const splash = conceptPreview && query.get('uiConcept') === 'aurora' && ['squadra','arkadex'].includes(screen) ? getSplashArtwork(splashSpecies) : undefined
     if (splash) {
       // Explicit art inspection changes demonstration data only, never the campaign.
+      if (!fixture.arkadex.seen1.includes(splash.speciesId)) fixture.arkadex.seen1.push(splash.speciesId)
       const creature = previewCreature(splash.speciesId, 0)
       creature.istanzaId = `ui-splash-preview-1-${splash.speciesId}`
       fixture.giocatore1.squadra = [creature, ...fixture.giocatore1.squadra.filter(entry => entry.specieId !== splash.speciesId)].slice(0, 6)
