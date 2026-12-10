@@ -42,9 +42,13 @@ test('the match menu keeps its keyboard navigation during a map transition', asy
   expect(await page.evaluate(() => document.activeElement?.textContent)).not.toBe(first)
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
-  // La clip segue il tempo reale del video: può essersi già conclusa, l'arrivo a Venezia resta garantito.
-  await page.clock.runFor(3000)
-  await expect(page.locator('[data-presented-scene="citta:Venezia"]')).toHaveAttribute('aria-busy', 'false')
+  // La clip segue il tempo reale del video e la mappa di Venezia (8K ridotta) si carica in tempo reale:
+  // l'orologio finto avanza finché l'arrivo non è concluso, invece di un solo salto da 3 secondi.
+  const venezia = page.locator('[data-presented-scene="citta:Venezia"]')
+  await expect.poll(async () => {
+    await page.clock.runFor(500)
+    return venezia.getAttribute('aria-busy')
+  }, { timeout: 30_000 }).toBe('false')
 })
 
 test('a slow native page keeps a visible creature until its first painted frame', async ({ page }) => {

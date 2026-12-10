@@ -74,6 +74,11 @@ for (const species of Object.keys(sourceCounts).map(Number)) {
   })
 }
 
+// Le anteprime del laboratorio seguono il movimento ridotto della configurazione (`reduce`):
+// con il movimento ridotto la prova d'attacco salta clip e VFX e non emette gli eventi nativi.
+test.describe('November 18 laboratory with full motion', () => {
+test.use({ reducedMotion: 'no-preference' })
+
 for (const species of [177, 188, 201, 204, 206]) {
   test(`November 18 laboratory ${species}: playable Database form and original-frame review`, async ({ page }, testInfo) => {
     const errors: string[] = []
@@ -86,7 +91,8 @@ for (const species of [177, 188, 201, 204, 206]) {
     await expect(page.locator('[data-asset-pending]')).toHaveCount(0)
     await expect(page.locator('#arkamon-preview-move')).toHaveCount(1)
     await expect(page.locator('#arkamon-preview-target')).toHaveCount(1)
-    await expect(page.getByRole('button', { name: 'Retro', exact: true })).toBeDisabled()
+    // Dal 28 novembre 2026 queste specie hanno anche lo sprite di spalle (`arkamon-assets.json`).
+    await expect(page.getByRole('button', { name: 'Retro', exact: true })).toBeEnabled()
     const sprite = page.locator('[data-preview-card="animated"] [data-sprite-renderer="paged-canvas"]')
     await expect(sprite).toBeVisible()
     await expect(sprite).toHaveAttribute('data-sprite-fps', '24')
@@ -123,3 +129,4 @@ for (const [attacker, target] of [[177, 188], [201, 206]]) {
     await stage.screenshot({ path: testInfo.outputPath('native-vfx-complete.png') })
   })
 }
+})
