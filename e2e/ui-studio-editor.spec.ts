@@ -180,11 +180,22 @@ test.describe('complete visual editor workflow', () => {
     await page.getByRole('button', { name: 'Partita', exact: true }).click()
     const customButton = page.locator('[data-ui-runtime-owned="layer"]').filter({ hasText: 'Il mio registro' })
     await expect(customButton).toBeVisible()
-    const geometry = await customButton.evaluate(element => {
-      const bounds = element.getBoundingClientRect(), root = element.closest('.pu-shell')!.getBoundingClientRect()
-      return { x: (bounds.x - root.x) / root.width, y: (bounds.y - root.y) / root.height,
-        w: bounds.width / root.width, h: bounds.height / root.height }
-    })
+    // La finestra della partita si apre con un'animazione e lo strato può essere rimontato:
+    // si misura quando il pulsante sta nella schermata ed è fermo nella posizione salvata.
+    const target = { x: 240 / 1920, y: 650 / 1080, w: 300 / 1920, h: 72 / 1080 }
+    let geometry = { x: 0, y: 0, w: 0, h: 0 }
+    await expect.poll(async () => {
+      const measured = await customButton.evaluate(element => {
+        const shell = element.closest('.pu-shell')
+        if (!shell) return null
+        const bounds = element.getBoundingClientRect(), root = shell.getBoundingClientRect()
+        return { x: (bounds.x - root.x) / root.width, y: (bounds.y - root.y) / root.height,
+          w: bounds.width / root.width, h: bounds.height / root.height }
+      }).catch(() => null)
+      if (!measured) return false
+      geometry = measured
+      return (['x', 'y', 'w', 'h'] as const).every(key => Math.abs(measured[key] - target[key]) < 5e-4)
+    }).toBe(true)
     expect(geometry.x).toBeCloseTo(240 / 1920, 3)
     expect(geometry.y).toBeCloseTo(650 / 1080, 3)
     expect(geometry.w).toBeCloseTo(300 / 1920, 3)
