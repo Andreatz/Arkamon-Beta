@@ -29,13 +29,13 @@ function backgroundOf(navigation: NavigazioneScena): string {
   const place = typeof navigation.payload?.luogo === 'string' ? navigation.payload.luogo : ''
   switch (navigation.scena) {
     case 'mappa-principale': return '/maps/Mappa-Finale.jpg'
-    case 'citta': return place === 'Venezia' ? '/backgrounds/venezia.png' : '/backgrounds/roma.png'
+    case 'citta': return place === 'Venezia' ? '/backgrounds/Venezia.webp' : '/backgrounds/Roma.webp'
     case 'percorso': return '/maps/Percorso_1.webp'
-    case 'battaglia': return '/backgrounds/battle_forest.jpg'
+    case 'battaglia': return '/backgrounds/Percorso_1.webp'
     case 'evoluzione': return '/backgrounds/evolution.png'
     case 'laboratorio': return '/backgrounds/laboratory.png'
-    case 'lega': return '/backgrounds/roma.png'
-    default: return '/backgrounds/venezia.png'
+    case 'lega': return '/backgrounds/Roma.webp'
+    default: return '/backgrounds/Venezia.webp'
   }
 }
 

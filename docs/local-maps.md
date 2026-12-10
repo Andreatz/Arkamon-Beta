@@ -159,21 +159,20 @@ Una strada bloccata resta disegnata (tratteggio rosso sulla mappa principale e n
 
 Prima della Lega Roma si raggiunge dal giro completo: Pescara → Percorso 15 → Roma. Percorso 2 → 4 e Percorso 5 → Grosseto restano aperti. I blocchi stanno nel catalogo delle interazioni (`roadBlocks`), si modificano nella sezione «Strade bloccate» dell'Admin e viaggiano con esportazioni, pacchetti di configurazione e backup.
 
-## Pitture e tasselli HD
+## Pitture 8K e tasselli
 
-Dal 4 dicembre 2026 le mappe restano nitide anche con lo zoom massimo (richiesta dell'utente).
+Dal 10 dicembre 2026 le mappe locali vengono dalle pitture 8K dell'utente (10880 × 6120, 16:9). Non si ingrandisce più nulla con Real-ESRGAN.
 
-- **Originali.** Le pitture (1619 × 971) stanno in `data-source/maps/*.png`. Sono la sorgente e non vanno nel sito; anche i test dei pallini rossi leggono da lì.
-- **Base.** Il gioco usa `public/maps/<nome>.webp`, alla stessa risoluzione: è quella che si scarica per prima ed è indicata nel campo `image` di ogni mappa.
-- **Tasselli.** `npm run maps:hd` (`scripts/maps/build-hd-maps.py`) ingrandisce le pitture 4 volte con Real-ESRGAN «x4plus-anime» (ncnn su CPU, circa 3,5 minuti per pittura). Poi taglia i livelli ×2 e ×4 in tasselli WebP da 512 px:
-  - i tasselli vanno in `public/maps/hd/<nome>/<livello>/<colonna>_<riga>.webp`;
-  - le misure di ogni pittura vanno in `src/data/mapTiles.json`.
-- **In partita.** `src/components/map/HdMapTiles.tsx` sceglie il livello dalla larghezza della mappa sullo schermo per la densità dei pixel:
-  - nessun tassello fino a 1,15 volte la pittura;
-  - poi il livello ×2 o ×4.
+- **Originali.** Le pitture stanno in `data-source/maps-8k/*.jpg` (fuori dal sito). Non hanno i pallini rossi: il gioco disegna sempre il segnalino di ogni pallino (o il pupazzetto dell'NPC). Le coordinate in percentuale delle reti restano quelle di prima, perché le pitture nuove ricalcano i vecchi tracciati allargati da 5:3 a 16:9.
+- **Base.** `public/maps/<nome>.webp`, un quarto dell'8K (2720 × 1530): è il campo `image` di ogni mappa e si scarica per prima.
+- **Tasselli.** `npm run maps:build` (`scripts/maps/build-map-images.py`, OpenCV) scrive la base e taglia il livello ×2 (5440 px) in tasselli WebP da 512 px:
+  - i tasselli vanno in `public/maps/hd/<nome>/2/<colonna>_<riga>.webp`;
+  - le misure di ogni base vanno in `src/data/mapTiles.json`.
 
-  Scarica solo i tasselli in vista, più uno di margine, sopra la pittura base: finché un tassello non arriva si vede la base, senza buchi.
-- **Pitture nuove o ridipinte.** Si mettono in `data-source/maps/` e si lancia `npm run maps:hd <nome>`. Le versioni ×4 restano nella cache (`~/.cache/arkamon-hd-maps`) e `--tiles-only` rifà solo WebP e tasselli.
+  Il livello ×4 (8K pieno) non si pubblica: da solo pesava 131 MiB e superava il limite di 900 MiB di GitHub Pages.
+- **In partita.** `src/components/map/HdMapTiles.tsx` usa i tasselli ×2 oltre 1,15 volte la base sullo schermo (per la densità dei pixel) e scarica solo quelli in vista, più uno di margine, sopra la base.
+- **Varianti.** Reggio Calabria dopo il terremoto (`doc-reggiocalabria-terremoto`) usa `Reggio_Calabria_terremoto` (`src/data/localMapImages.ts`).
+- **Pitture nuove o ridipinte.** Si mettono in `data-source/maps-8k/` e si lancia `npm run maps:build <nome>`; senza argomenti rifà tutte le mappe e l'intero manifest.
 
 ## Dati e salvataggi
 
@@ -181,4 +180,4 @@ Dal 4 dicembre 2026 le mappe restano nitide anche con lo zoom massimo (richiesta
 
 Lo store conserva `posizioniLocali1` e `posizioniLocali2`, indicizzate per luogo. Queste posizioni non sostituiscono il nodo dei personaggi sulla mappa principale. I vecchi salvataggi vengono accettati senza posizioni locali; un riferimento non valido torna al punto d'ingresso della mappa.
 
-`Reggio-Calabria.png` corrisponde al luogo di gioco `ReggioCalabria`. `Percorso_15-1.png` usa il passaggio segreto da Roma descritto sopra, senza aggiungere un nodo visibile nella mappa principale. I luoghi senza una delle nuove immagini conservano la schermata preesistente.
+`Reggio_Calabria` corrisponde al luogo di gioco `ReggioCalabria`; `Nascondiglio` al Nascondiglio del Team Towers. `Percorso_15-1.png` usa il passaggio segreto da Roma descritto sopra, senza aggiungere un nodo visibile nella mappa principale. I luoghi senza una delle nuove immagini conservano la schermata preesistente.

@@ -3,7 +3,8 @@ import tiles from '@/data/mapTiles.json'
 import { assetUrl } from '@/utils/assetUrl'
 
 /** Livelli serviti a tasselli (ingrandimento rispetto alla pittura base) e lato del tassello in pixel del livello. */
-const LEVELS = [2, 4] as const
+// 10 dicembre 2026: dalle pitture 8K si serve solo il ×2 (5440 px), per il limite di GitHub Pages.
+const LEVELS = [2] as const
 const TILE = 512
 /** Oltre questo rapporto fra pixel sullo schermo e pixel della pittura, la base si vedrebbe sgranata. */
 const SHARP_LIMIT = 1.15
@@ -50,7 +51,7 @@ interface HdMapTilesProps {
 
 /**
  * Mappe nitide anche ingrandite (4 dicembre 2026, richiesta dell'utente). Sopra la pittura base compaiono i tasselli
- * della versione ×2 o ×4 (Real-ESRGAN, `scripts/maps/build-hd-maps.py`), solo dove si guarda e solo quando lo zoom
+ * della versione ×2 (dalle pitture 8K, `scripts/maps/build-map-images.py`), solo dove si guarda e solo quando lo zoom
  * lo richiede. Finché un tassello non è arrivato si vede la pittura base: nessun buco.
  */
 export function HdMapTiles({ image, plane, view }: HdMapTilesProps) {

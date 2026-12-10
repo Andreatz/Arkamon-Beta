@@ -117,7 +117,7 @@ export function MotionLab() {
 
         <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl" data-motion-lab-stage aria-label="Scena di prova">
           <Stage rig={rig} className="absolute inset-0">
-            <StageLayer depth={0.55} bleed={1.1} className="bg-cover bg-center" style={{ backgroundImage: `url(${assetUrl('/backgrounds/venezia.png')})` }} />
+            <StageLayer depth={0.55} bleed={1.1} className="bg-cover bg-center" style={{ backgroundImage: `url(${assetUrl('/backgrounds/Venezia.webp')})` }} />
             <StageLayer depth={1}>
               <img src={assetUrl('/sprites/front_sprites/17.png')} alt="" className="absolute object-contain" style={{ left: '58%', top: '10%', width: '30%', height: '52%' }} />
               <img src={assetUrl('/sprites/back_sprites/1.png')} alt="" className="absolute object-contain" style={{ left: '10%', top: '42%', width: '34%', height: '58%' }} />

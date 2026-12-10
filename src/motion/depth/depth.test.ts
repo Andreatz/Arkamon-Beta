@@ -6,19 +6,20 @@ import { createParticles, seededRandom } from '../ambient/ambientParticleMath'
 
 describe('mappe di profondità', () => {
   it('riconosce il nome dello sfondo anche con base, query e codifica', () => {
-    expect(backgroundStem('/Arkamon-Beta/backgrounds/route_1.jpg?v=2')).toBe('route_1')
+    expect(backgroundStem('/Arkamon-Beta/backgrounds/Percorso_1.webp?v=2')).toBe('Percorso_1')
     expect(backgroundStem('/backgrounds/laboratory.png')).toBe('laboratory')
     expect(backgroundStem('/sprites/front_sprites/1.png')).toBeNull()
   })
 
   it('usa la mappa solo per gli sfondi elencati', () => {
-    const available = new Set(['battle_forest'])
-    expect(depthMapFor('/backgrounds/battle_forest.jpg', available)).toMatch(/\/backgrounds\/depth\/battle_forest\.webp$/)
-    expect(depthMapFor('/backgrounds/venezia.png', available)).toBeNull()
+    const available = new Set(['Percorso_1'])
+    expect(depthMapFor('/backgrounds/Percorso_1.webp', available)).toMatch(/\/backgrounds\/depth\/Percorso_1\.webp$/)
+    expect(depthMapFor('/backgrounds/Venezia.webp', available)).toBeNull()
   })
 
   it('il catalogo generato copre gli sfondi di battaglia, laboratorio ed evoluzione', () => {
-    for (const name of ['battle_forest', 'laboratory', 'evolution', 'route_1', 'venezia']) expect(manifest.maps).toContain(name)
+    // 10 dicembre 2026: profondità rigenerate per gli sfondi nuovi.
+    for (const name of ['Percorso_1', 'laboratory', 'evolution', 'Venezia', 'Lega']) expect(manifest.maps).toContain(name)
   })
 
   it('il ritaglio "cover" mantiene le proporzioni e lascia un margine per lo spostamento', () => {

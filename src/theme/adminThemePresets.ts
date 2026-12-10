@@ -77,7 +77,7 @@ export const adminThemePresets: AdminTheme[] = [
       mainMapRoadOpacity: 0.42,
     },
     assets: {
-      titleBackground: '/backgrounds/venezia.png',
+      titleBackground: '/backgrounds/Venezia.webp',
     },
     spriteScales: {},
     layouts: {
@@ -117,7 +117,7 @@ export const adminThemePresets: AdminTheme[] = [
       mainMapRoadOpacity: 0.42,
     },
     assets: {
-      battleBackground: '/backgrounds/battle_forest.jpg',
+      battleBackground: '/backgrounds/Percorso_1.webp',
     },
     spriteScales: {},
     layouts: {

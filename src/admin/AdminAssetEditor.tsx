@@ -26,9 +26,9 @@ const assetFields: {
     label: 'Sfondo titolo',
     options: [
       { label: 'Default', value: '' },
-      { label: 'Venezia', value: '/backgrounds/venezia.png' },
+      { label: 'Venezia', value: '/backgrounds/Venezia.webp' },
       { label: 'Laboratorio', value: '/backgrounds/laboratory.png' },
-      { label: 'Foresta battaglia', value: '/backgrounds/battle_forest.jpg' },
+      { label: 'Bosco del Percorso 1', value: '/backgrounds/Percorso_1.webp' },
     ],
   },
   {
@@ -36,10 +36,9 @@ const assetFields: {
     label: 'Sfondo battaglia',
     options: [
       { label: 'Default', value: '' },
-      { label: 'Foresta battaglia', value: '/backgrounds/battle_forest.jpg' },
-      { label: 'Percorso 1', value: '/backgrounds/route_1.jpg' },
-      { label: 'Percorso 6', value: '/backgrounds/route_6.jpg' },
-      { label: 'Napoli', value: '/backgrounds/napoli.png' },
+      { label: 'Percorso 1', value: '/backgrounds/Percorso_1.webp' },
+      { label: 'Percorso 6', value: '/backgrounds/Percorso_6.webp' },
+      { label: 'Napoli', value: '/backgrounds/Napoli.webp' },
     ],
   },
   {
@@ -132,7 +131,7 @@ export function AdminAssetEditor() {
                 className={`h-9 rounded-md border bg-[var(--arka-bg)] px-2 font-mono text-xs text-[var(--arka-text)] outline-none ${
                   valid ? 'border-[var(--arka-border)]' : 'border-red-500'
                 }`}
-                placeholder="/backgrounds/battle_forest.jpg"
+                placeholder="/backgrounds/Percorso_1.webp"
                 spellCheck={false}
               />
 

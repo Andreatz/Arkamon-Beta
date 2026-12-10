@@ -7,13 +7,13 @@ import { supportsSplashArtwork } from './splashArtwork'
 
 /** Replace these paths with the backgrounds supplied by the artist. No UI is baked into them. */
 export const REFERENCE_BACKGROUNDS: Partial<Record<PlayerUiScreen, string>> = {
-  partita: '/backgrounds/venezia.png',
-  squadra: '/backgrounds/battle_forest.jpg',
+  partita: '/backgrounds/Venezia.webp',
+  squadra: '/backgrounds/Percorso_1.webp',
   deposito: '/backgrounds/deposito.png',
-  arkadex: '/backgrounds/route_4.png',
-  analisi: '/backgrounds/battle_forest.jpg',
+  arkadex: '/backgrounds/Percorso_4.webp',
+  analisi: '/backgrounds/Percorso_1.webp',
   borsa: '/backgrounds/deposito.png',
-  negozio: '/backgrounds/venezia.png',
+  negozio: '/backgrounds/Venezia.webp',
 }
 export function referenceScreenBackground(screen: PlayerUiScreen, location: string, splash?: ReadySplashArtwork | null): string {
   if (supportsSplashArtwork(screen) && splash) return splash.src

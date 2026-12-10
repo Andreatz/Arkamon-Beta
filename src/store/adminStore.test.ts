@@ -104,7 +104,8 @@ describe('adminStore', () => {
     theme.assets = { titleLogo: '/\\example.invalid/image.png', titleBackground: '/backgrounds/venezia.png', panelTexture: '/%5cexample.invalid/image.png' }
     const restored = useAdminStore.persist.getOptions().merge!({ defaultThemeRevision: 'notte-viola-2026-10-05', theme }, useAdminStore.getState()).theme
     expect(restored.assets.titleLogo).toBe(defaultAdminTheme.assets.titleLogo)
-    expect(restored.assets.titleBackground).toBe('/backgrounds/venezia.png')
+    // 10 dicembre 2026: i vecchi sfondi passano al file nuovo dello stesso luogo.
+    expect(restored.assets.titleBackground).toBe('/backgrounds/Venezia.webp')
     expect(restored.assets.panelTexture).toBe(defaultAdminTheme.assets.panelTexture)
     useAdminStore.getState().importTheme(theme)
     expect(useAdminStore.getState().theme.assets).toEqual(restored.assets)

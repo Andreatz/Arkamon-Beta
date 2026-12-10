@@ -3,7 +3,7 @@ import { decodeLocalMap } from './codec'
 /** Nascondiglio del Team Towers: rete dalla foto del 23 novembre 2026. La foto ripete il 120: quello vicino a 65 e 123 diventa Punto 124 (da confermare). Le strade 58–59, 62–63, 65–124 e 114–115 sono coperte dai numeri nella foto e sono state aggiunte a mano. */
 export const NascondiglioTeamTowers = decodeLocalMap({
   id: 'Nascondiglio_Team_Towers',
-  image: '/maps/Nascondiglio_Team_Towers.webp',
+  image: '/maps/Nascondiglio.webp',
   startNode: 'n1',
   nodes:
     '1,7165,23790|2,12292,25541|3,15967,28424|4,8709,32647|5,5868,36663|6,4169,42122|7,6424,48404|8,10655,52008|'

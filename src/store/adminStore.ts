@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { migratedBackgroundPath } from '@/data/backgrounds'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { StateStorage } from 'zustand/middleware'
 import type {
@@ -128,7 +129,8 @@ function normalizeTheme(input: PersistedAdminTheme | undefined): AdminTheme {
     if (!theme?.assets || !Object.prototype.hasOwnProperty.call(theme.assets, key)) continue
     const source = theme.assets[key]
     if (source === undefined) delete assets[key]
-    else if (isSafeThemeAssetPath(source)) assets[key] = source
+    // 10 dicembre 2026: gli sfondi tolti passano al file nuovo dello stesso luogo.
+    else if (isSafeThemeAssetPath(source)) assets[key] = migratedBackgroundPath(source)
   }
   for (const key of Object.keys(ui) as (keyof AdminThemeUi)[]) {
     const value = theme?.ui?.[key]
