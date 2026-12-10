@@ -34,7 +34,7 @@ async function expectCreatureArtwork(root:Locator) {
     const source=element.getAttribute('data-creature-source')
     const expected=element.tagName.toLowerCase()==='img'?`/ui/reference-png/portrait-${String(id).padStart(3,'0')}.webp`:`/sprites/front_sprites/${id}.png`
     const errors:string[]=[]
-    if(!Number.isInteger(id)||id<1||id>110)errors.push('invalid official species ID')
+    if(!Number.isInteger(id)||id<1||id>206)errors.push('invalid official species ID')
     if(source!==expected)errors.push('incorrect species artwork source')
     if(element instanceof HTMLImageElement){
       if(!element.complete||!element.naturalWidth||!element.naturalHeight)errors.push('compact PNG not decoded')
@@ -155,8 +155,8 @@ test('the splash picker previews distinct forms in both live screens without tou
   await page.getByRole('button',{name:'Arkadex',exact:true}).click()
   await expect(preview.locator('.pu-shell')).toHaveAttribute('data-player-ui-screen','arkadex')
   await expect(preview.locator('.pu-shell')).toHaveAttribute('data-reference-splash-species','9')
-  await page.getByRole('combobox',{name:'Arkamon dello splash'}).selectOption('43')
-  await expect(preview.locator('.pu-shell')).toHaveAttribute('data-reference-splash-species','43')
-  await expect(page.getByRole('link',{name:'Apri a pieno schermo ↗'})).toHaveAttribute('href',/screen=arkadex&splash=43$/)
+  await page.getByRole('combobox',{name:'Arkamon dello splash'}).selectOption('206')
+  await expect(preview.locator('.pu-shell')).toHaveAttribute('data-reference-splash-species','206')
+  await expect(page.getByRole('link',{name:'Apri a pieno schermo ↗'})).toHaveAttribute('href',/screen=arkadex&splash=206$/)
   expect(await page.evaluate(()=>localStorage.getItem('arkamon-save'))).toBe('protected-campaign')
 })

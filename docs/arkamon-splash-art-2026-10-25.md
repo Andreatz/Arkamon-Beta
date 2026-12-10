@@ -1,8 +1,8 @@
 # Splash art di Arkamon
 
-## Serie attiva dal 15 novembre 2026
+## Serie attiva al 7 dicembre 2026
 
-Squadra e Arkadex usano le illustrazioni 001–110 della serie approvata con gli sfondi rivisti. Le immagini WebP sono distribuite nel gioco a 1920×1080. La [release delle splash art](https://github.com/Andreatz/Arkamon-Beta/releases/tag/arkamon-splash-art-206-2026-11-15) contiene tutte le 206 forme e la galleria offline. Il [manifest della release](../art-source/splash/releases/2026-11-15-approved.json) identifica i singoli file tramite SHA-256.
+Squadra e Arkadex usano le illustrazioni 001–206 della serie approvata con gli sfondi rivisti. Le forme 111–206 sono state importate dai WebP originali della stessa release delle prime 110. Le immagini WebP sono distribuite nel gioco a 1920×1080. La [release delle splash art](https://github.com/Andreatz/Arkamon-Beta/releases/tag/arkamon-splash-art-206-2026-11-15) contiene tutte le 206 forme e la galleria offline. Il [manifest della release](../art-source/splash/releases/2026-11-15-approved.json) identifica i singoli file tramite SHA-256.
 
 L’approvazione comprende le sovrapposizioni con i titoli o i pannelli osservate per alcune forme. Le misure di copertura, caricamento e scorrimento restano parte della verifica.
 
