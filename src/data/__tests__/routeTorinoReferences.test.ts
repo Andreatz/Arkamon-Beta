@@ -108,7 +108,8 @@ describe.each(references)('$city - riferimento della foto e coordinate dei salva
       const expected = reference.nodes.find((node) => node.id === id)!
       expect(attributes, id).toContain(`aria-label="${expected.label},`)
       expect(body.replace(/<[^>]*>/g, '').trim(), id).toBe('')
-      expect(body.includes('class="local-map-node-marker"'), id).toBe(Boolean(expected.drawMarker))
+      // 10 dicembre 2026: le pitture 8K non hanno pallini dipinti, il gioco li disegna tutti.
+      expect(body.includes('class="local-map-node-marker"'), id).toBe(true)
     }
   })
 })

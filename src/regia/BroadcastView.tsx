@@ -102,7 +102,7 @@ export function BroadcastView({ publicOnly = false }: { publicOnly?: boolean }) 
   const mediaErrors = [enemyFrame.error, playerFrame.error, customBackground.error].filter(Boolean)
   const map = snapshot && ['citta', 'percorso'].includes(snapshot.scene) ? getLocalMap(snapshot.place) : undefined
   const background = customBackground.url ?? battle?.background ?? (map ? assetUrl(map.image) : snapshot?.scene === 'mappa-principale'
-    ? assetUrl('/maps/Mappa-Finale.jpg') : getBackground(snapshot?.place ?? '') ?? assetUrl('/backgrounds/battle_forest.jpg'))
+    ? assetUrl('/maps/Mappa-Finale.jpg') : getBackground(snapshot?.place ?? '') ?? assetUrl('/backgrounds/Percorso_1.webp'))
   return <MotionPlaybackContext.Provider value={snapshot?.motion ? normalizeMotionPlayback(snapshot.motion) : null}><main className="arka-broadcast" data-broadcast-view data-broadcast-connected={connected} data-broadcast-media-errors={mediaErrors.length} style={{ backgroundImage: `url("${background}")` }}>
     {snapshot ? <>
       {snapshot.management ? <PublicManagementView view={snapshot.management} /> : battle ? <BattleLayoutProvider value={battle.layout}>

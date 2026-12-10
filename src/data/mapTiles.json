@@ -1,146 +1,150 @@
 {
  "Cagliari": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Civitavecchia": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Foggia": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Grosseto": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Lega-1": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Lega-2": {
-  "width": 1619,
-  "height": 972
+  "width": 2720,
+  "height": 1530
  },
  "Leggendario_Percorso_11": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Leggendario_Percorso_12": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Leggendario_Percorso_3": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Milano": {
-  "width": 1620,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Napoli": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
- "Nascondiglio_Team_Towers": {
-  "width": 1619,
-  "height": 971
+ "Nascondiglio": {
+  "width": 2720,
+  "height": 1530
  },
  "Palermo": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_1": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_10": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_11": {
-  "width": 1619,
-  "height": 972
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_12": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_13": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_14": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_15-1": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_15-2": {
-  "width": 1672,
-  "height": 941
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_2": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_3": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_4": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_5": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_6": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_7": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_8": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Percorso_9": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Pescara": {
-  "width": 1620,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Piacenza": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Pordenone": {
-  "width": 1620,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
- "Reggio-Calabria": {
-  "width": 1619,
-  "height": 971
+ "Reggio_Calabria": {
+  "width": 2720,
+  "height": 1530
+ },
+ "Reggio_Calabria_terremoto": {
+  "width": 2720,
+  "height": 1530
  },
  "Roma": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Torino": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  },
  "Venezia": {
-  "width": 1619,
-  "height": 971
+  "width": 2720,
+  "height": 1530
  }
 }

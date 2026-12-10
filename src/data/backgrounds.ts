@@ -7,37 +7,29 @@ import { assetUrl } from '@/utils/assetUrl'
  * `assetUrl()` per rispettare la `base` di Vite (`/` in dev, `/Arkamon-Beta/` su GH Pages).
  */
 const MAP_BG: Record<string, string> = {
-  // Città principali
-  Venezia: '/backgrounds/venezia.png',
-  Piacenza: '/backgrounds/padova.png', // Piacenza non disponibile → padova come fallback tematico nord
+  // 10 dicembre 2026: sfondi nuovi dell'utente (8K in `data-source/backgrounds-8k`, WebP 1920 px da
+  // `scripts/assets/build-battle-backgrounds.py`). Milano tiene il vecchio sfondo finché non arriva il nuovo.
+  Pordenone: '/backgrounds/Pordenone.webp',
+  Venezia: '/backgrounds/Venezia.webp',
+  Piacenza: '/backgrounds/Piacenza.webp',
   Milano: '/backgrounds/milano.jpg',
-  Torino: '/backgrounds/torino.png',
-  Grosseto: '/backgrounds/grosseto.png',
-  Civitavecchia: '/backgrounds/civitavecchia.png',
-  Cagliari: '/backgrounds/cagliari.png',
-  Palermo: '/backgrounds/palermo.png',
-  ReggioCalabria: '/backgrounds/reggio_calabria.png',
-  Foggia: '/backgrounds/foggia.png',
-  Napoli: '/backgrounds/napoli.png',
-  Percorso_13: '/backgrounds/molise.png',
-  Pescara: '/backgrounds/pescara.png',
-  Roma: '/backgrounds/roma.png',
-
-  // Percorsi
-  Percorso_1: '/backgrounds/route_1.jpg',
-  Percorso_2: '/backgrounds/route_2.jpg',
-  Percorso_3: '/backgrounds/route_3.jpg',
-  Percorso_4: '/backgrounds/route_4.png',
-  Percorso_5: '/backgrounds/route_5.png',
-  Percorso_6: '/backgrounds/route_6.jpg',
-  Percorso_7: '/backgrounds/route_7.jpg',
-  Percorso_8: '/backgrounds/route_8.jpg',
-  Percorso_9: '/backgrounds/route_9.png',
-  Percorso_10: '/backgrounds/route_10.png',
-  Percorso_11: '/backgrounds/route_11.png',
-  Percorso_12: '/backgrounds/route_12.png',
-  Percorso_14: '/backgrounds/route_13.jpg',
-  Percorso_15: '/backgrounds/route_14.jpg',
+  Torino: '/backgrounds/Torino.webp',
+  Grosseto: '/backgrounds/Grosseto.webp',
+  Civitavecchia: '/backgrounds/Civitavecchia.webp',
+  Cagliari: '/backgrounds/Cagliari.webp',
+  Palermo: '/backgrounds/Palermo.webp',
+  ReggioCalabria: '/backgrounds/Reggio_Calabria.webp',
+  Foggia: '/backgrounds/Foggia.webp',
+  Napoli: '/backgrounds/Napoli.webp',
+  Pescara: '/backgrounds/Pescara.webp',
+  Roma: '/backgrounds/Roma.webp',
+  ...Object.fromEntries(Array.from({ length: 15 }, (_, index) => [`Percorso_${index + 1}`, `/backgrounds/Percorso_${index + 1}.webp`])),
+  // Luoghi nascosti con uno sfondo proprio.
+  Lega_Roma: '/backgrounds/Lega.webp',
+  Lega_2: '/backgrounds/Lega.webp',
+  Nascondiglio_Team_Towers: '/backgrounds/Nascondiglio.webp',
+  Leggendario_Percorso_11: '/backgrounds/Leggendario_Percorso_11.webp',
+  Leggendario_Percorso_12: '/backgrounds/Leggendario_Percorso_12.webp',
 }
 
 /** Luogo d'origine dei luoghi nascosti (come in `secretLocation.ts`). */
@@ -47,7 +39,8 @@ const HIDDEN_ORIGINS: Record<string, string> = {
 }
 
 /** Background di battaglia di default (foresta). */
-export const BATTLE_BG_DEFAULT = assetUrl('/backgrounds/battle_forest.jpg')
+// 10 dicembre 2026: la vecchia foresta non c'è più; il bosco del Percorso 1 è lo sfondo di riserva.
+export const BATTLE_BG_DEFAULT = assetUrl('/backgrounds/Percorso_1.webp')
 
 /** Background della scena Laboratorio. */
 export const LABORATORY_BG = assetUrl('/backgrounds/laboratory.png')
@@ -64,4 +57,22 @@ export function getBackground(nomeLuogo: string): string | null {
   // Percorso 9), non la foresta generica.
   const raw = MAP_BG[nomeLuogo] ?? MAP_BG[HIDDEN_ORIGINS[nomeLuogo] ?? '']
   return raw ? assetUrl(raw) : null
+}
+
+/**
+ * Sfondi tolti il 10 dicembre 2026 (sostituiti dalle pitture nuove): un tema dell'Admin o un design salvato che li cita
+ * passa al nuovo file dello stesso luogo, così non resta un'immagine vuota.
+ */
+const RENAMED_BACKGROUNDS: Record<string, string> = {
+  battle_forest: 'Percorso_1', venezia: 'Venezia', padova: 'Piacenza', torino: 'Torino', grosseto: 'Grosseto',
+  civitavecchia: 'Civitavecchia', cagliari: 'Cagliari', palermo: 'Palermo', reggio_calabria: 'Reggio_Calabria',
+  foggia: 'Foggia', napoli: 'Napoli', molise: 'Percorso_13', pescara: 'Pescara', roma: 'Roma',
+  ...Object.fromEntries(Array.from({ length: 12 }, (_, index) => [`route_${index + 1}`, `Percorso_${index + 1}`])),
+  route_13: 'Percorso_14', route_14: 'Percorso_15',
+}
+
+export function migratedBackgroundPath(path: string): string {
+  const match = /^\/backgrounds\/([A-Za-z0-9_]+)\.(?:png|jpe?g)$/.exec(path)
+  const renamed = match && RENAMED_BACKGROUNDS[match[1]]
+  return renamed ? `/backgrounds/${renamed}.webp` : path
 }

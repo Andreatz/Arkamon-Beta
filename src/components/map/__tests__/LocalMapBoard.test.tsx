@@ -101,15 +101,12 @@ describe('LocalMapBoard - numerazione interna senza testo sui pallini', () => {
     }
   })
 
-  it('disegna solo i pallini aggiunti nelle foto, senza numeri o altri marcatori', () => {
+  it('disegna tutti i pallini (le pitture 8K non li hanno), senza numeri o altri marcatori', () => {
+    // 10 dicembre 2026: prima il gioco disegnava solo i pallini aggiunti nelle foto; le pitture nuove sono pulite.
     for (const map of Object.values(LOCAL_MAPS)) {
       const buttons = nodeButtons(renderMap(map))
       const markers = buttons.filter((button) => button.body.includes('class="local-map-node-marker"'))
-      const expected: Record<string, string[]> = { Cagliari: ['n41'], Milano: ['n56'], ReggioCalabria: ['n45', 'n46'], Torino: ['n50', 'n51'], Pescara: ['n54'],
-        Percorso_3: ['n12'], Percorso_11: ['n9'], Lega_2: ['n9', 'n10'], Lega_Roma: ['n1'],
-        // Dal 4 dicembre 2026 la pittura di Pordenone è pulita: tutti i pallini li disegna il gioco.
-        Pordenone: Array.from({ length: 12 }, (_, index) => `n${index + 1}`) }
-      expect(markers.map((button) => button.id), map.id).toEqual(expected[map.id] ?? [])
+      expect(markers.map((button) => button.id), map.id).toEqual(buttons.map((button) => button.id))
       for (const marker of markers) {
         expect(marker.body).toContain('class="local-map-node-marker" aria-hidden="true"')
         expect(marker.body.replace(/<[^>]*>/g, '').trim()).toBe('')

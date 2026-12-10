@@ -4,18 +4,12 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { LOCAL_MAPS, getLocalMap, type LocalMapPoint } from '../localMaps'
 import { PENDING_LOCAL_MAP_ARTWORK } from '../localMaps/artworkInventory'
-import sixCityReferences from './fixtures/sixCityReferences.json'
-import routeTorinoReferences from './fixtures/routeTorinoReferences.json'
 
-// Dal 4 dicembre 2026 le pitture originali (PNG) stanno fra le sorgenti; il gioco usa le copie WebP e i tasselli HD.
-const imageDirectory = fileURLToPath(new URL('../../../data-source/maps/', import.meta.url))
-const sourceName = (image: string) => image.replace('/maps/', '').replace(/\.webp$/, '.png')
+// Dal 10 dicembre 2026 le pitture originali sono le 8K dell'utente (JPG, fra le sorgenti); il gioco usa le copie WebP
+// e i tasselli. Le pitture 8K non hanno pallini dipinti: li disegna sempre il gioco.
+const imageDirectory = fileURLToPath(new URL('../../../data-source/maps-8k/', import.meta.url))
+const sourceName = (image: string) => image.replace('/maps/', '').replace(/\.webp$/, '.jpg')
 const mapDefinitions = Object.values(LOCAL_MAPS)
-const LIGHT_MARKER_MAPS = new Set(['Leggendario_Percorso_3', 'Leggendario_Percorso_11', 'Nascondiglio_Team_Towers', 'Pescara'])
-/** Pallini che le foto aggiungono e il gioco disegna: non sono nella pittura. */
-const GAME_DRAWN_MARKERS = new Set(['Pescara/n54', 'Percorso_3/n12', 'Percorso_11/n9', 'Lega_2/n9', 'Lega_2/n10', 'Lega_Roma/n1'])
-/** Pitture pulite, senza pallini dipinti: li disegna il gioco (Pordenone, 4 dicembre 2026). */
-const CLEAN_PAINTINGS = new Set(['Pordenone'])
 
 /** Dimensioni del disegno, per confrontare distanze in pixel senza distorcere gli assi. */
 function distanceToSegment(point: LocalMapPoint, from: LocalMapPoint, to: LocalMapPoint): number {
@@ -30,7 +24,8 @@ function distanceToSegment(point: LocalMapPoint, from: LocalMapPoint, to: LocalM
 
 describe('mappe locali disegnate', () => {
   it('accounts for every painting as reviewed geometry or pending source artwork', async () => {
-    const images = (await readdir(imageDirectory)).filter((name) => name.endsWith('.png')).sort()
+    // Reggio Calabria ha anche la pittura dopo il terremoto (`localMapImages.ts`).
+    const images = (await readdir(imageDirectory)).filter((name) => name.endsWith('.jpg') && name !== 'Reggio_Calabria_terremoto.jpg').sort()
     const reviewed = mapDefinitions.map(map => sourceName(map.image))
     const pending = PENDING_LOCAL_MAP_ARTWORK.map(map => sourceName(map.image))
     expect([...reviewed, ...pending].sort()).toEqual(images)
@@ -41,14 +36,14 @@ describe('mappe locali disegnate', () => {
     expect(PENDING_LOCAL_MAP_ARTWORK).toEqual([])
     expect(getLocalMap('Lega_Roma')?.image).toBe('/maps/Lega-1.webp')
     expect(getLocalMap('Via_Vittoria_3')?.image).toBe('/maps/Percorso_15-2.webp')
-    expect(getLocalMap('ReggioCalabria')?.image).toBe('/maps/Reggio-Calabria.webp')
+    expect(getLocalMap('ReggioCalabria')?.image).toBe('/maps/Reggio_Calabria.webp')
     // 1° dicembre 2026: ogni pittura torna al suo percorso; la Parte 1 del Percorso 15 è «Percorso_15-1».
     expect(getLocalMap('Via_Vittoria_2')).toBeUndefined()
     expect(getLocalMap('Percorso_15')?.image).toBe('/maps/Percorso_15-1.webp')
     expect(getLocalMap('Percorso_14')?.image).toBe('/maps/Percorso_14.webp')
     expect(getLocalMap('Percorso_13')?.image).toBe('/maps/Percorso_13.webp')
     expect(getLocalMap('Lega_Roma')?.image).toBe('/maps/Lega-1.webp')
-    expect(getLocalMap('Nascondiglio_Team_Towers')?.image).toBe('/maps/Nascondiglio_Team_Towers.webp')
+    expect(getLocalMap('Nascondiglio_Team_Towers')?.image).toBe('/maps/Nascondiglio.webp')
     expect(getLocalMap('Pordenone')?.image).toBe('/maps/Pordenone.webp')
     expect(getLocalMap('Lega_2')?.image).toBe('/maps/Lega-2.webp')
     expect(getLocalMap('toString')).toBeUndefined()
@@ -85,35 +80,11 @@ describe('mappe locali disegnate', () => {
     expect(getLocalMap('Nascondiglio_Team_Towers')!.nodes.find((node) => node.label === 'Punto 124')).toBeDefined()
   })
 
-  it.each(mapDefinitions)('$id: i centri corrispondono ai pallini rossi del PNG originale', async (map) => {
-    const { data, info } = await sharp(`${imageDirectory}/${sourceName(map.image)}`)
-      .removeAlpha().raw().toBuffer({ resolveWithObject: true })
-    for (const node of map.nodes) {
-      // Le sole aggiunte delle foto sono congelate nei riferimenti indipendenti.
-      if (map.id === 'Cagliari' && node.id === 'n41') {
-        expect(node).toMatchObject({ x: 72.267, y: 62.719, label: 'Punto 32', drawMarker: true })
-        continue
-      }
-      const photoAdded = [...sixCityReferences, ...routeTorinoReferences].find((reference) => reference.city === map.id)?.nodes
-        .find((expected) => expected.id === node.id && 'drawMarker' in expected && expected.drawMarker === true)
-      if (photoAdded) {
-        expect(node).toEqual(photoAdded)
-        continue
-      }
-      // Pallini aggiunti dalle foto (Pescara 24 novembre, Percorsi 3 e 11 e Lega 2 28 novembre): li disegna il gioco.
-      if (GAME_DRAWN_MARKERS.has(`${map.id}/${node.id}`) || CLEAN_PAINTINGS.has(map.id)) {
-        expect(node.drawMarker).toBe(true)
-        continue
-      }
-      const x = Math.round(node.x / 100 * info.width)
-      const y = Math.round(node.y / 100 * info.height)
-      const offset = (y * info.width + x) * info.channels
-      expect(data[offset], `${map.id}/${node.id}: rosso`).toBeGreaterThan(145)
-      // Le pitture dei luoghi nascosti e la Pescara notturna hanno pallini chiari, rosa o arancioni invece che rossi.
-      if (LIGHT_MARKER_MAPS.has(map.id)) continue
-      expect(data[offset + 1], `${map.id}/${node.id}: verde`).toBeLessThan(data[offset] * .6)
-      expect(data[offset + 2], `${map.id}/${node.id}: blu`).toBeLessThan(data[offset] * .6)
-    }
+  it.each(mapDefinitions)('$id: la pittura 8K è in 16:9, come la rete stirata sulla pittura', async (map) => {
+    // 10 dicembre 2026: le pitture nuove ripetono strade e luoghi delle vecchie, allargate da 5:3 a 16:9; le coordinate
+    // percentuali dei pallini restano valide (controllo a occhio con la rete sovrapposta).
+    const { width, height } = await sharp(`${imageDirectory}/${sourceName(map.image)}`).metadata()
+    expect(width! / height!).toBeCloseTo(16 / 9, 2)
   })
 
   it.each(mapDefinitions)('$id: posizioni e strade sono coerenti, senza saltare altri pallini', (map) => {

@@ -275,7 +275,8 @@ export function LocalMapBoard({
   const { reducedMotion: ambienceStill } = useGameMotionPreferences()
   const root = useRef<HTMLDivElement>(null)
   const [bounds, setBounds] = useState<BoardSize>({ width: 0, height: 0 })
-  const [imageRatio, setImageRatio] = useState(1619 / 971)
+  // 10 dicembre 2026: le pitture 8K sono in 16:9 (prima 1619 × 971).
+  const [imageRatio, setImageRatio] = useState(16 / 9)
   const [previewNode, setPreviewNode] = useState<string | null>(null)
   // Anteprima della strada verso un pallino lontano (29 novembre 2026): puntatore o tocco.
   const [ghostTarget, setGhostTarget] = useState<string | null>(null)
@@ -556,7 +557,8 @@ export function LocalMapBoard({
               }}
             >
               {stage && !figure && <span className="local-map-node-stone" aria-hidden="true" />}
-              {!stage && !figure && node.drawMarker && <span className="local-map-node-marker" aria-hidden="true" />}
+              {/* 10 dicembre 2026: le pitture 8K non hanno più i pallini dipinti, li disegna sempre il gioco. */}
+              {!stage && !figure && <span className="local-map-node-marker" aria-hidden="true" />}
               <span className="local-map-node-ring" aria-hidden="true" />
               {figure && <span className="local-map-node-base" aria-hidden="true" />}
               {figure && <img className="local-map-node-figure" data-local-map-figure={node.id} src={figure.src} alt="" aria-hidden="true" draggable={false} loading="lazy" />}

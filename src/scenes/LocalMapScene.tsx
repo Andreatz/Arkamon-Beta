@@ -37,6 +37,7 @@ import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints
 import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
 import { interactionPublicTitle, interactionTrigger, interactionVisibleTo } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
+import { localMapImage } from '@/data/localMapImages'
 import { figureUrl, interactionPortrait, portraitUrl } from '@/data/npcPortraits'
 import { entryNodeFor, localExitDestination, resolveLocalExit, type ExitsOf } from '@/interactions/localExit'
 import { campaignActivityBlock, canManagePlayerTeam } from '@/store/game/commandPolicy'
@@ -180,6 +181,9 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
   if (allowedPlayer(world2, player2)) players.push({ id: 2, name: player2.nome, nodeId: getLocalMapNode(map, positions2[map.id]).id })
   const current = players.find((p) => p.id === actor)
   const remaining = turn.giocatoreAttivo === actor ? turn.azioniRimaste : 0
+  // 10 dicembre 2026: Reggio Calabria cambia pittura dopo il terremoto vissuto da chi guarda (`localMapImages.ts`).
+  const paintedImage = localMapImage(map, (id) => isInteractionComplete(progress, { id, scope: 'player' }, actor))
+  const paintedMap = useMemo(() => paintedImage === map.image ? map : { ...map, image: paintedImage }, [map, paintedImage])
   const canMove = !!current && remaining > 0 && !blocked && !battle
   const moveRange = localMoveRange((actor === 1 ? player1 : player2).inventario, map.id)
   // Strade bloccate per il giocatore di turno (24 novembre 2026).
@@ -406,7 +410,7 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
     </header>}
     <div className="local-map-play-area">
-      <LocalMapBoard map={map} walkableMap={walkable} closures={closures} players={players} activePlayerId={actor} remainingActions={remaining} canMove={canMove} stage={stage} overview={overview}
+      <LocalMapBoard map={paintedMap} walkableMap={walkable} closures={closures} players={players} activePlayerId={actor} remainingActions={remaining} canMove={canMove} stage={stage} overview={overview}
         inputBlocked={blocked || activitiesOpen || interactionOpen} interactionKinds={interactionKinds} moveRange={moveRange} onMove={moveTo}
         pointNames={names} consumed={consumed} exits={pointSettings.exits} figures={figures} onSelectNode={(id) => {
           setSelected(id)

@@ -1446,23 +1446,16 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/battle_forest.jpg",
-    "name": "battle_forest",
-    "source": "/backgrounds/battle_forest.jpg",
+    "id": "builtin:backgrounds/Cagliari.webp",
+    "name": "Cagliari",
+    "source": "/backgrounds/Cagliari.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/cagliari.png",
-    "name": "cagliari",
-    "source": "/backgrounds/cagliari.png",
-    "category": "Sfondi del gioco",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:backgrounds/civitavecchia.png",
-    "name": "civitavecchia",
-    "source": "/backgrounds/civitavecchia.png",
+    "id": "builtin:backgrounds/Civitavecchia.webp",
+    "name": "Civitavecchia",
+    "source": "/backgrounds/Civitavecchia.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
@@ -1481,23 +1474,16 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/battle_forest.webp",
-    "name": "battle_forest",
-    "source": "/backgrounds/depth/battle_forest.webp",
+    "id": "builtin:backgrounds/depth/Cagliari.webp",
+    "name": "Cagliari",
+    "source": "/backgrounds/depth/Cagliari.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/cagliari.webp",
-    "name": "cagliari",
-    "source": "/backgrounds/depth/cagliari.webp",
-    "category": "Sfondi del gioco",
-    "kind": "image"
-  },
-  {
-    "id": "builtin:backgrounds/depth/civitavecchia.webp",
-    "name": "civitavecchia",
-    "source": "/backgrounds/depth/civitavecchia.webp",
+    "id": "builtin:backgrounds/depth/Civitavecchia.webp",
+    "name": "Civitavecchia",
+    "source": "/backgrounds/depth/Civitavecchia.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
@@ -1523,16 +1509,16 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/foggia.webp",
-    "name": "foggia",
-    "source": "/backgrounds/depth/foggia.webp",
+    "id": "builtin:backgrounds/depth/Foggia.webp",
+    "name": "Foggia",
+    "source": "/backgrounds/depth/Foggia.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/grosseto.webp",
-    "name": "grosseto",
-    "source": "/backgrounds/depth/grosseto.webp",
+    "id": "builtin:backgrounds/depth/Grosseto.webp",
+    "name": "Grosseto",
+    "source": "/backgrounds/depth/Grosseto.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
@@ -1544,6 +1530,27 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:backgrounds/depth/Lega.webp",
+    "name": "Lega",
+    "source": "/backgrounds/depth/Lega.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/depth/Leggendario_Percorso_11.webp",
+    "name": "Leggendario_Percorso_11",
+    "source": "/backgrounds/depth/Leggendario_Percorso_11.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/depth/Leggendario_Percorso_12.webp",
+    "name": "Leggendario_Percorso_12",
+    "source": "/backgrounds/depth/Leggendario_Percorso_12.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
     "id": "builtin:backgrounds/depth/milano.webp",
     "name": "milano",
     "source": "/backgrounds/depth/milano.webp",
@@ -1551,163 +1558,177 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/molise.webp",
-    "name": "molise",
-    "source": "/backgrounds/depth/molise.webp",
+    "id": "builtin:backgrounds/depth/Napoli.webp",
+    "name": "Napoli",
+    "source": "/backgrounds/depth/Napoli.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/napoli.webp",
-    "name": "napoli",
-    "source": "/backgrounds/depth/napoli.webp",
+    "id": "builtin:backgrounds/depth/Nascondiglio.webp",
+    "name": "Nascondiglio",
+    "source": "/backgrounds/depth/Nascondiglio.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/padova.webp",
-    "name": "padova",
-    "source": "/backgrounds/depth/padova.webp",
+    "id": "builtin:backgrounds/depth/Palermo.webp",
+    "name": "Palermo",
+    "source": "/backgrounds/depth/Palermo.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/palermo.webp",
-    "name": "palermo",
-    "source": "/backgrounds/depth/palermo.webp",
+    "id": "builtin:backgrounds/depth/Percorso_1.webp",
+    "name": "Percorso_1",
+    "source": "/backgrounds/depth/Percorso_1.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/pescara.webp",
-    "name": "pescara",
-    "source": "/backgrounds/depth/pescara.webp",
+    "id": "builtin:backgrounds/depth/Percorso_10.webp",
+    "name": "Percorso_10",
+    "source": "/backgrounds/depth/Percorso_10.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/reggio_calabria.webp",
-    "name": "reggio_calabria",
-    "source": "/backgrounds/depth/reggio_calabria.webp",
+    "id": "builtin:backgrounds/depth/Percorso_11.webp",
+    "name": "Percorso_11",
+    "source": "/backgrounds/depth/Percorso_11.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/roma.webp",
-    "name": "roma",
-    "source": "/backgrounds/depth/roma.webp",
+    "id": "builtin:backgrounds/depth/Percorso_12.webp",
+    "name": "Percorso_12",
+    "source": "/backgrounds/depth/Percorso_12.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_1.webp",
-    "name": "route_1",
-    "source": "/backgrounds/depth/route_1.webp",
+    "id": "builtin:backgrounds/depth/Percorso_13.webp",
+    "name": "Percorso_13",
+    "source": "/backgrounds/depth/Percorso_13.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_10.webp",
-    "name": "route_10",
-    "source": "/backgrounds/depth/route_10.webp",
+    "id": "builtin:backgrounds/depth/Percorso_14.webp",
+    "name": "Percorso_14",
+    "source": "/backgrounds/depth/Percorso_14.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_11.webp",
-    "name": "route_11",
-    "source": "/backgrounds/depth/route_11.webp",
+    "id": "builtin:backgrounds/depth/Percorso_15.webp",
+    "name": "Percorso_15",
+    "source": "/backgrounds/depth/Percorso_15.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_12.webp",
-    "name": "route_12",
-    "source": "/backgrounds/depth/route_12.webp",
+    "id": "builtin:backgrounds/depth/Percorso_2.webp",
+    "name": "Percorso_2",
+    "source": "/backgrounds/depth/Percorso_2.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_13.webp",
-    "name": "route_13",
-    "source": "/backgrounds/depth/route_13.webp",
+    "id": "builtin:backgrounds/depth/Percorso_3.webp",
+    "name": "Percorso_3",
+    "source": "/backgrounds/depth/Percorso_3.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_14.webp",
-    "name": "route_14",
-    "source": "/backgrounds/depth/route_14.webp",
+    "id": "builtin:backgrounds/depth/Percorso_4.webp",
+    "name": "Percorso_4",
+    "source": "/backgrounds/depth/Percorso_4.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_2.webp",
-    "name": "route_2",
-    "source": "/backgrounds/depth/route_2.webp",
+    "id": "builtin:backgrounds/depth/Percorso_5.webp",
+    "name": "Percorso_5",
+    "source": "/backgrounds/depth/Percorso_5.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_3.webp",
-    "name": "route_3",
-    "source": "/backgrounds/depth/route_3.webp",
+    "id": "builtin:backgrounds/depth/Percorso_6.webp",
+    "name": "Percorso_6",
+    "source": "/backgrounds/depth/Percorso_6.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_4.webp",
-    "name": "route_4",
-    "source": "/backgrounds/depth/route_4.webp",
+    "id": "builtin:backgrounds/depth/Percorso_7.webp",
+    "name": "Percorso_7",
+    "source": "/backgrounds/depth/Percorso_7.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_5.webp",
-    "name": "route_5",
-    "source": "/backgrounds/depth/route_5.webp",
+    "id": "builtin:backgrounds/depth/Percorso_8.webp",
+    "name": "Percorso_8",
+    "source": "/backgrounds/depth/Percorso_8.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_6.webp",
-    "name": "route_6",
-    "source": "/backgrounds/depth/route_6.webp",
+    "id": "builtin:backgrounds/depth/Percorso_9.webp",
+    "name": "Percorso_9",
+    "source": "/backgrounds/depth/Percorso_9.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_7.webp",
-    "name": "route_7",
-    "source": "/backgrounds/depth/route_7.webp",
+    "id": "builtin:backgrounds/depth/Pescara.webp",
+    "name": "Pescara",
+    "source": "/backgrounds/depth/Pescara.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_8.webp",
-    "name": "route_8",
-    "source": "/backgrounds/depth/route_8.webp",
+    "id": "builtin:backgrounds/depth/Piacenza.webp",
+    "name": "Piacenza",
+    "source": "/backgrounds/depth/Piacenza.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/route_9.webp",
-    "name": "route_9",
-    "source": "/backgrounds/depth/route_9.webp",
+    "id": "builtin:backgrounds/depth/Pordenone.webp",
+    "name": "Pordenone",
+    "source": "/backgrounds/depth/Pordenone.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/torino.webp",
-    "name": "torino",
-    "source": "/backgrounds/depth/torino.webp",
+    "id": "builtin:backgrounds/depth/Reggio_Calabria.webp",
+    "name": "Reggio_Calabria",
+    "source": "/backgrounds/depth/Reggio_Calabria.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/depth/venezia.webp",
-    "name": "venezia",
-    "source": "/backgrounds/depth/venezia.webp",
+    "id": "builtin:backgrounds/depth/Roma.webp",
+    "name": "Roma",
+    "source": "/backgrounds/depth/Roma.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/depth/Torino.webp",
+    "name": "Torino",
+    "source": "/backgrounds/depth/Torino.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/depth/Venezia.webp",
+    "name": "Venezia",
+    "source": "/backgrounds/depth/Venezia.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
@@ -1719,16 +1740,16 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/foggia.png",
-    "name": "foggia",
-    "source": "/backgrounds/foggia.png",
+    "id": "builtin:backgrounds/Foggia.webp",
+    "name": "Foggia",
+    "source": "/backgrounds/Foggia.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/grosseto.png",
-    "name": "grosseto",
-    "source": "/backgrounds/grosseto.png",
+    "id": "builtin:backgrounds/Grosseto.webp",
+    "name": "Grosseto",
+    "source": "/backgrounds/Grosseto.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
@@ -1740,6 +1761,27 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:backgrounds/Lega.webp",
+    "name": "Lega",
+    "source": "/backgrounds/Lega.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/Leggendario_Percorso_11.webp",
+    "name": "Leggendario_Percorso_11",
+    "source": "/backgrounds/Leggendario_Percorso_11.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/Leggendario_Percorso_12.webp",
+    "name": "Leggendario_Percorso_12",
+    "source": "/backgrounds/Leggendario_Percorso_12.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
     "id": "builtin:backgrounds/milano.jpg",
     "name": "milano",
     "source": "/backgrounds/milano.jpg",
@@ -1747,163 +1789,177 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/molise.png",
-    "name": "molise",
-    "source": "/backgrounds/molise.png",
+    "id": "builtin:backgrounds/Napoli.webp",
+    "name": "Napoli",
+    "source": "/backgrounds/Napoli.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/napoli.png",
-    "name": "napoli",
-    "source": "/backgrounds/napoli.png",
+    "id": "builtin:backgrounds/Nascondiglio.webp",
+    "name": "Nascondiglio",
+    "source": "/backgrounds/Nascondiglio.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/padova.png",
-    "name": "padova",
-    "source": "/backgrounds/padova.png",
+    "id": "builtin:backgrounds/Palermo.webp",
+    "name": "Palermo",
+    "source": "/backgrounds/Palermo.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/palermo.png",
-    "name": "palermo",
-    "source": "/backgrounds/palermo.png",
+    "id": "builtin:backgrounds/Percorso_1.webp",
+    "name": "Percorso_1",
+    "source": "/backgrounds/Percorso_1.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/pescara.png",
-    "name": "pescara",
-    "source": "/backgrounds/pescara.png",
+    "id": "builtin:backgrounds/Percorso_10.webp",
+    "name": "Percorso_10",
+    "source": "/backgrounds/Percorso_10.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/reggio_calabria.png",
-    "name": "reggio_calabria",
-    "source": "/backgrounds/reggio_calabria.png",
+    "id": "builtin:backgrounds/Percorso_11.webp",
+    "name": "Percorso_11",
+    "source": "/backgrounds/Percorso_11.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/roma.png",
-    "name": "roma",
-    "source": "/backgrounds/roma.png",
+    "id": "builtin:backgrounds/Percorso_12.webp",
+    "name": "Percorso_12",
+    "source": "/backgrounds/Percorso_12.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_1.jpg",
-    "name": "route_1",
-    "source": "/backgrounds/route_1.jpg",
+    "id": "builtin:backgrounds/Percorso_13.webp",
+    "name": "Percorso_13",
+    "source": "/backgrounds/Percorso_13.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_10.png",
-    "name": "route_10",
-    "source": "/backgrounds/route_10.png",
+    "id": "builtin:backgrounds/Percorso_14.webp",
+    "name": "Percorso_14",
+    "source": "/backgrounds/Percorso_14.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_11.png",
-    "name": "route_11",
-    "source": "/backgrounds/route_11.png",
+    "id": "builtin:backgrounds/Percorso_15.webp",
+    "name": "Percorso_15",
+    "source": "/backgrounds/Percorso_15.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_12.png",
-    "name": "route_12",
-    "source": "/backgrounds/route_12.png",
+    "id": "builtin:backgrounds/Percorso_2.webp",
+    "name": "Percorso_2",
+    "source": "/backgrounds/Percorso_2.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_13.jpg",
-    "name": "route_13",
-    "source": "/backgrounds/route_13.jpg",
+    "id": "builtin:backgrounds/Percorso_3.webp",
+    "name": "Percorso_3",
+    "source": "/backgrounds/Percorso_3.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_14.jpg",
-    "name": "route_14",
-    "source": "/backgrounds/route_14.jpg",
+    "id": "builtin:backgrounds/Percorso_4.webp",
+    "name": "Percorso_4",
+    "source": "/backgrounds/Percorso_4.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_2.jpg",
-    "name": "route_2",
-    "source": "/backgrounds/route_2.jpg",
+    "id": "builtin:backgrounds/Percorso_5.webp",
+    "name": "Percorso_5",
+    "source": "/backgrounds/Percorso_5.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_3.jpg",
-    "name": "route_3",
-    "source": "/backgrounds/route_3.jpg",
+    "id": "builtin:backgrounds/Percorso_6.webp",
+    "name": "Percorso_6",
+    "source": "/backgrounds/Percorso_6.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_4.png",
-    "name": "route_4",
-    "source": "/backgrounds/route_4.png",
+    "id": "builtin:backgrounds/Percorso_7.webp",
+    "name": "Percorso_7",
+    "source": "/backgrounds/Percorso_7.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_5.png",
-    "name": "route_5",
-    "source": "/backgrounds/route_5.png",
+    "id": "builtin:backgrounds/Percorso_8.webp",
+    "name": "Percorso_8",
+    "source": "/backgrounds/Percorso_8.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_6.jpg",
-    "name": "route_6",
-    "source": "/backgrounds/route_6.jpg",
+    "id": "builtin:backgrounds/Percorso_9.webp",
+    "name": "Percorso_9",
+    "source": "/backgrounds/Percorso_9.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_7.jpg",
-    "name": "route_7",
-    "source": "/backgrounds/route_7.jpg",
+    "id": "builtin:backgrounds/Pescara.webp",
+    "name": "Pescara",
+    "source": "/backgrounds/Pescara.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_8.jpg",
-    "name": "route_8",
-    "source": "/backgrounds/route_8.jpg",
+    "id": "builtin:backgrounds/Piacenza.webp",
+    "name": "Piacenza",
+    "source": "/backgrounds/Piacenza.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/route_9.png",
-    "name": "route_9",
-    "source": "/backgrounds/route_9.png",
+    "id": "builtin:backgrounds/Pordenone.webp",
+    "name": "Pordenone",
+    "source": "/backgrounds/Pordenone.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/torino.png",
-    "name": "torino",
-    "source": "/backgrounds/torino.png",
+    "id": "builtin:backgrounds/Reggio_Calabria.webp",
+    "name": "Reggio_Calabria",
+    "source": "/backgrounds/Reggio_Calabria.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
   {
-    "id": "builtin:backgrounds/venezia.png",
-    "name": "venezia",
-    "source": "/backgrounds/venezia.png",
+    "id": "builtin:backgrounds/Roma.webp",
+    "name": "Roma",
+    "source": "/backgrounds/Roma.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/Torino.webp",
+    "name": "Torino",
+    "source": "/backgrounds/Torino.webp",
+    "category": "Sfondi del gioco",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:backgrounds/Venezia.webp",
+    "name": "Venezia",
+    "source": "/backgrounds/Venezia.webp",
     "category": "Sfondi del gioco",
     "kind": "image"
   },
@@ -2377,9 +2433,30 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "kind": "image"
   },
   {
+    "id": "builtin:ui/game-art/node-item.webp",
+    "name": "node item",
+    "source": "/ui/game-art/node-item.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/node-league.webp",
+    "name": "node league",
+    "source": "/ui/game-art/node-league.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
     "id": "builtin:ui/game-art/node-locked.webp",
     "name": "node locked",
     "source": "/ui/game-art/node-locked.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/node-news.webp",
+    "name": "node news",
+    "source": "/ui/game-art/node-news.webp",
     "category": "Asset originali",
     "kind": "image"
   },
@@ -2394,6 +2471,13 @@ export const UI_BUILTIN_ASSETS: UiBuiltinAsset[] = [
     "id": "builtin:ui/game-art/node-trainer.webp",
     "name": "node trainer",
     "source": "/ui/game-art/node-trainer.webp",
+    "category": "Asset originali",
+    "kind": "image"
+  },
+  {
+    "id": "builtin:ui/game-art/node-travel.webp",
+    "name": "node travel",
+    "source": "/ui/game-art/node-travel.webp",
     "category": "Asset originali",
     "kind": "image"
   },

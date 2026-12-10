@@ -39,7 +39,7 @@ export function VfxPreviewPanel({
         className={`relative isolate h-80 shrink-0 overflow-hidden ${
           background === 'dark' ? 'bg-slate-950' : background === 'light' ? 'bg-slate-200' : 'bg-cover bg-center'
         }`}
-        style={background === 'battle' ? { backgroundImage: `url(${assetUrl('backgrounds/battle_forest.jpg')})` } : undefined}
+        style={background === 'battle' ? { backgroundImage: `url(${assetUrl('backgrounds/Percorso_1.webp')})` } : undefined}
       >
         {(['A', 'B'] as const).map((battleSide) => {
           const point = getBattleSideCenter(layout, battleSide)

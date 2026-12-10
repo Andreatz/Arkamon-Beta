@@ -139,7 +139,7 @@ export function BattleDiceLab() {
           aria-busy={playing}
           data-dice-preview-state={playing ? 'playing' : run ? 'result' : 'idle'}
         >
-          <img src={assetUrl('/backgrounds/battle_forest.jpg')} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={assetUrl('/backgrounds/Percorso_1.webp')} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-slate-950/25" />
           {run ? (
             <DiceRollOverlay key={run.roll.id} roll={run.roll} forceFallback={run.forceFallback} onVisible={diceVisible} />
