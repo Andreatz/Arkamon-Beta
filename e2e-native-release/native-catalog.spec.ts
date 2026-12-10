@@ -11,7 +11,7 @@ interface Clip { frameCount: number; fps: number; pages: PageRecord[] }
 interface Manifest { clips: Record<string, Clip> }
 interface BuildProof { mediaRevision: string; mediaBase: string; manifestSha256: string; nativeClips: number; nativeFrames: number; externalAssets: { path: string; bytes: number }[] }
 interface Portrait { source: string; bytes: number; sha256: string }
-interface AssetCatalog { entries: { id: number; status: string; sprites: { front?: Portrait } }[] }
+interface AssetCatalog { entries: { id: number; status: string; sprites: { front?: Portrait; back?: Portrait } }[] }
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 let artifactFingerprint: Promise<{ contentSha256: string }> | undefined
 
@@ -129,7 +129,10 @@ for (const species of PENDING_NATIVE_RELEASE_SPECIES as readonly number[]) test(
     && entry.sha256 === portrait!.sha256 && entry.pendingPortraitFingerprintVerified)).toBe(true)
   await expect(page.locator('#arkamon-preview-move')).toHaveCount(1)
   await expect(page.locator('#arkamon-preview-target')).toHaveCount(1)
-  await expect(page.getByRole('button', { name: 'Retro', exact: true })).toBeDisabled()
+  // Il pulsante Retro segue il catalogo: dal 28 novembre 2026 queste specie hanno anche lo sprite di spalle.
+  const backView = page.getByRole('button', { name: 'Retro', exact: true })
+  if (media.assetCatalog.entries.find(entry => entry.id === species)?.sprites.back) await expect(backView).toBeEnabled()
+  else await expect(backView).toBeDisabled()
   const gameplay = JSON.parse(readFileSync('src/data/pokemon.json', 'utf8')) as { id: number }[]
   expect(gameplay.some(entry => entry.id === species)).toBe(true)
   const comparison = page.locator('[data-preview-card="animated"]')
