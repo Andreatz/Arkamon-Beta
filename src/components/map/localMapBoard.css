@@ -527,3 +527,42 @@
 .local-map-node[data-figure='shared-2']:not(:disabled):is(:hover, :focus-visible) .local-map-node-figure { transform: translateX(62%) scale(1.06); }
 .local-map-node[data-figure][data-consumed] .local-map-node-figure { filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5)) saturate(0.55) brightness(0.82); }
 .local-map-node[data-figure] .local-map-node-done { bottom: auto; top: calc(66% - max(56px, 6.4cqw) * 0.9); right: -12%; }
+
+/* Regia (11 dicembre 2026): pallini trascinabili e strade visibili mentre si spostano. */
+.local-map-board[data-editing-nodes] .local-map-node { cursor: grab; touch-action: none; }
+.local-map-board[data-editing-nodes] .local-map-node[data-dragging-node] { cursor: grabbing; z-index: 999 !important; filter: drop-shadow(0 0 6px var(--arka-primary)); }
+.local-map-board[data-editing-nodes] .local-map-node:disabled { opacity: 1; }
+.local-map-road-edit { stroke: var(--arka-primary); stroke-width: 2.5; stroke-dasharray: 6 4; opacity: 0.9; }
+.node-position-editor {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 60;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.75rem;
+  max-width: min(46rem, 92vw);
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--arka-primary);
+  border-radius: 0.6rem;
+  background: rgba(12, 10, 8, 0.88);
+  color: var(--arka-text, #f5ecd6);
+  font-family: var(--arka-ui-font-body);
+  font-size: 0.85rem;
+}
+.node-position-editor p { margin: 0; }
+.node-position-editor button {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--arka-primary);
+  border-radius: 0.4rem;
+  background: rgba(255, 225, 116, 0.12);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.node-position-editor button[aria-pressed='true'] { background: var(--arka-primary); color: #171717; }
+.node-position-editor button:disabled { opacity: 0.45; cursor: default; }
+.node-position-editor-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
