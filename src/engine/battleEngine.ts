@@ -104,12 +104,18 @@ export function tentaApplicaStato(
  * - Confuso: 50% probabilità di colpirsi da solo (1d6 danno + turno
  *   perso). Altrimenti agisce normalmente. turniRimanenti -= 1 in
  *   entrambi i casi; al raggiungimento di 0 lo stato si pulisce.
+ *
+ * Azioni dell'allenatore (11 dicembre 2026, richiesta dell'utente): con `azioneAllenatore` il turno è un oggetto
+ * della borsa (Sveglia, cure, Sacchettino, Boost), non un'azione dell'Arkamon. Sonno e confusione non tirano,
+ * non fanno perdere il turno e non scalano: la Sveglia si può usare sull'Arkamon addormentato in campo.
+ * Il veleno colpisce comunque all'inizio del turno.
  */
 export function risolviStatoInizioTurno(
   istanza: PokemonIstanza,
   hpMax: number,
   rng: () => number = Math.random,
-  verificaAttacco = true
+  verificaAttacco = true,
+  azioneAllenatore = false
 ): {
   istanza: PokemonIstanza
   puoAgire: boolean
@@ -125,6 +131,9 @@ export function risolviStatoInizioTurno(
   }
   if (!istanza.stato || istanza.hp <= 0) {
     return { istanza, puoAgire: istanza.hp > 0, dannoSubito: 0, messaggi: [] }
+  }
+  if (azioneAllenatore && (istanza.stato.tipo === 'Addormentato' || istanza.stato.tipo === 'Confuso')) {
+    return { istanza, puoAgire: true, dannoSubito: 0, messaggi: [] }
   }
 
   const messaggi: string[] = []

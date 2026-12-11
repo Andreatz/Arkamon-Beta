@@ -27,8 +27,8 @@ describe('store - Venezia rinumerata senza teletrasporti o nuove azioni', () => 
   it('ricarica tutti i 57 ID precedenti per entrambi i giocatori nello stesso punto fisico', () => {
     const options = useGameStore.persist.getOptions()
     for (let index = 0; index < VENEZIA_REFERENCE_NODES.length; index += 1) {
-      const [number1, id1, x1, y1] = VENEZIA_REFERENCE_NODES[index]
-      const [number2, id2, x2, y2] = VENEZIA_REFERENCE_NODES[VENEZIA_REFERENCE_NODES.length - 1 - index]
+      const [number1, id1] = VENEZIA_REFERENCE_NODES[index]
+      const [number2, id2] = VENEZIA_REFERENCE_NODES[VENEZIA_REFERENCE_NODES.length - 1 - index]
       const actions = index % 2
       useGameStore.setState({
         posizioniLocali1: { Venezia: id1, Roma: 'n2' },
@@ -42,8 +42,9 @@ describe('store - Venezia rinumerata senza teletrasporti o nuove azioni', () => 
       expect(restored.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: actions })
       const node1 = getLocalMapNode(map, restored.posizioniLocali1.Venezia)
       const node2 = getLocalMapNode(map, restored.posizioniLocali2.Venezia)
-      expect(node1).toMatchObject({ id: id1, x: x1, y: y1, label: `Punto ${number1}` })
-      expect(node2).toMatchObject({ id: id2, x: x2, y: y2, label: `Punto ${number2}` })
+      // 11 dicembre 2026: coordinate sulle strade dell'8K; ID e numeri della foto.
+      expect(node1).toMatchObject({ id: id1, label: `Punto ${number1}` })
+      expect(node2).toMatchObject({ id: id2, label: `Punto ${number2}` })
       useGameStore.setState(restored)
       expect(useGameStore.getState().inizializzaPosizioneLocale(1, 'Venezia')).toBe(id1)
       expect(useGameStore.getState().inizializzaPosizioneLocale(2, 'Venezia')).toBe(id2)

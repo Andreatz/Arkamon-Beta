@@ -172,6 +172,7 @@ Dal 10 dicembre 2026 le mappe locali vengono dalle pitture 8K dell'utente (10880
   Il livello ×4 (8K pieno) non si pubblica: da solo pesava 131 MiB e superava il limite di 900 MiB di GitHub Pages.
 - **In partita.** `src/components/map/HdMapTiles.tsx` usa i tasselli ×2 oltre 1,15 volte la base sullo schermo (per la densità dei pixel) e scarica solo quelli in vista, più uno di margine, sopra la base.
 - **Varianti.** Reggio Calabria dopo il terremoto (`doc-reggiocalabria-terremoto`) usa `Reggio_Calabria_terremoto` (`src/data/localMapImages.ts`).
+- **Pallini sulle strade (11 dicembre 2026).** Le reti sono state spostate sulle strade dipinte nell'8K con `scripts/maps/road-snap/` (vedi l'intestazione di `net.py`): aggancio automatico, controllo a occhio, correzioni in `overrides.json`, poi ritraccia delle strade. Per una pittura ridipinta si rifà lo stesso giro sulla sola mappa.
 - **Pitture nuove o ridipinte.** Si mettono in `data-source/maps-8k/` e si lancia `npm run maps:build <nome>`; senza argomenti rifà tutte le mappe e l'intero manifest.
 
 ## Dati e salvataggi

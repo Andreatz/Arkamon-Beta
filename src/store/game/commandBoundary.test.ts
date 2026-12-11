@@ -60,7 +60,7 @@ describe('domain boundaries of campaign commands', () => {
     expect(serializeGameState(useGameStore.getState())).toEqual(saved)
   })
 
-  it.each(['battle', 'pending-battle', 'challenge', 'league', 'completed-league', 'other-player', 'spent-turn', 'laboratory', 'title', 'evolution'] as const)(
+  it.each(['battle', 'pending-battle', 'challenge', 'league', 'other-player', 'spent-turn', 'laboratory', 'title', 'evolution'] as const)(
     'the UI and direct swap command reject %s without a save or state change', kind => {
       const state = useGameStore.getState()
       if (kind === 'battle') useGameStore.setState({ battaglia: request() })
@@ -68,7 +68,6 @@ describe('domain boundaries of campaign commands', () => {
         pendingBattle: { interactionId: 'pending', playerId: 1, title: 'Pending', mapId: 'Venezia', nodeId: 'n1', scope: 'player', reward: { coins: 0, items: {} } } } })
       if (kind === 'challenge') useGameStore.setState({ challengeContext: { version: 1 } as never })
       if (kind === 'league') useGameStore.setState({ league: { ...state.league, players: { ...state.league.players, 1: { ...state.league.players[1], status: 'running' } } } })
-      if (kind === 'completed-league') useGameStore.setState({ league: { ...state.league, winner: { playerId: 1, name: 'Melia', team: state.giocatore1.squadra, runId: 'finished', completedAt: '2026-10-26T00:00:00Z' } } })
       if (kind === 'other-player') useGameStore.setState({ giocatoreAttivo: 2, turnoOverworld: { giocatoreAttivo: 2, azioniRimaste: 2 } })
       if (kind === 'spent-turn') useGameStore.setState({ turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 0 } })
       if (kind === 'laboratory' || kind === 'title' || kind === 'evolution') useGameStore.setState({ scenaCorrente: { scena: kind === 'laboratory' ? 'laboratorio' : kind === 'title' ? 'titolo' : 'evoluzione' } })

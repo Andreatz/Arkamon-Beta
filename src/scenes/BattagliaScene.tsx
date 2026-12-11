@@ -1192,15 +1192,16 @@ export function BattagliaScene() {
     onReady: (pokemon: PokemonIstanza, messages: string[]) => void,
     resolvedStatus?: ReturnType<typeof risolviStatoInizioTurno>,
     verificaAttacco = true,
-    priorita = false
+    priorita = false,
+    azioneAllenatore = false
   ) => {
     if (coinOpen || statusPending.current) return
     // Con la priorità il giocatore agisce mentre il turno è ancora in attesa dell'avversario.
     if (terminata || (!turnoA && !priorita) || azioneInCorso || actionInProgressRef.current || scambioRichiesto || (!priorita && (attesaPassaggio || attesaAvversario))) return
     resetInfoBox()
 
-    const statoRes = resolvedStatus ?? risolviStatoInizioTurno(pkmnA, hpMaxA, battleRng, verificaAttacco)
-    if (!resolvedStatus && statoRes.tiroStato !== undefined) { presentStatus(statoRes, pkmnA, () => preparaTurnoGiocatore(onReady, statoRes, verificaAttacco, priorita)); return }
+    const statoRes = resolvedStatus ?? risolviStatoInizioTurno(pkmnA, hpMaxA, battleRng, verificaAttacco, azioneAllenatore)
+    if (!resolvedStatus && statoRes.tiroStato !== undefined) { presentStatus(statoRes, pkmnA, () => preparaTurnoGiocatore(onReady, statoRes, verificaAttacco, priorita, azioneAllenatore)); return }
     if (statoRes.messaggi.length) appendChronicle(statusEvents(pkmnA, statoRes, 'A', `${beginAction()}:status`))
     const pkmnAEffettivo = statoRes.istanza
     setPkmnA(pkmnAEffettivo)
@@ -1474,7 +1475,7 @@ export function BattagliaScene() {
         mostraMessaggi([`${pkmnB.nome} è scappato dal ${item.name}!`])
         passaTurnoAaB(pkmnB, 0)
       }, () => mostraMessaggi([`${pkmnB.nome} è stato catturato!`]))
-    }, undefined, false)
+    }, undefined, false, false, true)
   }
 
   /** Boost del Database: sostituisce la mossa del turno e vale per il resto della sfida. */
@@ -1504,7 +1505,7 @@ export function BattagliaScene() {
       beginAction(); appendChronicle([event])
       playSfx('battle.boost', { pan: panForSide('A') })
       setPkmnA(active); setSquadraA(currentSquad); mostraMessaggi([...messages, `${name}! ${text}`]); passaTurnoAaB(pkmnB, 0)
-    }, undefined, false)
+    }, undefined, false, false, true)
     return { ok: true, message: 'Boost attivato.' }
   }
 
@@ -1539,7 +1540,7 @@ export function BattagliaScene() {
       playSfx('battle.item')
       if (effect.pokemon.hp > currentTarget.hp) playSfx('battle.heal', { delayMs: 220, pan: panForSide(side) })
       setPkmnA(nextA); setSquadraA(nextSquad); mostraMessaggi([...messages, effect.message]); passaTurnoAaB(pkmnB, 0)
-    }, undefined, false)
+    }, undefined, false, false, true)
     return { ok: true, message: 'Uso dell’oggetto avviato.' }
   }
 

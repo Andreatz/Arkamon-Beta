@@ -9,10 +9,12 @@ const idOf = (number: number) => map.nodes.find((node) => node.label === `Punto 
 const edgeKey = (from: number, to: number) => [from, to].sort((a, b) => a - b).join(':')
 
 describe('Venezia - riferimento indipendente della foto dell’utente', () => {
-  it('assegna i 57 numeri della foto conservando ID e coordinate dei pallini salvati', () => {
-    const actual = map.nodes.map((node) => [numberOf(node.id), node.id, node.x, node.y])
+  it('assegna i 57 numeri della foto conservando gli ID dei pallini salvati', () => {
+    // 11 dicembre 2026: i pallini stanno sulle strade delle pitture 8K, non più alle coordinate delle foto di riferimento;
+    // si confrontano ID, numeri e collegamenti (la coerenza delle posizioni è in `localMaps.test.ts`).
+    const actual = map.nodes.map((node) => [numberOf(node.id), node.id])
       .sort((a, b) => Number(a[0]) - Number(b[0]))
-    expect(actual).toEqual(VENEZIA_REFERENCE_NODES)
+    expect(actual).toEqual(VENEZIA_REFERENCE_NODES.map(([number, id]) => [number, id]))
     expect(map.startNode).toBe('n2')
     expect(getLocalMapNode(map, map.startNode).label).toBe('Punto 1')
   })
