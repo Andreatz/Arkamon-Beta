@@ -11,6 +11,7 @@ import { exitDirection, exitLabelPlacement } from './pointNames'
 import { assetUrl } from '@/utils/assetUrl'
 import { GameArt, gameArtAspect, hasGameArt } from '@/ui-system/GameArt'
 import './localMapBoard.css'
+import { applyNodePositions } from '@/settings/nodePositions'
 import { LOCAL_NODE_KIND_LABELS, LocalNodeGlyph, type LocalNodeKind } from './localNodeKinds'
 
 export interface LocalMapPlayer {
@@ -51,6 +52,11 @@ export interface LocalMapBoardProps {
   exits?: Record<string, string>
   /** Pupazzetti degli NPC (5 dicembre 2026): figura intera e nome per pallino; prendono il posto della pietra. */
   figures?: Record<string, { src: string; name: string }>
+  /**
+   * Regia (11 dicembre 2026): con questa funzione i pallini si trascinano sulla pittura invece di muovere la pedina.
+   * Riceve la posizione in percentuale della pittura quando il pallino viene lasciato.
+   */
+  onRepositionNode?: (nodeId: string, x: number, y: number) => void
 }
 
 export interface LocalMapClosures {
@@ -270,7 +276,17 @@ export function LocalMapBoard({
   consumed = {},
   exits = {},
   figures = {},
+  onRepositionNode,
 }: LocalMapBoardProps) {
+  const editing = !!onRepositionNode
+  // Pallino trascinato dalla regia: posizione provvisoria finché non viene lasciato.
+  const [nodeDrag, setNodeDrag] = useState<{ id: string; pointer: number; x: number; y: number } | null>(null)
+  const liveMap = nodeDrag ? applyNodePositions(map, { [nodeDrag.id]: { x: nodeDrag.x, y: nodeDrag.y } }) : map
+  const percentOnPlane = (element: Element, clientX: number, clientY: number) => {
+    const plane = element.closest('.local-map-plane') ?? element
+    const rectangle = plane.getBoundingClientRect()
+    return { x: clamp((clientX - rectangle.left) / rectangle.width * 100, 0, 100), y: clamp((clientY - rectangle.top) / rectangle.height * 100, 0, 100) }
+  }
   const walkable = walkableMap ?? map
   const { reducedMotion: ambienceStill } = useGameMotionPreferences()
   const root = useRef<HTMLDivElement>(null)
@@ -411,7 +427,7 @@ export function LocalMapBoard({
 
   return (
     <div ref={root} className={`local-map-board${stage ? ' local-map-board--stage' : ''}`} data-local-map-root={map.id} data-camera={stage ? (overview ? 'overview' : 'follow') : undefined}
-      data-pannable={canPan ? 'true' : undefined} data-dragging={dragging ? 'true' : undefined} data-zooming={zooming ? 'true' : undefined}
+      data-pannable={canPan ? 'true' : undefined} data-editing-nodes={editing ? 'true' : undefined} data-dragging={dragging ? 'true' : undefined} data-zooming={zooming ? 'true' : undefined}
       onPointerDown={(event) => {
         if (!canPan || (event.pointerType === 'mouse' && event.button !== 0)) return
         drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, pan, moved: false }
@@ -487,6 +503,11 @@ export function LocalMapBoard({
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          {editing && liveMap.roads.map((road) => {
+            const points = getLocalRoadPath(liveMap, road.from, road.to)
+            return points.length ? <path key={`edit-${road.from}-${road.to}`} className="local-map-road-edit" data-local-road-edit={`${road.from}-${road.to}`}
+              d={pathString(points)} fill="none" vectorEffect="non-scaling-stroke" /> : null
+          })}
           {closures?.roads.map((road) => {
             const points = getLocalRoadPath(map, road.from, road.to)
             return points.length ? <path key={`closed-${road.from}-${road.to}`} className="local-map-road-closed" data-local-road-closed={`${road.from}-${road.to}`}
@@ -516,7 +537,7 @@ export function LocalMapBoard({
             </g>
           })()}
         </svg>
-        {map.nodes.map((node, index) => {
+        {liveMap.nodes.map((node, index) => {
           const isCurrent = node.id === currentNode
           const isReachable = movementEnabled && neighbours.includes(node.id)
           const enabled = isCurrent ? canChooseCurrent : isReachable
@@ -542,7 +563,27 @@ export function LocalMapBoard({
               data-sfx={closed ? 'map.blocked' : 'map.select'}
               className={`local-map-node${isCurrent ? ' local-map-node--current' : ''}${isReachable ? ' local-map-node--reachable' : ''}${closed ? ' local-map-node--closed' : ''}`}
               style={{ left: `${node.x}%`, top: `${node.y}%`, zIndex: depthZ(node.y) }}
-              disabled={!enabled}
+              disabled={!enabled && !editing}
+              data-dragging-node={nodeDrag?.id === node.id ? 'true' : undefined}
+              onPointerDown={editing ? (event) => {
+                if (event.pointerType === 'mouse' && event.button !== 0) return
+                event.stopPropagation()
+                event.currentTarget.setPointerCapture?.(event.pointerId)
+                setNodeDrag({ id: node.id, pointer: event.pointerId, x: node.x, y: node.y })
+              } : undefined}
+              onPointerMove={editing ? (event) => {
+                if (nodeDrag?.id !== node.id || nodeDrag.pointer !== event.pointerId) return
+                event.stopPropagation()
+                setNodeDrag({ ...nodeDrag, ...percentOnPlane(event.currentTarget, event.clientX, event.clientY) })
+              } : undefined}
+              onPointerUp={editing ? (event) => {
+                if (nodeDrag?.id !== node.id || nodeDrag.pointer !== event.pointerId) return
+                event.stopPropagation()
+                const position = percentOnPlane(event.currentTarget, event.clientX, event.clientY)
+                setNodeDrag(null)
+                onRepositionNode?.(node.id, position.x, position.y)
+              } : undefined}
+              onPointerCancel={editing ? () => setNodeDrag(null) : undefined}
               aria-current={isCurrent ? 'location' : undefined}
               aria-label={`${label}${mark ? ` (${CONSUMED_LABELS[mark].toLocaleLowerCase('it-IT')})` : ''}${isCurrent ? ', posizione attuale; mostra interazione' : isReachable ? ', muoviti qui' : closed ? `, chiuso: ${closed}` : ', non adiacente'}`}
               title={isCurrent ? label : isReachable ? `Vai a ${label}` : closed ? `${label} · ${closed}` : mark ? `${label} · ${CONSUMED_LABELS[mark]}` : label}
@@ -551,7 +592,7 @@ export function LocalMapBoard({
               onFocus={() => setPreviewNode(isReachable ? node.id : null)}
               onBlur={() => setPreviewNode(null)}
               onClick={() => {
-                if (!enabled) return
+                if (editing || !enabled) return
                 if (isCurrent) onSelectNode(node.id)
                 else onMove(node.id)
               }}
@@ -580,7 +621,7 @@ export function LocalMapBoard({
           <strong>{pointNames[ghostNode.id] ?? ghostNode.label}</strong>
           <span>{ghostEffort.moves} {ghostEffort.moves === 1 ? 'movimento' : 'movimenti'} · {ghostEffort.moves <= remainingActions ? 'questo turno' : ghostEffort.turns === 1 ? '1 turno' : `${ghostEffort.turns} turni`}</span>
         </span>}
-        {players.map((player) => {
+        {!editing && players.map((player) => {
           const node = map.nodes.find((item) => item.id === player.nodeId)
           if (!node) return null
           const sameNode = players.some((other) => other.id !== player.id && other.nodeId === player.nodeId)

@@ -35,6 +35,8 @@ import { builtInExits } from '@/data/localMapExits'
 import { compassDirection, pointNames as buildPointNames } from '@/components/map/pointNames'
 import { CONSUMED_LABELS, consumedPoints } from '@/components/map/consumedPoints'
 import { mapPointOverrides, usePointNameStore } from '@/interactions/pointNameStore'
+import { applyNodePositions, useNodePositionStore } from '@/settings/nodePositionStore'
+import { NodePositionEditor } from '@/components/map/NodePositionEditor'
 import { interactionPublicTitle, interactionTrigger, interactionVisibleTo } from '@/interactions/types'
 import { interactionRequirementMessage, isInteractionComplete } from '@/interactions/runtime'
 import { localMapImage } from '@/data/localMapImages'
@@ -109,7 +111,13 @@ function openingNote(nodeId: string, actor: 1 | 2): string | null {
 /** Icone dipinte degli stati alterati per il pannello squadra. */
 const STATUS_ART: Record<string, string> = { Paralizzato: 'status-paralysis', Confuso: 'status-confusion', Addormentato: 'status-sleep', Avvelenato: 'status-poison' }
 
-export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; activities: ReactNode }) {
+export function LocalMapScene({ map: gameMap, activities }: { map: LocalMapDefinition; activities: ReactNode }) {
+  // 11 dicembre 2026: pallini spostati a mano dalla regia (Admin → «Sposta pallini»), finché non diventano quelli del gioco.
+  const adminEnabled = useAdminStore((s) => s.enabled)
+  const nodeOverrides = useNodePositionStore((s) => s.positions[gameMap.id])
+  const editingNodes = useNodePositionStore((s) => s.editing) && adminEnabled
+  const setNodePosition = useNodePositionStore((s) => s.setPosition)
+  const map = useMemo(() => applyNodePositions(gameMap, nodeOverrides), [gameMap, nodeOverrides])
   const actor = useGameStore((s) => s.giocatoreAttivo)
   const turn = useGameStore((s) => s.turnoOverworld)
   const world1 = useGameStore((s) => s.posizione1)
@@ -410,9 +418,11 @@ export function LocalMapScene({ map, activities }: { map: LocalMapDefinition; ac
       <GameButton tone="primary" disabled={blocked} onClick={passTurn}>Passa turno</GameButton>
     </header>}
     <div className="local-map-play-area">
+      {adminEnabled && <NodePositionEditor mapId={map.id} />}
       <LocalMapBoard map={paintedMap} walkableMap={walkable} closures={closures} players={players} activePlayerId={actor} remainingActions={remaining} canMove={canMove} stage={stage} overview={overview}
         inputBlocked={blocked || activitiesOpen || interactionOpen} interactionKinds={interactionKinds} moveRange={moveRange} onMove={moveTo}
-        pointNames={names} consumed={consumed} exits={pointSettings.exits} figures={figures} onSelectNode={(id) => {
+        pointNames={names} consumed={consumed} exits={pointSettings.exits} figures={figures}
+        onRepositionNode={editingNodes ? (id, x, y) => setNodePosition(map.id, id, { x, y }) : undefined} onSelectNode={(id) => {
           setSelected(id)
           if (definitions.some((entry) => entry.enabled && entry.mapId === map.id && entry.nodeId === id)) setInteractionOpen(true)
         }} />
