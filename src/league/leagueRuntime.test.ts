@@ -7,7 +7,7 @@ import { SECRET_LOCATION_GYM_IDS } from '@/data/secretLocation'
 import { calcolaAzioneSuprema, calcolaHPMax, esitoSquadre, risolviAttaccanteDopoMossa } from '@/engine/battleEngine'
 import { createChallengeSession } from '@/challenges/challengeRules'
 import { exitChallenge, launchChallenge } from '@/challenges/challengeRuntime'
-import { draftLeagueConfiguration, leagueConfigurationProblems, type LeagueConfiguration } from './leagueModel'
+import { draftLeagueConfiguration, isLeagueTurnLocked, leagueConfigurationProblems, type LeagueConfiguration } from './leagueModel'
 import type { PokemonIstanza } from '@/types'
 
 vi.hoisted(() => {
@@ -68,7 +68,7 @@ describe('Lega: sequenza, checkpoint e campagna', () => {
     useGameStore.setState({ turnoOverworld: { giocatoreAttivo: 1, azioniRimaste: 2 } })
     expect(useGameStore.getState().iniziaLega().ok).toBe(true)
   })
-  it('runs all four battles in one turn, heals after each fight, persists the first winner once and blocks new racing moves', () => {
+  it('runs all four battles in one turn, heals after each fight, persists the first winner once and leaves the campaign playable', () => {
     useGameStore.getState().configuraLega(config())
     expect(useGameStore.getState().iniziaLega().ok).toBe(true)
     const originalTwo = serializeGameState(useGameStore.getState()).giocatore2
@@ -90,10 +90,8 @@ describe('Lega: sequenza, checkpoint e campagna', () => {
     expect(state.league.winner).toMatchObject({ name: 'Melia', playerId: 1, team: [{ hp: calcolaHPMax(pokemon()), xp: 0 }] })
     expect(state.league.players[1].completedStages).toEqual([0, 1, 2, 3])
     expect(serializeGameState(state).giocatore2).toEqual(originalTwo)
-    state.passaTurnoOverworld(); state.cambiaGiocatoreAttivo()
-    expect(useGameStore.getState().giocatoreAttivo).toBe(1)
-    expect(state.muoviAvatarMappaPrincipale(1, 'Percorso_14')).toBe(false)
-    expect(state.iniziaBattagliaNPC(1, 'Roma')).toBe(false)
+    // Dall'11 dicembre 2026 il vincitore non blocca più la campagna: la Lega è una mappa e si continua a giocare.
+    expect(isLeagueTurnLocked(state.league)).toBe(false)
     const validation = validateGameBackup(serializeGameBackup(useGameStore.getState()))
     expect(validation.ok).toBe(true)
     if (validation.ok) expect(stateFromValidatedBackup(validation.preview)?.league).toEqual(state.league)

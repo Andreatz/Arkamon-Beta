@@ -56,8 +56,9 @@ describe.each(references)('store - $city rinumerata e collegata come nella foto'
       expect(restored.posizioniLocali1).toEqual({ [reference.city]: first.id, Venezia: 'n56' })
       expect(restored.posizioniLocali2).toEqual({ [reference.city]: second.id, Venezia: 'n54' })
       expect(restored.turnoOverworld).toEqual({ giocatoreAttivo: activePlayer, azioniRimaste: actions })
-      expect(getLocalMapNode(map, restored.posizioniLocali1[reference.city])).toMatchObject(first)
-      expect(getLocalMapNode(map, restored.posizioniLocali2[reference.city])).toMatchObject(second)
+      // 11 dicembre 2026: le coordinate seguono le strade dell'8K; l'ID e il numero restano quelli della foto.
+      expect(getLocalMapNode(map, restored.posizioniLocali1[reference.city])).toMatchObject({ id: first.id, label: first.label })
+      expect(getLocalMapNode(map, restored.posizioniLocali2[reference.city])).toMatchObject({ id: second.id, label: second.label })
       useGameStore.setState(restored)
       expect(useGameStore.getState().inizializzaPosizioneLocale(1, reference.city)).toBe(first.id)
       expect(useGameStore.getState().inizializzaPosizioneLocale(2, reference.city)).toBe(second.id)

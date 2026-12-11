@@ -37,8 +37,8 @@ describe.each(references)('store - $city aggiornata senza teletrasporti o nuove 
     const nodes = reference.nodes.filter(([, id]) => id !== reference.newId)
     const options = useGameStore.persist.getOptions()
     for (let index = 0; index < nodes.length; index += 1) {
-      const [number1, id1, x1, y1] = nodes[index]
-      const [number2, id2, x2, y2] = nodes[nodes.length - 1 - index]
+      const [number1, id1] = nodes[index]
+      const [number2, id2] = nodes[nodes.length - 1 - index]
       const actions = index % 3
       useGameStore.setState({
         posizioniLocali1: { [reference.city]: id1, Venezia: 'n56' },
@@ -51,9 +51,9 @@ describe.each(references)('store - $city aggiornata senza teletrasporti o nuove 
       expect(restored.posizioniLocali2).toEqual({ [reference.city]: id2, Venezia: 'n54' })
       expect(restored.turnoOverworld).toEqual({ giocatoreAttivo: 1, azioniRimaste: actions })
       expect(getLocalMapNode(map, restored.posizioniLocali1[reference.city]))
-        .toMatchObject({ id: id1, x: x1, y: y1, label: `Punto ${number1}` })
+        .toMatchObject({ id: id1, label: `Punto ${number1}` }) // 11 dicembre 2026: coordinate sulle strade dell'8K
       expect(getLocalMapNode(map, restored.posizioniLocali2[reference.city]))
-        .toMatchObject({ id: id2, x: x2, y: y2, label: `Punto ${number2}` })
+        .toMatchObject({ id: id2, label: `Punto ${number2}` })
       useGameStore.setState(restored)
       expect(useGameStore.getState().inizializzaPosizioneLocale(1, reference.city)).toBe(id1)
       expect(useGameStore.getState().inizializzaPosizioneLocale(2, reference.city)).toBe(id2)

@@ -23,13 +23,15 @@ const counts: Record<string, [number, number]> = {
   Piacenza: [56, 67], Milano: [56, 69], Palermo: [55, 62],
 }
 const edgeKey = (from: string, to: string) => [from, to].sort().join(':')
-const normalizedNodes = (nodes: LocalMapNode[]) => nodes.map(({ id, x, y, label, drawMarker }) =>
-  ({ id, x, y, label, drawMarker: Boolean(drawMarker) })).sort((a, b) => a.id.localeCompare(b.id))
+// 11 dicembre 2026: i pallini stanno sulle strade delle pitture 8K, non più alle coordinate delle foto di riferimento;
+// si confrontano ID, numeri e collegamenti (la coerenza delle posizioni è in `localMaps.test.ts`).
+const normalizedNodes = (nodes: LocalMapNode[]) => nodes.map(({ id, label, drawMarker }) =>
+  ({ id, label, drawMarker: Boolean(drawMarker) })).sort((a, b) => a.id.localeCompare(b.id))
 
 describe.each(references)('$city - riferimento della foto e coordinate dei salvataggi', (reference) => {
   const map = getLocalMap(reference.city)!
 
-  it('conserva ingresso, ID e coordinate originali assegnando tutte le etichette della foto', () => {
+  it('conserva ingresso e ID assegnando tutte le etichette della foto', () => {
     expect(map.startNode).toBe(reference.startNode)
     expect(map.nodes).toHaveLength(counts[reference.city][0])
     expect(normalizedNodes(map.nodes)).toEqual(normalizedNodes(reference.nodes))

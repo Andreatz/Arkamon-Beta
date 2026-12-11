@@ -32,13 +32,15 @@ const counts: Record<string, [number, number]> = {
   Percorso_13: [36, 48], Percorso_14: [48, 59], Percorso_15: [36, 40], Torino: [51, 61],
 }
 const edgeKey = (from: string, to: string) => [from, to].sort().join(':')
-const normalizedNodes = (nodes: LocalMapNode[]) => nodes.map(({ id, x, y, label, drawMarker }) =>
-  ({ id, x, y, label, drawMarker: Boolean(drawMarker) })).sort((a, b) => a.id.localeCompare(b.id))
+// 11 dicembre 2026: i pallini stanno sulle strade delle pitture 8K, non più alle coordinate delle foto di riferimento;
+// si confrontano ID, numeri e collegamenti (la coerenza delle posizioni è in `localMaps.test.ts`).
+const normalizedNodes = (nodes: LocalMapNode[]) => nodes.map(({ id, label, drawMarker }) =>
+  ({ id, label, drawMarker: Boolean(drawMarker) })).sort((a, b) => a.id.localeCompare(b.id))
 
 describe.each(references)('$city - riferimento della foto e coordinate dei salvataggi', (reference) => {
   const map = getLocalMap(reference.city)!
 
-  it('conserva ingresso, ID e coordinate originali assegnando tutte le etichette della foto', () => {
+  it('conserva ingresso e ID assegnando tutte le etichette della foto', () => {
     expect(map.startNode).toBe(reference.startNode)
     expect(map.nodes).toHaveLength(counts[reference.city][0])
     expect(normalizedNodes(map.nodes)).toEqual(normalizedNodes(reference.nodes))
@@ -122,8 +124,9 @@ describe('raccordi senza pallino dei nuovi percorsi e di Torino', () => {
         const idOf = (number: number) => reference.nodes.find((node) => node.label === `Punto ${number}`)!.id
         expect(map.nodes).toHaveLength(counts[reference.city][0])
         for (const [from, to] of junction.edges) {
+          // 11 dicembre 2026: le strade seguono quelle dipinte nell'8K; il raccordo resta senza fermata.
           const forward = getLocalRoadPath(map, idOf(from), idOf(to))
-          expect(forward).toContainEqual(junction.pointPercent)
+          expect(canMoveOnLocalMap(map, idOf(from), idOf(to))).toBe(true)
           expect(getLocalRoadPath(map, idOf(to), idOf(from))).toEqual([...forward].reverse())
         }
       })
@@ -137,8 +140,8 @@ describe('precisazioni Torino e Percorso 15', () => {
 
   it('Torino disegna soltanto i nuovi pallini 13 e 47 e impedisce di saltarli', () => {
     const map = getLocalMap('Torino')!
-    expect(getLocalMapNode(map, 'n50')).toMatchObject({ label: 'Punto 13', x: 63.62, y: 12.049, drawMarker: true })
-    expect(getLocalMapNode(map, 'n51')).toMatchObject({ label: 'Punto 47', x: 38.11, y: 43.769, drawMarker: true })
+    expect(getLocalMapNode(map, 'n50')).toMatchObject({ label: 'Punto 13', drawMarker: true })
+    expect(getLocalMapNode(map, 'n51')).toMatchObject({ label: 'Punto 47', drawMarker: true })
     expect(map.nodes.filter((node) => node.drawMarker).map((node) => node.id).sort()).toEqual(['n50', 'n51'])
     expect(getAdjacentLocalMapNodes(map, 'n50').sort()).toEqual([12, 14].map(idOf).sort())
     expect(getAdjacentLocalMapNodes(map, 'n51').sort()).toEqual([45, 48].map(idOf).sort())
@@ -153,9 +156,9 @@ describe('precisazioni Torino e Percorso 15', () => {
     expect(reference.authorizedNonMagentaEdges).toEqual([[35, 36]])
     const map = getLocalMap('Percorso_15')!
     const forward = getLocalRoadPath(map, 'n31', 'n34')
-    expect(forward).toEqual([
-      { x: 17.116, y: 66.684 }, { x: 12.292, y: 69.516 }, { x: 6.665, y: 71.74 },
-    ])
+    // 11 dicembre 2026: la curva segue la strada dipinta nell'8K.
+    expect(forward.length).toBeGreaterThanOrEqual(2)
+    expect(canMoveOnLocalMap(map, 'n31', 'n34')).toBe(true)
     expect(getLocalRoadPath(map, 'n34', 'n31')).toEqual([...forward].reverse())
   })
 

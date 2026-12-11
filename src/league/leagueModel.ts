@@ -126,6 +126,9 @@ export function leagueTrainer(config: LeagueConfiguration, index: number, player
   return { id: 1_000_001 + index, nome: opponent.name, luogo: 'Roma', tipo: index === 4 ? 'Campione' : 'Superquattro', squadra: opponent.team }
 }
 
+/** Superquattro di ciascun giocatore nella Lega come mappa (`leagueTrainerIds`). */
+const MAP_LEAGUE_STAGES = 4
+
 export function normalizeLeagueState(value: unknown, restorePokemon: (v: unknown) => PokemonIstanza | null, warn: (message: string) => void): LeagueState {
   const initial = emptyLeagueState()
   if (value === undefined) return initial
@@ -134,14 +137,19 @@ export function normalizeLeagueState(value: unknown, restorePokemon: (v: unknown
   if (value.config !== null && !config) warn('La configurazione della Lega non è valida e deve essere completata.')
   const total = config ? leagueOpponents(config).length : 4
   const progress = (v: unknown): LeagueProgress => {
+    // Lega come mappa (9 dicembre 2026): la vittoria sui quattro Superquattro delle Sale si salva con `runId`
+    // «lega-mappa-N» e non dipende dalla configurazione della vecchia schermata, che di solito non esiste.
+    // Prima del 11 dicembre il ricaricamento la scartava come «non valida».
+    const mapLeague = record(v) && v.status === 'completed' && typeof v.runId === 'string' && /^lega-mappa-[12]$/.test(v.runId)
+    const stages = mapLeague ? MAP_LEAGUE_STAGES : total
     if (!record(v) || !['idle', 'running', 'defeated', 'completed'].includes(v.status as string)
-      || !bounded(v.nextStage, 0, total) || !bounded(v.attempt, 0, 100_000) || !Array.isArray(v.completedStages)
-      || !v.completedStages.every((stage, index) => stage === index && bounded(stage, 0, total - 1))
+      || !bounded(v.nextStage, 0, stages) || !bounded(v.attempt, 0, 100_000) || !Array.isArray(v.completedStages)
+      || !v.completedStages.every((stage, index) => stage === index && bounded(stage, 0, stages - 1))
       || v.completedStages.length !== v.nextStage
       || (v.status !== 'idle' && (typeof v.runId !== 'string' || !/^[a-zA-Z0-9_-]{1,120}$/.test(v.runId)))
-      || (v.status === 'completed' && v.nextStage !== total)
-      || (v.status === 'running' && v.nextStage >= total)
-      || (v.status !== 'idle' && leagueConfigurationProblems(config).length > 0)) {
+      || (v.status === 'completed' && v.nextStage !== stages)
+      || (v.status === 'running' && v.nextStage >= stages)
+      || (v.status !== 'idle' && !mapLeague && leagueConfigurationProblems(config).length > 0)) {
       warn('Recuperato un progresso della Lega non valido; nessuna vittoria assegnata.')
       return emptyLeagueProgress()
     }
@@ -180,8 +188,13 @@ export function makeLeagueBattle(config: LeagueConfiguration, progress: LeaguePr
     log: [`Lega · incontro ${progress.nextStage + 1}/${leagueOpponents(config, playerId).length}: ${trainer.nome}.`], evoluzioneInAttesa: null }
 }
 
+/**
+ * Solo un tentativo della vecchia schermata della Lega ancora in corso blocca la campagna.
+ * Dall'11 dicembre 2026 (richiesta dell'utente) il vincitore della Lega non la blocca più: la Lega è una mappa
+ * normale e dopo i Superquattro si continua a muoversi (prima serviva riaprire l'app).
+ */
 export function isLeagueTurnLocked(league: LeagueState): boolean {
-  return !!league.winner || league.players[1].status === 'running' || league.players[2].status === 'running'
+  return league.players[1].status === 'running' || league.players[2].status === 'running'
 }
 
 /** Superquattro del Database (`Allenatori_NPC`, luogo «Lega»): due squadre per ciascuno, una per giocatore. */

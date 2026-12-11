@@ -65,8 +65,8 @@
 
 .local-map-node-marker {
   position: absolute;
-  width: 1.8cqw;
-  height: 1.45cqw;
+  width: 1.3cqw;
+  height: 1.05cqw;
   border: max(1px, 0.1cqw) solid #171717;
   border-radius: 50%;
   background: radial-gradient(ellipse at 40% 35%, #ff5454, #e90000 70%);
@@ -244,15 +244,16 @@
 .local-map-board--stage[data-camera='follow'] > .local-map-plane { box-shadow: 0 0 24px 2px rgb(2 12 26 / 0.35); }
 
 /* Nodi in pietra: un ovale disegnato copre il pallino rosso dipinto alle stesse coordinate. */
-.local-map-board--stage .local-map-node { width: 3.4cqw; height: 2.4cqw; min-width: 40px; min-height: 30px; border-radius: 50%; }
+/* 11 dicembre 2026 (richiesta dell'utente): pallini, segnalini e pupazzetti circa il 30% più piccoli. */
+.local-map-board--stage .local-map-node { width: 2.6cqw; height: 1.8cqw; min-width: 32px; min-height: 24px; border-radius: 50%; }
 .local-map-node-stone {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 2.2cqw;
-  height: 1.38cqw;
-  min-width: 24px;
-  min-height: 15px;
+  width: 1.5cqw;
+  height: 0.95cqw;
+  min-width: 18px;
+  min-height: 11px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   /* 7 dicembre 2026 (richiesta dell'utente): le tessere a terra sono rosse. */
@@ -271,10 +272,10 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 3.1cqw;
-  height: 2cqw;
-  min-width: 32px;
-  min-height: 20px;
+  width: 2.2cqw;
+  height: 1.4cqw;
+  min-width: 24px;
+  min-height: 15px;
   transform: translate(-50%, -50%);
   border: 0;
   border-radius: 50%;
@@ -301,9 +302,9 @@
   position: absolute;
   left: 50%;
   bottom: 62%;
-  width: 3.3cqw;
-  min-width: 34px;
-  max-width: 76px;
+  width: 2.4cqw;
+  min-width: 26px;
+  max-width: 56px;
   transform: translateX(-50%);
   filter: drop-shadow(0 4px 5px #000a);
   pointer-events: none;
@@ -486,7 +487,7 @@
   position: absolute;
   left: 50%;
   bottom: 34%;
-  height: max(56px, 6.4cqw);
+  height: max(44px, 4.8cqw);
   width: auto;
   max-width: none;
   transform: translateX(-50%);
@@ -502,10 +503,10 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 2.3cqw;
-  height: 1.44cqw;
-  min-width: 24px;
-  min-height: 15px;
+  width: 1.6cqw;
+  height: 1cqw;
+  min-width: 18px;
+  min-height: 11px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 30%, #4a4036 0 34%, #2a231c 64%, #17120d 100%);

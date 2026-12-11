@@ -12,6 +12,18 @@ describe('status rules with visible die results', () => {
       expect(result.istanza.hp).toBe(100)
     }
   })
+  it('a bag item (Sveglia) is a trainer action: sleep and confusion neither roll nor cost the turn, poison still ticks', () => {
+    const noRoll = () => { throw new Error('A trainer action must not roll for sleep or confusion') }
+    for (const tipo of ['Addormentato', 'Confuso'] as const) {
+      const asleep = applicaStato(base, tipo)
+      const result = risolviStatoInizioTurno(asleep, 100, noRoll, false, true)
+      expect(result.puoAgire).toBe(true)
+      expect(result.tiroStato).toBeUndefined()
+      expect(result.istanza.stato).toEqual(asleep.stato)
+    }
+    const poisoned = risolviStatoInizioTurno(applicaStato(base, 'Avvelenato'), 100, noRoll, false, true)
+    expect(poisoned.istanza.hp).toBe(80)
+  })
   it('sleep skips its first turn without a die, wakes on 4-6 from turn two and skips at most three turns', () => {
     const first = risolviStatoInizioTurno(applicaStato(base, 'Addormentato'), 100, () => {
       throw new Error('The mandatory first sleep turn must not roll or open a die overlay')

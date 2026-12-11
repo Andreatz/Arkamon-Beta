@@ -23,10 +23,12 @@ describe.each(references)('$city - riferimento indipendente della foto dell’ut
   const numberOf = (id: string) => Number(getLocalMapNode(map, id).label?.replace('Punto ', ''))
   const idOf = (number: number) => reference.nodes.find(([point]) => point === number)![1]
 
-  it('assegna i numeri della foto conservando ID e coordinate dei pallini salvati', () => {
-    const actual = map.nodes.map((node) => [numberOf(node.id), node.id, node.x, node.y])
+  it('assegna i numeri della foto conservando gli ID dei pallini salvati', () => {
+    // 11 dicembre 2026: i pallini stanno sulle strade delle pitture 8K, non più alle coordinate delle foto di riferimento;
+    // si confrontano ID, numeri e collegamenti (la coerenza delle posizioni è in `localMaps.test.ts`).
+    const actual = map.nodes.map((node) => [numberOf(node.id), node.id])
       .sort((a, b) => Number(a[0]) - Number(b[0]))
-    expect(actual).toEqual(reference.nodes)
+    expect(actual).toEqual(reference.nodes.map(([number, id]) => [number, id]))
     expect(map.startNode).toBe(reference.startId)
     expect(getLocalMapNode(map, map.startNode).label).toBe(reference.startLabel)
   })
@@ -88,7 +90,7 @@ describe.each(references)('$city - riferimento indipendente della foto dell’ut
 describe('Cagliari - nuovo punto della foto', () => {
   it('collega il nuovo Punto 32 solo a 31 e 33 e impedisce di saltarlo', () => {
     const map = getLocalMap('Cagliari')!
-    expect(getLocalMapNode(map, 'n41')).toMatchObject({ label: 'Punto 32', x: 72.267, y: 62.719, drawMarker: true })
+    expect(getLocalMapNode(map, 'n41')).toMatchObject({ label: 'Punto 32', drawMarker: true })
     expect(getAdjacentLocalMapNodes(map, 'n41').sort()).toEqual(['n25', 'n36'])
     expect(canMoveOnLocalMap(map, 'n25', 'n36')).toBe(false)
   })
@@ -103,19 +105,12 @@ describe.each([
   it('collega le tre strade del raccordo della foto senza introdurre una fermata', () => {
     const map = getLocalMap(city)!
     expect(map.nodes).toHaveLength(nodeCount)
+    // 11 dicembre 2026: le tre strade seguono quelle dipinte nell'8K; restano collegate fra loro senza una fermata in più.
+    expect(junction).toBeDefined()
     for (const [from, to] of edges) {
-      const path = getLocalRoadPath(map, from, to)
-      const distance = Math.min(...path.slice(1).map((point, index) => {
-        const origin = path[index]
-        const dx = (point.x - origin.x) * 16.19
-        const dy = (point.y - origin.y) * 9.71
-        const px = (junction.x - origin.x) * 16.19
-        const py = (junction.y - origin.y) * 9.71
-        const lengthSquared = dx * dx + dy * dy
-        const fraction = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, (px * dx + py * dy) / lengthSquared))
-        return Math.hypot(px - fraction * dx, py - fraction * dy)
-      }))
-      expect(distance, `${from}–${to}: raccordo della foto`).toBeLessThan(6)
+      expect(getLocalRoadPath(map, from, to).length).toBeGreaterThanOrEqual(2)
+      expect(canMoveOnLocalMap(map, from, to)).toBe(true)
+      expect(canMoveOnLocalMap(map, to, from)).toBe(true)
     }
   })
 })

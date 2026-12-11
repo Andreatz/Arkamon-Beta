@@ -17,6 +17,7 @@ import { normalizeShopInventory } from '@/shop/catalog'
 import { isTeamWithinLevelCap, teamCapMessage } from '@/engine/teamLevelCap'
 import { createSeededRandomState } from '@/challenges/seededRandom'
 import { emptyLeagueState, normalizeLeagueState, leagueTrainer, type LeagueState } from '@/league/leagueModel'
+import { hasWonLeague } from '@/engine/leagueVictory'
 
 /** This whitelist is shared by browser persistence and portable campaign files. */
 export interface GameSaveState {
@@ -429,6 +430,17 @@ export function normalizeGameSave(persisted: unknown, fallback: GameSaveState = 
       state.league.players[runningPlayer] = { ...state.league.players[runningPlayer], status: 'defeated' }
       warn('La Lega ora è la mappa delle Sale della Lega: il vecchio tentativo è stato chiuso.')
     }
+  }
+  // 11 dicembre 2026: fino ad allora il ricaricamento scartava la vittoria della Lega come mappa. Chi ha già battuto i suoi
+  // quattro Superquattro la ritrova; se nessuno era Campione, lo diventa (il giocatore 1 se l'hanno battuti entrambi).
+  for (const id of [1, 2] as const) {
+    const player = id === 1 ? state.giocatore1 : state.giocatore2
+    if (state.league.players[id].status === 'completed' || !hasWonLeague(player, id)) continue
+    const runId = `lega-mappa-${id}`
+    state.league = { ...state.league,
+      players: { ...state.league.players, [id]: { ...state.league.players[id], runId, status: 'completed', nextStage: 4, completedStages: [0, 1, 2, 3], stageCompleted: true } },
+      winner: state.league.winner ?? { playerId: id, name: player.nome, team: player.squadra.map((pokemon) => ({ ...pokemon })), runId, completedAt: new Date().toISOString() } }
+    warn(`${player.nome} aveva già battuto i suoi Superquattro: vittoria della Lega ripristinata.`)
   }
   // La vecchia schermata della Lega resta solo per concludere una battaglia della Lega salvata prima del 9 dicembre 2026.
   if (state.scenaCorrente.scena === 'lega' && !state.battaglia?.leagueBattle && state.league.players[state.giocatoreAttivo].status !== 'running')
