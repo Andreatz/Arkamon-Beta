@@ -12,6 +12,7 @@ import { GameButton } from '@/components/ui/GameButton'
 import { LineIcon } from '@/ui-system/LineIcon'
 import { makeDialogBackgroundInert } from '@/components/battle/modalFocus'
 import { interactionPortrait, portraitUrl } from '@/data/npcPortraits'
+import { placeVignetteUrl } from '@/data/placeVignettes'
 import './interactions.css'
 import './interactionPopup.css'
 
@@ -87,6 +88,8 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
   const available = onPoint.filter((entry) => interactionTrigger(entry) === 'interact')
   const entry: InteractionDefinition | undefined = available[Math.min(index, available.length - 1)]
   const portrait = entry ? interactionPortrait(entry) : undefined
+  // 11 dicembre 2026: senza un NPC il riquadro mostra l'illustrazione del luogo, quando c'è.
+  const stageImage = portrait ? portraitUrl(portrait) : entry ? placeVignetteUrl(entry.title) : undefined
   const reply = entry ? replies[entry.id] : undefined
 
   const state = { giocatore1: player1, giocatore2: player2, interactionProgress: progress, posizione1, posizione2, posizioniLocali1, posizioniLocali2 }
@@ -125,13 +128,13 @@ export function InteractionPopup({ open, onClose, mapId, nodeId, placeName, inpu
 
   return <div ref={dialog} hidden={!open} role="dialog" aria-modal="true" aria-label="Interazioni del punto" className="interaction-popup" style={FRAME_STYLE}>
     <div className="interaction-popup-scrim" aria-hidden="true" onClick={onClose} />
-    <div className="interaction-popup-stage" data-portrait={portrait ? 'true' : undefined}>
-      {portrait && <img key={entry!.id} className="interaction-popup-portrait" src={portraitUrl(portrait)} alt="" aria-hidden="true" draggable={false} />}
+    <div className="interaction-popup-stage" data-portrait={stageImage ? 'true' : undefined}>
+      {stageImage && <img key={entry!.id} className={`interaction-popup-portrait${portrait ? '' : ' is-place'}`} src={stageImage} alt="" aria-hidden="true" draggable={false} />}
       <section className="interaction-popup-box" aria-labelledby={titleId} data-kind={entry?.action.kind}>
         <img className="interaction-popup-gem" data-edge="top" src={assetUrl('/ui/dialog/gem-top.webp')} alt="" aria-hidden="true" draggable={false} />
         <img className="interaction-popup-gem" data-edge="bottom" src={assetUrl('/ui/dialog/gem-bottom.webp')} alt="" aria-hidden="true" draggable={false} />
         <header className="interaction-popup-head">
-          {entry && !portrait && <span className="interaction-popup-medal" aria-hidden="true"><LineIcon id={INTERACTION_ICONS[entry.action.kind] ?? 'icon-activity'} /></span>}
+          {entry && !stageImage && <span className="interaction-popup-medal" aria-hidden="true"><LineIcon id={INTERACTION_ICONS[entry.action.kind] ?? 'icon-activity'} /></span>}
           <div className="interaction-popup-heading">
             <span className="interaction-popup-place">{placeName}</span>
             <h2 id={titleId}>{entry?.title ?? 'Nessuna interazione'}</h2>

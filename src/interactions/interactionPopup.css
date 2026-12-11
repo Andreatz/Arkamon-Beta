@@ -138,6 +138,8 @@
 
 @keyframes interaction-popup-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes interaction-popup-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+/* Illustrazione del luogo (11 dicembre 2026): un soggetto isolato, più piccolo del ritratto e appoggiato sopra il riquadro. */
+.interaction-popup-portrait.is-place { height: min(58vh, 660px); margin-bottom: clamp(8px, 2vh, 24px); -webkit-mask-image: none; mask-image: none; }
 @keyframes interaction-popup-portrait { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .interaction-popup-scrim, .interaction-popup-portrait, .interaction-popup-box, .interaction-popup-text { animation: none; }

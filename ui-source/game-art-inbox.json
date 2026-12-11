@@ -226,6 +226,138 @@
     "node-newsstand.png": {
       "id": "node-news",
       "maxSide": 256
+    },
+    "item-volantino.png": {
+      "id": "item-volantino",
+      "maxSide": 512
+    },
+    "item-ricevuta-volantino.png": {
+      "id": "item-ricevuta-volantino",
+      "maxSide": 512
+    },
+    "item-abbonamento.png": {
+      "id": "item-abbonamento",
+      "maxSide": 512
+    },
+    "item-verbale-bicicletta.png": {
+      "id": "item-verbale-bicicletta",
+      "maxSide": 512
+    },
+    "item-verbale-monopattino.png": {
+      "id": "item-verbale-monopattino",
+      "maxSide": 512
+    },
+    "item-cornetto.png": {
+      "id": "item-cornetto",
+      "maxSide": 512
+    },
+    "item-maglia-lazio.png": {
+      "id": "item-maglia-lazio",
+      "maxSide": 512
+    },
+    "item-libro-chrollo.png": {
+      "id": "item-libro-chrollo",
+      "maxSide": 512
+    },
+    "item-biglietto-traghetto.png": {
+      "id": "item-biglietto-traghetto",
+      "maxSide": 512
+    },
+    "item-appuntamento-poggio.png": {
+      "id": "item-appuntamento-poggio",
+      "maxSide": 512
+    },
+    "place-arena-lega.png": {
+      "id": "place-arena-lega",
+      "maxSide": 1400
+    },
+    "place-biblioteca.png": {
+      "id": "place-biblioteca",
+      "maxSide": 1400
+    },
+    "place-cantiere.png": {
+      "id": "place-cantiere",
+      "maxSide": 1400
+    },
+    "place-carcere.png": {
+      "id": "place-carcere",
+      "maxSide": 1400
+    },
+    "place-cattedrale.png": {
+      "id": "place-cattedrale",
+      "maxSide": 1400
+    },
+    "place-cestino.png": {
+      "id": "place-cestino",
+      "maxSide": 1400
+    },
+    "place-cinema.png": {
+      "id": "place-cinema",
+      "maxSide": 1400
+    },
+    "place-coriandoli.png": {
+      "id": "place-coriandoli",
+      "maxSide": 1400
+    },
+    "place-edicola.png": {
+      "id": "place-edicola",
+      "maxSide": 1400
+    },
+    "place-funivia.png": {
+      "id": "place-funivia",
+      "maxSide": 1400
+    },
+    "place-furto.png": {
+      "id": "place-furto",
+      "maxSide": 1400
+    },
+    "place-libreria-muori.png": {
+      "id": "place-libreria-muori",
+      "maxSide": 1400
+    },
+    "place-moda-meme.png": {
+      "id": "place-moda-meme",
+      "maxSide": 1400
+    },
+    "place-museo-egizio.png": {
+      "id": "place-museo-egizio",
+      "maxSide": 1400
+    },
+    "place-passaggio-grotta.png": {
+      "id": "place-passaggio-grotta",
+      "maxSide": 1400
+    },
+    "place-porta-blindata.png": {
+      "id": "place-porta-blindata",
+      "maxSide": 1400
+    },
+    "place-stadio-pescara.png": {
+      "id": "place-stadio-pescara",
+      "maxSide": 1400
+    },
+    "place-stadio-roma.png": {
+      "id": "place-stadio-roma",
+      "maxSide": 1400
+    },
+    "place-stele-draghi.png": {
+      "id": "place-stele-draghi",
+      "maxSide": 1400
+    },
+    "place-teletrasporto.png": {
+      "id": "place-teletrasporto",
+      "maxSide": 1400
+    },
+    "place-terminale-towers.png": {
+      "id": "place-terminale-towers",
+      "maxSide": 1400
+    },
+    "place-traghetto.png": {
+      "id": "place-traghetto",
+      "maxSide": 1400
+    },
+    "place-volantino-arkamarket.png": {
+      "id": "place-volantino-arkamarket",
+      "maxSide": 1400
     }
   },
   "patterns": [

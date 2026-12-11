@@ -1,0 +1,61 @@
+{
+ "_descrizione": "Livelli d’ambiente delle mappe locali, generati da scripts/maps/build-ambience-layers.py: non modificare a mano.",
+ "maps": {
+  "Nascondiglio": {
+   "lava": "/maps/ambience/Nascondiglio-lava.webp"
+  },
+  "Leggendario_Percorso_12": {
+   "lava": "/maps/ambience/Leggendario_Percorso_12-lava.webp"
+  },
+  "Percorso_12": {
+   "lava": "/maps/ambience/Percorso_12-lava.webp"
+  },
+  "Percorso_9": {
+   "lava": "/maps/ambience/Percorso_9-lava.webp",
+   "falls": "/maps/ambience/Percorso_9-falls.webp"
+  },
+  "Lega-2": {
+   "lava": "/maps/ambience/Lega-2-lava.webp",
+   "falls": "/maps/ambience/Lega-2-falls.webp"
+  },
+  "Percorso_1": {
+   "falls": "/maps/ambience/Percorso_1-falls.webp"
+  },
+  "Percorso_2": {
+   "falls": "/maps/ambience/Percorso_2-falls.webp"
+  },
+  "Percorso_3": {
+   "falls": "/maps/ambience/Percorso_3-falls.webp"
+  },
+  "Percorso_4": {
+   "falls": "/maps/ambience/Percorso_4-falls.webp"
+  },
+  "Percorso_6": {
+   "falls": "/maps/ambience/Percorso_6-falls.webp"
+  },
+  "Percorso_10": {
+   "falls": "/maps/ambience/Percorso_10-falls.webp"
+  },
+  "Percorso_15-1": {
+   "falls": "/maps/ambience/Percorso_15-1-falls.webp"
+  },
+  "Percorso_15-2": {
+   "falls": "/maps/ambience/Percorso_15-2-falls.webp"
+  },
+  "Leggendario_Percorso_3": {
+   "falls": "/maps/ambience/Leggendario_Percorso_3-falls.webp"
+  },
+  "Milano": {
+   "lights": [
+    "/maps/ambience/Milano-lights-a.webp",
+    "/maps/ambience/Milano-lights-b.webp"
+   ]
+  },
+  "Lega-1": {
+   "lights": [
+    "/maps/ambience/Lega-1-lights-a.webp",
+    "/maps/ambience/Lega-1-lights-b.webp"
+   ]
+  }
+ }
+}

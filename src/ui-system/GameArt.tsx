@@ -48,6 +48,12 @@ const ICON_ART: Record<string, string> = {
   'item-sacchettino': 'item-sacchettino', 'item-mega-sacchettino': 'item-mega-sacchettino', 'item-ultra-sacchettino': 'item-ultra-sacchettino',
   'item-boost-speed': 'item-boost-velocita', 'item-boost-damage': 'item-boost-danno', 'item-scent': 'item-profumo-speciale',
   'item-bicycle': 'item-bicicletta', 'item-scooter': 'item-monopattino',
+  // 11 dicembre 2026 (lotto 5): oggetti di missione, compaiono appena le illustrazioni entrano nel catalogo.
+  'item-volantino': 'item-volantino', 'item-volantino-consegnato': 'item-ricevuta-volantino',
+  'item-abbonamento-spostamenti': 'item-abbonamento', 'item-verbale-bicicletta': 'item-verbale-bicicletta',
+  'item-verbale-monopattino': 'item-verbale-monopattino', 'item-cornetto-capobranco': 'item-cornetto',
+  'item-maglia-lazio': 'item-maglia-lazio', 'item-libro-chrollo': 'item-libro-chrollo',
+  'item-biglietto-traghetto': 'item-biglietto-traghetto', 'item-sfida-poggio': 'item-appuntamento-poggio',
   // Fase U3: segno di cattura del lotto 1. Le categorie usano le icone a tratto come le altre schede (29 novembre 2026).
   'icon-captured': 'icon-captured',
 }

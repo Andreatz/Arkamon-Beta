@@ -167,7 +167,7 @@ R['Piacenza'] = [
     E(p=30, k='trainer', tid=211, slug='eleonora', title='Eleonora, volantini', npc='Eleonora (volantini)',
       text='Eleonora distribuisce pubblicità davanti al negozio locale e ti sfida.'),
     # 11 dicembre 2026 (richiesta dell'utente): basta che uno dei due parli con Eleonora, i volantini li ricevono entrambi.
-    E(p=30, k='flyer_start', slug='volantini', title='Prendi i 5 volantini', text=VOLANTINO_BICI,
+    E(p=30, k='flyer_start', slug='volantini', title='Prendi i 5 volantini', npc='Eleonora (volantini)', text=VOLANTINO_BICI,
       outcome='Eleonora consegna 5 volantini a ciascun giocatore, da distribuire ai cittadini interessati lungo il viaggio.',
       scope='shared', both_reward=True),
     market(4),

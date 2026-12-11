@@ -1,6 +1,7 @@
 import { MOSSE } from '@data/index'
 import type { MossaDef, TipoPokemon } from '@/types'
 import data from '@/data/move-vfx-assignments.json'
+import reuseData from '@/data/move-vfx-reuse.json'
 import type { VfxAnchor } from './types'
 
 export type MovesetTier = 'light' | 'medium' | 'heavy' | 'status'
@@ -34,6 +35,26 @@ export function getMoveVfxAssignment(move: Pick<MossaDef, 'id' | 'nome'>): MoveV
   const entry = byRuntimeId.get(move.id)
   // Protect against silently assigning to an unrelated move after a data import.
   return entry && normalize(entry.name) === normalize(move.nome) ? entry : undefined
+}
+
+/**
+ * 11 dicembre 2026 (richiesta dell'utente): le mosse senza sprite sheet proprio (dalla 277, specie 111–206)
+ * riusano quello di una mossa con lo stesso effetto di stato o dello stesso tipo e potenza
+ * (`scripts/vfx/assign-reused-vfx.py` → `move-vfx-reuse.json`). Niente più ricette con immagini statiche
+ * animate in CSS per queste mosse.
+ */
+export interface ReusedMoveVfx { gameMoveId: number; name: string; assetId: string; reusedFrom: string }
+export const MOVE_VFX_REUSE = reuseData.moves as (ReusedMoveVfx & { element: string; reason: string })[]
+const reuseById = new Map(MOVE_VFX_REUSE.map((entry) => [entry.gameMoveId, entry]))
+const assignmentByAsset = new Map(MOVE_VFX_ASSIGNMENTS.map((entry) => [entry.assetId, entry]))
+
+/** Sprite sheet della mossa: il suo oppure quello riusato, con ancoraggio e scala della mossa d'origine. */
+export function getMoveVfxSpriteAssignment(move: Pick<MossaDef, 'id' | 'nome'>): MoveVfxAssignment | undefined {
+  const own = getMoveVfxAssignment(move)
+  if (own?.assetId) return own
+  const reused = reuseById.get(move.id)
+  if (!reused || normalize(reused.name) !== normalize(move.nome)) return undefined
+  return assignmentByAsset.get(reused.assetId)
 }
 
 export const MOVE_VFX_ASSIGNMENT_COUNTS = {

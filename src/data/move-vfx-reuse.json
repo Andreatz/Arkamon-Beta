@@ -1,0 +1,1925 @@
+{
+ "_descrizione": "VFX riusati per le mosse senza sprite sheet proprio (11 dicembre 2026). Generato da scripts/vfx/assign-reused-vfx.py: non modificare a mano.",
+ "moves": [
+  {
+   "gameMoveId": 277,
+   "name": "Gocce di Fuoco",
+   "element": "Fuoco",
+   "assetId": "moveset:121",
+   "reusedFrom": "121 Bollobrace",
+   "reason": "tipo Fuoco, potenza light, parole acqua, fuoco"
+  },
+  {
+   "gameMoveId": 278,
+   "name": "Tsunami di fiamme",
+   "element": "Fuoco",
+   "assetId": "moveset:036",
+   "reusedFrom": "36 Palla di fuoco",
+   "reason": "tipo Fuoco, potenza medium, parole fuoco"
+  },
+  {
+   "gameMoveId": 279,
+   "name": "Tempesta solare",
+   "element": "Fuoco",
+   "assetId": "moveset:194",
+   "reusedFrom": "194 Tornado di Fuoco e Sabbia",
+   "reason": "tipo Fuoco, potenza heavy, parole fuoco, vento"
+  },
+  {
+   "gameMoveId": 280,
+   "name": "Brezza Statica",
+   "element": "Elettro",
+   "assetId": "moveset:005",
+   "reusedFrom": "5 Voltaggio",
+   "reason": "tipo Elettro, potenza light, parole elettro"
+  },
+  {
+   "gameMoveId": 281,
+   "name": "Valanga Ionica",
+   "element": "Elettro",
+   "assetId": "moveset:007",
+   "reusedFrom": "7 Stormo di fulmini",
+   "reason": "tipo Elettro, potenza heavy, parole elettro"
+  },
+  {
+   "gameMoveId": 282,
+   "name": "Furia Elettrica",
+   "element": "Elettro",
+   "assetId": "moveset:051",
+   "reusedFrom": "51 Tempesta magnetica",
+   "reason": "tipo Elettro, potenza heavy, parole elettro"
+  },
+  {
+   "gameMoveId": 283,
+   "name": "Numero 1",
+   "element": "Acqua",
+   "assetId": "moveset:009",
+   "reusedFrom": "9 Valanga",
+   "reason": "tipo Acqua, potenza medium"
+  },
+  {
+   "gameMoveId": 284,
+   "name": "Numero 1",
+   "element": "Acqua",
+   "assetId": "moveset:010",
+   "reusedFrom": "10 Tormenta glaciale",
+   "reason": "tipo Acqua, potenza heavy"
+  },
+  {
+   "gameMoveId": 285,
+   "name": "Svapo plasmatico",
+   "element": "Oscurità",
+   "assetId": "moveset:078",
+   "reusedFrom": "78 Rivolta",
+   "reason": "tipo Oscurità, potenza heavy, parole elettro"
+  },
+  {
+   "gameMoveId": 286,
+   "name": "Sbuffo bollente",
+   "element": "Fuoco",
+   "assetId": "moveset:121",
+   "reusedFrom": "121 Bollobrace",
+   "reason": "tipo Fuoco, potenza light, parole acqua, fuoco"
+  },
+  {
+   "gameMoveId": 287,
+   "name": "Carapace Rovente",
+   "element": "Fuoco",
+   "assetId": "moveset:200",
+   "reusedFrom": "200 Turbinio di Fuochi Fatui",
+   "reason": "tipo Fuoco, potenza heavy, parole fuoco, vento"
+  },
+  {
+   "gameMoveId": 288,
+   "name": "Becco voltaico",
+   "element": "Elettro",
+   "assetId": "moveset:006",
+   "reusedFrom": "6 Alta tensione",
+   "reason": "tipo Elettro, potenza medium, parole elettro"
+  },
+  {
+   "gameMoveId": 289,
+   "name": "Impulso a bullone",
+   "element": "Elettro",
+   "assetId": "moveset:018",
+   "reusedFrom": "18 Elettroscontro",
+   "reason": "tipo Elettro, potenza light, parole elettro"
+  },
+  {
+   "gameMoveId": 290,
+   "name": "Presa galvanica",
+   "element": "Elettro",
+   "assetId": "moveset:019",
+   "reusedFrom": "19 Elettrocarica",
+   "reason": "tipo Elettro, potenza medium, parole colpo, elettro"
+  },
+  {
+   "gameMoveId": 291,
+   "name": "Favilla gelida",
+   "element": "Acqua",
+   "assetId": "moveset:021",
+   "reusedFrom": "21 Alta marea",
+   "reason": "tipo Acqua, potenza medium, parole acqua"
+  },
+  {
+   "gameMoveId": 292,
+   "name": "Cristallo boreale",
+   "element": "Acqua",
+   "assetId": "moveset:092",
+   "reusedFrom": "92 Affondare",
+   "reason": "tipo Acqua, potenza medium, parole acqua"
+  },
+  {
+   "gameMoveId": 293,
+   "name": "Sbocciatura serena",
+   "element": "Erba",
+   "assetId": "moveset:104",
+   "reusedFrom": "104 Sradicamento",
+   "reason": "tipo Erba, potenza medium, parole erba"
+  },
+  {
+   "gameMoveId": 294,
+   "name": "Battito d'ombra",
+   "element": "Oscurità",
+   "assetId": "moveset:062",
+   "reusedFrom": "62 Manto d'ombra",
+   "reason": "tipo Oscurità, potenza light, parole ombra"
+  },
+  {
+   "gameMoveId": 295,
+   "name": "Vortice cupo",
+   "element": "Oscurità",
+   "assetId": "moveset:143",
+   "reusedFrom": "143 Ombra Rossa",
+   "reason": "tipo Oscurità, potenza medium, parole ombra"
+  },
+  {
+   "gameMoveId": 296,
+   "name": "Vortice radioso",
+   "element": "Oscurità",
+   "assetId": "moveset:029",
+   "reusedFrom": "29 Colpo felpato",
+   "reason": "tipo Oscurità, potenza medium"
+  },
+  {
+   "gameMoveId": 297,
+   "name": "Circuito aperto",
+   "element": "Elettro",
+   "assetId": "moveset:185",
+   "reusedFrom": "185 Tuono regale",
+   "reason": "tipo Elettro, potenza heavy, parole elettro"
+  },
+  {
+   "gameMoveId": 298,
+   "name": "Pioggia di prismi",
+   "element": "Terra",
+   "assetId": "moveset:136",
+   "reusedFrom": "136 Maremoto Sotterraneo",
+   "reason": "tipo Terra, potenza heavy, parole acqua"
+  },
+  {
+   "gameMoveId": 299,
+   "name": "Epifania",
+   "element": "Psico",
+   "assetId": "moveset:058",
+   "reusedFrom": "58 Occhio universale",
+   "reason": "tipo Psico, potenza heavy"
+  },
+  {
+   "gameMoveId": 300,
+   "name": "Marea scintillante",
+   "element": "Acqua",
+   "assetId": "moveset:027",
+   "reusedFrom": "27 Onda anomala",
+   "reason": "tipo Acqua, potenza heavy, parole acqua"
+  },
+  {
+   "gameMoveId": 301,
+   "name": "Fiorbagliore",
+   "element": "Erba",
+   "assetId": "moveset:114",
+   "reusedFrom": "114 Tempesta di Fiori",
+   "reason": "tipo Erba, potenza heavy, parole erba"
+  },
+  {
+   "gameMoveId": 302,
+   "name": "Fieraluce",
+   "element": "Fuoco",
+   "assetId": "moveset:099",
+   "reusedFrom": "99 Spirale ardente",
+   "reason": "tipo Fuoco, potenza medium, parole fuoco"
+  },
+  {
+   "gameMoveId": 303,
+   "name": "Trama lucente",
+   "element": "Normale",
+   "assetId": "moveset:002",
+   "reusedFrom": "2 Assalto",
+   "reason": "tipo Normale, potenza medium"
+  },
+  {
+   "gameMoveId": 304,
+   "name": "Zanna granitica",
+   "element": "Terra",
+   "assetId": "moveset:208",
+   "reusedFrom": "208 Morsa Terrigena",
+   "reason": "tipo Terra, potenza light, parole morso, terra"
+  },
+  {
+   "gameMoveId": 305,
+   "name": "Crepaccio orario",
+   "element": "Terra",
+   "assetId": "moveset:012",
+   "reusedFrom": "12 Roccia fusa",
+   "reason": "tipo Terra, potenza medium, parole terra"
+  },
+  {
+   "gameMoveId": 306,
+   "name": "Incornata Granitica",
+   "element": "Terra",
+   "assetId": "moveset:209",
+   "reusedFrom": "209 Soffocaterra",
+   "reason": "tipo Terra, potenza medium, parole terra"
+  },
+  {
+   "gameMoveId": 307,
+   "name": "Corna Adamantine",
+   "element": "Terra",
+   "assetId": "moveset:136",
+   "reusedFrom": "136 Maremoto Sotterraneo",
+   "reason": "tipo Terra, potenza heavy, parole terra"
+  },
+  {
+   "gameMoveId": 308,
+   "name": "Trematutto",
+   "element": "Terra",
+   "assetId": "moveset:082",
+   "reusedFrom": "82 Sotterrare",
+   "reason": "tipo Terra, potenza light, parole terra"
+  },
+  {
+   "gameMoveId": 309,
+   "name": "Placche Tettoniche",
+   "element": "Terra",
+   "assetId": "moveset:132",
+   "reusedFrom": "132 Terrore del Fienile",
+   "reason": "tipo Terra, potenza light, parole terra"
+  },
+  {
+   "gameMoveId": 310,
+   "name": "Cataclisma",
+   "element": "Terra",
+   "assetId": "moveset:095",
+   "reusedFrom": "95 Bombardamento",
+   "reason": "tipo Terra, potenza medium, parole esplosione"
+  },
+  {
+   "gameMoveId": 311,
+   "name": "Sabbiosbuffo",
+   "element": "Terra",
+   "assetId": "moveset:210",
+   "reusedFrom": "210 Battito Terrestre",
+   "reason": "tipo Terra, potenza light, parole terra"
+  },
+  {
+   "gameMoveId": 312,
+   "name": "Contraccolpo minerale",
+   "element": "Terra",
+   "assetId": "moveset:012",
+   "reusedFrom": "12 Roccia fusa",
+   "reason": "tipo Terra, potenza medium, parole terra"
+  },
+  {
+   "gameMoveId": 313,
+   "name": "Bunker di granito",
+   "element": "Terra",
+   "assetId": "moveset:013",
+   "reusedFrom": "13 Cratere",
+   "reason": "tipo Terra, potenza heavy"
+  },
+  {
+   "gameMoveId": 314,
+   "name": "Controriflesso",
+   "element": "Psico",
+   "assetId": "moveset:023",
+   "reusedFrom": "23 Terrore",
+   "reason": "tipo Psico, potenza medium"
+  },
+  {
+   "gameMoveId": 315,
+   "name": "Labirinto di specchi",
+   "element": "Psico",
+   "assetId": "moveset:171",
+   "reusedFrom": "171 Organizzazione Psionica",
+   "reason": "tipo Psico, potenza heavy, parole mente"
+  },
+  {
+   "gameMoveId": 316,
+   "name": "Cera ipnotica",
+   "element": "Psico",
+   "assetId": "moveset:057",
+   "reusedFrom": "57 Intreccio mentale",
+   "reason": "tipo Psico, potenza medium, parole mente"
+  },
+  {
+   "gameMoveId": 317,
+   "name": "Memento Mori",
+   "element": "Psico",
+   "assetId": "moveset:170",
+   "reusedFrom": "170 Sciame Mentale",
+   "reason": "tipo Psico, potenza medium, parole mente"
+  },
+  {
+   "gameMoveId": 318,
+   "name": "Esalazioni Allucinogene",
+   "element": "Psico",
+   "assetId": "moveset:089",
+   "reusedFrom": "89 Pressione spirituale",
+   "reason": "tipo Psico, potenza medium, parole elettro"
+  },
+  {
+   "gameMoveId": 319,
+   "name": "Xeno",
+   "element": "Psico",
+   "assetId": "moveset:043",
+   "reusedFrom": "43 Controllo mentale",
+   "reason": "tipo Psico, potenza light, parole mente"
+  },
+  {
+   "gameMoveId": 320,
+   "name": "Gas Nervino",
+   "element": "Psico",
+   "assetId": "moveset:024",
+   "reusedFrom": "24 Paradosso",
+   "reason": "tipo Psico, potenza medium"
+  },
+  {
+   "gameMoveId": 321,
+   "name": "Gangli Neurali",
+   "element": "Psico",
+   "assetId": "moveset:169",
+   "reusedFrom": "169 Ronzio Psichico",
+   "reason": "tipo Psico, potenza light, parole mente"
+  },
+  {
+   "gameMoveId": 322,
+   "name": "Stritolamento Cognitivo",
+   "element": "Psico",
+   "assetId": "moveset:057",
+   "reusedFrom": "57 Intreccio mentale",
+   "reason": "tipo Psico, potenza medium, parole mente"
+  },
+  {
+   "gameMoveId": 323,
+   "name": "Encefalite",
+   "element": "Psico",
+   "assetId": "moveset:170",
+   "reusedFrom": "170 Sciame Mentale",
+   "reason": "tipo Psico, potenza medium, parole mente"
+  },
+  {
+   "gameMoveId": 324,
+   "name": "Ghigno corrosivo",
+   "element": "Psico",
+   "assetId": "moveset:044",
+   "reusedFrom": "44 Collasso nervoso",
+   "reason": "tipo Psico, potenza medium"
+  },
+  {
+   "gameMoveId": 325,
+   "name": "Ecolocalizzazione statica",
+   "element": "Elettro",
+   "assetId": "moveset:184",
+   "reusedFrom": "184 Ruggito fulminante",
+   "reason": "tipo Elettro, potenza light, parole elettro"
+  },
+  {
+   "gameMoveId": 326,
+   "name": "Radar folgorante",
+   "element": "Elettro",
+   "assetId": "moveset:191",
+   "reusedFrom": "191 Surriscaldamento",
+   "reason": "tipo Elettro, potenza medium, parole mente"
+  },
+  {
+   "gameMoveId": 327,
+   "name": "Tuono sonico",
+   "element": "Elettro",
+   "assetId": "moveset:015",
+   "reusedFrom": "15 Circuito chiuso",
+   "reason": "tipo Elettro, potenza medium, parole elettro"
+  },
+  {
+   "gameMoveId": 328,
+   "name": "Piastre lignee",
+   "element": "Erba",
+   "assetId": "moveset:041",
+   "reusedFrom": "41 Fioritura",
+   "reason": "tipo Erba, potenza light, parole erba"
+  },
+  {
+   "gameMoveId": 329,
+   "name": "Manto Erboso",
+   "element": "Erba",
+   "assetId": "moveset:113",
+   "reusedFrom": "113 Maestrale Boschivo",
+   "reason": "tipo Erba, potenza medium, parole erba"
+  },
+  {
+   "gameMoveId": 330,
+   "name": "Imboscata Furiosa",
+   "element": "Erba",
+   "assetId": "moveset:116",
+   "reusedFrom": "116 Mazzetto Erboso",
+   "reason": "tipo Erba, potenza medium, parole erba"
+  },
+  {
+   "gameMoveId": 331,
+   "name": "Imboscata palustre",
+   "element": "Erba",
+   "assetId": "moveset:134",
+   "reusedFrom": "134 Foglia Quantica",
+   "reason": "tipo Erba, potenza medium, parole erba"
+  },
+  {
+   "gameMoveId": 332,
+   "name": "Ronzio polline",
+   "element": "Erba",
+   "assetId": "moveset:161",
+   "reusedFrom": "161 Richiamo del Bosco",
+   "reason": "tipo Erba, potenza heavy, parole erba"
+  },
+  {
+   "gameMoveId": 333,
+   "name": "Furia della giungla",
+   "element": "Erba",
+   "assetId": "moveset:114",
+   "reusedFrom": "114 Tempesta di Fiori",
+   "reason": "tipo Erba, potenza heavy, parole erba"
+  },
+  {
+   "gameMoveId": 334,
+   "name": "Velo autunnale",
+   "element": "Erba",
+   "assetId": "moveset:065",
+   "reusedFrom": "65 Foglia caduca",
+   "reason": "tipo Erba, potenza light, parole erba"
+  },
+  {
+   "gameMoveId": 335,
+   "name": "Passo mascherato",
+   "element": "Erba",
+   "assetId": "moveset:042",
+   "reusedFrom": "42 Florilegio letale",
+   "reason": "tipo Erba, potenza medium"
+  },
+  {
+   "gameMoveId": 336,
+   "name": "Oppressione",
+   "element": "Oscurità",
+   "assetId": "moveset:205",
+   "reusedFrom": "205 Presenza Custode",
+   "reason": "tipo Oscurità, potenza medium, parole colpo"
+  },
+  {
+   "gameMoveId": 337,
+   "name": "Spirito della Notte",
+   "element": "Oscurità",
+   "assetId": "moveset:202",
+   "reusedFrom": "202 Squalo Ombra",
+   "reason": "tipo Oscurità, potenza medium, parole ombra"
+  },
+  {
+   "gameMoveId": 338,
+   "name": "Falcata Demoniaca",
+   "element": "Oscurità",
+   "assetId": "moveset:030",
+   "reusedFrom": "30 Artigli del terrore",
+   "reason": "tipo Oscurità, potenza medium, parole artiglio"
+  },
+  {
+   "gameMoveId": 339,
+   "name": "Pozza d'acido",
+   "element": "Oscurità",
+   "assetId": "moveset:028",
+   "reusedFrom": "28 Zampata",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 340,
+   "name": "Nube Debilitante",
+   "element": "Oscurità",
+   "assetId": "moveset:048",
+   "reusedFrom": "48 Falcidiata",
+   "reason": "tipo Oscurità, potenza medium"
+  },
+  {
+   "gameMoveId": 341,
+   "name": "Esalazione tossica",
+   "element": "Oscurità",
+   "assetId": "moveset:063",
+   "reusedFrom": "63 Buio pesto",
+   "reason": "tipo Oscurità, potenza medium"
+  },
+  {
+   "gameMoveId": 342,
+   "name": "Iniezione letale",
+   "element": "Oscurità",
+   "assetId": "moveset:045",
+   "reusedFrom": "45 Urlo straziante",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 343,
+   "name": "Giudizio finale",
+   "element": "Oscurità",
+   "assetId": "moveset:069",
+   "reusedFrom": "69 Luna rossa",
+   "reason": "tipo Oscurità, potenza medium"
+  },
+  {
+   "gameMoveId": 344,
+   "name": "Accensione rapida",
+   "element": "Fuoco",
+   "assetId": "moveset:032",
+   "reusedFrom": "32 Alito incandescente",
+   "reason": "tipo Fuoco, potenza light"
+  },
+  {
+   "gameMoveId": 345,
+   "name": "Fiamma viva",
+   "element": "Fuoco",
+   "assetId": "moveset:179",
+   "reusedFrom": "179 Eclissi Infuocata",
+   "reason": "tipo Fuoco, potenza medium, parole fuoco"
+  },
+  {
+   "gameMoveId": 346,
+   "name": "Braciere olimpico",
+   "element": "Fuoco",
+   "assetId": "moveset:075",
+   "reusedFrom": "75 Cimitero di fiamme",
+   "reason": "tipo Fuoco, potenza heavy, parole fuoco"
+  },
+  {
+   "gameMoveId": 347,
+   "name": "Sfiato bollente",
+   "element": "Fuoco",
+   "assetId": "moveset:139",
+   "reusedFrom": "139 Pioggia di Scintille",
+   "reason": "tipo Fuoco, potenza medium, parole acqua"
+  },
+  {
+   "gameMoveId": 348,
+   "name": "Combustione a valvola",
+   "element": "Fuoco",
+   "assetId": "moveset:110",
+   "reusedFrom": "110 Fiamma celestiale",
+   "reason": "tipo Fuoco, potenza heavy, parole fuoco"
+  },
+  {
+   "gameMoveId": 349,
+   "name": "Bioluminescenza",
+   "element": "Fuoco",
+   "assetId": "moveset:197",
+   "reusedFrom": "197 Scarica Pulsar",
+   "reason": "tipo Fuoco, potenza heavy, parole raggio"
+  },
+  {
+   "gameMoveId": 350,
+   "name": "Carattere",
+   "element": "Normale",
+   "assetId": "moveset:001",
+   "reusedFrom": "1 Soffio",
+   "reason": "tipo Normale, potenza light"
+  },
+  {
+   "gameMoveId": 351,
+   "name": "Balzo Dirompente",
+   "element": "Normale",
+   "assetId": "moveset:003",
+   "reusedFrom": "3 Impatto verticale",
+   "reason": "tipo Normale, potenza medium, parole colpo"
+  },
+  {
+   "gameMoveId": 352,
+   "name": "Carica Pachidermica",
+   "element": "Normale",
+   "assetId": "moveset:129",
+   "reusedFrom": "129 Colpo Rabbioso",
+   "reason": "tipo Normale, potenza medium, parole colpo"
+  },
+  {
+   "gameMoveId": 353,
+   "name": "Mani bucate",
+   "element": "Normale",
+   "assetId": "moveset:182",
+   "reusedFrom": "182 Colpo di Liana",
+   "reason": "tipo Normale, potenza light, parole colpo"
+  },
+  {
+   "gameMoveId": 354,
+   "name": "Sberla rapida",
+   "element": "Normale",
+   "assetId": "moveset:146",
+   "reusedFrom": "146 Pugno Saggio",
+   "reason": "tipo Normale, potenza medium, parole colpo"
+  },
+  {
+   "gameMoveId": 355,
+   "name": "Spallata bruta",
+   "element": "Normale",
+   "assetId": "moveset:004",
+   "reusedFrom": "4 Carica ossidrica",
+   "reason": "tipo Normale, potenza heavy, parole colpo"
+  },
+  {
+   "gameMoveId": 356,
+   "name": "Pelo ispido",
+   "element": "Normale",
+   "assetId": "moveset:003",
+   "reusedFrom": "3 Impatto verticale",
+   "reason": "tipo Normale, potenza medium, parole colpo"
+  },
+  {
+   "gameMoveId": 357,
+   "name": "Coda Prensile",
+   "element": "Normale",
+   "assetId": "moveset:025",
+   "reusedFrom": "25 Ultimo sangue",
+   "reason": "tipo Normale, potenza heavy"
+  },
+  {
+   "gameMoveId": 358,
+   "name": "Trillo Incessante",
+   "element": "Normale",
+   "assetId": "moveset:017",
+   "reusedFrom": "17 Scatto",
+   "reason": "tipo Normale, potenza medium"
+  },
+  {
+   "gameMoveId": 359,
+   "name": "Acquazzone",
+   "element": "Acqua",
+   "assetId": "moveset:125",
+   "reusedFrom": "125 Spirale Acquatica",
+   "reason": "tipo Acqua, potenza medium, parole acqua"
+  },
+  {
+   "gameMoveId": 360,
+   "name": "Diluvio universale",
+   "element": "Acqua",
+   "assetId": "moveset:050",
+   "reusedFrom": "50 Attacco fradicio",
+   "reason": "tipo Acqua, potenza medium"
+  },
+  {
+   "gameMoveId": 361,
+   "name": "Spruzzatina",
+   "element": "Acqua",
+   "assetId": "moveset:008",
+   "reusedFrom": "8 Nevischio",
+   "reason": "tipo Acqua, potenza light"
+  },
+  {
+   "gameMoveId": 362,
+   "name": "Fontanella",
+   "element": "Acqua",
+   "assetId": "moveset:149",
+   "reusedFrom": "149 Cascata Elettrificata",
+   "reason": "tipo Acqua, potenza medium"
+  },
+  {
+   "gameMoveId": 363,
+   "name": "Sorgente Termale",
+   "element": "Acqua",
+   "assetId": "moveset:166",
+   "reusedFrom": "166 Squarcio Glaciale",
+   "reason": "tipo Acqua, potenza medium"
+  },
+  {
+   "gameMoveId": 364,
+   "name": "Spruzzo guancia",
+   "element": "Acqua",
+   "assetId": "moveset:020",
+   "reusedFrom": "20 Spruzzo",
+   "reason": "tipo Acqua, potenza light"
+  },
+  {
+   "gameMoveId": 365,
+   "name": "Gorgolio ittico",
+   "element": "Acqua",
+   "assetId": "moveset:167",
+   "reusedFrom": "167 Fredda Illusione",
+   "reason": "tipo Acqua, potenza medium"
+  },
+  {
+   "gameMoveId": 366,
+   "name": "Danza delle maree",
+   "element": "Acqua",
+   "assetId": "moveset:148",
+   "reusedFrom": "148 Salto Idroelettrico",
+   "reason": "tipo Acqua, potenza light, parole acqua"
+  },
+  {
+   "gameMoveId": 367,
+   "name": "Cavalcata delle Correnti",
+   "element": "Acqua",
+   "assetId": "moveset:176",
+   "reusedFrom": "176 Spirale Umida",
+   "reason": "tipo Acqua, potenza medium"
+  },
+  {
+   "gameMoveId": 368,
+   "name": "Propulsione vulcanica",
+   "element": "Fuoco",
+   "assetId": "moveset:123",
+   "reusedFrom": "123 Detonazione lavica",
+   "reason": "tipo Fuoco, potenza heavy, parole elettro"
+  },
+  {
+   "gameMoveId": 369,
+   "name": "Laser subacqueo",
+   "element": "Acqua",
+   "assetId": "moveset:150",
+   "reusedFrom": "150 Idroscarica",
+   "reason": "tipo Acqua, potenza heavy, parole acqua"
+  },
+  {
+   "gameMoveId": 370,
+   "name": "Dardo fulminante",
+   "element": "Elettro",
+   "assetId": "moveset:188",
+   "reusedFrom": "188 Pulviscolo Ionizzate",
+   "reason": "tipo Elettro, potenza heavy, parole elettro"
+  },
+  {
+   "gameMoveId": 371,
+   "name": "Giga Fendente Alfa",
+   "element": "Normale",
+   "assetId": "moveset:087",
+   "reusedFrom": "87 Ritorno al futuro",
+   "reason": "tipo Normale, potenza heavy"
+  },
+  {
+   "gameMoveId": 372,
+   "name": "Lancio del Masso",
+   "element": "Terra",
+   "assetId": "moveset:011",
+   "reusedFrom": "11 Lapillo",
+   "reason": "tipo Terra, potenza light"
+  },
+  {
+   "gameMoveId": 373,
+   "name": "Pioggia di Pietre",
+   "element": "Terra",
+   "assetId": "moveset:082",
+   "reusedFrom": "82 Sotterrare",
+   "reason": "tipo Terra, potenza light, parole terra"
+  },
+  {
+   "gameMoveId": 374,
+   "name": "Caduta dei Gravi",
+   "element": "Terra",
+   "assetId": "moveset:076",
+   "reusedFrom": "76 Scossa d'assestamento",
+   "reason": "tipo Terra, potenza light"
+  },
+  {
+   "gameMoveId": 375,
+   "name": "Effetto Joule",
+   "element": "Fuoco",
+   "assetId": "moveset:035",
+   "reusedFrom": "35 Mani brucianti",
+   "reason": "tipo Fuoco, potenza light"
+  },
+  {
+   "gameMoveId": 376,
+   "name": "Stress termico",
+   "element": "Fuoco",
+   "assetId": "moveset:033",
+   "reusedFrom": "33 Sbuffo magmatico",
+   "reason": "tipo Fuoco, potenza medium"
+  },
+  {
+   "gameMoveId": 377,
+   "name": "Superconduttore",
+   "element": "Fuoco",
+   "assetId": "moveset:081",
+   "reusedFrom": "81 Fornace",
+   "reason": "tipo Fuoco, potenza medium"
+  },
+  {
+   "gameMoveId": 378,
+   "name": "Numero 2",
+   "element": "Psico",
+   "assetId": "moveset:022",
+   "reusedFrom": "22 Spavento",
+   "reason": "tipo Psico, potenza light"
+  },
+  {
+   "gameMoveId": 379,
+   "name": "Numero 2",
+   "element": "Psico",
+   "assetId": "moveset:053",
+   "reusedFrom": "53 Angoscia",
+   "reason": "tipo Psico, potenza medium"
+  },
+  {
+   "gameMoveId": 380,
+   "name": "Solco fumante",
+   "element": "Terra",
+   "assetId": "moveset:077",
+   "reusedFrom": "77 Canyon",
+   "reason": "tipo Terra, potenza medium"
+  },
+  {
+   "gameMoveId": 381,
+   "name": "Chela clandestina",
+   "element": "Oscurità",
+   "assetId": "moveset:047",
+   "reusedFrom": "47 Spazzata",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 382,
+   "name": "Nero Pece",
+   "element": "Oscurità",
+   "assetId": "moveset:068",
+   "reusedFrom": "68 Luna storta",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 383,
+   "name": "Corrente Tellurica",
+   "element": "Terra",
+   "assetId": "moveset:083",
+   "reusedFrom": "83 Sepoltura",
+   "reason": "tipo Terra, potenza medium"
+  },
+  {
+   "gameMoveId": 384,
+   "name": "Onde Beta",
+   "element": "Psico",
+   "assetId": "moveset:055",
+   "reusedFrom": "55 Sussurro",
+   "reason": "tipo Psico, potenza light"
+  },
+  {
+   "gameMoveId": 385,
+   "name": "Onde Theta",
+   "element": "Psico",
+   "assetId": "moveset:088",
+   "reusedFrom": "88 Occhiolino",
+   "reason": "tipo Psico, potenza light"
+  },
+  {
+   "gameMoveId": 386,
+   "name": "Zolla gelata",
+   "element": "Terra",
+   "assetId": "moveset:080",
+   "reusedFrom": "80 Fangospruzzo",
+   "reason": "tipo Terra, potenza light"
+  },
+  {
+   "gameMoveId": 387,
+   "name": "Permafrost",
+   "element": "Terra",
+   "assetId": "moveset:102",
+   "reusedFrom": "102 Funerale del deserto",
+   "reason": "tipo Terra, potenza medium"
+  },
+  {
+   "gameMoveId": 388,
+   "name": "Linfa Liquida",
+   "element": "Acqua",
+   "assetId": "moveset:049",
+   "reusedFrom": "49 Inumidire",
+   "reason": "tipo Acqua, potenza light"
+  },
+  {
+   "gameMoveId": 389,
+   "name": "Ombra Ardente",
+   "element": "Fuoco",
+   "assetId": "moveset:098",
+   "reusedFrom": "98 Fiammella",
+   "reason": "tipo Fuoco, potenza light, parole fuoco"
+  },
+  {
+   "gameMoveId": 390,
+   "name": "Fiamma tetra",
+   "element": "Fuoco",
+   "assetId": "moveset:138",
+   "reusedFrom": "138 Dardo di Fiamma",
+   "reason": "tipo Fuoco, potenza light, parole fuoco"
+  },
+  {
+   "gameMoveId": 391,
+   "name": "Fascio psichico",
+   "element": "Psico",
+   "assetId": "moveset:056",
+   "reusedFrom": "56 Sesto senso",
+   "reason": "tipo Psico, potenza medium"
+  },
+  {
+   "gameMoveId": 392,
+   "name": "Riflesso abissale",
+   "element": "Acqua",
+   "assetId": "moveset:093",
+   "reusedFrom": "93 Morte dagli abissi",
+   "reason": "tipo Acqua, potenza heavy, parole ombra"
+  },
+  {
+   "gameMoveId": 393,
+   "name": "Prisma mentale",
+   "element": "Psico",
+   "assetId": "moveset:119",
+   "reusedFrom": "119 Ali Elusive",
+   "reason": "tipo Psico, potenza medium"
+  },
+  {
+   "gameMoveId": 394,
+   "name": "Fotoshock",
+   "element": "Elettro",
+   "assetId": "moveset:040",
+   "reusedFrom": "40 Lotta tonante",
+   "reason": "tipo Elettro, potenza heavy"
+  },
+  {
+   "gameMoveId": 395,
+   "name": "Lampo di luce",
+   "element": "Elettro",
+   "assetId": "moveset:039",
+   "reusedFrom": "39 Lampo",
+   "reason": "tipo Elettro, potenza medium, parole artiglio, elettro"
+  },
+  {
+   "gameMoveId": 396,
+   "name": "Occhio astrale",
+   "element": "Psico",
+   "assetId": "moveset:090",
+   "reusedFrom": "90 Assorbianima",
+   "reason": "tipo Psico, potenza heavy"
+  },
+  {
+   "gameMoveId": 397,
+   "name": "Abbaglio elettrico",
+   "element": "Elettro",
+   "assetId": "moveset:006",
+   "reusedFrom": "6 Alta tensione",
+   "reason": "tipo Elettro, potenza medium, parole elettro"
+  },
+  {
+   "gameMoveId": 398,
+   "name": "Raggio d'ombra",
+   "element": "Oscurità",
+   "assetId": "moveset:031",
+   "reusedFrom": "31 Abisso tenebroso",
+   "reason": "tipo Oscurità, potenza heavy, parole ombra"
+  },
+  {
+   "gameMoveId": 399,
+   "name": "Parafulmine",
+   "element": "Elettro",
+   "assetId": "moveset:005",
+   "reusedFrom": "5 Voltaggio",
+   "reason": "tipo Elettro, potenza light, parole elettro"
+  },
+  {
+   "gameMoveId": 400,
+   "name": "Quadrante ligneo",
+   "element": "Erba",
+   "assetId": "moveset:104",
+   "reusedFrom": "104 Sradicamento",
+   "reason": "tipo Erba, potenza medium, parole erba"
+  },
+  {
+   "gameMoveId": 401,
+   "name": "Corna ardenti",
+   "element": "Fuoco",
+   "assetId": "moveset:172",
+   "reusedFrom": "172 Aspirafuoco",
+   "reason": "tipo Fuoco, potenza light, parole fuoco"
+  },
+  {
+   "gameMoveId": 402,
+   "name": "Carica di magma",
+   "element": "Fuoco",
+   "assetId": "moveset:122",
+   "reusedFrom": "122 Fauci incandescenti",
+   "reason": "tipo Fuoco, potenza medium"
+  },
+  {
+   "gameMoveId": 403,
+   "name": "Cuneo tenebroso",
+   "element": "Oscurità",
+   "assetId": "moveset:062",
+   "reusedFrom": "62 Manto d'ombra",
+   "reason": "tipo Oscurità, potenza light, parole ombra"
+  },
+  {
+   "gameMoveId": 404,
+   "name": "Stele del crepuscolo",
+   "element": "Oscurità",
+   "assetId": "moveset:142",
+   "reusedFrom": "142 Sguardo Minaccioso",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 405,
+   "name": "Eclissi monolitica",
+   "element": "Oscurità",
+   "assetId": "moveset:164",
+   "reusedFrom": "164 Canto del Crepuscolo",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 406,
+   "name": "Bollicine salubri",
+   "element": "Acqua",
+   "assetId": "moveset:165",
+   "reusedFrom": "165 Tocco Ghiacciato",
+   "reason": "tipo Acqua, potenza light, parole acqua"
+  },
+  {
+   "gameMoveId": 407,
+   "name": "Pinza fluviale",
+   "element": "Acqua",
+   "assetId": "moveset:216",
+   "reusedFrom": "216 Rugiada Mattutina",
+   "reason": "tipo Acqua, potenza medium"
+  },
+  {
+   "gameMoveId": 408,
+   "name": "Risacca ciclopica",
+   "element": "Acqua",
+   "assetId": "moveset:026",
+   "reusedFrom": "26 Arrembaggio",
+   "reason": "tipo Acqua, potenza heavy"
+  },
+  {
+   "gameMoveId": 409,
+   "name": "Falso riflesso",
+   "element": "Oscurità",
+   "assetId": "moveset:201",
+   "reusedFrom": "201 Nuotata Inquietante",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 410,
+   "name": "Sala delle ombre",
+   "element": "Oscurità",
+   "assetId": "moveset:046",
+   "reusedFrom": "46 Materia oscura",
+   "reason": "tipo Oscurità, potenza heavy, parole ombra"
+  },
+  {
+   "gameMoveId": 411,
+   "name": "Cera liquida",
+   "element": "Acqua",
+   "assetId": "moveset:091",
+   "reusedFrom": "91 Immersione",
+   "reason": "tipo Acqua, potenza light"
+  },
+  {
+   "gameMoveId": 412,
+   "name": "Torrente dell'oltretomba",
+   "element": "Acqua",
+   "assetId": "moveset:109",
+   "reusedFrom": "109 Vortice divino",
+   "reason": "tipo Acqua, potenza heavy"
+  },
+  {
+   "gameMoveId": 413,
+   "name": "Calore fantasma",
+   "element": "Fuoco",
+   "assetId": "moveset:074",
+   "reusedFrom": "74 Cerino",
+   "reason": "tipo Fuoco, potenza light"
+  },
+  {
+   "gameMoveId": 414,
+   "name": "Vampa Incorporea",
+   "element": "Fuoco",
+   "assetId": "moveset:186",
+   "reusedFrom": "186 Braciere Profondo",
+   "reason": "tipo Fuoco, potenza light, parole fuoco"
+  },
+  {
+   "gameMoveId": 415,
+   "name": "Ceneri del passato",
+   "element": "Fuoco",
+   "assetId": "moveset:198",
+   "reusedFrom": "198 Polvere Ardente",
+   "reason": "tipo Fuoco, potenza light, parole fuoco"
+  },
+  {
+   "gameMoveId": 416,
+   "name": "Sabbia mimetica",
+   "element": "Terra",
+   "assetId": "moveset:132",
+   "reusedFrom": "132 Terrore del Fienile",
+   "reason": "tipo Terra, potenza light, parole terra"
+  },
+  {
+   "gameMoveId": 417,
+   "name": "Faglia tentacolare",
+   "element": "Terra",
+   "assetId": "moveset:094",
+   "reusedFrom": "94 Getto del peso",
+   "reason": "tipo Terra, potenza light"
+  },
+  {
+   "gameMoveId": 418,
+   "name": "Vortice di sabbie mobili",
+   "element": "Terra",
+   "assetId": "moveset:208",
+   "reusedFrom": "208 Morsa Terrigena",
+   "reason": "tipo Terra, potenza light, parole terra"
+  },
+  {
+   "gameMoveId": 419,
+   "name": "Radura infetta",
+   "element": "Erba",
+   "assetId": "moveset:059",
+   "reusedFrom": "59 Assorbilinfa",
+   "reason": "tipo Erba, potenza light"
+  },
+  {
+   "gameMoveId": 420,
+   "name": "Stelo sanguigno",
+   "element": "Erba",
+   "assetId": "moveset:070",
+   "reusedFrom": "70 Puntura anestetica",
+   "reason": "tipo Erba, potenza light"
+  },
+  {
+   "gameMoveId": 421,
+   "name": "Artiglio vischioso",
+   "element": "Erba",
+   "assetId": "moveset:158",
+   "reusedFrom": "158 Lama Sanguisuga",
+   "reason": "tipo Erba, potenza medium, parole artiglio"
+  },
+  {
+   "gameMoveId": 422,
+   "name": "Sanguisuga silvestre",
+   "element": "Erba",
+   "assetId": "moveset:072",
+   "reusedFrom": "72 Predigestione",
+   "reason": "tipo Erba, potenza light"
+  },
+  {
+   "gameMoveId": 423,
+   "name": "Scorza tiepida",
+   "element": "Fuoco",
+   "assetId": "moveset:178",
+   "reusedFrom": "178 Scintilla Lunare",
+   "reason": "tipo Fuoco, potenza light"
+  },
+  {
+   "gameMoveId": 424,
+   "name": "Sfera cocente",
+   "element": "Fuoco",
+   "assetId": "moveset:192",
+   "reusedFrom": "192 Scottatura",
+   "reason": "tipo Fuoco, potenza light"
+  },
+  {
+   "gameMoveId": 425,
+   "name": "Crepa vulcanica",
+   "element": "Fuoco",
+   "assetId": "moveset:140",
+   "reusedFrom": "140 Furia Fuliggine",
+   "reason": "tipo Fuoco, potenza medium"
+  },
+  {
+   "gameMoveId": 426,
+   "name": "Schizzo di fango",
+   "element": "Terra",
+   "assetId": "moveset:126",
+   "reusedFrom": "126 Polverone",
+   "reason": "tipo Terra, potenza light"
+  },
+  {
+   "gameMoveId": 427,
+   "name": "Bomba di terriccio",
+   "element": "Terra",
+   "assetId": "moveset:095",
+   "reusedFrom": "95 Bombardamento",
+   "reason": "tipo Terra, potenza medium, parole esplosione"
+  },
+  {
+   "gameMoveId": 428,
+   "name": "Terremoto alato",
+   "element": "Terra",
+   "assetId": "moveset:209",
+   "reusedFrom": "209 Soffocaterra",
+   "reason": "tipo Terra, potenza medium, parole terra"
+  },
+  {
+   "gameMoveId": 429,
+   "name": "Piuma notturna",
+   "element": "Oscurità",
+   "assetId": "moveset:144",
+   "reusedFrom": "144 Piaga delle Tenebre",
+   "reason": "tipo Oscurità, potenza heavy, parole ombra"
+  },
+  {
+   "gameMoveId": 430,
+   "name": "Lama di petali notturni",
+   "element": "Oscurità",
+   "assetId": "moveset:203",
+   "reusedFrom": "203 Fauci dell'abisso",
+   "reason": "tipo Oscurità, potenza heavy, parole ombra"
+  },
+  {
+   "gameMoveId": 431,
+   "name": "Trotto statico",
+   "element": "Elettro",
+   "assetId": "moveset:018",
+   "reusedFrom": "18 Elettroscontro",
+   "reason": "tipo Elettro, potenza light, parole elettro"
+  },
+  {
+   "gameMoveId": 432,
+   "name": "Nitrito folgorante",
+   "element": "Elettro",
+   "assetId": "moveset:014",
+   "reusedFrom": "14 Conduttore",
+   "reason": "tipo Elettro, potenza light"
+  },
+  {
+   "gameMoveId": 433,
+   "name": "Galoppo del fulmine nero",
+   "element": "Elettro",
+   "assetId": "moveset:184",
+   "reusedFrom": "184 Ruggito fulminante",
+   "reason": "tipo Elettro, potenza light, parole elettro"
+  },
+  {
+   "gameMoveId": 434,
+   "name": "Goccia corrosiva",
+   "element": "Acqua",
+   "assetId": "moveset:148",
+   "reusedFrom": "148 Salto Idroelettrico",
+   "reason": "tipo Acqua, potenza light, parole acqua"
+  },
+  {
+   "gameMoveId": 435,
+   "name": "Vapore stagnante",
+   "element": "Acqua",
+   "assetId": "moveset:124",
+   "reusedFrom": "124 Cerchio Ondoso",
+   "reason": "tipo Acqua, potenza light"
+  },
+  {
+   "gameMoveId": 436,
+   "name": "Eruzione miasmatica",
+   "element": "Acqua",
+   "assetId": "moveset:091",
+   "reusedFrom": "91 Immersione",
+   "reason": "tipo Acqua, potenza light, parole elettro"
+  },
+  {
+   "gameMoveId": 437,
+   "name": "Falcefoglia",
+   "element": "Erba",
+   "assetId": "moveset:041",
+   "reusedFrom": "41 Fioritura",
+   "reason": "tipo Erba, potenza light, parole erba"
+  },
+  {
+   "gameMoveId": 438,
+   "name": "Marciume d'oltretomba",
+   "element": "Erba",
+   "assetId": "moveset:111",
+   "reusedFrom": "111 Brezza Profumata",
+   "reason": "tipo Erba, potenza light"
+  },
+  {
+   "gameMoveId": 439,
+   "name": "Stelo secco",
+   "element": "Normale",
+   "assetId": "moveset:016",
+   "reusedFrom": "16 Sprint",
+   "reason": "tipo Normale, potenza light"
+  },
+  {
+   "gameMoveId": 440,
+   "name": "Mazzata sorda",
+   "element": "Normale",
+   "assetId": "moveset:086",
+   "reusedFrom": "86 Viaggio temporale",
+   "reason": "tipo Normale, potenza medium"
+  },
+  {
+   "gameMoveId": 441,
+   "name": "Urto cerimoniale",
+   "element": "Normale",
+   "assetId": "moveset:097",
+   "reusedFrom": "97 Picchiata fatale",
+   "reason": "tipo Normale, potenza medium"
+  },
+  {
+   "gameMoveId": 442,
+   "name": "Dissipazione psichica",
+   "element": "Psico",
+   "assetId": "moveset:043",
+   "reusedFrom": "43 Controllo mentale",
+   "reason": "tipo Psico, potenza light, parole mente"
+  },
+  {
+   "gameMoveId": 443,
+   "name": "Pressione telecinetica",
+   "element": "Psico",
+   "assetId": "moveset:089",
+   "reusedFrom": "89 Pressione spirituale",
+   "reason": "tipo Psico, potenza medium, parole colpo, elettro"
+  },
+  {
+   "gameMoveId": 444,
+   "name": "Polline danzante",
+   "element": "Erba",
+   "assetId": "moveset:113",
+   "reusedFrom": "113 Maestrale Boschivo",
+   "reason": "tipo Erba, potenza medium, parole erba"
+  },
+  {
+   "gameMoveId": 445,
+   "name": "Zampata glaciale",
+   "element": "Acqua",
+   "assetId": "moveset:175",
+   "reusedFrom": "175 Spruzzata di Foglie",
+   "reason": "tipo Acqua, potenza light"
+  },
+  {
+   "gameMoveId": 446,
+   "name": "Idro-zanna",
+   "element": "Acqua",
+   "assetId": "moveset:165",
+   "reusedFrom": "165 Tocco Ghiacciato",
+   "reason": "tipo Acqua, potenza light, parole acqua"
+  },
+  {
+   "gameMoveId": 447,
+   "name": "Onda di disgelo",
+   "element": "Acqua",
+   "assetId": "moveset:177",
+   "reusedFrom": "177 Alluvione di Germogli",
+   "reason": "tipo Acqua, potenza heavy, parole acqua"
+  },
+  {
+   "gameMoveId": 448,
+   "name": "Distrazione",
+   "element": "Psico",
+   "assetId": "moveset:118",
+   "reusedFrom": "118 Penna Arcobaleno",
+   "reason": "tipo Psico, potenza light"
+  },
+  {
+   "gameMoveId": 449,
+   "name": "Illusione sporca",
+   "element": "Psico",
+   "assetId": "moveset:169",
+   "reusedFrom": "169 Ronzio Psichico",
+   "reason": "tipo Psico, potenza light, parole mente"
+  },
+  {
+   "gameMoveId": 450,
+   "name": "Falsa pista",
+   "element": "Psico",
+   "assetId": "moveset:107",
+   "reusedFrom": "107 Sguardo glaciale",
+   "reason": "tipo Psico, potenza heavy"
+  },
+  {
+   "gameMoveId": 451,
+   "name": "Pelo-Volt",
+   "element": "Elettro",
+   "assetId": "moveset:019",
+   "reusedFrom": "19 Elettrocarica",
+   "reason": "tipo Elettro, potenza medium, parole colpo, elettro"
+  },
+  {
+   "gameMoveId": 452,
+   "name": "Fauci conduttrici",
+   "element": "Elettro",
+   "assetId": "moveset:052",
+   "reusedFrom": "52 Temporale",
+   "reason": "tipo Elettro, potenza medium"
+  },
+  {
+   "gameMoveId": 453,
+   "name": "Rintocco verde",
+   "element": "Erba",
+   "assetId": "moveset:060",
+   "reusedFrom": "60 Avanguardia",
+   "reason": "tipo Erba, potenza medium"
+  },
+  {
+   "gameMoveId": 454,
+   "name": "Spina verde",
+   "element": "Erba",
+   "assetId": "moveset:065",
+   "reusedFrom": "65 Foglia caduca",
+   "reason": "tipo Erba, potenza light, parole erba"
+  },
+  {
+   "gameMoveId": 455,
+   "name": "Impatto arboreo",
+   "element": "Erba",
+   "assetId": "moveset:066",
+   "reusedFrom": "66 Risveglio verde",
+   "reason": "tipo Erba, potenza medium"
+  },
+  {
+   "gameMoveId": 456,
+   "name": "Goccia malevola",
+   "element": "Oscurità",
+   "assetId": "moveset:204",
+   "reusedFrom": "204 Eco del Guardiano",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 457,
+   "name": "Flusso corrotto",
+   "element": "Oscurità",
+   "assetId": "moveset:214",
+   "reusedFrom": "214 Passo Furtivo",
+   "reason": "tipo Oscurità, potenza medium"
+  },
+  {
+   "gameMoveId": 458,
+   "name": "Vaso di Pandora",
+   "element": "Oscurità",
+   "assetId": "moveset:028",
+   "reusedFrom": "28 Zampata",
+   "reason": "tipo Oscurità, potenza light"
+  },
+  {
+   "gameMoveId": 459,
+   "name": "Sbuffata",
+   "element": "Normale",
+   "assetId": "moveset:054",
+   "reusedFrom": "54 Avanzata",
+   "reason": "tipo Normale, potenza light"
+  },
+  {
+   "gameMoveId": 460,
+   "name": "Sbocco d'aria",
+   "element": "Normale",
+   "assetId": "moveset:079",
+   "reusedFrom": "79 Guerriglia",
+   "reason": "tipo Normale, potenza light"
+  },
+  {
+   "gameMoveId": 461,
+   "name": "Alga essiccante",
+   "element": "Fuoco",
+   "assetId": "moveset:195",
+   "reusedFrom": "195 Bruciatura Laser",
+   "reason": "tipo Fuoco, potenza light"
+  },
+  {
+   "gameMoveId": 462,
+   "name": "Surriscaldamento termale",
+   "element": "Fuoco",
+   "assetId": "moveset:173",
+   "reusedFrom": "173 Aura Incandescente",
+   "reason": "tipo Fuoco, potenza medium"
+  },
+  {
+   "gameMoveId": 463,
+   "name": "Cannone dorsale abissale",
+   "element": "Oscurità",
+   "assetId": "moveset:143",
+   "reusedFrom": "143 Ombra Rossa",
+   "reason": "tipo Oscurità, potenza medium, parole ombra"
+  },
+  {
+   "gameMoveId": 464,
+   "name": "Siluri a guida telecinetica",
+   "element": "Psico",
+   "assetId": "moveset:120",
+   "reusedFrom": "120 Piumaggio Illusorio",
+   "reason": "tipo Psico, potenza heavy"
+  },
+  {
+   "gameMoveId": 465,
+   "name": "Becco perforante GX",
+   "element": "Normale",
+   "assetId": "moveset:101",
+   "reusedFrom": "101 Lana magica",
+   "reason": "tipo Normale, potenza medium"
+  },
+  {
+   "gameMoveId": 466,
+   "name": "Impatto terrestre Beta",
+   "element": "Terra",
+   "assetId": "moveset:084",
+   "reusedFrom": "84 Emersione",
+   "reason": "tipo Terra, potenza heavy"
+  },
+  {
+   "gameMoveId": 467,
+   "name": "Canto paralizzante",
+   "element": "Fuoco",
+   "assetId": "moveset:221",
+   "reusedFrom": "221 Furia Ionica",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 468,
+   "name": "Tensione stabile",
+   "element": "Elettro",
+   "assetId": "moveset:222",
+   "reusedFrom": "222 Colpo Cibernetico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 469,
+   "name": "Numero 3",
+   "element": "Acqua",
+   "assetId": "moveset:223",
+   "reusedFrom": "223 Scheggia Gelida",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 470,
+   "name": "Sintesi velenosa",
+   "element": "Oscurità",
+   "assetId": "moveset:224",
+   "reusedFrom": "224 Flusso Vitale",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 471,
+   "name": "Magma Viscoso",
+   "element": "Fuoco",
+   "assetId": "moveset:225",
+   "reusedFrom": "225 Impatto Voltaico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 472,
+   "name": "Frequenza letargica",
+   "element": "Elettro",
+   "assetId": "moveset:226",
+   "reusedFrom": "226 Calma Piatta",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 473,
+   "name": "Scossa nervosa",
+   "element": "Elettro",
+   "assetId": "moveset:227",
+   "reusedFrom": "227 Impatto Statico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 474,
+   "name": "Abbaglio polare",
+   "element": "Acqua",
+   "assetId": "moveset:228",
+   "reusedFrom": "228 Illusione Sincronica",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 475,
+   "name": "Petali vorticanti",
+   "element": "Erba",
+   "assetId": "moveset:258",
+   "reusedFrom": "258 Vento del Disordine",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 476,
+   "name": "Ombra avviluppante",
+   "element": "Oscurità",
+   "assetId": "moveset:256",
+   "reusedFrom": "256 Stasi Elettrica",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 477,
+   "name": "Artiglio purificatore",
+   "element": "Oscurità",
+   "assetId": "moveset:241",
+   "reusedFrom": "241 Abbraccio Curativo",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 478,
+   "name": "Spirale di luce",
+   "element": "Elettro",
+   "assetId": "moveset:241",
+   "reusedFrom": "241 Abbraccio Curativo",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 479,
+   "name": "Nido del sole",
+   "element": "Terra",
+   "assetId": "moveset:255",
+   "reusedFrom": "255 Lento Recupero",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 480,
+   "name": "Ipno-luce",
+   "element": "Psico",
+   "assetId": "moveset:262",
+   "reusedFrom": "262 Sospiro Fiabesco",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 481,
+   "name": "Risacca fotonica",
+   "element": "Acqua",
+   "assetId": "moveset:223",
+   "reusedFrom": "223 Scheggia Gelida",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 482,
+   "name": "Danza dei bagliori",
+   "element": "Erba",
+   "assetId": "moveset:229",
+   "reusedFrom": "229 Fuga Mentale",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 483,
+   "name": "Criniera radiosa",
+   "element": "Fuoco",
+   "assetId": "moveset:269",
+   "reusedFrom": "269 Spirito della Fuoco",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 484,
+   "name": "Spazzolata radiosa",
+   "element": "Normale",
+   "assetId": "moveset:246",
+   "reusedFrom": "246 Defibrillazione",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 485,
+   "name": "Sblocco muscolare",
+   "element": "Terra",
+   "assetId": "moveset:260",
+   "reusedFrom": "260 RInnovo Neurostatico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 486,
+   "name": "Raggio di mezzogiorno",
+   "element": "Terra",
+   "assetId": "moveset:264",
+   "reusedFrom": "264 Reset Corporeo",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 487,
+   "name": "Cottura ricostituente",
+   "element": "Terra",
+   "assetId": "moveset:231",
+   "reusedFrom": "231 Tocco Risanante",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 488,
+   "name": "Sguardo pietrificante",
+   "element": "Terra",
+   "assetId": "moveset:230",
+   "reusedFrom": "230 Barriera elettrica",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 489,
+   "name": "Erosione acida",
+   "element": "Terra",
+   "assetId": "moveset:248",
+   "reusedFrom": "248 Iniezione Velenosa",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 490,
+   "name": "Bagliore invertito",
+   "element": "Psico",
+   "assetId": "moveset:239",
+   "reusedFrom": "239 Scioglimento Muscolare",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 491,
+   "name": "Candela guida",
+   "element": "Psico",
+   "assetId": "moveset:245",
+   "reusedFrom": "245 Fine della Stasi",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 492,
+   "name": "Fase spettrale",
+   "element": "Psico",
+   "assetId": "moveset:239",
+   "reusedFrom": "239 Scioglimento Muscolare",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 493,
+   "name": "Trance cerebrale",
+   "element": "Psico",
+   "assetId": "moveset:247",
+   "reusedFrom": "247 Sguardo Ipnotico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 494,
+   "name": "Spruzzo di umore",
+   "element": "Psico",
+   "assetId": "moveset:243",
+   "reusedFrom": "243 Siero Corrosivo",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 495,
+   "name": "Bio-impulso",
+   "element": "Elettro",
+   "assetId": "moveset:222",
+   "reusedFrom": "222 Colpo Cibernetico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 496,
+   "name": "Linfa radicale",
+   "element": "Erba",
+   "assetId": "moveset:250",
+   "reusedFrom": "250 Soffio della Foresta",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 497,
+   "name": "Canto delle paludi",
+   "element": "Erba",
+   "assetId": "moveset:234",
+   "reusedFrom": "234 Ombra del Riposo",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 498,
+   "name": "Maschera di spine",
+   "element": "Erba",
+   "assetId": "moveset:252",
+   "reusedFrom": "252 Goccia Tossica",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 499,
+   "name": "Briglie tetre",
+   "element": "Oscurità",
+   "assetId": "moveset:271",
+   "reusedFrom": "271 Torpore Artico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 500,
+   "name": "Nebbia di morfeo",
+   "element": "Oscurità",
+   "assetId": "moveset:251",
+   "reusedFrom": "251 Sonno stellato",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 501,
+   "name": "Mietitura di anime",
+   "element": "Oscurità",
+   "assetId": "moveset:233",
+   "reusedFrom": "233 Acqua Curativa",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 502,
+   "name": "Fumo irrigidente",
+   "element": "Fuoco",
+   "assetId": "moveset:242",
+   "reusedFrom": "242 Papille Paralizzanti",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 503,
+   "name": "Spinta a pressione",
+   "element": "Fuoco",
+   "assetId": "moveset:240",
+   "reusedFrom": "240 Disperdi Tensione",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 504,
+   "name": "Miraggio fatuo",
+   "element": "Fuoco",
+   "assetId": "moveset:236",
+   "reusedFrom": "236 Caos Psichico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 505,
+   "name": "Barrito stordente",
+   "element": "Normale",
+   "assetId": "moveset:259",
+   "reusedFrom": "259 Barriera Psichica",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 506,
+   "name": "Scossa mentale",
+   "element": "Normale",
+   "assetId": "moveset:257",
+   "reusedFrom": "257 Palmo del Risveglio",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 507,
+   "name": "Carica statica",
+   "element": "Normale",
+   "assetId": "moveset:261",
+   "reusedFrom": "261 Dono del Tempo",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 508,
+   "name": "Melodia sopita",
+   "element": "Normale",
+   "assetId": "moveset:265",
+   "reusedFrom": "265 Onde Rilassanti",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 509,
+   "name": "Pioggia benedetta",
+   "element": "Normale",
+   "assetId": "moveset:231",
+   "reusedFrom": "231 Tocco Risanante",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 510,
+   "name": "Forma fluida",
+   "element": "Acqua",
+   "assetId": "moveset:238",
+   "reusedFrom": "238 Rilascio Cinetico",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 511,
+   "name": "Aria pesante",
+   "element": "Acqua",
+   "assetId": "moveset:254",
+   "reusedFrom": "254 Gargantua",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 512,
+   "name": "Frusta di Nettuno",
+   "element": "Acqua",
+   "assetId": "moveset:266",
+   "reusedFrom": "266 Aura Velenosa",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 513,
+   "name": "Ricarica primate",
+   "element": "Fuoco",
+   "assetId": "moveset:269",
+   "reusedFrom": "269 Spirito della Fuoco",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 514,
+   "name": "Scia distorcente",
+   "element": "Acqua",
+   "assetId": "moveset:228",
+   "reusedFrom": "228 Illusione Sincronica",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 515,
+   "name": "Matrice dorata",
+   "element": "Elettro",
+   "assetId": "moveset:237",
+   "reusedFrom": "237 Battito Animale",
+   "reason": "stesso effetto di stato"
+  },
+  {
+   "gameMoveId": 516,
+   "name": "Raggio bloccante gamma",
+   "element": "Normale",
+   "assetId": "moveset:273",
+   "reusedFrom": "273 Comando draconico",
+   "reason": "stesso effetto di stato"
+  }
+ ]
+}

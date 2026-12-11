@@ -151,7 +151,7 @@
         "E89"
       ],
       "assetId": "moveset:007",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -217,7 +217,7 @@
         "E74"
       ],
       "assetId": "moveset:010",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -283,7 +283,7 @@
         "E19"
       ],
       "assetId": "moveset:013",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -591,7 +591,7 @@
         "E62"
       ],
       "assetId": "moveset:027",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -679,7 +679,7 @@
         "E9"
       ],
       "assetId": "moveset:031",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -811,7 +811,7 @@
         "E77"
       ],
       "assetId": "moveset:037",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1009,7 +1009,7 @@
         "E47"
       ],
       "assetId": "moveset:046",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1119,7 +1119,7 @@
         "E23"
       ],
       "assetId": "moveset:051",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1273,7 +1273,7 @@
         "E13"
       ],
       "assetId": "moveset:058",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1339,7 +1339,7 @@
         "E98"
       ],
       "assetId": "moveset:061",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1471,7 +1471,7 @@
         "E55"
       ],
       "assetId": "moveset:067",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1647,7 +1647,7 @@
         "E34"
       ],
       "assetId": "moveset:075",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1713,7 +1713,7 @@
         "E45"
       ],
       "assetId": "moveset:078",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1845,7 +1845,7 @@
         "E16"
       ],
       "assetId": "moveset:084",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -1911,7 +1911,7 @@
         "E42"
       ],
       "assetId": "moveset:087",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2263,7 +2263,7 @@
         "E52"
       ],
       "assetId": "moveset:103",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2351,7 +2351,7 @@
         "E110"
       ],
       "assetId": "moveset:107",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2373,7 +2373,7 @@
         "E111"
       ],
       "assetId": "moveset:108",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2395,7 +2395,7 @@
         "E108"
       ],
       "assetId": "moveset:109",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2417,7 +2417,7 @@
         "E109"
       ],
       "assetId": "moveset:110",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2505,7 +2505,7 @@
         "H5"
       ],
       "assetId": "moveset:114",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2637,7 +2637,7 @@
         "H74"
       ],
       "assetId": "moveset:120",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2703,7 +2703,7 @@
         "H19"
       ],
       "assetId": "moveset:123",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2967,7 +2967,7 @@
         "H67"
       ],
       "assetId": "moveset:135",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -2989,7 +2989,7 @@
         "H83"
       ],
       "assetId": "moveset:136",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -3165,7 +3165,7 @@
         "H95"
       ],
       "assetId": "moveset:144",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -3231,7 +3231,7 @@
         "H77"
       ],
       "assetId": "moveset:147",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -3297,7 +3297,7 @@
         "H39"
       ],
       "assetId": "moveset:150",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -3539,7 +3539,7 @@
         "H23"
       ],
       "assetId": "moveset:161",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -3693,7 +3693,7 @@
         "H13"
       ],
       "assetId": "moveset:168",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -3759,7 +3759,7 @@
         "H98"
       ],
       "assetId": "moveset:171",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -3891,7 +3891,7 @@
         "H55"
       ],
       "assetId": "moveset:177",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -4133,7 +4133,7 @@
         "H45"
       ],
       "assetId": "moveset:188",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -4265,7 +4265,7 @@
         "H16"
       ],
       "assetId": "moveset:194",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -4331,7 +4331,7 @@
         "H42"
       ],
       "assetId": "moveset:197",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -4397,7 +4397,7 @@
         "H92"
       ],
       "assetId": "moveset:200",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -4683,7 +4683,7 @@
         "H52"
       ],
       "assetId": "moveset:213",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -4815,7 +4815,7 @@
         "H108"
       ],
       "assetId": "moveset:219",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."
@@ -4837,7 +4837,7 @@
         "H109"
       ],
       "assetId": "moveset:220",
-      "anchor": "center",
+      "anchor": "target",
       "scale": 1,
       "review": "proposed",
       "notes": "VFX individuale generato per questa mossa. QA tecnica e revisione visiva statica registrate; calibrazione a scala 1 proposta, da verificare in battaglia. Nessuna conferma utente sul nuovo asset."

@@ -1,7 +1,7 @@
 import type { MossaDef, TipoPokemon } from '@/types'
 import type { MoveVfxAssetId } from './vfxManifest'
 import { getCuratedBattleAssetId } from './vfxCuration'
-import { getMoveVfxAssignment } from './moveVfxAssignments'
+import { getMoveVfxSpriteAssignment } from './moveVfxAssignments'
 import type {
   MoveVfxFeedback,
   MoveVfxProfile,
@@ -203,7 +203,8 @@ function inferMoveVfxProfile(move: MossaDef): MoveVfxProfile {
 
 export function resolveMoveVfxProfile(move: MossaDef): MoveVfxProfile {
   const profile = inferMoveVfxProfile(move)
-  const assignment = getMoveVfxAssignment(move)
+  // 11 dicembre 2026: anche le mosse con VFX riusato prendono potenza e reazioni dalla mossa d'origine.
+  const assignment = getMoveVfxSpriteAssignment(move)
   if (!assignment) return profile
   const intensity = assignment.tier === 'status' ? 'subtle' : assignment.tier
   const archetype = assignment.tier === 'status' && profile.archetype !== 'heal' ? 'status' : profile.archetype
