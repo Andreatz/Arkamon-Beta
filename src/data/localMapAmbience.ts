@@ -1,3 +1,4 @@
+import layerData from './mapAmbienceLayers.json'
 /**
  * Animazioni d'ambiente delle mappe locali dipinte: barche che ondeggiano e fontane con zampilli.
  * Coordinate in percentuale dell'immagine intera (come i pallini).
@@ -11,13 +12,26 @@
  */
 export interface AmbientBoat { x: number; y: number; w: number; h: number }
 export interface AmbientFountain { x: number; y: number; size: number; jets?: boolean }
-export interface LocalMapAmbience { boats: AmbientBoat[]; fountains: AmbientFountain[] }
+/** Zona (in percentuale) in cui volano due gabbiani. */
+export interface AmbientArea { x: number; y: number; w: number; h: number }
+/** Comignolo, falò o fumarola: `size` è la larghezza del pennacchio in percentuale. */
+export interface AmbientSmoke { x: number; y: number; size?: number }
+export interface LocalMapAmbience {
+  boats: AmbientBoat[]
+  fountains: AmbientFountain[]
+  /** Nuvolette con la loro ombra che attraversano la mappa (mappe all'aperto, di giorno). */
+  clouds?: boolean
+  gulls?: AmbientArea[]
+  smoke?: AmbientSmoke[]
+}
+/** Livelli ricavati dalla pittura (`scripts/maps/build-ambience-layers.py`): lava, cascate, luci notturne. */
+export interface LocalMapAmbienceLayers { lava?: string; falls?: string; lights?: string[] }
 
 const boat = (x: number, y: number, w = 3, h = 2.5): AmbientBoat => ({ x, y, w, h })
 const fountain = (x: number, y: number, size: number, jets = true): AmbientFountain => (jets ? { x, y, size } : { x, y, size, jets })
 
 /** Per nome del file della pittura (senza cartella né estensione). */
-export const LOCAL_MAP_AMBIENCE: Readonly<Record<string, LocalMapAmbience>> = {
+const FOUNTAINS_AND_BOATS: Readonly<Record<string, LocalMapAmbience>> = {
   Venezia: {
     boats: [
       boat(93, 14.5, 7.5, 12), boat(27.8, 17.2), boat(37.2, 38.9), boat(45.4, 41.5, 3.6, 3), boat(21.3, 38.8), boat(10.2, 48.7),
@@ -63,8 +77,66 @@ export const LOCAL_MAP_AMBIENCE: Readonly<Record<string, LocalMapAmbience>> = {
   'Lega-2': { boats: [], fountains: [fountain(23.9, 11.8, 1.5), fountain(29.1, 21.3, 2)] },
 }
 
+
+const area = (x: number, y: number, w: number, h: number): AmbientArea => ({ x, y, w, h })
+const smoke = (x: number, y: number, size = 2): AmbientSmoke => ({ x, y, size })
+
+/**
+ * 11 dicembre 2026 (richiesta dell'utente): nuvolette, gabbiani e fumo. Nuvole sulle mappe all'aperto di giorno
+ * (non su Milano e l'arena di notte, sulle grotte, sul Nascondiglio e sui luoghi leggendari di lava e di vuoto);
+ * gabbiani sopra il mare dei porti e delle coste; fumo da comignoli, falò, ciminiere, fumarole e dall'Etna.
+ */
+const OUTDOOR_DAY = [
+  'Cagliari', 'Civitavecchia', 'Foggia', 'Grosseto', 'Napoli', 'Palermo', 'Pescara', 'Piacenza', 'Pordenone',
+  'Reggio_Calabria', 'Reggio_Calabria_terremoto', 'Roma', 'Torino', 'Venezia', 'Percorso_1', 'Percorso_2', 'Percorso_3',
+  'Percorso_4', 'Percorso_5', 'Percorso_6', 'Percorso_7', 'Percorso_8', 'Percorso_9', 'Percorso_10', 'Percorso_11',
+  'Percorso_13', 'Percorso_14', 'Leggendario_Percorso_3',
+]
+const GULLS: Record<string, AmbientArea[]> = {
+  Venezia: [area(70, 4, 28, 24), area(4, 80, 30, 18)],
+  Cagliari: [area(2, 84, 55, 14), area(60, 80, 38, 18)],
+  Civitavecchia: [area(2, 76, 42, 22), area(55, 86, 40, 12)],
+  Napoli: [area(60, 62, 38, 34)],
+  Palermo: [area(80, 40, 18, 52), area(2, 88, 36, 10)],
+  Pescara: [area(72, 4, 26, 34)],
+  Reggio_Calabria: [area(2, 76, 56, 22)],
+  Reggio_Calabria_terremoto: [area(2, 76, 56, 22)],
+  Percorso_5: [area(2, 82, 96, 16)],
+  Percorso_7: [area(2, 70, 96, 28)],
+  Percorso_8: [area(8, 8, 84, 84)],
+  Percorso_11: [area(78, 20, 20, 68)],
+}
+const SMOKE: Record<string, AmbientSmoke[]> = {
+  Percorso_1: [smoke(5.5, 45), smoke(33, 74)],
+  Percorso_2: [smoke(14.5, 27), smoke(77, 25)],
+  Percorso_4: [smoke(63, 73)],
+  Percorso_6: [smoke(63.5, 41)],
+  Percorso_9: [smoke(88.5, 3, 4)],
+  Percorso_12: [smoke(9, 90, 3), smoke(20, 79, 3), smoke(78, 63, 3), smoke(84, 66, 3)],
+  Civitavecchia: [smoke(82.6, 1.5, 2.4), smoke(85.6, 1.5, 2.4)],
+  Nascondiglio: [smoke(79, 29), smoke(87, 31)],
+  'Lega-2': [smoke(84, 30, 1.6)],
+}
+
+const names = new Set([...Object.keys(FOUNTAINS_AND_BOATS), ...OUTDOOR_DAY, ...Object.keys(GULLS), ...Object.keys(SMOKE)])
+export const LOCAL_MAP_AMBIENCE: Readonly<Record<string, LocalMapAmbience>> = Object.fromEntries([...names].map((name) => [name, {
+  boats: FOUNTAINS_AND_BOATS[name]?.boats ?? [],
+  fountains: FOUNTAINS_AND_BOATS[name]?.fountains ?? [],
+  ...(OUTDOOR_DAY.includes(name) ? { clouds: true } : {}),
+  ...(GULLS[name] ? { gulls: GULLS[name] } : {}),
+  ...(SMOKE[name] ? { smoke: SMOKE[name] } : {}),
+}]))
+
+const LAYERS = layerData.maps as Record<string, LocalMapAmbienceLayers>
+
+const imageName = (image: string) => image.split('/').pop()?.replace(/\.[a-z0-9]+$/i, '') ?? ''
+
 /** Animazioni della pittura indicata (es. «/maps/Venezia.webp»). */
 export function ambienceForImage(image: string): LocalMapAmbience | undefined {
-  const name = image.split('/').pop()?.replace(/\.[a-z0-9]+$/i, '') ?? ''
-  return LOCAL_MAP_AMBIENCE[name]
+  return LOCAL_MAP_AMBIENCE[imageName(image)]
+}
+
+/** Livelli di lava, cascate e luci della pittura indicata. */
+export function ambienceLayersForImage(image: string): LocalMapAmbienceLayers | undefined {
+  return LAYERS[imageName(image)]
 }

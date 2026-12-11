@@ -38,11 +38,10 @@ export function getBattleVfxAnchorPosition(
   anchor: VfxAnchor
 ): BattleVfxPosition {
   if (anchor === 'screen') return { x: 50, y: 50 }
-  if (anchor === 'center') {
-    return { x: 50, y: 48 }
-  }
 
-  if (anchor === 'target') {
+  // 11 dicembre 2026 (segnalazione dell'utente): gli effetti ad area («center») cadevano al centro dello
+  // schermo, lontano dall'avversario. Ora si centrano sul bersaglio come tutti gli altri colpi.
+  if (anchor === 'target' || anchor === 'center') {
     return getBattleSideCenter(
       layout,
       attackingSide === 'A' ? 'B' : 'A'

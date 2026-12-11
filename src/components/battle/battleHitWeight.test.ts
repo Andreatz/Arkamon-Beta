@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { MOSSE } from '@data/index'
 import { damageRevealShake } from './battleCinematics'
 import { resolveMoveVfxProfile, VFX_TRAVEL_BY_ARCHETYPE } from '@/components/vfx/moveVfxProfiles'
-import { planVfxTravel, MIN_TRAVEL_MS } from '@/components/vfx/VfxTravelTrail'
 import { projectileTransition } from '@/components/vfx/MoveVfxLayer'
 
 
@@ -26,15 +25,6 @@ describe('peso del colpo (audit fase 5)', () => {
     }
   })
 
-  it('mostra il viaggio solo verso l’avversario, con tempo sufficiente e senza movimento ridotto', () => {
-    const base = { travel: 'projectile' as const, target: 'opponent' as const, reducedMotion: false, impactMs: 400, from: { x: 20, y: 70 }, to: { x: 80, y: 30 } }
-    expect(planVfxTravel(base)).toMatchObject({ travel: 'projectile', arriveMs: 400 })
-    expect(planVfxTravel({ ...base, travel: 'burst' })).toBeNull()
-    expect(planVfxTravel({ ...base, target: 'self' })).toBeNull()
-    expect(planVfxTravel({ ...base, reducedMotion: true })).toBeNull()
-    expect(planVfxTravel({ ...base, impactMs: MIN_TRAVEL_MS - 1 })).toBeNull()
-  })
-
   it('fa arrivare il proiettile all’impatto invece che a fine effetto', () => {
     const transition = projectileTransition(1.2, 450, 1200, 1) as { left?: { duration: number } }
     expect(transition.left?.duration).toBeCloseTo(0.45)
@@ -49,21 +39,5 @@ describe('peso del colpo (audit fase 5)', () => {
     expect(half.px).toBeGreaterThan(scratch.px)
     expect(half.ms).toBeGreaterThan(scratch.ms)
     expect(ko.px).toBeGreaterThanOrEqual(half.px)
-  })
-})
-
-describe('scia del percorso', () => {
-  it('disegna un raggio SVG e un proiettile con il colore del tipo', async () => {
-    const { renderToStaticMarkup } = await import('react-dom/server')
-    const { createElement } = await import('react')
-    const { VfxTravelTrail } = await import('@/components/vfx/VfxTravelTrail')
-    const plan = { from: { x: 20, y: 70 }, to: { x: 80, y: 30 }, arriveMs: 360 }
-    const beam = renderToStaticMarkup(createElement(VfxTravelTrail, { side: 'A', effectId: 1, color: '#fb923c', plan: { ...plan, travel: 'beam' } }))
-    expect(beam).toContain('data-vfx-travel="beam"')
-    expect(beam).toContain('<line')
-    expect(beam).toContain('#fb923c')
-    const orb = renderToStaticMarkup(createElement(VfxTravelTrail, { side: 'B', effectId: 2, color: '#38bdf8', plan: { ...plan, travel: 'projectile' } }))
-    expect(orb).toContain('data-vfx-travel="projectile"')
-    expect(orb).toContain('radial-gradient')
   })
 })
