@@ -49,15 +49,15 @@ export interface ShopItem {
 
 /** Oggetti, prezzi e città del foglio "Oggetti e Tassi cattura" del Database. Rianimatore: oggetto storico del gioco. */
 export const SHOP_ITEMS: readonly ShopItem[] = [
-  { id: 'potion', name: 'Pozione', description: 'Recupera 20–25 HP (19 + 1d6) di un Arkamon vivo. Non cura gli status.', price: 50, sinceCity: 'Venezia', icon: '🧪', effect: { kind: 'heal', base: 19, dice: 1 } },
-  { id: 'super-potion', name: 'Superpozione', description: 'Recupera 60 HP di un Arkamon vivo. Non cura gli status.', price: 150, sinceCity: 'Milano', icon: '⚗️', effect: { kind: 'heal', fixed: 60 } },
-  { id: 'hyper-potion', name: 'Iperpozione', description: 'Recupera 150–200 HP (140 + 10d6) di un Arkamon vivo. Non cura gli status.', price: 300, sinceCity: 'Grosseto', icon: '🧴', effect: { kind: 'heal', base: 140, dice: 10 } },
-  { id: 'max-potion', name: 'Pozione Max', description: 'Recupera tutti gli HP di un Arkamon vivo. Non cura gli status.', price: 600, sinceCity: 'Foggia', icon: '🍯', effect: { kind: 'heal', fraction: 1 } },
+  { id: 'potion', name: 'Pozione', description: 'Recupera 20 HP di un Arkamon vivo. Non cura gli status.', price: 60, sinceCity: 'Venezia', icon: '🧪', effect: { kind: 'heal', fixed: 20 } },
+  { id: 'super-potion', name: 'Superpozione', description: 'Recupera 45 HP di un Arkamon vivo. Non cura gli status.', price: 180, sinceCity: 'Milano', icon: '⚗️', effect: { kind: 'heal', fixed: 45 } },
+  { id: 'hyper-potion', name: 'Iperpozione', description: 'Recupera 90 HP di un Arkamon vivo. Non cura gli status.', price: 400, sinceCity: 'Grosseto', icon: '🧴', effect: { kind: 'heal', fixed: 90 } },
+  { id: 'max-potion', name: 'Pozione Max', description: 'Recupera tutti gli HP di un Arkamon vivo. Non cura gli status.', price: 800, sinceCity: 'Foggia', icon: '🍯', effect: { kind: 'heal', fraction: 1 } },
   { id: 'revive', name: 'Rianimatore', description: 'Rianima un Arkamon KO con il 50% degli HP massimi. Gli status restano.', price: 300, sinceCity: 'Venezia', icon: '💎', effect: { kind: 'revive', fraction: .5 } },
-  { id: 'antidote', name: 'Antidoto', description: 'Rimuove lo status Avvelenato da un Arkamon vivo.', price: 50, sinceCity: 'Piacenza', icon: '🌿', effect: { kind: 'status', status: 'Avvelenato' } },
-  { id: 'paralysis-heal', name: 'Antiparalisi', description: 'Rimuove lo status Paralizzato da un Arkamon vivo.', price: 50, sinceCity: 'Piacenza', icon: '⚡', effect: { kind: 'status', status: 'Paralizzato' } },
-  { id: 'awakening', name: 'Sveglia', description: 'Rimuove lo status Addormentato da un Arkamon vivo.', price: 50, sinceCity: 'Piacenza', icon: '☀️', effect: { kind: 'status', status: 'Addormentato' } },
-  { id: 'full-heal', name: 'Cura totale', description: 'Rimuove qualunque status da un Arkamon vivo.', price: 200, sinceCity: 'Torino', icon: '✨', effect: { kind: 'status', status: 'tutti' } },
+  { id: 'antidote', name: 'Antidoto', description: 'Rimuove lo status Avvelenato da un Arkamon vivo.', price: 100, sinceCity: 'Piacenza', icon: '🌿', effect: { kind: 'status', status: 'Avvelenato' } },
+  { id: 'paralysis-heal', name: 'Antiparalisi', description: 'Rimuove lo status Paralizzato da un Arkamon vivo.', price: 100, sinceCity: 'Piacenza', icon: '⚡', effect: { kind: 'status', status: 'Paralizzato' } },
+  { id: 'awakening', name: 'Sveglia', description: 'Rimuove lo status Addormentato da un Arkamon vivo.', price: 100, sinceCity: 'Piacenza', icon: '☀️', effect: { kind: 'status', status: 'Addormentato' } },
+  { id: 'full-heal', name: 'Cura totale', description: 'Rimuove qualunque status da un Arkamon vivo.', price: 300, sinceCity: 'Torino', icon: '✨', effect: { kind: 'status', status: 'tutti' } },
   { id: 'sacchettino', name: 'Sacchettino', description: 'Borsa conservante per catturare un Arkamon selvatico: tiro d20 secondo la tabella di cattura.', price: 50, sinceCity: 'Venezia', icon: '👝', effect: { kind: 'capture', tier: 'base' } },
   { id: 'mega-sacchettino', name: 'Mega Sacchettino', description: 'Sacchettino più capiente: soglie di cattura più basse.', price: 150, sinceCity: 'Torino', icon: '👝', effect: { kind: 'capture', tier: 'mega' } },
   { id: 'ultra-sacchettino', name: 'Ultra Sacchettino', description: 'Il Sacchettino più potente in vendita: soglie di cattura molto basse.', price: 300, sinceCity: 'Cagliari', icon: '👝', effect: { kind: 'capture', tier: 'ultra' } },

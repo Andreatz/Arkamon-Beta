@@ -41,11 +41,23 @@ const EFFETTO_TO_STATO: Record<string, StatoAlterato> = {
 }
 
 /**
- * Percentuale del prossimo tick di veleno, condivisa con la sua descrizione nella UI. Dal 7 dicembre 2026
- * (decisione dell'utente) il veleno non peggiora: ogni turno toglie un quinto degli HP massimi.
+ * Frazione degli HP massimi tolta dal veleno a ogni turno. Dal 7 dicembre 2026 il veleno non peggiora;
+ * col Database dell'11 dicembre 2026 il tick passa da un quinto a un sesto degli HP massimi.
  */
+export const FRAZIONE_VELENO = 6
+
+/** Percentuale del prossimo tick di veleno, condivisa con la sua descrizione nella UI. */
 export function percentualeProssimoTickVeleno(_stato: Stato): number {
-  return 20
+  return Math.round(100 / FRAZIONE_VELENO)
+}
+
+/**
+ * Danno della mossa «Danno fisso»: dall'11 dicembre 2026 (Database) 1/valore degli HP massimi del
+ * bersaglio (valore 6 = un sesto), senza dadi né efficacia di tipo. Almeno 1 danno.
+ */
+export function dannoFissoMossa(mossa: Pick<MossaDef, 'valoreEffetto'>, hpMaxBersaglio: number): number {
+  const frazione = Math.max(1, mossa.valoreEffetto ?? 6)
+  return Math.max(1, Math.floor(Math.max(0, hpMaxBersaglio) / frazione))
 }
 
 export const percentualeVelenoProssimoTurno = percentualeProssimoTickVeleno
@@ -93,7 +105,7 @@ export function tentaApplicaStato(
 /**
  * Risolve lo stato all'inizio del turno del pokemon.
  *
- * - Avvelenato: subisce un quinto degli HP massimi a ogni tick (7 dicembre 2026; prima 10%, 20%, 30%…).
+ * - Avvelenato: subisce un sesto degli HP massimi a ogni tick (11 dicembre 2026; dal 7 dicembre un quinto, prima 10%, 20%, 30%…).
  *   Il contatore dei turni rimane nello stato della creatura, anche tra cambi e salvataggi.
  * - Addormentato: primo turno sempre saltato senza dado. Dal secondo,
  *   4-6 su D6 sveglia e permette di agire. Si saltano al massimo tre turni.
@@ -154,10 +166,10 @@ export function risolviStatoInizioTurno(
     }
   } else if (stato.tipo === 'Avvelenato') {
     const turniTrascorsi = (typeof stato.turniTrascorsi === 'number' && Number.isFinite(stato.turniTrascorsi) ? Math.max(0, Math.floor(stato.turniTrascorsi)) : 0) + 1
-    dannoSubito = Math.max(1, Math.floor(hpMax / 5))
+    dannoSubito = Math.max(1, Math.floor(hpMax / FRAZIONE_VELENO))
     hp = Math.max(0, hp - dannoSubito)
     stato = { ...stato, turniTrascorsi }
-    messaggi.push(`${istanza.nome} subisce ${dannoSubito} danni dal veleno (un quinto degli HP massimi).`)
+    messaggi.push(`${istanza.nome} subisce ${dannoSubito} danni dal veleno (un sesto degli HP massimi).`)
     // Veleno indefinito: nessun decremento
   } else if (stato.tipo === 'Addormentato') {
     if (stato.turniRimanenti >= DURATA_STATO.Addormentato) {
@@ -302,8 +314,8 @@ export function calcolaDanno(
     1,
     roundHalfUp(dannoBase * moltTipo)
   )
-  // Danno fisso (mosse Status del Database): valore della regola, senza dadi né efficacia.
-  const dannoFisso = soloStato && mossa.effetto === 'DANNO_FISSO' ? Math.max(1, Math.floor(mossa.valoreEffetto ?? 0)) : 0
+  // Danno fisso (mosse Status del Database): frazione degli HP massimi del bersaglio, senza dadi né efficacia.
+  const dannoFisso = soloStato && mossa.effetto === 'DANNO_FISSO' ? dannoFissoMossa(mossa, calcolaHPMax(difensore)) : 0
   const dannoFinale = soloStato ? dannoFisso : dannoOrdinario * (suprema ? 2 : 1)
 
   const messaggi: string[] = [`${attaccante.nome} usa ${mossa.nome}!`]
@@ -651,7 +663,7 @@ export function scegliMossaIA(
       // La paralisi è utile se sottrae la priorità all'avversario per i round futuri.
       // Con pochi HP residui un attacco resta preferibile; uno stato già presente blocca il nuovo.
       const difensoreHaPriorita = attaccante.stato?.tipo === 'Paralizzato' || difensore.livello > attaccante.livello
-      punteggio = mossa.effetto === 'DANNO_FISSO' ? Math.max(1, mossa.valoreEffetto ?? 0)
+      punteggio = mossa.effetto === 'DANNO_FISSO' ? dannoFissoMossa(mossa, calcolaHPMax(difensore))
         : difensore.stato || (difensore.immunitaStati ?? 0) > 0 || difensore.hp <= 0 ? Number.NEGATIVE_INFINITY
         : mossa.effetto === 'PARALISI' && difensoreHaPriorita && difensore.hp > 1 ? difensore.hp : -1
     }

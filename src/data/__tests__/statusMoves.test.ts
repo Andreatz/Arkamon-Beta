@@ -17,9 +17,9 @@ describe('mosse Status del Database', () => {
 
   it('prendono effetto e valore dalla regola, senza dadi', () => {
     const fixed = status.find(move => move.regolaStato === 'danno-fisso')!
-    expect(fixed).toMatchObject({ effetto: 'DANNO_FISSO', valoreEffetto: 10 })
+    expect(fixed).toMatchObject({ effetto: 'DANNO_FISSO', valoreEffetto: 6 })
     expect(status.find(move => move.regolaStato === 'ripristina-hp')).toMatchObject({ effetto: 'CURA_PCT', valoreEffetto: 50 })
-    expect(status.find(move => move.regolaStato === 'cura-veleno-hp')).toMatchObject({ effetto: 'CURA_VELENO', valoreEffetto: 6 })
+    expect(status.find(move => move.regolaStato === 'cura-veleno-hp')).toMatchObject({ effetto: 'CURA_VELENO', valoreEffetto: 4 })
     expect(status.every(move => move.dadiPerLivello['5'] === 0)).toBe(true)
   })
 

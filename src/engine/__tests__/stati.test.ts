@@ -83,22 +83,22 @@ describe('risolviStatoInizioTurno - nessuno stato', () => {
 })
 
 describe('risolviStatoInizioTurno - Avvelenato', () => {
-  // 7 dicembre 2026 (decisione dell'utente): il veleno toglie sempre un quinto degli HP massimi, senza peggiorare.
-  it('espone alla UI la percentuale fissa del 20%, anche con contatori salvati non validi', () => {
-    expect(percentualeProssimoTickVeleno({ tipo: 'Avvelenato', turniRimanenti: -1 })).toBe(20)
-    expect(percentualeProssimoTickVeleno({ tipo: 'Avvelenato', turniRimanenti: -1, turniTrascorsi: 2 })).toBe(20)
+  // 11 dicembre 2026 (Database): il veleno toglie sempre un sesto degli HP massimi, senza peggiorare.
+  it('espone alla UI la percentuale fissa del 17%, anche con contatori salvati non validi', () => {
+    expect(percentualeProssimoTickVeleno({ tipo: 'Avvelenato', turniRimanenti: -1 })).toBe(17)
+    expect(percentualeProssimoTickVeleno({ tipo: 'Avvelenato', turniRimanenti: -1, turniTrascorsi: 2 })).toBe(17)
     for (const contatore of [-1, Number.NaN, Number.POSITIVE_INFINITY, '2', null]) {
       const stato = { tipo: 'Avvelenato', turniRimanenti: -1, turniTrascorsi: contatore } as unknown as Stato
-      expect(percentualeProssimoTickVeleno(stato)).toBe(20)
+      expect(percentualeProssimoTickVeleno(stato)).toBe(17)
     }
   })
-  it('subisce un quinto di hpMax (min 1), stato persiste', () => {
+  it('subisce un sesto di hpMax (min 1), stato persiste', () => {
     const base = mkIstanza(1, 50)
     const i = applicaStato(base, 'Avvelenato')
     const hpMax = calcolaHPMax(base)
     const r = risolviStatoInizioTurno(i, hpMax)
-    expect(r.dannoSubito).toBe(Math.floor(hpMax / 5))
-    expect(r.istanza.hp).toBe(hpMax - Math.floor(hpMax / 5))
+    expect(r.dannoSubito).toBe(Math.floor(hpMax / 6))
+    expect(r.istanza.hp).toBe(hpMax - Math.floor(hpMax / 6))
     expect(r.istanza.stato?.tipo).toBe('Avvelenato')
     expect(r.puoAgire).toBe(true) // veleno NON salta turno
   })
@@ -107,7 +107,7 @@ describe('risolviStatoInizioTurno - Avvelenato', () => {
     const r = risolviStatoInizioTurno(i, 4)
     expect(r.dannoSubito).toBe(1)
   })
-  it('toglie ogni turno lo stesso quinto degli HP massimi, non di quelli correnti', () => {
+  it('toglie ogni turno lo stesso sesto degli HP massimi, non di quelli correnti', () => {
     const iniziale = applicaStato({ ...mkIstanza(1, 5), hp: 100 }, 'Avvelenato')
     let corrente = iniziale
     const danni: number[] = []
@@ -121,8 +121,8 @@ describe('risolviStatoInizioTurno - Avvelenato', () => {
       expect(risultato.tiroStato).toBeUndefined()
       corrente = risultato.istanza
     }
-    expect(danni).toEqual([20, 20, 20])
-    expect(hp).toEqual([80, 60, 40])
+    expect(danni).toEqual([16, 16, 16])
+    expect(hp).toEqual([84, 68, 52])
     expect(iniziale.hp).toBe(100)
     expect(iniziale.stato?.turniTrascorsi).toBe(0)
   })

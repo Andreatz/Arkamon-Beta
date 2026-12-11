@@ -61,7 +61,7 @@ export function BattleRulesLab() {
         <section aria-label="Veleno" className="rounded-xl border border-violet-500/50 bg-violet-950/20 p-4">
           <h2 className="mb-3 text-lg font-bold">Avvelenato</h2>
           {poison.stato && <StatusToken stato={poison.stato} />}
-          <p className="my-3 text-sm">Danno fisso senza dado: 10%, poi 20%, 30%… degli HP massimi.</p>
+          <p className="my-3 text-sm">Danno fisso senza dado: ogni turno un sesto degli HP massimi.</p>
           <p className="mb-3 font-bold">HP: {poison.hp}/100</p>
           <p role="status" className="mb-3 text-sm">{poisonLog}</p>
           <button className="rounded border px-3 py-2 disabled:opacity-40" disabled={poison.hp <= 0} onClick={() => {
@@ -69,7 +69,7 @@ export function BattleRulesLab() {
             setPoison(result.istanza)
             setPoisonLog(result.messaggi.join(' '))
           }}>Avanza turno veleno</button>
-          <button className="ml-2 rounded border px-3 py-2" onClick={() => { setPoison(applicaStato(pokemon, 'Avvelenato')); setPoisonLog('Prima applicazione: prossimo turno 10%.') }}>Reimposta veleno</button>
+          <button className="ml-2 rounded border px-3 py-2" onClick={() => { setPoison(applicaStato(pokemon, 'Avvelenato')); setPoisonLog('Prima applicazione: ogni turno un sesto degli HP massimi.') }}>Reimposta veleno</button>
         </section>
       </div>
       {demo && <BattleOpeningOverlay key={demo.id} {...demo} onContinue={() => { demo.settle?.(); setDemo(null) }} />}

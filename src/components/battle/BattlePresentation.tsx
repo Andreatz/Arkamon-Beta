@@ -4,7 +4,7 @@ import '@/ui-system/primitives.css'
 import { motion } from 'framer-motion'
 import { useAdminStore } from '@/store/adminStore'
 import { getPokemon } from '@/data/index'
-import { calcolaHPMax, getMossaAlLivello } from '@/engine/battleEngine'
+import { calcolaHPMax, dannoFissoMossa, getMossaAlLivello } from '@/engine/battleEngine'
 import { assetUrl } from '@/utils/assetUrl'
 import { AdminLayoutItem } from '@/admin/AdminLayoutItem'
 import { ArkamonBattleSprite, type ArkamonAnimationCue } from '@/components/arkamon/ArkamonBattleSprite'
@@ -691,6 +691,7 @@ export function MoveButton({
   disabled,
   onClick,
   defenderType,
+  defenderHpMax,
   usiRimasti,
   onHint,
 }: {
@@ -702,6 +703,8 @@ export function MoveButton({
   /** Descrizione mostrata sopra i pulsanti al passaggio o al fuoco; null quando si esce. */
   onHint?: (text: string | null) => void
   defenderType?: TipoPokemon
+  /** HP massimi del bersaglio: il «Danno fisso» ne toglie una frazione (11 dicembre 2026). */
+  defenderHpMax?: number
   /** Usi rimasti in questa lotta, per le mosse con limite (es. 3 per «Ripristina tanti HP»). */
   usiRimasti?: number
 }) {
@@ -750,7 +753,7 @@ export function MoveButton({
         >
           {facts.kind !== 'attack' ? <span className="text-[0.65em]">{facts.label}</span>
             // 8 dicembre 2026 (richiesta dell'utente): il danno fisso mostra il suo valore, senza «0» e senza dado.
-            : mossa.effetto === 'DANNO_FISSO' ? <span aria-label={facts.label}>{Math.max(1, Math.floor(mossa.valoreEffetto ?? 0))} <span className="text-[0.65em]">danni</span></span> : <>
+            : mossa.effetto === 'DANNO_FISSO' ? (defenderHpMax ? <span aria-label={facts.label}>{dannoFissoMossa(mossa, defenderHpMax)} <span className="text-[0.65em]">danni</span></span> : <span className="text-[0.65em]">{facts.label}</span>) : <>
             <span>{dadi}</span>
             <span className="text-[0.78em]" aria-label="dadi D6">🎲</span>
             {incremento !== 0 && <span>{incremento > 0 ? `+${incremento}` : incremento}</span>}

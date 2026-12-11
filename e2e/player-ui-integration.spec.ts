@@ -342,9 +342,9 @@ test('the integrated city checkout charges the real cart once without healing or
   // Venezia vende Pozione, Rianimatore e Sacchettino (catalogo del Database).
   await shop.getByRole('button', { name: 'Seleziona Sacchettino', exact: true }).click()
   await shop.getByLabel('Quantità di Sacchettino', { exact: true }).fill('1')
-  await expect(shop).toContainText('Carrello: 2 oggetti · 100 ₳')
+  await expect(shop).toContainText('Carrello: 2 oggetti · 110 ₳')
   await shop.getByRole('button', { name: 'Acquista carrello', exact: true }).click()
-  await expect.poll(async () => (await campaign(page)).giocatore1.monete).toBe(600)
+  await expect.poll(async () => (await campaign(page)).giocatore1.monete).toBe(590)
   const after = await campaign(page)
   expect(after.giocatore1.inventario).toMatchObject({ potion: 3, 'paralysis-heal': 1, sacchettino: 1 })
   expect(after.giocatore1.squadra).toEqual(before.giocatore1.squadra)

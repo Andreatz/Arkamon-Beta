@@ -15,7 +15,9 @@ import documentChanges from './documentUpdates.json'
  * furto a Foggia, gara delle Fusioni, Teletrasporto, Gran Recap). Le voci cambiate si aggiornano nei
  * cataloghi salvati solo se identiche alla revisione 2.
  */
-export const DOCUMENT_REVISION = 18
+export const DOCUMENT_REVISION = 19
+// Revisione 19 (11 dicembre 2026, richiesta dell'utente): i 5 volantini di Eleonora a Piacenza li ricevono entrambi i giocatori
+// quando uno dei due le parla (interazione condivisa con premio per entrambi).
 // Revisione 18 (9 dicembre 2026, richieste dell'utente): la Lega è una mappa normale. Nelle Sale della Lega (Lega_2) i Superquattro
 // sono allenatori in sequenza (1–4 del giocatore 1, 5–8 del giocatore 2) e il Rivale è il Campione facoltativo al pallino 10;
 // l'arena non ha più «Entra nella Lega».

@@ -1,5 +1,5 @@
 import type { Stato } from '@/types'
-import { percentualeProssimoTickVeleno } from '@/engine/battleEngine'
+import { FRAZIONE_VELENO } from '@/engine/battleEngine'
 import { GameArt, hasGameArt } from '@/ui-system/GameArt'
 
 interface StatusTokenProps {
@@ -32,12 +32,11 @@ export function statusArtId(tipo: Stato['tipo']): string | null {
 export function StatusToken({ stato, compact = false }: StatusTokenProps) {
   const style = TOKEN_STYLES[stato.tipo]
   const art = statusArtId(stato.tipo)
-  const poisonPercent = stato.tipo === 'Avvelenato' ? percentualeProssimoTickVeleno(stato) : 0
   const remaining = Math.max(0, stato.turniRimanenti)
-  const detail = stato.tipo === 'Avvelenato' ? `${poisonPercent}%`
+  const detail = stato.tipo === 'Avvelenato' ? `1/${FRAZIONE_VELENO}`
     : stato.tipo === 'Addormentato' || stato.tipo === 'Confuso' ? `${remaining}` : '3–6'
   const title = stato.tipo === 'Avvelenato'
-    ? `Avvelenato: prossimo danno ${poisonPercent}% degli HP massimi (tick ${poisonPercent / 10}). Nessun tiro di recupero.`
+    ? `Avvelenato: ogni turno perde 1/${FRAZIONE_VELENO} degli HP massimi. Nessun tiro di recupero.`
     : stato.tipo === 'Paralizzato'
       ? 'Paralizzato: agisce per secondo. D6: 1–2 non attacca, 3–6 attacca (66,7%). Guarisce solo con una cura.'
       : stato.tipo === 'Addormentato'

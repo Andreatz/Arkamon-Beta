@@ -75,7 +75,7 @@ test('finished NPC reward, residual roster and navigation wait for one successfu
   await expect(page.locator('[data-presented-scene="mappa-principale"]')).toHaveAttribute('aria-busy', 'false')
   const saved = await snapshot(page)
   // Premio dalla colonna Guadagno del Database (7 dicembre 2026): Mascherato 2 (202) dà 50 monete.
-  expect(saved.giocatore1.monete).toBe(750)
+  expect(saved.giocatore1.monete).toBe(760)
   expect(saved.giocatore1.allenatoriSconfitti).toContain(202)
   // Fine battaglia: HP pieni e nessuno status (regola del 21 novembre 2026).
   expect(saved.giocatore1.squadra[0]).toMatchObject({ livello: 11, hp: 21 })
@@ -136,7 +136,7 @@ test('a shop save dialog traps focus above PlayerUi and retries a purchase once'
   await expect(failure).toHaveCount(0)
   await expect(shop).toBeVisible()
   const saved = await snapshot(page)
-  expect(saved.giocatore1.monete).toBe(650)
+  expect(saved.giocatore1.monete).toBe(640)
   expect(saved.giocatore1.inventario.potion).toBe(1)
   expect(saved.giocatore1.squadra).toEqual(before.giocatore1.squadra)
   expect(saved.turnoOverworld).toMatchObject({ giocatoreAttivo: 1, azioniRimaste: 1, interazioneUsata: true })

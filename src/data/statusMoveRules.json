@@ -1,17 +1,17 @@
 {
-  "_istruzioni": "Valori delle mosse Status del Database. Il foglio descrive l'effetto a parole: qui c'è il numero usato dal gioco. Puoi cambiare 'valore' senza toccare il codice. Effetti: PARALISI, SONNO, CONFUSIONE, VELENO (applicano lo stato al bersaglio); CURA_PCT (cura la percentuale indicata degli HP massimi; dal 7 dicembre 2026 non rimuove gli stati); CURA_VELENO (rimuove il veleno e cura la frazione 1/valore degli HP massimi: 6 = un sesto); CURA_PARALISI (rimuove la paralisi); DANNO_FISSO (danni indicati, senza dadi né efficacia di tipo); IMMUNITA (cura lo stato e blocca i nuovi stati per i turni indicati). Campi opzionali dalla legenda del foglio: 'precisione' (riuscita su 10, tirata con un d10), 'usiMassimi' (usi per lotta di ogni Arkamon), 'priorita' (la mossa si può usare prima dell'avversario anche da paralizzati).",
+  "_istruzioni": "Valori delle mosse Status del Database. Il foglio descrive l'effetto a parole: qui c'è il numero usato dal gioco. Puoi cambiare 'valore' senza toccare il codice. Effetti: PARALISI, SONNO, CONFUSIONE, VELENO (applicano lo stato al bersaglio); CURA_PCT (cura la percentuale indicata degli HP massimi; dal 7 dicembre 2026 non rimuove gli stati); CURA_VELENO (rimuove il veleno e cura la frazione 1/valore degli HP massimi: 6 = un sesto); CURA_PARALISI (rimuove la paralisi); DANNO_FISSO (dall'11 dicembre 2026 toglie 1/valore degli HP massimi del bersaglio: 6 = un sesto; senza dadi né efficacia di tipo); IMMUNITA (cura lo stato e blocca i nuovi stati per i turni indicati). Campi opzionali dalla legenda del foglio: 'precisione' (riuscita su 10, tirata con un d10), 'usiMassimi' (usi per lotta di ogni Arkamon), 'priorita' (la mossa si può usare prima dell'avversario anche da paralizzati).",
   "regole": {
     "metti-paralisi": {
       "testo": "Metti paralisi",
       "effetto": "PARALISI",
       "valore": null,
-      "precisione": 8
+      "precisione": 6
     },
     "metti-sonno": {
       "testo": "Metti sonno",
       "effetto": "SONNO",
       "valore": null,
-      "precisione": 7
+      "precisione": 8
     },
     "metti-confusione": {
       "testo": "Metti confusione",
@@ -23,7 +23,7 @@
       "testo": "Metti veleno",
       "effetto": "VELENO",
       "valore": null,
-      "precisione": 9
+      "precisione": 8
     },
     "ripristina-hp": {
       "testo": "Ripristina tanti hp (legenda del foglio: 1/2 degli HP massimi)",
@@ -32,9 +32,9 @@
       "usiMassimi": 3
     },
     "cura-veleno-hp": {
-      "testo": "Cura veleno e hp (7 dicembre 2026, decisione dell'utente: 1/6 degli HP massimi)",
+      "testo": "Cura veleno e hp (Database dell'11 dicembre 2026: 1/4 degli HP massimi)",
       "effetto": "CURA_VELENO",
-      "valore": 6
+      "valore": 4
     },
     "cura-paralisi": {
       "testo": "Cura paralisi",
@@ -43,9 +43,9 @@
       "priorita": true
     },
     "danno-fisso": {
-      "testo": "Danno fisso (il foglio indica 10)",
+      "testo": "Danno fisso (Database dell'11 dicembre 2026: 1/6 degli HP massimi del bersaglio)",
       "effetto": "DANNO_FISSO",
-      "valore": 10
+      "valore": 6
     },
     "immunita": {
       "testo": "Immunità da status (legenda del foglio: 5 turni)",

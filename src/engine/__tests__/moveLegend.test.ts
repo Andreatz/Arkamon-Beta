@@ -16,9 +16,9 @@ const d10 = (value: number) => () => (value - 1) / 10 + 0.05
 
 describe('legenda delle mosse del foglio', () => {
   it('assegna precisione, usi massimi e priorità alle regole giuste', () => {
-    expect(getMossa(221)).toMatchObject({ regolaStato: 'metti-paralisi', precisione: 8 })
-    expect(getMossa(234)).toMatchObject({ regolaStato: 'metti-sonno', precisione: 7 })
-    expect(getMossa(243)).toMatchObject({ regolaStato: 'metti-veleno', precisione: 9 })
+    expect(getMossa(221)).toMatchObject({ regolaStato: 'metti-paralisi', precisione: 6 })
+    expect(getMossa(234)).toMatchObject({ regolaStato: 'metti-sonno', precisione: 8 })
+    expect(getMossa(243)).toMatchObject({ regolaStato: 'metti-veleno', precisione: 8 })
     expect(getMossa(247)).toMatchObject({ regolaStato: 'metti-confusione', precisione: 8 })
     expect(getMossa(224)).toMatchObject({ regolaStato: 'ripristina-hp', usiMassimi: 3 })
     expect(getMossa(260)).toMatchObject({ regolaStato: 'cura-paralisi', priorita: true })
@@ -32,10 +32,10 @@ describe('legenda delle mosse del foglio', () => {
 
   it('applica lo stato con il d10 entro la precisione e manca oltre', () => {
     const attacker = pokemon(3, 30), target = pokemon(1, 30)
-    const hit = calcolaDanno(attacker, target, 2, d10(8))!
-    expect(hit).toMatchObject({ tiroPrecisione: 8, mancata: false, statoApplicato: 'Paralizzato', dannoFinale: 0 })
-    const miss = calcolaDanno(attacker, target, 2, d10(9))!
-    expect(miss).toMatchObject({ tiroPrecisione: 9, mancata: true, statoApplicato: undefined, dannoFinale: 0 })
+    const hit = calcolaDanno(attacker, target, 2, d10(6))!
+    expect(hit).toMatchObject({ tiroPrecisione: 6, mancata: false, statoApplicato: 'Paralizzato', dannoFinale: 0 })
+    const miss = calcolaDanno(attacker, target, 2, d10(7))!
+    expect(miss).toMatchObject({ tiroPrecisione: 7, mancata: true, statoApplicato: undefined, dannoFinale: 0 })
     expect(miss.messaggi.join(' ')).toContain('manca il bersaglio')
   })
 

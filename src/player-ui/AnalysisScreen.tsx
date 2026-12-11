@@ -88,7 +88,7 @@ export function AnalysisDetails({ pokemon }: { pokemon: PokemonIstanza }) {
             <h3>{pokemon.hp <= 0 ? 'Arkamon esausto' : status?.tipo ?? 'In salute'}</h3><HealthBar pokemon={pokemon} />
             {status?.tipo === 'Paralizzato' && <p className="pu-note">Agisce per secondo. Con 1–2 sul d6 non attacca; con 3–6 attacca. La paralisi termina soltanto con una mossa di cura o un oggetto.</p>}
             {status?.tipo === 'Addormentato' && <p className="pu-note">Turni di sonno rimasti: {status.turniRimanenti}. Il primo turno è obbligatorio; dal secondo un 4–6 sul d6 permette di svegliarsi.</p>}
-            {status?.tipo === 'Avvelenato' && <p className="pu-note">Turni di veleno già trascorsi: {status.turniTrascorsi ?? 0}. Il danno cresce dal 10% degli HP massimi di altri 10 punti percentuali ogni turno.</p>}
+            {status?.tipo === 'Avvelenato' && <p className="pu-note">Turni di veleno già trascorsi: {status.turniTrascorsi ?? 0}. Ogni turno toglie un sesto degli HP massimi, senza peggiorare.</p>}
             {status?.tipo === 'Confuso' && <p className="pu-note">La confusione influenza l’azione durante la battaglia.</p>}
             {!status && pokemon.hp > 0 && <p className="pu-note">Nessuno stato alterato attivo.</p>}
             <p className="pu-note">Alla fine di ogni battaglia la squadra torna a HP pieni e senza stati alterati. In battaglia puoi curarla con gli oggetti della borsa.</p>

@@ -18,8 +18,9 @@ export function battleMoveFacts(move: MossaDef, level: number, defenderType?: Ti
     return { label: `Immunità ${turns} turni`, detail: `Cura lo stato attuale e blocca i nuovi stati per ${turns} turni.`, kind: 'heal' as const }
   }
   if (move.effetto === 'DANNO_FISSO') {
-    const amount = move.valoreEffetto ?? 0
-    return { label: `${amount} danni fissi`, detail: `Infligge sempre ${amount} danni, senza dadi né efficacia di tipo; non può diventare Suprema.`, kind: 'attack' as const }
+    // 11 dicembre 2026 (Database): 1/valore degli HP massimi del bersaglio.
+    const fraction = move.valoreEffetto ?? 6
+    return { label: `1/${fraction} HP`, detail: `Toglie 1/${fraction} degli HP massimi del bersaglio, senza dadi né efficacia di tipo; non può diventare Suprema.`, kind: 'attack' as const }
   }
   if (move.effetto === 'CURA_VELENO') {
     const fraction = move.valoreEffetto ?? 6

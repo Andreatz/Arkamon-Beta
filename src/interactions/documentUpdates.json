@@ -559,6 +559,71 @@
   },
   {
    "before": {
+    "id": "doc-piacenza-volantini",
+    "mapId": "Piacenza",
+    "nodeId": "n40",
+    "title": "Prendi i 5 volantini",
+    "dialogue": "VOLANTINO NEGOZIO BICI & MONOPATTINO — «Stanco di consumare le suole sui percorsi d'Italia? Passa a trovarci nelle nostre sedi di Piacenza, Torino, Civitavecchia e tante altre città! Consegna 5 di questi volantini ai cittadini interessati sparsi per il Paese e potrai scegliere il tuo mezzo di trasporto gratuito: BICICLETTA, movimento ×2 nei percorsi; MONOPATTINO, movimento ×2 in città!»",
+    "scope": "player",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "volantino": 5
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Eleonora ti consegna 5 volantini da distribuire ai cittadini interessati lungo il viaggio."
+   },
+   "after": {
+    "id": "doc-piacenza-volantini",
+    "mapId": "Piacenza",
+    "nodeId": "n40",
+    "title": "Prendi i 5 volantini",
+    "dialogue": "VOLANTINO NEGOZIO BICI & MONOPATTINO — «Stanco di consumare le suole sui percorsi d'Italia? Passa a trovarci nelle nostre sedi di Piacenza, Torino, Civitavecchia e tante altre città! Consegna 5 di questi volantini ai cittadini interessati sparsi per il Paese e potrai scegliere il tuo mezzo di trasporto gratuito: BICICLETTA, movimento ×2 nei percorsi; MONOPATTINO, movimento ×2 in città!»",
+    "scope": "shared",
+    "enabled": true,
+    "repeatable": false,
+    "requirements": {
+     "gymIds": [],
+     "minLevel": 0,
+     "minCoins": 0,
+     "items": {},
+     "completedInteractions": []
+    },
+    "cost": {
+     "coins": 0,
+     "items": {}
+    },
+    "reward": {
+     "coins": 0,
+     "items": {
+      "volantino": 5
+     }
+    },
+    "action": {
+     "kind": "dialogue"
+    },
+    "outcome": "Eleonora consegna 5 volantini a ciascun giocatore, da distribuire ai cittadini interessati lungo il viaggio.",
+    "rewardBothPlayers": true
+   }
+  },
+  {
+   "before": {
     "id": "doc-piacenza-gildbird",
     "mapId": "Piacenza",
     "nodeId": "n52",
