@@ -47,7 +47,9 @@ test('a route wild encounter retains reserves through a poison KO, reload, captu
   expect((await snapshot()).battaglia.squadraA).toEqual(checkpoint.battaglia.squadraA)
   await page.getByRole('button').filter({ hasText: 'Darklaw riserva' }).click()
   const masterball = page.getByRole('button', { name: /Sacchettino Supremo ×1/ })
-  const canCapture = async () => await masterball.count() > 0 && await masterball.isEnabled()
+  // Il pulsante può sparire subito dopo il conteggio (il turno passa all'avversario): senza un tempo massimo
+  // `isEnabled` aspetterebbe all'infinito e la verifica scadrebbe anche con «AVVERSARIO» già visibile.
+  const canCapture = async () => await masterball.count() > 0 && await masterball.isEnabled({ timeout: 500 }).catch(() => false)
   for (let action = 0; action < 3; action++) {
     const opponent = page.getByRole('button', { name: 'AVVERSARIO', exact: true })
     await expect.poll(async () => await canCapture() || await opponent.isVisible()).toBe(true)
