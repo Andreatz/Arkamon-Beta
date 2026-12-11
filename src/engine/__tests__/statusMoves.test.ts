@@ -17,7 +17,7 @@ describe('azione di sola paralisi', () => {
     for (const level of [5, 40, 100]) {
       const attacker = pokemon(27, level)
       const target = pokemon(1, 10)
-      // Nessun dado offensivo: l'unico tiro è il d10 di precisione (8/10), qui a segno.
+      // Nessun dado offensivo: l'unico tiro è il d10 di precisione (6/10), qui a segno.
       let draws = 0
       const result = calcolaDanno(attacker, target, 2, () => { draws += 1; return 0.05 })!
       expect(draws).toBe(1)

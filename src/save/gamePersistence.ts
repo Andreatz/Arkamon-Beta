@@ -19,6 +19,9 @@ import { createSeededRandomState } from '@/challenges/seededRandom'
 import { emptyLeagueState, normalizeLeagueState, leagueTrainer, type LeagueState } from '@/league/leagueModel'
 import { hasWonLeague } from '@/engine/leagueVictory'
 
+/** Interazione dei 5 volantini di Eleonora a Piacenza (doc-piacenza-volantini). */
+const ELEONORA_FLYERS_ID = 'doc-piacenza-volantini'
+
 /** This whitelist is shared by browser persistence and portable campaign files. */
 export interface GameSaveState {
   /** 2 = dati del Database (allenatori, oggetti). Assente nei salvataggi precedenti. */
@@ -441,6 +444,19 @@ export function normalizeGameSave(persisted: unknown, fallback: GameSaveState = 
       players: { ...state.league.players, [id]: { ...state.league.players[id], runId, status: 'completed', nextStage: 4, completedStages: [0, 1, 2, 3], stageCompleted: true } },
       winner: state.league.winner ?? { playerId: id, name: player.nome, team: player.squadra.map((pokemon) => ({ ...pokemon })), runId, completedAt: new Date().toISOString() } }
     warn(`${player.nome} aveva già battuto i suoi Superquattro: vittoria della Lega ripristinata.`)
+  }
+  // 11 dicembre 2026 (richiesta dell'utente): i volantini di Eleonora vanno a entrambi i giocatori. Nelle partite in cui
+  // li ha presi uno solo, l'altro li riceve ora e l'interazione diventa conclusa per entrambi (una volta sola).
+  const flyers = ELEONORA_FLYERS_ID
+  const progress = state.interactionProgress
+  const tookFlyers = ([1, 2] as const).filter((id) => progress[id === 1 ? 'completed1' : 'completed2'].includes(flyers))
+  if (tookFlyers.length === 1 && !progress.completedShared.includes(flyers)) {
+    const missing = tookFlyers[0] === 1 ? 2 : 1
+    const key = missing === 1 ? 'giocatore1' : 'giocatore2'
+    const player = state[key]
+    state[key] = { ...player, inventario: { ...player.inventario, volantino: (player.inventario.volantino ?? 0) + 5 } }
+    state.interactionProgress = { ...progress, completedShared: [...progress.completedShared, flyers] }
+    warn(`${player.nome || `Giocatore ${missing}`} riceve i 5 volantini di Eleonora: ora li prendono entrambi i giocatori.`)
   }
   // La vecchia schermata della Lega resta solo per concludere una battaglia della Lega salvata prima del 9 dicembre 2026.
   if (state.scenaCorrente.scena === 'lega' && !state.battaglia?.leagueBattle && state.league.players[state.giocatoreAttivo].status !== 'running')

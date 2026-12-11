@@ -2099,6 +2099,7 @@ export function BattagliaScene() {
                   mossa={mossa}
                   livello={pkmnA.livello}
                   defenderType={specieB.tipo}
+                  defenderHpMax={calcolaHPMax(pkmnB)}
                   textKeyPrefix={`move-${idx}`}
                   disabled={!turnoA || azioneInCorso || !èMossaDisponibile(mossa, pkmnA.livello) || èMossaEsaurita(mossa, moveUses.current, pkmnA.istanzaId)}
                   usiRimasti={mossa.usiMassimi ? Math.max(0, mossa.usiMassimi - usiMossa(moveUses.current, pkmnA.istanzaId, mossa.id)) : undefined}
@@ -2169,6 +2170,7 @@ export function BattagliaScene() {
                   mossa={mossa}
                   livello={pkmnB.livello}
                   defenderType={specieA.tipo}
+                  defenderHpMax={calcolaHPMax(pkmnA)}
                   textKeyPrefix={`move-${idx}`}
                   disabled={azioneInCorso || !èMossaDisponibile(mossa, pkmnB.livello) || èMossaEsaurita(mossa, moveUses.current, pkmnB.istanzaId)}
                   usiRimasti={mossa.usiMassimi ? Math.max(0, mossa.usiMassimi - usiMossa(moveUses.current, pkmnB.istanzaId, mossa.id)) : undefined}

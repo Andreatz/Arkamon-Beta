@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react'
-import { LOCAL_MAP_AMBIENCE } from '@/data/localMapAmbience'
+import { ambienceForImage } from '@/data/localMapAmbience'
 import { assetUrl } from '@/utils/assetUrl'
 import './localMapAmbience.css'
 
 /** Barche che ondeggiano e fontane con zampilli sopra la pittura della mappa locale. */
-export function LocalMapAmbience({ mapId, image }: { mapId: string; image: string }) {
-  const ambience = LOCAL_MAP_AMBIENCE[mapId]
+export function LocalMapAmbience({ image }: { mapId?: string; image: string }) {
+  const ambience = ambienceForImage(image)
   if (!ambience) return null
   const source = `url("${assetUrl(image)}")`
   return <div className="local-map-ambience" aria-hidden="true">
@@ -21,7 +21,7 @@ export function LocalMapAmbience({ mapId, image }: { mapId: string; image: strin
       left: `${fountain.x}%`, top: `${fountain.y}%`, width: `${fountain.size}%`, '--fountain-delay': `${(index * 0.53) % 1.6}s`,
     } as CSSProperties}>
       <i className="local-map-fountain-ripple" /><i className="local-map-fountain-ripple is-late" />
-      {Array.from({ length: 6 }, (_, drop) => <i key={drop} className="local-map-fountain-drop" style={{ '--drop': drop } as CSSProperties} />)}
+      {fountain.jets !== false && Array.from({ length: 6 }, (_, drop) => <i key={drop} className="local-map-fountain-drop" style={{ '--drop': drop } as CSSProperties} />)}
     </span>)}
   </div>
 }

@@ -3,7 +3,7 @@ import { getLocalMap } from '@/data/localMaps'
 import { getMossa, getPokemon, MOSSE } from '@/data'
 import { migrateDefeatedTrainers, migrateLegacyInteraction } from '@/data/trainerMigration'
 import {
-  applicaMossaCura, calcolaDanno, difficoltaCattura, risolviStatoInizioTurno, sogliaCatturaD20,
+  applicaMossaCura, calcolaDanno, calcolaHPMax, difficoltaCattura, risolviStatoInizioTurno, sogliaCatturaD20,
   tentaApplicaStato, tentaCatturaSacchettino, èMossaDisponibile,
 } from '@/engine/battleEngine'
 import { getAdjacentLocalMapNodes, getLocalRoadPath, getLocalTravelPath, getReachableLocalMapNodes } from '@/engine/localMapMovement'
@@ -45,12 +45,13 @@ describe('mosse Status del Database', () => {
   const move = (rule: string) => MOSSE.find((entry) => entry.regolaStato === rule)!
   const owner = (moveId: number) => getPokemon([...Array(206).keys()].map((i) => i + 1).find((id) => getPokemon(id)?.mosse.includes(moveId))!)!
 
-  it('Danno fisso: sempre 10 danni, senza dadi né efficacia', () => {
+  it('Danno fisso: un sesto degli HP massimi del bersaglio, senza dadi né efficacia (11 dicembre 2026)', () => {
     const fixed = move('danno-fisso')
     const attacker = mk(owner(fixed.id).id, 60)
     const slot = getPokemon(attacker.specieId)!.mosse.indexOf(fixed.id) as 0 | 1 | 2
-    const result = calcolaDanno(attacker, mk(1, 60), slot, () => 0.99)!
-    expect(result).toMatchObject({ dannoFinale: 10, numDadi: 0, moltiplicatoreTipo: 1 })
+    const target = mk(1, 60)
+    const result = calcolaDanno(attacker, target, slot, () => 0.99)!
+    expect(result).toMatchObject({ dannoFinale: Math.floor(calcolaHPMax(target) / 6), numDadi: 0, moltiplicatoreTipo: 1 })
   })
 
   it('Cura paralisi rimuove soltanto la paralisi', () => {

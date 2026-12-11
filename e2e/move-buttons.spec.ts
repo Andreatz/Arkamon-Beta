@@ -29,7 +29,8 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) test(`move n
   const clipped = await names.evaluateAll((elements) => elements.filter((element) => element.scrollHeight > element.clientHeight + 1 || element.scrollWidth > element.clientWidth + 1).map((element) => element.textContent))
   expect(clipped).toEqual([])
   const fixed = page.locator('.battle-move-button').filter({ hasText: 'Dono del Tempo' })
-  await expect(fixed).toContainText('10 danni')
+  // 11 dicembre 2026: un sesto degli HP massimi dell'avversario (Darklaw Lv. 50).
+  await expect(fixed).toContainText(/\d+ danni/)
   await expect(fixed.getByLabel('dadi D6')).toHaveCount(0)
   // Le vecchie posizioni del tema spostavano solo alcuni nomi: ora stanno tutti alla stessa altezza.
   const tops = await names.evaluateAll((elements) => elements.map((element) => Math.round(element.parentElement!.getBoundingClientRect().top)))

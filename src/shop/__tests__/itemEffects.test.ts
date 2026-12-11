@@ -8,23 +8,21 @@ function pokemon(patch: Partial<PokemonIstanza> = {}): PokemonIstanza {
 }
 
 describe('effetti espliciti degli oggetti', () => {
-  it('heals with the Database amounts: Pozione 19 + 1d6, Superpozione 60, Iperpozione 140 + 10d6, Pozione Max tutto', () => {
+  it('heals with the Database amounts (11 dicembre 2026): Pozione 20, Superpozione 45, Iperpozione 90, Pozione Max tutto', () => {
     const target = pokemon({ specieId: 107, nome: 'Ao-shin', livello: 100, hp: 1, stato: { tipo: 'Paralizzato', turniRimanenti: -1 } })
     const before = structuredClone(target)
-    expect(resolveItemEffect(target, 'potion', () => 0).recoveredHp).toBe(20)
-    expect(resolveItemEffect(target, 'potion', () => 0.999).recoveredHp).toBe(25)
-    expect(resolveItemEffect(target, 'super-potion').recoveredHp).toBe(60)
-    expect(resolveItemEffect(target, 'hyper-potion', () => 0).recoveredHp).toBe(150)
-    expect(resolveItemEffect(target, 'hyper-potion', () => 0.999).recoveredHp).toBe(200)
+    expect(resolveItemEffect(target, 'potion', () => 0.999).recoveredHp).toBe(20)
+    expect(resolveItemEffect(target, 'super-potion').recoveredHp).toBe(45)
+    expect(resolveItemEffect(target, 'hyper-potion', () => 0).recoveredHp).toBe(90)
     expect(resolveItemEffect(target, 'max-potion').pokemon?.hp).toBe(calcolaHPMax(target))
     expect(resolveItemEffect(target, 'potion', () => 0).pokemon?.stato?.tipo).toBe('Paralizzato')
     expect(target).toEqual(before)
   })
 
-  it('previews dice healing with its range and caps recovery at HP maximum', () => {
+  it('caps recovery at HP maximum', () => {
     const target = pokemon({ livello: 6 })
     expect(calcolaHPMax(target)).toBe(13)
-    expect(resolveItemEffect(target, 'potion').message).toContain('20–25')
+    expect(resolveItemEffect(target, 'potion').message).toContain('recupera 12 HP')
     expect(resolveItemEffect(target, 'potion', () => 0).pokemon?.hp).toBe(13)
     expect(resolveItemEffect({ ...target, hp: 12 }, 'super-potion').pokemon?.hp).toBe(13)
     expect(resolveItemEffect({ ...target, hp: 13 }, 'potion').ok).toBe(false)

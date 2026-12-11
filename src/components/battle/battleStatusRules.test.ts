@@ -22,7 +22,7 @@ describe('status rules with visible die results', () => {
       expect(result.istanza.stato).toEqual(asleep.stato)
     }
     const poisoned = risolviStatoInizioTurno(applicaStato(base, 'Avvelenato'), 100, noRoll, false, true)
-    expect(poisoned.istanza.hp).toBe(80)
+    expect(poisoned.istanza.hp).toBe(84)
   })
   it('sleep skips its first turn without a die, wakes on 4-6 from turn two and skips at most three turns', () => {
     const first = risolviStatoInizioTurno(applicaStato(base, 'Addormentato'), 100, () => {
@@ -53,9 +53,9 @@ describe('status rules with visible die results', () => {
     expect(fourth.puoAgire).toBe(true)
     expect(fourth.tiroStato).toBeUndefined()
   })
-  it('poison loses a fifth of max HP per turn, clamps at zero and has no recovery die', () => {
+  it('poison loses a sixth of max HP per turn, clamps at zero and has no recovery die', () => {
     const result = risolviStatoInizioTurno(applicaStato({ ...base, hp: 5 }, 'Avvelenato'), 100)
-    expect(result.dannoSubito).toBe(20)
+    expect(result.dannoSubito).toBe(16)
     expect(result.istanza.hp).toBe(0)
     expect(result.puoAgire).toBe(false)
     expect(result.tiroStato).toBeUndefined()

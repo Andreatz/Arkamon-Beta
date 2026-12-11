@@ -12,8 +12,8 @@
     "cespuglio": "A",
     "pokemonId": 99,
     "probabilita": "Comune",
-    "livelloMin": 5,
-    "livelloMax": 5
+    "livelloMin": 10,
+    "livelloMax": 10
   },
   {
     "luogo": "Percorso_1",
@@ -28,8 +28,8 @@
     "cespuglio": "A",
     "pokemonId": 196,
     "probabilita": "Comune",
-    "livelloMin": 5,
-    "livelloMax": 5
+    "livelloMin": 10,
+    "livelloMax": 10
   },
   {
     "luogo": "Percorso_1",
@@ -44,8 +44,8 @@
     "cespuglio": "A",
     "pokemonId": 111,
     "probabilita": "Medio",
-    "livelloMin": 5,
-    "livelloMax": 5
+    "livelloMin": 10,
+    "livelloMax": 10
   },
   {
     "luogo": "Percorso_1",
@@ -60,8 +60,8 @@
     "cespuglio": "A",
     "pokemonId": 101,
     "probabilita": "Difficile",
-    "livelloMin": 6,
-    "livelloMax": 6
+    "livelloMin": 11,
+    "livelloMax": 11
   },
   {
     "luogo": "Percorso_1",
@@ -76,8 +76,8 @@
     "cespuglio": "B",
     "pokemonId": 99,
     "probabilita": "Comune",
-    "livelloMin": 5,
-    "livelloMax": 5
+    "livelloMin": 10,
+    "livelloMax": 10
   },
   {
     "luogo": "Percorso_1",
@@ -92,8 +92,8 @@
     "cespuglio": "B",
     "pokemonId": 196,
     "probabilita": "Comune",
-    "livelloMin": 5,
-    "livelloMax": 5
+    "livelloMin": 10,
+    "livelloMax": 10
   },
   {
     "luogo": "Percorso_1",
@@ -108,8 +108,8 @@
     "cespuglio": "B",
     "pokemonId": 111,
     "probabilita": "Medio",
-    "livelloMin": 5,
-    "livelloMax": 5
+    "livelloMin": 10,
+    "livelloMax": 10
   },
   {
     "luogo": "Percorso_1",
@@ -124,8 +124,8 @@
     "cespuglio": "B",
     "pokemonId": 101,
     "probabilita": "Difficile",
-    "livelloMin": 6,
-    "livelloMax": 6
+    "livelloMin": 11,
+    "livelloMax": 11
   },
   {
     "luogo": "Percorso_1",
@@ -140,8 +140,8 @@
     "cespuglio": "A",
     "pokemonId": 52,
     "probabilita": "Comune",
-    "livelloMin": 11,
-    "livelloMax": 11
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Percorso_1",
@@ -156,8 +156,8 @@
     "cespuglio": "A",
     "pokemonId": 49,
     "probabilita": "Comune",
-    "livelloMin": 11,
-    "livelloMax": 11
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Percorso_1",
@@ -172,8 +172,8 @@
     "cespuglio": "A",
     "pokemonId": 199,
     "probabilita": "Medio",
-    "livelloMin": 11,
-    "livelloMax": 11
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Percorso_1",
@@ -188,8 +188,8 @@
     "cespuglio": "A",
     "pokemonId": 160,
     "probabilita": "Difficile",
-    "livelloMin": 12,
-    "livelloMax": 12
+    "livelloMin": 14,
+    "livelloMax": 14
   },
   {
     "luogo": "Percorso_1",
@@ -204,8 +204,8 @@
     "cespuglio": "B",
     "pokemonId": 52,
     "probabilita": "Comune",
-    "livelloMin": 11,
-    "livelloMax": 11
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Percorso_1",
@@ -220,8 +220,8 @@
     "cespuglio": "B",
     "pokemonId": 49,
     "probabilita": "Comune",
-    "livelloMin": 11,
-    "livelloMax": 11
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Percorso_1",
@@ -236,8 +236,8 @@
     "cespuglio": "B",
     "pokemonId": 199,
     "probabilita": "Medio",
-    "livelloMin": 11,
-    "livelloMax": 11
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Percorso_1",
@@ -252,8 +252,8 @@
     "cespuglio": "B",
     "pokemonId": 160,
     "probabilita": "Difficile",
-    "livelloMin": 12,
-    "livelloMax": 12
+    "livelloMin": 14,
+    "livelloMax": 14
   },
   {
     "luogo": "Percorso_2",
@@ -268,8 +268,8 @@
     "cespuglio": "A",
     "pokemonId": 103,
     "probabilita": "Comune",
-    "livelloMin": 19,
-    "livelloMax": 19
+    "livelloMin": 20,
+    "livelloMax": 20
   },
   {
     "luogo": "Percorso_2",
@@ -284,8 +284,8 @@
     "cespuglio": "A",
     "pokemonId": 67,
     "probabilita": "Comune",
-    "livelloMin": 19,
-    "livelloMax": 19
+    "livelloMin": 20,
+    "livelloMax": 20
   },
   {
     "luogo": "Percorso_2",
@@ -300,8 +300,8 @@
     "cespuglio": "A",
     "pokemonId": 120,
     "probabilita": "Medio",
-    "livelloMin": 19,
-    "livelloMax": 19
+    "livelloMin": 20,
+    "livelloMax": 20
   },
   {
     "luogo": "Percorso_2",
@@ -316,8 +316,8 @@
     "cespuglio": "A",
     "pokemonId": 169,
     "probabilita": "Difficile",
-    "livelloMin": 20,
-    "livelloMax": 20
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Percorso_2",
@@ -332,8 +332,8 @@
     "cespuglio": "B",
     "pokemonId": 103,
     "probabilita": "Comune",
-    "livelloMin": 19,
-    "livelloMax": 19
+    "livelloMin": 20,
+    "livelloMax": 20
   },
   {
     "luogo": "Percorso_2",
@@ -348,8 +348,8 @@
     "cespuglio": "B",
     "pokemonId": 67,
     "probabilita": "Comune",
-    "livelloMin": 19,
-    "livelloMax": 19
+    "livelloMin": 20,
+    "livelloMax": 20
   },
   {
     "luogo": "Percorso_2",
@@ -364,8 +364,8 @@
     "cespuglio": "B",
     "pokemonId": 120,
     "probabilita": "Medio",
-    "livelloMin": 19,
-    "livelloMax": 19
+    "livelloMin": 20,
+    "livelloMax": 20
   },
   {
     "luogo": "Percorso_2",
@@ -380,8 +380,8 @@
     "cespuglio": "B",
     "pokemonId": 169,
     "probabilita": "Difficile",
-    "livelloMin": 20,
-    "livelloMax": 20
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Percorso_2",
@@ -396,8 +396,8 @@
     "cespuglio": "A",
     "pokemonId": 64,
     "probabilita": "Comune",
-    "livelloMin": 24,
-    "livelloMax": 24
+    "livelloMin": 25,
+    "livelloMax": 25
   },
   {
     "luogo": "Percorso_2",
@@ -412,8 +412,8 @@
     "cespuglio": "A",
     "pokemonId": 90,
     "probabilita": "Comune",
-    "livelloMin": 24,
-    "livelloMax": 24
+    "livelloMin": 25,
+    "livelloMax": 25
   },
   {
     "luogo": "Percorso_2",
@@ -428,8 +428,8 @@
     "cespuglio": "A",
     "pokemonId": 172,
     "probabilita": "Medio",
-    "livelloMin": 24,
-    "livelloMax": 24
+    "livelloMin": 25,
+    "livelloMax": 25
   },
   {
     "luogo": "Percorso_2",
@@ -444,8 +444,8 @@
     "cespuglio": "A",
     "pokemonId": 75,
     "probabilita": "Difficile",
-    "livelloMin": 25,
-    "livelloMax": 25
+    "livelloMin": 26,
+    "livelloMax": 26
   },
   {
     "luogo": "Percorso_2",
@@ -460,8 +460,8 @@
     "cespuglio": "B",
     "pokemonId": 64,
     "probabilita": "Comune",
-    "livelloMin": 24,
-    "livelloMax": 24
+    "livelloMin": 25,
+    "livelloMax": 25
   },
   {
     "luogo": "Percorso_2",
@@ -476,8 +476,8 @@
     "cespuglio": "B",
     "pokemonId": 90,
     "probabilita": "Comune",
-    "livelloMin": 24,
-    "livelloMax": 24
+    "livelloMin": 25,
+    "livelloMax": 25
   },
   {
     "luogo": "Percorso_2",
@@ -492,8 +492,8 @@
     "cespuglio": "B",
     "pokemonId": 172,
     "probabilita": "Medio",
-    "livelloMin": 24,
-    "livelloMax": 24
+    "livelloMin": 25,
+    "livelloMax": 25
   },
   {
     "luogo": "Percorso_2",
@@ -508,264 +508,264 @@
     "cespuglio": "B",
     "pokemonId": 75,
     "probabilita": "Difficile",
-    "livelloMin": 25,
-    "livelloMax": 25
+    "livelloMin": 26,
+    "livelloMax": 26
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "A",
     "pokemonId": 13,
     "probabilita": "Comune",
-    "livelloMin": 9,
-    "livelloMax": 9
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "A",
     "pokemonId": 80,
     "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
+    "livelloMin": 33,
+    "livelloMax": 33
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "A",
     "pokemonId": 24,
     "probabilita": "Comune",
-    "livelloMin": 9,
-    "livelloMax": 9
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "A",
     "pokemonId": 127,
     "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
+    "livelloMin": 33,
+    "livelloMax": 33
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "A",
     "pokemonId": 153,
     "probabilita": "Medio",
-    "livelloMin": 9,
-    "livelloMax": 9
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "A",
     "pokemonId": 157,
     "probabilita": "Medio",
-    "livelloMin": 30,
-    "livelloMax": 30
+    "livelloMin": 33,
+    "livelloMax": 33
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "A",
     "pokemonId": 58,
     "probabilita": "Difficile",
-    "livelloMin": 10,
-    "livelloMax": 10
+    "livelloMin": 14,
+    "livelloMax": 14
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "A",
     "pokemonId": 93,
     "probabilita": "Difficile",
-    "livelloMin": 31,
-    "livelloMax": 31
+    "livelloMin": 34,
+    "livelloMax": 34
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "B",
     "pokemonId": 13,
     "probabilita": "Comune",
-    "livelloMin": 9,
-    "livelloMax": 9
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "B",
     "pokemonId": 80,
     "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
+    "livelloMin": 33,
+    "livelloMax": 33
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "B",
     "pokemonId": 24,
     "probabilita": "Comune",
-    "livelloMin": 9,
-    "livelloMax": 9
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "B",
     "pokemonId": 127,
     "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
+    "livelloMin": 33,
+    "livelloMax": 33
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "B",
     "pokemonId": 153,
     "probabilita": "Medio",
-    "livelloMin": 9,
-    "livelloMax": 9
+    "livelloMin": 13,
+    "livelloMax": 13
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "B",
     "pokemonId": 157,
     "probabilita": "Medio",
-    "livelloMin": 30,
-    "livelloMax": 30
+    "livelloMin": 33,
+    "livelloMax": 33
   },
   {
     "luogo": "Percorso_3",
     "cespuglio": "B",
     "pokemonId": 58,
     "probabilita": "Difficile",
-    "livelloMin": 10,
-    "livelloMax": 10
+    "livelloMin": 14,
+    "livelloMax": 14
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "B",
     "pokemonId": 93,
     "probabilita": "Difficile",
-    "livelloMin": 31,
-    "livelloMax": 31
+    "livelloMin": 34,
+    "livelloMax": 34
   },
   {
     "luogo": "Percorso_4",
     "cespuglio": "A",
     "pokemonId": 114,
     "probabilita": "Comune",
-    "livelloMin": 13,
-    "livelloMax": 13
-  },
-  {
-    "luogo": "Cagliari",
-    "cespuglio": "C",
-    "pokemonId": 80,
-    "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
-  },
-  {
-    "luogo": "Percorso_4",
-    "cespuglio": "A",
-    "pokemonId": 179,
-    "probabilita": "Comune",
-    "livelloMin": 13,
-    "livelloMax": 13
-  },
-  {
-    "luogo": "Cagliari",
-    "cespuglio": "C",
-    "pokemonId": 127,
-    "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
-  },
-  {
-    "luogo": "Percorso_4",
-    "cespuglio": "A",
-    "pokemonId": 16,
-    "probabilita": "Medio",
-    "livelloMin": 13,
-    "livelloMax": 13
-  },
-  {
-    "luogo": "Cagliari",
-    "cespuglio": "C",
-    "pokemonId": 157,
-    "probabilita": "Medio",
-    "livelloMin": 30,
-    "livelloMax": 30
-  },
-  {
-    "luogo": "Percorso_4",
-    "cespuglio": "A",
-    "pokemonId": 151,
-    "probabilita": "Difficile",
     "livelloMin": 14,
     "livelloMax": 14
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "C",
+    "pokemonId": 80,
+    "probabilita": "Comune",
+    "livelloMin": 33,
+    "livelloMax": 33
+  },
+  {
+    "luogo": "Percorso_4",
+    "cespuglio": "A",
+    "pokemonId": 179,
+    "probabilita": "Comune",
+    "livelloMin": 14,
+    "livelloMax": 14
+  },
+  {
+    "luogo": "Cagliari",
+    "cespuglio": "C",
+    "pokemonId": 127,
+    "probabilita": "Comune",
+    "livelloMin": 33,
+    "livelloMax": 33
+  },
+  {
+    "luogo": "Percorso_4",
+    "cespuglio": "A",
+    "pokemonId": 16,
+    "probabilita": "Medio",
+    "livelloMin": 14,
+    "livelloMax": 14
+  },
+  {
+    "luogo": "Cagliari",
+    "cespuglio": "C",
+    "pokemonId": 157,
+    "probabilita": "Medio",
+    "livelloMin": 33,
+    "livelloMax": 33
+  },
+  {
+    "luogo": "Percorso_4",
+    "cespuglio": "A",
+    "pokemonId": 151,
+    "probabilita": "Difficile",
+    "livelloMin": 15,
+    "livelloMax": 15
+  },
+  {
+    "luogo": "Cagliari",
+    "cespuglio": "C",
     "pokemonId": 93,
     "probabilita": "Difficile",
-    "livelloMin": 31,
-    "livelloMax": 31
+    "livelloMin": 34,
+    "livelloMax": 34
   },
   {
     "luogo": "Percorso_4",
     "cespuglio": "B",
     "pokemonId": 114,
     "probabilita": "Comune",
-    "livelloMin": 13,
-    "livelloMax": 13
-  },
-  {
-    "luogo": "Cagliari",
-    "cespuglio": "D",
-    "pokemonId": 80,
-    "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
-  },
-  {
-    "luogo": "Percorso_4",
-    "cespuglio": "B",
-    "pokemonId": 179,
-    "probabilita": "Comune",
-    "livelloMin": 13,
-    "livelloMax": 13
-  },
-  {
-    "luogo": "Cagliari",
-    "cespuglio": "D",
-    "pokemonId": 127,
-    "probabilita": "Comune",
-    "livelloMin": 30,
-    "livelloMax": 30
-  },
-  {
-    "luogo": "Percorso_4",
-    "cespuglio": "B",
-    "pokemonId": 16,
-    "probabilita": "Medio",
-    "livelloMin": 13,
-    "livelloMax": 13
-  },
-  {
-    "luogo": "Cagliari",
-    "cespuglio": "D",
-    "pokemonId": 157,
-    "probabilita": "Medio",
-    "livelloMin": 30,
-    "livelloMax": 30
-  },
-  {
-    "luogo": "Percorso_4",
-    "cespuglio": "B",
-    "pokemonId": 151,
-    "probabilita": "Difficile",
     "livelloMin": 14,
     "livelloMax": 14
   },
   {
     "luogo": "Cagliari",
     "cespuglio": "D",
+    "pokemonId": 80,
+    "probabilita": "Comune",
+    "livelloMin": 33,
+    "livelloMax": 33
+  },
+  {
+    "luogo": "Percorso_4",
+    "cespuglio": "B",
+    "pokemonId": 179,
+    "probabilita": "Comune",
+    "livelloMin": 14,
+    "livelloMax": 14
+  },
+  {
+    "luogo": "Cagliari",
+    "cespuglio": "D",
+    "pokemonId": 127,
+    "probabilita": "Comune",
+    "livelloMin": 33,
+    "livelloMax": 33
+  },
+  {
+    "luogo": "Percorso_4",
+    "cespuglio": "B",
+    "pokemonId": 16,
+    "probabilita": "Medio",
+    "livelloMin": 14,
+    "livelloMax": 14
+  },
+  {
+    "luogo": "Cagliari",
+    "cespuglio": "D",
+    "pokemonId": 157,
+    "probabilita": "Medio",
+    "livelloMin": 33,
+    "livelloMax": 33
+  },
+  {
+    "luogo": "Percorso_4",
+    "cespuglio": "B",
+    "pokemonId": 151,
+    "probabilita": "Difficile",
+    "livelloMin": 15,
+    "livelloMax": 15
+  },
+  {
+    "luogo": "Cagliari",
+    "cespuglio": "D",
     "pokemonId": 93,
     "probabilita": "Difficile",
-    "livelloMin": 31,
-    "livelloMax": 31
+    "livelloMin": 34,
+    "livelloMax": 34
   },
   {
     "luogo": "Percorso_5",
@@ -780,8 +780,8 @@
     "cespuglio": "A",
     "pokemonId": 96,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -796,8 +796,8 @@
     "cespuglio": "A",
     "pokemonId": 20,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -812,8 +812,8 @@
     "cespuglio": "A",
     "pokemonId": 197,
     "probabilita": "Medio",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -828,8 +828,8 @@
     "cespuglio": "A",
     "pokemonId": 175,
     "probabilita": "Difficile",
-    "livelloMin": 35,
-    "livelloMax": 35
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Percorso_5",
@@ -844,8 +844,8 @@
     "cespuglio": "B",
     "pokemonId": 96,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -860,8 +860,8 @@
     "cespuglio": "B",
     "pokemonId": 20,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -876,8 +876,8 @@
     "cespuglio": "B",
     "pokemonId": 197,
     "probabilita": "Medio",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -892,8 +892,8 @@
     "cespuglio": "B",
     "pokemonId": 175,
     "probabilita": "Difficile",
-    "livelloMin": 35,
-    "livelloMax": 35
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Percorso_5",
@@ -908,8 +908,8 @@
     "cespuglio": "C",
     "pokemonId": 96,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -924,8 +924,8 @@
     "cespuglio": "C",
     "pokemonId": 20,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -940,8 +940,8 @@
     "cespuglio": "C",
     "pokemonId": 197,
     "probabilita": "Medio",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -956,8 +956,8 @@
     "cespuglio": "C",
     "pokemonId": 175,
     "probabilita": "Difficile",
-    "livelloMin": 35,
-    "livelloMax": 35
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Percorso_5",
@@ -972,8 +972,8 @@
     "cespuglio": "D",
     "pokemonId": 96,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -988,8 +988,8 @@
     "cespuglio": "D",
     "pokemonId": 20,
     "probabilita": "Comune",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -1004,8 +1004,8 @@
     "cespuglio": "D",
     "pokemonId": 197,
     "probabilita": "Medio",
-    "livelloMin": 34,
-    "livelloMax": 34
+    "livelloMin": 38,
+    "livelloMax": 38
   },
   {
     "luogo": "Percorso_5",
@@ -1020,1160 +1020,1160 @@
     "cespuglio": "D",
     "pokemonId": 175,
     "probabilita": "Difficile",
-    "livelloMin": 35,
-    "livelloMax": 35
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "A",
     "pokemonId": 163,
     "probabilita": "Comune",
-    "livelloMin": 16,
-    "livelloMax": 16
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Foggia",
     "cespuglio": "A",
     "pokemonId": 21,
     "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "A",
     "pokemonId": 171,
     "probabilita": "Comune",
-    "livelloMin": 16,
-    "livelloMax": 16
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Foggia",
     "cespuglio": "A",
     "pokemonId": 184,
     "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "A",
     "pokemonId": 143,
     "probabilita": "Medio",
-    "livelloMin": 16,
-    "livelloMax": 16
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Foggia",
     "cespuglio": "A",
     "pokemonId": 162,
     "probabilita": "Medio",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "A",
     "pokemonId": 86,
     "probabilita": "Difficile",
-    "livelloMin": 17,
-    "livelloMax": 17
+    "livelloMin": 22,
+    "livelloMax": 22
   },
   {
     "luogo": "Foggia",
     "cespuglio": "A",
     "pokemonId": 126,
     "probabilita": "Difficile",
-    "livelloMin": 49,
-    "livelloMax": 49
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "B",
     "pokemonId": 163,
     "probabilita": "Comune",
-    "livelloMin": 16,
-    "livelloMax": 16
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Foggia",
     "cespuglio": "B",
     "pokemonId": 21,
     "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "B",
     "pokemonId": 171,
     "probabilita": "Comune",
-    "livelloMin": 16,
-    "livelloMax": 16
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Foggia",
     "cespuglio": "B",
     "pokemonId": 184,
     "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "B",
     "pokemonId": 143,
     "probabilita": "Medio",
-    "livelloMin": 16,
-    "livelloMax": 16
+    "livelloMin": 21,
+    "livelloMax": 21
   },
   {
     "luogo": "Foggia",
     "cespuglio": "B",
     "pokemonId": 162,
     "probabilita": "Medio",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_6",
     "cespuglio": "B",
     "pokemonId": 86,
     "probabilita": "Difficile",
-    "livelloMin": 17,
-    "livelloMax": 17
+    "livelloMin": 22,
+    "livelloMax": 22
   },
   {
     "luogo": "Foggia",
     "cespuglio": "B",
     "pokemonId": 126,
     "probabilita": "Difficile",
-    "livelloMin": 49,
-    "livelloMax": 49
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "A",
     "pokemonId": 87,
     "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
+    "livelloMin": 27,
+    "livelloMax": 27
   },
   {
     "luogo": "Foggia",
     "cespuglio": "C",
     "pokemonId": 21,
     "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "A",
     "pokemonId": 164,
     "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Foggia",
-    "cespuglio": "C",
-    "pokemonId": 184,
-    "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "A",
-    "pokemonId": 144,
-    "probabilita": "Medio",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Foggia",
-    "cespuglio": "C",
-    "pokemonId": 162,
-    "probabilita": "Medio",
-    "livelloMin": 48,
-    "livelloMax": 48
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "A",
-    "pokemonId": 59,
-    "probabilita": "Difficile",
     "livelloMin": 27,
     "livelloMax": 27
   },
   {
     "luogo": "Foggia",
     "cespuglio": "C",
+    "pokemonId": 184,
+    "probabilita": "Comune",
+    "livelloMin": 52,
+    "livelloMax": 52
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "A",
+    "pokemonId": 144,
+    "probabilita": "Medio",
+    "livelloMin": 27,
+    "livelloMax": 27
+  },
+  {
+    "luogo": "Foggia",
+    "cespuglio": "C",
+    "pokemonId": 162,
+    "probabilita": "Medio",
+    "livelloMin": 52,
+    "livelloMax": 52
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "A",
+    "pokemonId": 59,
+    "probabilita": "Difficile",
+    "livelloMin": 28,
+    "livelloMax": 28
+  },
+  {
+    "luogo": "Foggia",
+    "cespuglio": "C",
     "pokemonId": 126,
     "probabilita": "Difficile",
-    "livelloMin": 49,
-    "livelloMax": 49
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "B",
     "pokemonId": 87,
     "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
+    "livelloMin": 27,
+    "livelloMax": 27
   },
   {
     "luogo": "Foggia",
     "cespuglio": "D",
     "pokemonId": 21,
     "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "B",
     "pokemonId": 164,
     "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
+    "livelloMin": 27,
+    "livelloMax": 27
   },
   {
     "luogo": "Foggia",
     "cespuglio": "D",
     "pokemonId": 184,
     "probabilita": "Comune",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "B",
     "pokemonId": 144,
     "probabilita": "Medio",
-    "livelloMin": 26,
-    "livelloMax": 26
+    "livelloMin": 27,
+    "livelloMax": 27
   },
   {
     "luogo": "Foggia",
     "cespuglio": "D",
     "pokemonId": 162,
     "probabilita": "Medio",
-    "livelloMin": 48,
-    "livelloMax": 48
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "B",
     "pokemonId": 59,
     "probabilita": "Difficile",
-    "livelloMin": 27,
-    "livelloMax": 27
+    "livelloMin": 28,
+    "livelloMax": 28
   },
   {
     "luogo": "Foggia",
     "cespuglio": "D",
     "pokemonId": 126,
     "probabilita": "Difficile",
-    "livelloMin": 49,
-    "livelloMax": 49
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "C",
     "pokemonId": 87,
     "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Napoli",
-    "cespuglio": "A",
-    "pokemonId": 181,
-    "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "C",
-    "pokemonId": 164,
-    "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Napoli",
-    "cespuglio": "A",
-    "pokemonId": 44,
-    "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "C",
-    "pokemonId": 144,
-    "probabilita": "Medio",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Napoli",
-    "cespuglio": "A",
-    "pokemonId": 91,
-    "probabilita": "Medio",
-    "livelloMin": 54,
-    "livelloMax": 54
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "C",
-    "pokemonId": 59,
-    "probabilita": "Difficile",
     "livelloMin": 27,
     "livelloMax": 27
   },
   {
     "luogo": "Napoli",
     "cespuglio": "A",
+    "pokemonId": 181,
+    "probabilita": "Comune",
+    "livelloMin": 56,
+    "livelloMax": 56
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "C",
+    "pokemonId": 164,
+    "probabilita": "Comune",
+    "livelloMin": 27,
+    "livelloMax": 27
+  },
+  {
+    "luogo": "Napoli",
+    "cespuglio": "A",
+    "pokemonId": 44,
+    "probabilita": "Comune",
+    "livelloMin": 56,
+    "livelloMax": 56
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "C",
+    "pokemonId": 144,
+    "probabilita": "Medio",
+    "livelloMin": 27,
+    "livelloMax": 27
+  },
+  {
+    "luogo": "Napoli",
+    "cespuglio": "A",
+    "pokemonId": 91,
+    "probabilita": "Medio",
+    "livelloMin": 56,
+    "livelloMax": 56
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "C",
+    "pokemonId": 59,
+    "probabilita": "Difficile",
+    "livelloMin": 28,
+    "livelloMax": 28
+  },
+  {
+    "luogo": "Napoli",
+    "cespuglio": "A",
     "pokemonId": 135,
     "probabilita": "Difficile",
-    "livelloMin": 55,
-    "livelloMax": 55
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_7",
     "cespuglio": "D",
     "pokemonId": 87,
     "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Napoli",
-    "cespuglio": "B",
-    "pokemonId": 181,
-    "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "D",
-    "pokemonId": 164,
-    "probabilita": "Comune",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Napoli",
-    "cespuglio": "B",
-    "pokemonId": 44,
-    "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "D",
-    "pokemonId": 144,
-    "probabilita": "Medio",
-    "livelloMin": 26,
-    "livelloMax": 26
-  },
-  {
-    "luogo": "Napoli",
-    "cespuglio": "B",
-    "pokemonId": 91,
-    "probabilita": "Medio",
-    "livelloMin": 54,
-    "livelloMax": 54
-  },
-  {
-    "luogo": "Percorso_7",
-    "cespuglio": "D",
-    "pokemonId": 59,
-    "probabilita": "Difficile",
     "livelloMin": 27,
     "livelloMax": 27
   },
   {
     "luogo": "Napoli",
     "cespuglio": "B",
+    "pokemonId": 181,
+    "probabilita": "Comune",
+    "livelloMin": 56,
+    "livelloMax": 56
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "D",
+    "pokemonId": 164,
+    "probabilita": "Comune",
+    "livelloMin": 27,
+    "livelloMax": 27
+  },
+  {
+    "luogo": "Napoli",
+    "cespuglio": "B",
+    "pokemonId": 44,
+    "probabilita": "Comune",
+    "livelloMin": 56,
+    "livelloMax": 56
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "D",
+    "pokemonId": 144,
+    "probabilita": "Medio",
+    "livelloMin": 27,
+    "livelloMax": 27
+  },
+  {
+    "luogo": "Napoli",
+    "cespuglio": "B",
+    "pokemonId": 91,
+    "probabilita": "Medio",
+    "livelloMin": 56,
+    "livelloMax": 56
+  },
+  {
+    "luogo": "Percorso_7",
+    "cespuglio": "D",
+    "pokemonId": 59,
+    "probabilita": "Difficile",
+    "livelloMin": 28,
+    "livelloMax": 28
+  },
+  {
+    "luogo": "Napoli",
+    "cespuglio": "B",
     "pokemonId": 135,
     "probabilita": "Difficile",
-    "livelloMin": 55,
-    "livelloMax": 55
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "A",
     "pokemonId": 27,
     "probabilita": "Comune",
-    "livelloMin": 32,
-    "livelloMax": 32
+    "livelloMin": 35,
+    "livelloMax": 35
   },
   {
     "luogo": "Napoli",
     "cespuglio": "C",
     "pokemonId": 181,
     "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
+    "livelloMin": 56,
+    "livelloMax": 56
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "A",
     "pokemonId": 189,
     "probabilita": "Comune",
-    "livelloMin": 32,
-    "livelloMax": 32
+    "livelloMin": 35,
+    "livelloMax": 35
   },
   {
     "luogo": "Napoli",
     "cespuglio": "C",
     "pokemonId": 44,
     "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
+    "livelloMin": 56,
+    "livelloMax": 56
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "A",
     "pokemonId": 180,
     "probabilita": "Medio",
-    "livelloMin": 32,
-    "livelloMax": 32
+    "livelloMin": 35,
+    "livelloMax": 35
   },
   {
     "luogo": "Napoli",
     "cespuglio": "C",
     "pokemonId": 91,
     "probabilita": "Medio",
-    "livelloMin": 54,
-    "livelloMax": 54
+    "livelloMin": 56,
+    "livelloMax": 56
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "A",
     "pokemonId": 72,
     "probabilita": "Difficile",
-    "livelloMin": 33,
-    "livelloMax": 33
+    "livelloMin": 36,
+    "livelloMax": 36
   },
   {
     "luogo": "Napoli",
     "cespuglio": "C",
     "pokemonId": 135,
     "probabilita": "Difficile",
-    "livelloMin": 55,
-    "livelloMax": 55
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "B",
     "pokemonId": 27,
     "probabilita": "Comune",
-    "livelloMin": 32,
-    "livelloMax": 32
+    "livelloMin": 35,
+    "livelloMax": 35
   },
   {
     "luogo": "Napoli",
     "cespuglio": "D",
     "pokemonId": 181,
     "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
+    "livelloMin": 56,
+    "livelloMax": 56
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "B",
     "pokemonId": 189,
     "probabilita": "Comune",
-    "livelloMin": 32,
-    "livelloMax": 32
+    "livelloMin": 35,
+    "livelloMax": 35
   },
   {
     "luogo": "Napoli",
     "cespuglio": "D",
     "pokemonId": 44,
     "probabilita": "Comune",
-    "livelloMin": 54,
-    "livelloMax": 54
+    "livelloMin": 56,
+    "livelloMax": 56
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "B",
     "pokemonId": 180,
     "probabilita": "Medio",
-    "livelloMin": 32,
-    "livelloMax": 32
+    "livelloMin": 35,
+    "livelloMax": 35
   },
   {
     "luogo": "Napoli",
     "cespuglio": "D",
     "pokemonId": 91,
     "probabilita": "Medio",
-    "livelloMin": 54,
-    "livelloMax": 54
+    "livelloMin": 56,
+    "livelloMax": 56
   },
   {
     "luogo": "Percorso_8",
     "cespuglio": "B",
     "pokemonId": 72,
     "probabilita": "Difficile",
-    "livelloMin": 33,
-    "livelloMax": 33
+    "livelloMin": 36,
+    "livelloMax": 36
   },
   {
     "luogo": "Napoli",
     "cespuglio": "D",
     "pokemonId": 135,
     "probabilita": "Difficile",
-    "livelloMin": 55,
-    "livelloMax": 55
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "A",
     "pokemonId": 33,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "A",
     "pokemonId": 65,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "A",
     "pokemonId": 200,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "A",
     "pokemonId": 54,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "A",
     "pokemonId": 167,
     "probabilita": "Medio",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "A",
     "pokemonId": 134,
     "probabilita": "Medio",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "A",
     "pokemonId": 115,
     "probabilita": "Difficile",
-    "livelloMin": 38,
-    "livelloMax": 38
+    "livelloMin": 40,
+    "livelloMax": 40
   },
   {
     "luogo": "Pescara",
     "cespuglio": "A",
     "pokemonId": 133,
     "probabilita": "Difficile",
-    "livelloMin": 65,
-    "livelloMax": 65
+    "livelloMin": 66,
+    "livelloMax": 66
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "B",
     "pokemonId": 33,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "B",
     "pokemonId": 65,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "B",
     "pokemonId": 200,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "B",
     "pokemonId": 54,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "B",
     "pokemonId": 167,
     "probabilita": "Medio",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "B",
     "pokemonId": 134,
     "probabilita": "Medio",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "B",
     "pokemonId": 115,
     "probabilita": "Difficile",
-    "livelloMin": 38,
-    "livelloMax": 38
+    "livelloMin": 40,
+    "livelloMax": 40
   },
   {
     "luogo": "Pescara",
     "cespuglio": "B",
     "pokemonId": 133,
     "probabilita": "Difficile",
-    "livelloMin": 65,
-    "livelloMax": 65
+    "livelloMin": 66,
+    "livelloMax": 66
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "C",
     "pokemonId": 33,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "C",
     "pokemonId": 65,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "C",
     "pokemonId": 200,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "C",
     "pokemonId": 54,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "C",
     "pokemonId": 167,
     "probabilita": "Medio",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "C",
     "pokemonId": 134,
     "probabilita": "Medio",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "C",
     "pokemonId": 115,
     "probabilita": "Difficile",
-    "livelloMin": 38,
-    "livelloMax": 38
+    "livelloMin": 40,
+    "livelloMax": 40
   },
   {
     "luogo": "Pescara",
     "cespuglio": "C",
     "pokemonId": 133,
     "probabilita": "Difficile",
-    "livelloMin": 65,
-    "livelloMax": 65
+    "livelloMin": 66,
+    "livelloMax": 66
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "D",
     "pokemonId": 33,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "D",
     "pokemonId": 65,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "D",
     "pokemonId": 200,
     "probabilita": "Comune",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "D",
     "pokemonId": 54,
     "probabilita": "Comune",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "D",
     "pokemonId": 167,
     "probabilita": "Medio",
-    "livelloMin": 37,
-    "livelloMax": 37
+    "livelloMin": 39,
+    "livelloMax": 39
   },
   {
     "luogo": "Pescara",
     "cespuglio": "D",
     "pokemonId": 134,
     "probabilita": "Medio",
-    "livelloMin": 64,
-    "livelloMax": 64
+    "livelloMin": 65,
+    "livelloMax": 65
   },
   {
     "luogo": "Percorso_9",
     "cespuglio": "D",
     "pokemonId": 115,
     "probabilita": "Difficile",
-    "livelloMin": 38,
-    "livelloMax": 38
+    "livelloMin": 40,
+    "livelloMax": 40
   },
   {
     "luogo": "Pescara",
     "cespuglio": "D",
     "pokemonId": 133,
     "probabilita": "Difficile",
-    "livelloMin": 65,
-    "livelloMax": 65
+    "livelloMin": 66,
+    "livelloMax": 66
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "A",
     "pokemonId": 48,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "A",
     "pokemonId": 63,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "A",
     "pokemonId": 50,
     "probabilita": "Medio",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "A",
     "pokemonId": 202,
     "probabilita": "Difficile",
-    "livelloMin": 42,
-    "livelloMax": 42
+    "livelloMin": 47,
+    "livelloMax": 47
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "B",
     "pokemonId": 48,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "B",
     "pokemonId": 63,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "B",
     "pokemonId": 50,
     "probabilita": "Medio",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "B",
     "pokemonId": 202,
     "probabilita": "Difficile",
-    "livelloMin": 42,
-    "livelloMax": 42
+    "livelloMin": 47,
+    "livelloMax": 47
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "C",
     "pokemonId": 48,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "C",
     "pokemonId": 63,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "C",
     "pokemonId": 50,
     "probabilita": "Medio",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "C",
     "pokemonId": 202,
     "probabilita": "Difficile",
-    "livelloMin": 42,
-    "livelloMax": 42
+    "livelloMin": 47,
+    "livelloMax": 47
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "D",
     "pokemonId": 48,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "D",
     "pokemonId": 63,
     "probabilita": "Comune",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "D",
     "pokemonId": 50,
     "probabilita": "Medio",
-    "livelloMin": 41,
-    "livelloMax": 41
+    "livelloMin": 46,
+    "livelloMax": 46
   },
   {
     "luogo": "Percorso_10",
     "cespuglio": "D",
     "pokemonId": 202,
     "probabilita": "Difficile",
-    "livelloMin": 42,
-    "livelloMax": 42
+    "livelloMin": 47,
+    "livelloMax": 47
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "A",
     "pokemonId": 129,
     "probabilita": "Comune",
-    "livelloMin": 45,
-    "livelloMax": 45
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "A",
     "pokemonId": 119,
     "probabilita": "Comune",
-    "livelloMin": 45,
-    "livelloMax": 45
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "A",
     "pokemonId": 142,
     "probabilita": "Medio",
-    "livelloMin": 45,
-    "livelloMax": 45
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "A",
     "pokemonId": 121,
     "probabilita": "Difficile",
-    "livelloMin": 46,
-    "livelloMax": 46
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "B",
     "pokemonId": 106,
     "probabilita": "Comune",
-    "livelloMin": 45,
-    "livelloMax": 45
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "B",
     "pokemonId": 129,
     "probabilita": "Comune",
-    "livelloMin": 45,
-    "livelloMax": 45
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "B",
     "pokemonId": 142,
     "probabilita": "Medio",
-    "livelloMin": 45,
-    "livelloMax": 45
+    "livelloMin": 52,
+    "livelloMax": 52
   },
   {
     "luogo": "Percorso_11",
     "cespuglio": "B",
     "pokemonId": 121,
     "probabilita": "Difficile",
-    "livelloMin": 46,
-    "livelloMax": 46
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "A",
     "pokemonId": 130,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "A",
     "pokemonId": 165,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "A",
     "pokemonId": 57,
     "probabilita": "Medio",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "A",
     "pokemonId": 81,
     "probabilita": "Difficile",
-    "livelloMin": 52,
-    "livelloMax": 52
+    "livelloMin": 54,
+    "livelloMax": 54
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "B",
     "pokemonId": 43,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "B",
     "pokemonId": 130,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "B",
     "pokemonId": 57,
     "probabilita": "Medio",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "B",
     "pokemonId": 81,
     "probabilita": "Difficile",
-    "livelloMin": 52,
-    "livelloMax": 52
+    "livelloMin": 54,
+    "livelloMax": 54
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "C",
     "pokemonId": 43,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "C",
     "pokemonId": 165,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "C",
     "pokemonId": 57,
     "probabilita": "Medio",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "C",
     "pokemonId": 81,
     "probabilita": "Difficile",
-    "livelloMin": 52,
-    "livelloMax": 52
+    "livelloMin": 54,
+    "livelloMax": 54
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "D",
     "pokemonId": 43,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "D",
     "pokemonId": 165,
     "probabilita": "Comune",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "D",
     "pokemonId": 57,
     "probabilita": "Medio",
-    "livelloMin": 51,
-    "livelloMax": 51
+    "livelloMin": 53,
+    "livelloMax": 53
   },
   {
     "luogo": "Percorso_12",
     "cespuglio": "D",
     "pokemonId": 81,
     "probabilita": "Difficile",
-    "livelloMin": 52,
-    "livelloMax": 52
+    "livelloMin": 54,
+    "livelloMax": 54
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "A",
     "pokemonId": 190,
     "probabilita": "Comune",
-    "livelloMin": 56,
-    "livelloMax": 56
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "A",
     "pokemonId": 130,
     "probabilita": "Comune",
-    "livelloMin": 56,
-    "livelloMax": 56
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "A",
     "pokemonId": 118,
     "probabilita": "Medio",
-    "livelloMin": 56,
-    "livelloMax": 56
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "A",
     "pokemonId": 131,
     "probabilita": "Difficile",
-    "livelloMin": 57,
-    "livelloMax": 57
+    "livelloMin": 58,
+    "livelloMax": 58
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "B",
     "pokemonId": 130,
     "probabilita": "Comune",
-    "livelloMin": 56,
-    "livelloMax": 56
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "B",
     "pokemonId": 148,
     "probabilita": "Comune",
-    "livelloMin": 56,
-    "livelloMax": 56
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "B",
     "pokemonId": 118,
     "probabilita": "Medio",
-    "livelloMin": 56,
-    "livelloMax": 56
+    "livelloMin": 57,
+    "livelloMax": 57
   },
   {
     "luogo": "Percorso_13",
     "cespuglio": "B",
     "pokemonId": 131,
     "probabilita": "Difficile",
-    "livelloMin": 57,
-    "livelloMax": 57
+    "livelloMin": 58,
+    "livelloMax": 58
   },
   {
     "luogo": "Percorso_14",
@@ -2244,511 +2244,511 @@
     "cespuglio": "A",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "A",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "A",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "A",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 71,
+    "livelloMax": 71
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "B",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "B",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "B",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "B",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 71,
+    "livelloMax": 71
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "C",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "C",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "C",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "C",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 71,
+    "livelloMax": 71
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "D",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "D",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "D",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 70,
+    "livelloMax": 70
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "D",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 71,
+    "livelloMax": 71
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "E",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "E",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "E",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "E",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "F",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "F",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "F",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "F",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "G",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "G",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "G",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "G",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "H",
     "pokemonId": 195,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "H",
     "pokemonId": 139,
     "probabilita": "Comune",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "H",
     "pokemonId": 158,
     "probabilita": "Medio",
-    "livelloMin": 67,
-    "livelloMax": 67
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "H",
     "pokemonId": 138,
     "probabilita": "Difficile",
-    "livelloMin": 68,
-    "livelloMax": 68
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "I",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "I",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "I",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "I",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "J",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "J",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "J",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "J",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "K",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "K",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "K",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "K",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "L",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "L",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "L",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 75,
+    "livelloMax": 75
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "L",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 76,
+    "livelloMax": 76
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "M",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "M",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "M",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "M",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 78,
+    "livelloMax": 78
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "N",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "N",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "N",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "N",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 78,
+    "livelloMax": 78
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "O",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "O",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "O",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "O",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 78,
+    "livelloMax": 78
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "P",
     "pokemonId": 76,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "P",
     "pokemonId": 98,
     "probabilita": "Comune",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "P",
     "pokemonId": 193,
     "probabilita": "Medio",
-    "livelloMin": 69,
-    "livelloMax": 69
+    "livelloMin": 77,
+    "livelloMax": 77
   },
   {
     "luogo": "Percorso_15",
     "cespuglio": "P",
     "pokemonId": 132,
     "probabilita": "Difficile",
-    "livelloMin": 70,
-    "livelloMax": 70
+    "livelloMin": 78,
+    "livelloMax": 78
   }
 ]

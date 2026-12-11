@@ -56,7 +56,7 @@ describe('checkout Arkastore', () => {
     const before = structuredClone(state)
     const result = resolveShopPurchase(state, 1, { potion: 2, revive: 1, sacchettino: 1 }, 'Venezia')
     expect(result.ok).toBe(true)
-    expect(result.receipt).toMatchObject({ total: 450, balance: 3550, location: 'Venezia', playerId: 1 })
+    expect(result.receipt).toMatchObject({ total: 470, balance: 3530, location: 'Venezia', playerId: 1 })
     expect(result.patch?.giocatore1?.inventario).toEqual({ potion: 2, revive: 1, sacchettino: 2 })
     expect(result.patch?.giocatore1?.squadra).toEqual(state.giocatore1.squadra)
     expect(result.patch?.giocatore2).toBeUndefined()
@@ -72,7 +72,7 @@ describe('checkout Arkastore', () => {
     const state = campaign(2)
     const result = resolveShopPurchase(state, 2, { potion: 1, sacchettino: 2 }, 'Venezia')
     expect(result.patch?.giocatore1).toBeUndefined()
-    expect(result.patch?.giocatore2?.monete).toBe(3850)
+    expect(result.patch?.giocatore2?.monete).toBe(3840)
     expect(result.patch?.giocatore2?.inventario).toEqual({ sacchettino: 3, potion: 1 })
     expect(state.giocatore1.inventario).toEqual({ sacchettino: 1 })
     expect(result.patch?.turnoOverworld).toBeUndefined()
@@ -99,7 +99,7 @@ describe('checkout Arkastore', () => {
     state.giocatore1.monete = 200
     const result = resolveShopPurchase(state, 1, { potion: 1, revive: 1 }, 'Venezia')
     expect(result.ok).toBe(false)
-    expect(result.message).toContain('350')
+    expect(result.message).toContain('360')
     expect(result.patch).toBeUndefined()
     expect(state.giocatore1.monete).toBe(200)
   })
@@ -165,7 +165,7 @@ describe('catalogo e inventario Arkastore', () => {
     expect(SHOP_ITEMS.every((item) => item.price === null || (Number.isInteger(item.price) && item.price > 0))).toBe(true)
     expect(SHOP_ITEMS.filter((item) => item.price === null).map((item) => item.id)).toEqual(['masterball', 'special-scent', 'volantino', 'volantino-consegnato',
       'abbonamento-spostamenti', 'verbale-bicicletta', 'verbale-monopattino', 'cornetto-capobranco', 'maglia-lazio', 'libro-chrollo', 'biglietto-traghetto', 'sfida-poggio'])
-    expect(shopCartTotal({ potion: 2, awakening: 3 })).toBe(250)
+    expect(shopCartTotal({ potion: 2, awakening: 3 })).toBe(420)
   })
 
   it('sells each article from its Database city onward and refuses items not sold here', () => {

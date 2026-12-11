@@ -989,7 +989,7 @@
   "nodeId": "n40",
   "title": "Prendi i 5 volantini",
   "dialogue": "VOLANTINO NEGOZIO BICI & MONOPATTINO — «Stanco di consumare le suole sui percorsi d'Italia? Passa a trovarci nelle nostre sedi di Piacenza, Torino, Civitavecchia e tante altre città! Consegna 5 di questi volantini ai cittadini interessati sparsi per il Paese e potrai scegliere il tuo mezzo di trasporto gratuito: BICICLETTA, movimento ×2 nei percorsi; MONOPATTINO, movimento ×2 in città!»",
-  "scope": "player",
+  "scope": "shared",
   "enabled": true,
   "repeatable": false,
   "requirements": {
@@ -1012,7 +1012,8 @@
   "action": {
    "kind": "dialogue"
   },
-  "outcome": "Eleonora ti consegna 5 volantini da distribuire ai cittadini interessati lungo il viaggio."
+  "outcome": "Eleonora consegna 5 volantini a ciascun giocatore, da distribuire ai cittadini interessati lungo il viaggio.",
+  "rewardBothPlayers": true
  },
  {
   "id": "doc-piacenza-market",

@@ -166,8 +166,10 @@ R['Piacenza'] = [
       text='Fausto ti sfida.', outcome='«Il capopalestra di Milano ha 3 Arkamon.»'),
     E(p=30, k='trainer', tid=211, slug='eleonora', title='Eleonora, volantini', npc='Eleonora (volantini)',
       text='Eleonora distribuisce pubblicità davanti al negozio locale e ti sfida.'),
+    # 11 dicembre 2026 (richiesta dell'utente): basta che uno dei due parli con Eleonora, i volantini li ricevono entrambi.
     E(p=30, k='flyer_start', slug='volantini', title='Prendi i 5 volantini', text=VOLANTINO_BICI,
-      outcome='Eleonora ti consegna 5 volantini da distribuire ai cittadini interessati lungo il viaggio.'),
+      outcome='Eleonora consegna 5 volantini a ciascun giocatore, da distribuire ai cittadini interessati lungo il viaggio.',
+      scope='shared', both_reward=True),
     market(4),
     E(p=4, k='place', slug='cliente-500', title='Il 500° cliente', scope='shared',
       text='Il primo che entra nel Market fa scattare i coriandoli: è il 500° cliente!',

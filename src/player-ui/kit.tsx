@@ -7,6 +7,7 @@ import type { PokemonIstanza, TipoPokemon } from '@/types'
 import { getMossa, getPokemon } from '@/data'
 import { calcolaHPMax, getMossaAlLivello, èMossaCura, èMossaSoloStato } from '@/engine/battleEngine'
 import { assetUrl } from '@/utils/assetUrl'
+import { getShopItem } from '@/shop/catalog'
 import { getPortraitFraming } from './portraitFraming'
 import { ReferenceIcon } from './reference/ReferenceEmblem'
 import { ProvidedArtwork, providedIconAsset, providedPortraitSource } from './reference/ProvidedArtwork'
@@ -26,7 +27,9 @@ export const ITEM_ICONS: Record<string, string> = {
 export function itemIconId(itemId: string): string {
   if (itemId === 'awakening') return 'item-awakening'
   if (itemId === 'paralysis-heal') return 'item-paralysis-heal'
-  return ITEM_ICONS[itemId]
+  // 11 dicembre 2026: gli oggetti di missione (volantini, abbonamento, verbali…) non hanno un'icona dipinta. Senza questo
+  // ripiego l'icona era «undefined» e la borsa andava in errore («Questa schermata non è disponibile»).
+  return ITEM_ICONS[itemId] ?? `item-${itemId}`
 }
 const ICON_GLYPHS: Record<string, string> = {
   'icon-home': '⌂', 'icon-team': '◉', 'icon-bag': '▣', 'icon-analysis': '⌕',
@@ -49,7 +52,7 @@ export function KitIcon({ id, className = '' }: { id: string; className?: string
   const provided = providedIconAsset(id)
   if (provided) return <span className={`pu-kit-icon pu-kit-icon-provided ${className}`} data-icon={id} aria-hidden="true"><ProvidedArtwork id={provided} /></span>
   if (!id.startsWith('item-') || id === 'item-coin') return <span className={`pu-kit-icon pu-kit-icon-reference ${className}`} data-icon={id} aria-hidden="true"><ReferenceIcon kind={id} /></span>
-  return <span className={`pu-kit-icon pu-kit-icon-css ${className}`} data-icon={id} aria-hidden="true"><span className="pu-kit-icon-glyph">{ICON_GLYPHS[id] ?? '◇'}</span></span>
+  return <span className={`pu-kit-icon pu-kit-icon-css ${className}`} data-icon={id} aria-hidden="true"><span className="pu-kit-icon-glyph">{ICON_GLYPHS[id] ?? getShopItem(id.slice('item-'.length))?.icon ?? '◇'}</span></span>
 }
 /** Le cornici SVG dei pannelli sono state rimosse con la modalità SVG (18 novembre 2026): il pannello resta un contenitore. */
 export function KitPanel({ children, className = '', asset: _asset, ...props }: HTMLAttributes<HTMLDivElement> & { asset?: string }) {

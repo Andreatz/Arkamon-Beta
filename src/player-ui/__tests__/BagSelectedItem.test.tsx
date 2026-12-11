@@ -6,6 +6,7 @@ import type { PokemonIstanza } from '@/types'
 import { ItemUsePanel } from '@/shop/ItemUsePanel'
 import { SHOP_ITEM_IDS, SHOP_ITEMS, type ShopInventory } from '@/shop/catalog'
 import { BagScreen } from '../BagScreen'
+import { itemIconId } from '../kit'
 
 const runtime = vi.hoisted(() => ({ state: undefined as unknown as GameState }))
 vi.mock('@/store/gameStore', () => ({
@@ -97,6 +98,22 @@ describe('selected inventory item action view', () => {
     expect(markup).toContain('La borsa di Arianna')
     expect(markup).not.toContain('Confronta Superpozione')
     expect(markup).not.toContain('Dati dimostrativi')
+  })
+
+  // 11 dicembre 2026 (segnalazione dell'utente): con un oggetto di missione (volantini, abbonamento…) la borsa andava in errore.
+  it('shows every catalog item, mission items included, without breaking the bag', () => {
+    runtime.state.giocatore1.inventario = Object.fromEntries(SHOP_ITEM_IDS.map(id => [id, 1]))
+    for (const category of ['all', 'tools'] as const) {
+      const markup = renderToStaticMarkup(<BagScreen playerId={1} />)
+      expect(markup).toContain('La borsa di Arianna')
+      if (category === 'all') expect(markup).toContain('Pozione: 1 disponibile')
+    }
+    for (const id of SHOP_ITEM_IDS) expect(itemIconId(id), id).toMatch(/^(item|type)-/)
+    for (const id of ['volantino', 'abbonamento-spostamenti', 'sfida-poggio', 'biglietto-traghetto'] as const) {
+      runtime.state.giocatore1.inventario = { [id]: 3 }
+      const markup = renderToStaticMarkup(<BagScreen playerId={1} />)
+      expect(markup).toContain(`${SHOP_ITEMS.find(item => item.id === id)!.name}: 3 disponibili`)
+    }
   })
 
   it('retains the real turn, pending-battle and current-scene restrictions with the dedicated artwork', () => {
